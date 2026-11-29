@@ -24,7 +24,7 @@
 <body>
 <main>
   <nav aria-label="لغة السياسة / Policy language">
-    <a id="privacy-back" href="activity.html#settings">العودة إلى إعدادات I42FIT</a>
+    <a id="privacy-back" href="https://dev-brhom.github.io/I42FIT/">العودة إلى I42FIT</a>
     <a data-locale="ar" href="#ar" lang="ar">العربية</a>
     <a data-locale="en" href="#en" lang="en">English</a>
   </nav>
@@ -93,14 +93,20 @@
 </main>
 <script>
   function showPolicyLanguage() {
-    const lang = location.hash === '#en' ? 'en' : 'ar';
+    const fromSettings = /^#settings-(ar|en)$/.test(location.hash);
+    const lang = /^(#en|#settings-en)$/.test(location.hash) ? 'en' : 'ar';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = lang === 'ar' ? 'سياسة الخصوصية | I42FIT' : 'Privacy Policy | I42FIT';
     document.getElementById('ar').hidden = lang !== 'ar';
     document.getElementById('en').hidden = lang !== 'en';
-    document.getElementById('privacy-back').textContent = lang === 'ar' ? 'العودة إلى إعدادات I42FIT' : 'Back to I42FIT Settings';
+    const back = document.getElementById('privacy-back');
+    back.href = fromSettings ? 'activity.html#settings' : 'https://dev-brhom.github.io/I42FIT/';
+    back.textContent = fromSettings
+      ? (lang === 'ar' ? 'العودة إلى إعدادات I42FIT' : 'Back to I42FIT Settings')
+      : (lang === 'ar' ? 'العودة إلى I42FIT' : 'Back to I42FIT');
     document.querySelectorAll('[data-locale]').forEach(link => {
+      link.href = '#' + (fromSettings ? 'settings-' : '') + link.dataset.locale;
       if (link.dataset.locale === lang) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
