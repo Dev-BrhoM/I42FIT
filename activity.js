@@ -2,8 +2,31 @@
 
 const labels = {
   ar: {
+    privacyPolicy: 'سياسة الخصوصية',
+    exportRoute: 'تصدير صورة المسار', routeWeight: 'وزنك (كجم) لحساب الحرق التقديري',
+    routeDistance: 'المسافة المقطوعة', routePace: 'متوسط الوتيرة', routeCalories: 'السعرات النشطة',
+    routeBurnRate: 'متوسط معدل الحرق', routeCalorieUnit: 'سعرة', routeRateUnit: 'سعرة / ساعة',
+    routeEstimated: 'السعرات ومعدل الحرق تقدير على أساس نوع النشاط والوزن.',
+    routeNoWeight: 'أضف وزنك لحساب السعرات ومعدل الحرق.',
+    routeNoDuration: 'المدة غير متاحة لحساب معدل الحرق.',
+    routeImportedCalories: 'السعرات من ملف النشاط المستورد.',
+    routeExportFailed: 'تعذّر تصدير الصورة. جرّب مرة أخرى.',
     activityIntro: 'سجّل تمرينك وتابع الخطوات والمدة والمسافة. فعّل GPS لرسم المسار على الخريطة.',
     activityDescription: 'وصف النشاط (اختياري)', descriptionPlaceholder: 'مثل مسار التمرين أو ملاحظاتك',
+
+    settings: 'الإعدادات', preferences: 'المظهر واللغة', language: 'اللغة', importHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك.',
+    healthUnavailable: 'يتوفر ربط صحتي في تطبيق I42FIT على الآيفون.',
+    healthManage: 'إدارة الربط', healthTodayCalories: 'السعرات النشطة اليوم', kcalUnit: 'سعرة',
+    healthCaloriesMissing: 'لا توجد سعرات نشطة متاحة لليوم. راجع إذن قراءة الطاقة النشطة لـ I42FIT في تطبيق صحتي.',
+    appleHealth: 'صحتي (Apple Health)', healthConnect: 'ربط تطبيق صحتي', healthDisconnect: 'إيقاف المزامنة',
+    healthHelp: 'اعرض خطوات اليوم والسعرات النشطة من صحتي، واحفظ جلسات I42FIT الجديدة مع المدة والمسافة ومسار GPS عند توفره.',
+    healthOff: 'المزامنة متوقفة.', healthRequesting: 'بانتظار اختيار أذونات صحتي…',
+    healthOn: 'المزامنة مفعّلة.', healthTodaySteps: 'خطوات اليوم',
+    healthWorkoutDenied: 'فعّل إذن كتابة التمارين لـ I42FIT من تطبيق صحتي.',
+    healthRequestFailed: 'تعذّر طلب الوصول إلى صحتي.',
+    healthExported: 'تم حفظ آخر تمرين في صحتي.',
+    healthExportPartial: 'تم حفظ التمرين في صحتي، لكن تعذّر حفظ المسافة أو المسار.',
+    healthExportFailed: 'تعذّرت مزامنة التمرين مع صحتي. راجع سجل النشاط في I42FIT.',
 
     padel: 'بادل', strength: 'حديد', theme: 'الوضع', light: 'نهاري', dark: 'ليلي', offline: 'بدون إنترنت',
     useGPS: 'تسجيل المسار والمسافة بالـGPS', trackingNoGPS: 'الجلسة جارية. تسجيل المسافة والمسار متوقف.',
@@ -13,7 +36,7 @@ const labels = {
     googleEndpoint: 'افتح نقطة نهاية المسار في خرائط Google',
     pace: 'دقيقة / كم', speed: 'كم / ساعة', heartLive: 'النبض (نبضة/د)', heartAverage: 'متوسط النبض',
     heartMax: 'أقصى نبض', cadence: 'خطوة / دقيقة', splits: 'تقسيمات الكيلومتر', splitTime: 'زمن كل كم',
-    sessionSummary: 'ملخص النشاط', sensorHelp: 'فعّل بث النبض أو وتيرة الخطوات من الساعة ثم ابحث عنها هنا. يدعم التطبيق أجهزة Bluetooth LE التي تبثّ HR أو RSC. لساعة Apple Watch يمكنك استيراد المسار.',
+    sessionSummary: 'ملخص النشاط', sensorHelp: 'فعّل بث النبض أو وتيرة الخطوات من الساعة ثم ابحث عنها هنا. يدعم التطبيق أجهزة Bluetooth LE التي تبثّ HR أو RSC. تتزامن خطوات Apple Watch والسعرات النشطة عبر صحتي.',
     sensorReady: 'جاهز للبحث عن ساعة أو حساس.', sensorStarting: 'جارٍ تهيئة Bluetooth…',
     sensorScanning: 'جارٍ البحث عن الأجهزة القريبة…', sensorChoose: 'اختر الجهاز الذي تريد ربطه.',
     sensorConnecting: 'جارٍ ربط الجهاز…', sensorConnected: 'متصل', sensorDisconnected: 'انقطع اتصال الجهاز.',
@@ -37,7 +60,7 @@ const labels = {
     mapFallback: 'تعذّر تحميل خريطة الشوارع. رسم المسار متاح.',
     watch: 'الساعة الذكية', watchHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك. الربط المباشر متاح للأجهزة التي تبثّ وتيرة الخطوات عبر Bluetooth RSC وفي المتصفحات الداعمة. على Apple Watch استخدم الاستيراد.',
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
-    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', history: 'سجل النشاط', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
+    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', history: 'سجل النشاط', daily: 'السجل اليومي', log: 'السجل', dailyKind: 'نوع التمرين', dailyAll: 'كل التمارين', gymKind: 'تمارين النادي', dailyNone: 'لا توجد أيام بهذا النوع من التمارين.', dailyEmpty: 'تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.', dailyWorkouts: 'التمارين', dailyEquip: 'المعدات', dailyKcalOut: 'سعرات نشطة من صحتي', dailyKcalIn: 'سعرات مأكولة', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
     gpsWaiting: 'جارٍ تحديد الموقع… أبقِ الصفحة مفتوحة.', gpsWeak: 'بانتظار إشارة GPS أدقّ…',
     gpsDenied: 'إذن الموقع غير متاح. يمكنك متابعة عدّ الخطوات إذا كان حساس الحركة متاحًا.',
     gpsUnavailable: 'تعذّر تحديد الموقع حاليًا.', tracking: 'يجري تسجيل المسار. أبقِ الصفحة مفتوحة.',
@@ -54,8 +77,31 @@ const labels = {
     trackLimit: 'تم بلوغ حد نقاط المسار. احفظ الجلسة وابدأ جلسة جديدة لمتابعة رسم المسار.',
   },
   en: {
+    privacyPolicy: 'Privacy Policy',
+    exportRoute: 'Export route image', routeWeight: 'Your weight (kg) for estimated burn',
+    routeDistance: 'Distance covered', routePace: 'Average pace', routeCalories: 'Active calories',
+    routeBurnRate: 'Average burn rate', routeCalorieUnit: 'kcal', routeRateUnit: 'kcal / hour',
+    routeEstimated: 'Calories and burn rate are estimated from activity type and weight.',
+    routeNoWeight: 'Enter your weight to estimate calories and burn rate.',
+    routeNoDuration: 'Burn rate needs the activity duration.',
+    routeImportedCalories: 'Calories come from the imported activity file.',
+    routeExportFailed: 'Could not export the image. Try again.',
     activityIntro: 'Record your workout and see steps, time, and distance. Enable GPS to map your route.',
     activityDescription: 'Activity description (optional)', descriptionPlaceholder: 'For example, your route or workout notes',
+
+    settings: 'Settings', preferences: 'Appearance and language', language: 'Language', importHelp: 'Import a GPX or TCX route from your watch app.',
+    healthUnavailable: 'Connect Apple Health in the I42FIT iPhone app.',
+    healthManage: 'Manage connection', healthTodayCalories: 'Today’s active calories', kcalUnit: 'kcal',
+    healthCaloriesMissing: 'No active calories are available today. Check I42FIT’s Active Energy read permission in the Health app.',
+    appleHealth: 'Apple Health', healthConnect: 'Connect Apple Health', healthDisconnect: 'Turn off syncing',
+    healthHelp: 'See today’s steps and active calories from Apple Health and save new I42FIT workouts with duration, distance, and GPS route when available.',
+    healthOff: 'Syncing is off.', healthRequesting: 'Waiting for your Apple Health permissions…',
+    healthOn: 'Syncing is on.', healthTodaySteps: 'Today’s steps',
+    healthWorkoutDenied: 'Allow I42FIT to write workouts in the Health app.',
+    healthRequestFailed: 'Could not request Apple Health access.',
+    healthExported: 'Your last workout was saved to Apple Health.',
+    healthExportPartial: 'The workout was saved to Apple Health, but its distance or route could not be saved.',
+    healthExportFailed: 'Could not sync the workout to Apple Health. Check your I42FIT activity history.',
 
     padel: 'Padel', strength: 'Strength training', theme: 'Theme', light: 'Light', dark: 'Dark', offline: 'Offline',
     useGPS: 'Record route and distance with GPS', trackingNoGPS: 'Session in progress. Distance and route recording are off.',
@@ -65,7 +111,7 @@ const labels = {
     googleEndpoint: 'Open route endpoint in Google Maps',
     pace: 'Min / km', speed: 'Km / h', heartLive: 'Heart rate (bpm)', heartAverage: 'Avg. heart rate',
     heartMax: 'Peak heart rate', cadence: 'Steps / min', splits: 'Kilometer splits', splitTime: 'Time per km',
-    sessionSummary: 'Activity summary', sensorHelp: 'Enable heart rate or cadence broadcasting on your device, then scan. I42FIT supports Bluetooth LE devices broadcasting HR or RSC. For Apple Watch, you can import a route.',
+    sessionSummary: 'Activity summary', sensorHelp: 'Enable heart rate or cadence broadcasting on your device, then scan. I42FIT supports Bluetooth LE devices broadcasting HR or RSC. Apple Watch steps and active calories sync through Apple Health.',
     sensorReady: 'Ready to scan for a watch or sensor.', sensorStarting: 'Starting Bluetooth…',
     sensorScanning: 'Searching for nearby devices…', sensorChoose: 'Select the device to connect.',
     sensorConnecting: 'Connecting…', sensorConnected: 'Connected', sensorDisconnected: 'Device disconnected.',
@@ -89,7 +135,7 @@ const labels = {
     mapFallback: 'The street map could not load. Your route is still visible.',
     watch: 'Smartwatch', watchHelp: 'Import a GPX or TCX route from your watch app. Direct pairing requires a device that broadcasts Bluetooth RSC cadence and a supported browser. For Apple Watch, use file import.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
-    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', historyEmpty: 'Saved sessions will appear here.',
+    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', daily: 'Daily log', log: 'Log', dailyKind: 'Exercise type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No days with this exercise type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
     gpsWaiting: 'Finding your location… Keep this page open.', gpsWeak: 'Waiting for a stronger GPS signal…',
     gpsDenied: 'Location permission is unavailable. Step counting can continue if motion sensing is available.',
     gpsUnavailable: 'Location is currently unavailable.', tracking: 'Recording your route. Keep this page open.',
@@ -109,8 +155,13 @@ const labels = {
 
 const $ = id => document.getElementById(id);
 const nativeTracker = window.webkit?.messageHandlers?.i42Workout;
+const healthSummaries = [...document.querySelectorAll('[data-health-metrics]')];
+for (const summary of healthSummaries) {
+  summary.append($('health-metrics-template').content.cloneNode(true));
+}
 let nativeSaving = false;
 let nativeSensorState = {};
+let nativeHealthState = {};
 const storageKey = 'i42-activity-sessions';
 const maxPoints = 6000;
 const kindOptions = [...$('kind').querySelectorAll('input[type="radio"]')];
@@ -152,7 +203,8 @@ function applyLanguage() {
   formatKm = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   formatDate = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' });
   document.title = t('activity') + ' | I42FIT';
-  document.querySelectorAll('[data-label], #app-header [data-i18n]').forEach(element => {
+  $('privacy-policy').href = 'privacy.html#settings-' + lang;
+  document.querySelectorAll('[data-label], [data-i18n]').forEach(element => {
     element.textContent = t(element.dataset.label ?? element.dataset.i18n);
   });
   document.querySelectorAll('[data-placeholder]').forEach(element => {
@@ -161,7 +213,6 @@ function applyLanguage() {
   $('app-navigation').setAttribute('aria-label', t('navigation'));
   $('route-preview').setAttribute('aria-label', t('mapAlt'));
   $('distance-scrubber').setAttribute('aria-label', t('distanceChart'));
-  $('themeSeg').setAttribute('aria-label', t('theme'));
   document.querySelectorAll('#themeSeg button').forEach(button => {
     button.title = t(button.dataset.themeSet);
     button.setAttribute('aria-label', button.title);
@@ -329,13 +380,26 @@ function drawDistanceChart() {
     ctx.lineTo(width - left, y(endMeters * tick));
     ctx.stroke();
   });
-  ctx.beginPath();
-  ctx.moveTo(left, baseline);
-  chartSamples.forEach(([seconds, meters]) => ctx.lineTo(x(seconds), y(meters)));
+  const line = new Path2D();
+  line.moveTo(left, baseline);
+  chartSamples.forEach(([seconds, meters]) => line.lineTo(x(seconds), y(meters)));
+  if (endSeconds > 0 && endMeters > 0) {
+    const area = new Path2D(line);
+    area.lineTo(x(endSeconds), baseline);
+    area.closePath();
+    const gradient = ctx.createLinearGradient(0, 0, 0, baseline);
+    gradient.addColorStop(0, accent);
+    gradient.addColorStop(1, 'transparent');
+    ctx.save();
+    ctx.globalAlpha = .23;
+    ctx.fillStyle = gradient;
+    ctx.fill(area);
+    ctx.restore();
+  }
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
   ctx.strokeStyle = accent;
-  ctx.stroke();
+  ctx.stroke(line);
   ctx.beginPath();
   ctx.arc(x(sample[0]), y(sample[1]), 5, 0, Math.PI * 2);
   ctx.fillStyle = accent;
@@ -359,7 +423,6 @@ function syncChartMarker() {
 
 function drawPreview(paths) {
   const canvas = $('route-preview');
-  const points = paths.flat();
   const [width, height] = [canvas.clientWidth, canvas.clientHeight];
   if (!width || !height) return;
   const scale = Math.min(devicePixelRatio || 1, 3);
@@ -367,11 +430,24 @@ function drawPreview(paths) {
   canvas.height = height * scale;
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
-  const origin = points[0];
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  const project = drawRoutePath(ctx, paths, width, height, color, 4);
+  const place = chartIndex === null ? null : chartSamples[chartIndex]?.slice(2);
+  if (place) {
+    ctx.beginPath();
+    ctx.arc(...project(place), 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#c65017';
+    ctx.fill();
+  }
+}
+
+function drawRoutePath(ctx, paths, width, height, color, lineWidth) {
+  const origin = paths.find(path => path.length)[0];
   const centerLatitude = Math.max(.01, Math.cos(origin[0] * Math.PI / 180));
-  const projected = paths.filter(path => path.length).map(path => path.map(([lat, lon]) => [
+  const coordinates = ([lat, lon]) => [
     (((lon - origin[1]) + 540) % 360 - 180) * centerLatitude, origin[0] - lat,
-  ]));
+  ];
+  const projected = paths.filter(path => path.length).map(path => path.map(coordinates));
   const flat = projected.flat();
   const xs = flat.map(point => point[0]);
   const ys = flat.map(point => point[1]);
@@ -379,8 +455,8 @@ function drawPreview(paths) {
   const [minY, maxY] = [Math.min(...ys), Math.max(...ys)];
   const fit = Math.min((width - 40) / Math.max(maxX - minX, .00001), (height - 40) / Math.max(maxY - minY, .00001));
   const project = ([x, y]) => [width / 2 + (x - (minX + maxX) / 2) * fit, height / 2 + (y - (minY + maxY) / 2) * fit];
-  ctx.strokeStyle = ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-  ctx.lineWidth = 4;
+  ctx.strokeStyle = ctx.fillStyle = color;
+  ctx.lineWidth = lineWidth;
   ctx.lineJoin = ctx.lineCap = 'round';
   projected.forEach(path => {
     ctx.beginPath();
@@ -388,18 +464,10 @@ function drawPreview(paths) {
     ctx.stroke();
     const [x, y] = project(path.at(-1));
     ctx.beginPath();
-    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.arc(x, y, lineWidth + 1, 0, Math.PI * 2);
     ctx.fill();
   });
-  const place = chartIndex === null ? null : chartSamples[chartIndex]?.slice(2);
-  if (place) {
-    const [lat, lon] = place;
-    const [x, y] = project([(((lon - origin[1]) + 540) % 360 - 180) * centerLatitude, origin[0] - lat]);
-    ctx.beginPath();
-    ctx.arc(x, y, 7, 0, Math.PI * 2);
-    ctx.fillStyle = '#c65017';
-    ctx.fill();
-  }
+  return point => project(coordinates(point));
 }
 
 function loadMap() {
@@ -444,7 +512,8 @@ function loadMap() {
 }
 
 function renderRoute() {
-  const paths = (current ?? pendingImport ?? selected)?.paths ?? [];
+  const session = current ?? pendingImport ?? selected;
+  const paths = session?.paths ?? [];
   const points = paths.flat();
   const mapLink = $('google-endpoint');
   const endpoint = points.at(-1);
@@ -455,6 +524,11 @@ function renderRoute() {
     url.searchParams.set('query', endpoint.join(','));
     mapLink.href = url.href;
   }
+  const distance = $('map-distance');
+  distance.hidden = !points.length;
+  distance.textContent = t('routeDistance') + ' · ' + formatKm.format((session?.meters ?? 0) / 1000) + ' ' + t('km');
+  $('route-export').hidden = points.length < 2;
+  $('route-weight-label').hidden = Number.isFinite(session?.importedCalories) || validRouteWeight(read('profile', null)?.w);
   $('map-empty').hidden = Boolean(points.length);
   $('map').hidden = !map || !points.length;
   $('route-preview').hidden = Boolean(map) || !points.length;
@@ -483,7 +557,235 @@ function renderRoute() {
   syncChartMarker();
 }
 
+const dayKey = time => { const d = new Date(time); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+
+function renderDaily() {
+  const days = new Map();
+  const day = key => {
+    if (!days.has(key)) days.set(key, { kinds: new Set(), workouts: [], equip: new Set(), steps: 0, kcalOut: null, kcalIn: 0 });
+    return days.get(key);
+  };
+  for (const session of savedSessions()) {
+    const entry = day(dayKey(session.started));
+    entry.kinds.add(session.kind);
+    entry.workouts.push(t(session.kind) + ' · ' + formatKm.format(session.meters / 1000) + ' ' + t('km'));
+    entry.steps += session.steps ?? 0;
+  }
+  const exercises = read('exercises', []);
+  if (Array.isArray(exercises)) for (const e of exercises) {
+    if (!e || typeof e.date !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(e.date)) continue;
+    const entry = day(e.date);
+    const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : String(e.name);
+    entry.kinds.add('gym');
+    entry.workouts.push(name + ' · ' + formatNumber.format(+e.sets) + ' × ' + formatNumber.format(+e.reps));
+    if (e.equip) entry.equip.add(String(e.equipLabel?.[lang] ?? e.equip));
+  }
+  for (const h of nativeHealthState.days ?? []) {
+    const entry = day(h.date);
+    if (Number.isFinite(h.steps)) entry.steps = Math.max(entry.steps, h.steps);
+    if (Number.isFinite(h.kcal)) entry.kcalOut = h.kcal;
+  }
+  for (const key of days.keys()) {
+    const food = read('log-' + key, []);
+    if (Array.isArray(food)) days.get(key).kcalIn = food.reduce((sum, f) => sum + (Number(f?.kcal) || 0), 0);
+  }
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!/^log-\d{4}-\d\d-\d\d$/.test(key) || days.has(key.slice(4))) continue;
+      const food = read(key, []);
+      const kcal = Array.isArray(food) ? food.reduce((sum, f) => sum + (Number(f?.kcal) || 0), 0) : 0;
+      if (kcal > 0) day(key.slice(4)).kcalIn = kcal;
+    }
+  } catch {}
+  const todayKey = dayKey(Date.now());
+  const dayFormat = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  const picker = $('daily-kind');
+  const choice = picker.value || 'all';
+  picker.replaceChildren(...['all', ...activityKinds, 'gym'].map(value => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value === 'all' ? t('dailyAll') : value === 'gym' ? t('gymKind') : t(value);
+    return option;
+  }));
+  picker.value = choice;
+  const sorted = [...days.entries()].filter(([, d]) => choice === 'all' || d.kinds.has(choice))
+    .sort(([a], [b]) => b.localeCompare(a)).slice(0, 30);
+  $('daily-empty').hidden = Boolean(sorted.length);
+  $('daily-empty').textContent = t(choice === 'all' || !days.size ? 'dailyEmpty' : 'dailyNone');
+  $('daily').replaceChildren(...sorted.map(([key, d]) => {
+    const li = document.createElement('li');
+    const title = document.createElement('strong');
+    const [y, m, dd] = key.split('-').map(Number);
+    title.textContent = key === todayKey ? t('today') : dayFormat.format(new Date(y, m - 1, dd));
+    const stats = document.createElement('div');
+    stats.className = 'daily-stats';
+    const stat = (label, value, icon) => {
+      const span = document.createElement('span');
+      if (icon) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const use = document.createElementNS(svg.namespaceURI, 'use');
+        svg.setAttribute('class', 'activity-icon');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        use.setAttribute('href', '#activity-icon-' + icon);
+        svg.append(use);
+        span.append(svg);
+      }
+      const b = document.createElement('b');
+      b.textContent = value;
+      span.append(b, label);
+      return span;
+    };
+    stats.append(
+      stat(t('dailyWorkouts'), formatNumber.format(d.workouts.length)),
+      stat(t('steps'), d.steps ? formatNumber.format(d.steps) : '—', 'steps'),
+      stat(t('dailyKcalOut'), d.kcalOut == null ? '—' : formatNumber.format(d.kcalOut), 'calories'),
+      stat(t('dailyKcalIn'), d.kcalIn ? formatNumber.format(Math.round(d.kcalIn)) : '—')
+    );
+    li.append(title, stats);
+    if (d.workouts.length) {
+      const list = document.createElement('small');
+      list.textContent = t('dailyWorkouts') + ': ' + d.workouts.join('، ');
+      li.append(list);
+    }
+    if (d.equip.size) {
+      const equip = document.createElement('small');
+      equip.textContent = t('dailyEquip') + ': ' + [...d.equip].join('، ');
+      li.append(equip);
+    }
+    return li;
+  }));
+}
+
+$('daily-kind').onchange = () => renderDaily();
+function validRouteWeight(value) {
+  const kg = Number(value);
+  return Number.isFinite(kg) && kg >= 25 && kg <= 350;
+}
+
+function routeExportStats(session, weight, seconds = session.seconds) {
+  const km = session.meters / 1000;
+  const hours = seconds / 3600;
+  // Reference intensities from the 2024 Adult Compendium. Tennis doubles is a proxy for padel.
+  const met = { walk: 3.8, run: 7.5, hike: 6, bike: 6.8, padel: 4.5, strength: 3.5 }[session.kind];
+  const imported = Number.isFinite(session.importedCalories) && session.importedCalories >= 0;
+  const estimatedRate = hours > 0 && validRouteWeight(weight) && met ? (met - 1) * Number(weight) : null;
+  const calories = imported ? session.importedCalories : estimatedRate == null ? null : estimatedRate * hours;
+  const rate = hours > 0 && calories != null ? calories / hours : null;
+  return {
+    km,
+    duration: elapsed(Math.max(0, seconds)),
+    pace: km >= .02 && hours > 0 ? elapsed(seconds / km) : null,
+    calories,
+    rate,
+    source: imported ? 'routeImportedCalories' : calories != null ? 'routeEstimated'
+      : hours > 0 ? 'routeNoWeight' : 'routeNoDuration',
+  };
+}
+
+function routeImage(session, stats) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1060;
+  const ctx = canvas.getContext('2d');
+  const rtl = lang === 'ar';
+  ctx.direction = rtl ? 'rtl' : 'ltr';
+  const text = (value, x, y, size, color, weight = 400, maxWidth) => {
+    ctx.font = weight + ' ' + size + 'px system-ui, sans-serif';
+    ctx.fillStyle = color;
+    ctx.textAlign = rtl ? 'right' : 'left';
+    if (maxWidth) ctx.fillText(value, x, y, maxWidth);
+    else ctx.fillText(value, x, y);
+  };
+  ctx.fillStyle = '#f5f4ee';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  text('I42FIT', rtl ? 1028 : 52, 70, 28, '#086ba8', 700);
+  text(t(session.kind) + ' · ' + t('route'), rtl ? 1028 : 52, 125, 42, '#1f1e1d', 700);
+  text(formatDate.format(session.started), rtl ? 1028 : 52, 170, 26, '#514f48');
+
+  ctx.save();
+  ctx.translate(52, 200);
+  const plotWidth = 976, plotHeight = 470;
+  ctx.fillStyle = '#e9f5fa';
+  ctx.fillRect(0, 0, plotWidth, plotHeight);
+  ctx.strokeStyle = '#cfe1e9';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 32; x < plotWidth; x += 32) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, plotHeight);
+  }
+  for (let y = 32; y < plotHeight; y += 32) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(plotWidth, y);
+  }
+  ctx.stroke();
+  const position = drawRoutePath(ctx, session.paths, plotWidth, plotHeight, '#086ba8', 7);
+  ctx.beginPath();
+  ctx.arc(...position(session.paths.find(path => path.length)[0]), 9, 0, Math.PI * 2);
+  ctx.fillStyle = '#137c5c';
+  ctx.fill();
+  ctx.restore();
+
+  const metricValue = (value, unit) => value == null ? '—' : formatNumber.format(Math.round(value)) + ' ' + t(unit);
+  const metrics = [
+    ['routeDistance', formatKm.format(stats.km) + ' ' + t('km')],
+    ['elapsed', stats.duration],
+    ['routePace', stats.pace ? stats.pace + ' ' + t('pace') : '—'],
+    ['routeCalories', metricValue(stats.calories, 'routeCalorieUnit')],
+    ['routeBurnRate', metricValue(stats.rate, 'routeRateUnit')],
+  ];
+  metrics.forEach(([label, value], i) => {
+    const column = i % 3;
+    const x = 52 + (rtl ? 2 - column : column) * 328;
+    const y = 695 + Math.floor(i / 3) * 135;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x, y, 320, 120);
+    const anchor = rtl ? x + 299 : x + 21;
+    text(t(label), anchor, y + 40, 24, '#514f48', 500, 278);
+    text(value, anchor, y + 90, 33, '#086ba8', 700, 278);
+  });
+  text(t(stats.source),
+    rtl ? 1028 : 52, 1010, 24, '#514f48', 400, 976);
+  return canvas.toDataURL('image/png');
+}
+
+$('export-route').onclick = async () => {
+  const session = current ?? pendingImport ?? selected;
+  if (!session || session.paths.reduce((count, path) => count + path.length, 0) < 2) return;
+  const status = $('export-status');
+  status.hidden = true;
+  try {
+    const profileWeight = read('profile', null)?.w;
+    const weight = validRouteWeight(profileWeight) ? profileWeight : $('route-weight').valueAsNumber;
+    const seconds = current ? Math.max(0, (Date.now() - current.started) / 1000) : session.seconds;
+    const image = routeImage(session, routeExportStats(session, weight, seconds));
+    const payload = image.split(',')[1];
+    if (!payload) throw new Error('No PNG');
+    if (nativeTracker) {
+      nativeTracker.postMessage({ action: 'shareRoute', image: payload });
+      return;
+    }
+    const name = 'I42FIT-route-' + dayKey(session.started) + '.png';
+    const file = new File([Uint8Array.from(atob(payload), c => c.charCodeAt(0))], name, { type:'image/png' });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = image;
+    link.download = name;
+    link.click();
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    status.textContent = t('routeExportFailed');
+    status.hidden = false;
+  }
+};
+
 function renderHistory() {
+  renderDaily();
   const sessions = savedSessions();
   $('history-empty').hidden = Boolean(sessions.length);
   $('sessions').replaceChildren(...sessions.map(session => {
@@ -709,6 +1011,7 @@ function parseRoute(xml) {
   const laps = tcx ? descendants(source, 'Lap') : [];
   const lapDistance = laps.map(lap => Number(childText(lap, 'DistanceMeters')));
   const lapTime = laps.map(lap => Number(childText(lap, 'TotalTimeSeconds')));
+  const lapCalories = laps.map(lap => childText(lap, 'Calories')?.trim());
   const sum = values => {
     const total = values.reduce((result, value) => result + value, 0);
     return Number.isFinite(total) && values.every(value => Number.isFinite(value) && value >= 0) ? total : 0;
@@ -731,6 +1034,8 @@ function parseRoute(xml) {
     id: crypto.randomUUID(), kind,
     started: Number.isFinite(tcxStart) ? tcxStart : Number.isFinite(first) ? first : Date.now(),
     seconds: sum(lapTime) || (Number.isFinite(first) ? (last - first) / 1000 : 0),
+    importedCalories: lapCalories.length && lapCalories.every(value => value && Number.isFinite(+value) && +value >= 0)
+      ? sum(lapCalories.map(Number)) : undefined,
     meters, steps: null, paths: reducedPaths, source: 'noSteps',
   };
 }
@@ -738,7 +1043,7 @@ function parseRoute(xml) {
 async function readRoute(file) {
   if (!file || current || pendingImport) return;
   if (file.size > 10 * 1024 * 1024) {
-    $('watch-status').textContent = t('fileLarge');
+    $('import-status').textContent = t('fileLarge');
     return;
   }
   try {
@@ -747,11 +1052,11 @@ async function readRoute(file) {
     pendingImport = session;
     if (session.kind) selectKind(session.kind);
     $('watch-steps').value = '';
-    $('watch-status').textContent = t('importReady');
+    $('import-status').textContent = t('importReady');
     updateView();
     $('watch-steps').focus({ preventScroll: true });
   } catch {
-    $('watch-status').textContent = t('invalidFile');
+    $('import-status').textContent = t('invalidFile');
   }
 }
 
@@ -815,7 +1120,6 @@ async function connectWatch() {
 
 $('start').onclick = startTracking;
 $('stop').onclick = finishTracking;
-$('watch-shortcut').onclick = () => $('watch-title').focus();
 $('kind').onchange = () => showStats(current ?? pendingImport ?? selected);
 $('connect').onclick = connectWatch;
 $('import').onclick = () => $('route-file').click();
@@ -835,11 +1139,11 @@ $('import-details').onsubmit = event => {
     session.steps = input.valueAsNumber;
     session.source = 'watchEntered';
   }
-  save(session, 'watch-status');
+  save(session, 'import-status');
 };
 $('cancel-import').onclick = () => {
   pendingImport = null;
-  $('watch-status').textContent = '';
+  $('import-status').textContent = '';
   updateView();
   $('import').focus();
 };
@@ -858,7 +1162,7 @@ $('langSeg').onclick = event => {
   const button = event.target.closest('button[data-lang]');
   if (!button || lang === button.dataset.lang) return;
   const previous = labels[lang];
-  const statuses = ['tracking-status', 'watch-status'].map(id => [
+  const statuses = ['tracking-status', 'watch-status', 'import-status'].map(id => [
     id, Object.keys(previous).find(key => previous[key] === $(id).textContent),
   ]);
   lang = button.dataset.lang;
@@ -868,6 +1172,7 @@ $('langSeg').onclick = event => {
   if (nativeTracker) {
     document.querySelector('[data-label="watchHelp"]').textContent = t('sensorHelp');
     window.i42NativeSensors(nativeSensorState);
+    window.i42NativeHealth(nativeHealthState);
   }
   updateView();
 };
@@ -889,6 +1194,13 @@ const updateNetwork = () => { $('netPill').hidden = navigator.onLine; };
 window.addEventListener('online', updateNetwork);
 window.addEventListener('offline', updateNetwork);
 updateNetwork();
+window.addEventListener('hashchange', () => {
+  if (document.body.dataset.view === 'activity') {
+    map?.invalidateSize();
+    renderRoute();
+    drawDistanceChart();
+  }
+});
 window.addEventListener('resize', () => {
   renderRoute();
   drawDistanceChart();
@@ -930,6 +1242,34 @@ if (nativeTracker) {
   connect.onclick = () => nativeTracker.postMessage({
     action: nativeSensorState.status === 'sensorConnected' ? 'sensorDisconnect' : 'sensorScan',
   });
+  window.i42NativeHealth = state => {
+    nativeHealthState = state;
+    renderDaily();
+    $('health-unavailable').hidden = Boolean(state.available);
+    $('health-actions').hidden = !state.available;
+    $('health-connect').textContent = t(state.enabled ? 'healthManage' : 'healthConnect');
+    $('health-connect').disabled = state.requesting;
+    $('health-disconnect').hidden = !state.enabled;
+    const today = dayKey(Date.now());
+    const totals = state.days?.find(day => day.date === today);
+    const hasSteps = state.enabled && Number.isFinite(totals?.steps);
+    const hasCalories = state.enabled && Number.isFinite(totals?.kcal);
+    $('activity-health').hidden = !(hasSteps || hasCalories);
+    for (const summary of healthSummaries) {
+      summary.querySelector('[data-health-steps]').hidden = !hasSteps;
+      summary.querySelector('[data-health-calories]').hidden = !hasCalories;
+      summary.querySelector('[data-health-steps-value]').textContent = hasSteps ? formatNumber.format(totals.steps) : '';
+      summary.querySelector('[data-health-calories-value]').textContent = hasCalories
+        ? formatNumber.format(totals.kcal) + ' ' + t('kcalUnit') : '';
+    }
+    $('health-calories-missing').hidden = !state.enabled || state.reading === true || hasCalories;
+    const status = !state.available ? null : state.requesting ? 'healthRequesting'
+      : state.enabled && !state.canSaveWorkouts ? 'healthWorkoutDenied'
+      : state.lastExport ?? (state.enabled ? 'healthOn' : 'healthOff');
+    $('health-status').textContent = status ? t(status) : '';
+  };
+  $('health-connect').onclick = () => nativeTracker.postMessage({ action: 'healthConnect' });
+  $('health-disconnect').onclick = () => nativeTracker.postMessage({ action: 'healthDisconnect' });
   let lastAcknowledged = null;
   const convert = workout => ({
     ...workout,

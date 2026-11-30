@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#086BA8">
+  <meta name="theme-color" content="#edf3f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101b2e" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>النشاط | I42FIT</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.json?v=24">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
+  <link rel="icon" href="icon.png?v=23">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navigation.css">
-  <link rel="stylesheet" href="activity.css?v=18">
-  <script src="activity.js?v=18" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navigation.css?v=21">
+  <link rel="stylesheet" href="activity.css?v=26">
+  <script src="activity.js?v=29" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
     <div id="app-header"></div>
-    <script src="app-header.js"></script>
     <svg class="activity-icon-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <symbol id="activity-icon-session" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
       <symbol id="activity-icon-sport" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
@@ -28,6 +28,7 @@
       <symbol id="activity-icon-pace" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0H4Zm8-2 4-4M6 14h1m10 0h1m-6-5v1"/></symbol>
       <symbol id="activity-icon-steps" viewBox="0 0 24 24"><path d="M10 13c1 2 .7 5-1 6-1.2.7-2.6 0-3-1.5L5 14c-.5-1.4-.1-3 1-3.5 1.3-.6 3 .5 4 2.5Zm9-7c1 2 1 4-.4 5-1.3.9-2.7-.1-3.2-1.5l-1.1-3.1c-.5-1.5.1-3 1.3-3.4 1.2-.4 2.6.9 3.4 3Z"/><path d="m7 21 2-.5m6-7 2-.5"/></symbol>
       <symbol id="activity-icon-heart" viewBox="0 0 24 24"><path d="M20 8a4 4 0 0 0-7-2l-1 1-1-1a4 4 0 0 0-7 2c0 4 4 7 8 11 4-4 8-7 8-11Z"/><path d="M3 12h5l2-2 2 4 2-2h7"/></symbol>
+      <symbol id="activity-icon-calories" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-3-1.5-5-3-6-.2 2-1.1 3-2 3-1.6-2-.5-5-3-10 .5 4-2 6-4 8-1.3 1.3-2 3-2 5a7 7 0 0 0 7 7Z"/><path d="M12 22a3 3 0 0 0 3-3c0-1.5-1.3-3-3-4-1.7 1-3 2.5-3 4a3 3 0 0 0 3 3Z"/></symbol>
       <symbol id="activity-icon-cadence" viewBox="0 0 24 24"><path d="M4 18h16M7 16v-3m5 3V8m5 8V5"/><path d="m15 6 2-2 2 2"/></symbol>
       <symbol id="activity-icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol>
       <symbol id="activity-icon-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-4 3 2 5-6"/></symbol>
@@ -37,14 +38,19 @@
       <symbol id="activity-icon-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5V4Zm9 16v-5h5M8 8h8M8 11h5"/></symbol>
       <symbol id="activity-icon-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
     </svg>
-    <h2 class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-session"></use></svg><span data-label="activity">النشاط</span></h2>
+    <h2 class="page-heading activity-heading"><svg aria-hidden="true" focusable="false"><use href="#activity-icon-session"></use></svg><span data-label="activity">النشاط</span></h2>
     <p class="activity-intro" data-label="activityIntro">سجّل تمرينك وتابع الخطوات والمدة والمسافة. فعّل GPS لرسم المسار على الخريطة.</p>
+
+    <section id="activity-health" class="card" aria-labelledby="activity-health-title" hidden>
+      <h3 id="activity-health-title" class="activity-heading"><svg class="activity-icon" aria-hidden="true" focusable="false"><use href="#activity-icon-heart"></use></svg><span data-label="appleHealth"></span></h3>
+      <div data-health-metrics></div>
+    </section>
 
     <div class="layout">
       <section class="card controls" aria-labelledby="session-title">
         <div class="section-header">
           <h3 id="session-title" class="activity-heading" tabindex="-1"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-session"></use></svg><span id="session-label" data-label="session">جلسة النشاط</span></h3>
-          <button id="watch-shortcut" class="quiet" type="button" data-label="watch">الساعة الذكية</button>
+          <a class="quiet map-link" href="#settings" data-label="watch">الساعة الذكية</a>
         </div>
         <fieldset id="kind" class="sports-picker">
           <legend><span class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-sport"></use></svg><span data-label="type">نوع النشاط</span></span></legend>
@@ -121,9 +127,18 @@
         <div class="map-frame">
           <div id="map" hidden></div>
           <canvas id="route-preview" width="720" height="430" role="img" aria-label="رسم المسار" hidden></canvas>
+          <output id="map-distance" class="map-distance" hidden></output>
           <p id="map-empty" data-label="mapEmpty">ابدأ التسجيل أو استورد مسارًا لعرضه هنا.</p>
         </div>
         <p id="map-status" class="hint" role="status" hidden></p>
+        <div id="route-export" class="route-export" hidden>
+          <label id="route-weight-label" hidden>
+            <span data-label="routeWeight"></span>
+            <input id="route-weight" type="number" min="25" max="350" step="any" inputmode="decimal">
+          </label>
+          <button id="export-route" type="button" data-label="exportRoute"></button>
+          <p id="export-status" class="hint" role="status" hidden></p>
+        </div>
         <a id="google-endpoint" class="map-link" data-label="googleEndpoint" hidden>افتح نقطة نهاية المسار في خرائط Google</a>
         <section class="split-section" id="distance-section" aria-labelledby="distance-title">
           <div class="section-header">
@@ -146,12 +161,11 @@
         </section>
       </section>
 
-      <section class="card" aria-labelledby="watch-title">
-        <h3 id="watch-title" class="activity-heading" tabindex="-1"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-watch"></use></svg><span data-label="watch">الساعة الذكية</span></h3>
-        <p class="hint" data-label="watchHelp">استورد مسار GPX أو TCX من تطبيق ساعتك. يتوفر الربط المباشر مع الأجهزة التي تبثّ بيانات الخطوات عبر Bluetooth RSC في المتصفحات الداعمة.</p>
+      <section class="card" aria-labelledby="import-title">
+        <h3 id="import-title" class="activity-heading" tabindex="-1"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-watch"></use></svg><span data-label="import">استيراد مسار</span></h3>
+        <p class="hint" data-label="importHelp">استورد مسار GPX أو TCX من تطبيق ساعتك.</p>
         <div class="buttons">
           <button id="import" data-label="import">استيراد مسار</button>
-          <button id="connect" data-label="connect">ربط Bluetooth</button>
           <input id="route-file" type="file" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml" hidden>
         </div>
         <form id="import-details" hidden>
@@ -162,9 +176,15 @@
             <button id="cancel-import" type="button" data-label="cancel">إلغاء</button>
           </div>
         </form>
-        <p id="sensor-status" class="hint" role="status" hidden></p>
-        <ul id="sensor-list" class="sensor-list" hidden></ul>
-        <p id="watch-status" class="hint" role="status"></p>
+        <p id="import-status" class="hint" role="status"></p>
+      </section>
+
+      <section class="card daily-card" aria-labelledby="daily-title">
+        <h3 id="daily-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-chart"></use></svg><span data-label="daily">السجل اليومي</span></h3>
+        <p id="daily-empty" class="hint" data-label="dailyEmpty">تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.</p>
+        <label for="daily-kind" data-label="dailyKind">نوع التمرين</label>
+        <select id="daily-kind"></select>
+        <ol id="daily"></ol>
       </section>
 
       <section class="card" aria-labelledby="history-title">
@@ -173,6 +193,66 @@
         <ul id="sessions"></ul>
       </section>
     </div>
+    <div class="settings-view">
+      <h2 data-label="settings">الإعدادات</h2>
+      <section class="card" aria-labelledby="preferences-title">
+        <h3 id="preferences-title" data-label="preferences">المظهر واللغة</h3>
+        <div class="settings-row">
+          <span id="language-label" data-label="language">اللغة</span>
+          <div class="seg" id="langSeg" role="group" aria-labelledby="language-label">
+            <button type="button" data-lang="ar" lang="ar">العربية</button>
+            <button type="button" data-lang="en" lang="en">English</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <span id="appearance-label" data-label="theme">المظهر</span>
+          <div class="seg" id="themeSeg" role="group" aria-labelledby="appearance-label">
+            <button type="button" data-theme-set="light" data-label="light">نهاري</button>
+            <button type="button" data-theme-set="dark" data-label="dark">ليلي</button>
+          </div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="watch-title">
+        <h3 id="watch-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-watch"></use></svg><span data-label="watch">الساعة الذكية</span></h3>
+        <p class="hint" data-label="watchHelp"></p>
+        <button id="connect" type="button" data-label="connect">ربط Bluetooth</button>
+        <p id="watch-status" class="hint" role="status"></p>
+        <p id="sensor-status" class="hint" role="status" hidden></p>
+        <ul id="sensor-list" class="sensor-list" hidden></ul>
+      </section>
+      <section id="apple-health" class="card" aria-labelledby="apple-health-title">
+        <h3 id="apple-health-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-heart"></use></svg><span data-label="appleHealth"></span></h3>
+        <p class="hint" data-label="healthHelp"></p>
+        <p id="health-unavailable" class="hint" data-label="healthUnavailable"></p>
+        <div data-health-metrics></div>
+        <p id="health-calories-missing" class="hint" data-label="healthCaloriesMissing" hidden></p>
+        <p id="health-status" class="hint" role="status"></p>
+        <div id="health-actions" class="buttons" hidden>
+          <button id="health-connect" type="button" data-label="healthConnect"></button>
+          <button id="health-disconnect" type="button" data-label="healthDisconnect" hidden></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <a id="privacy-policy" class="map-link" href="privacy.html#settings-ar" data-label="privacyPolicy">سياسة الخصوصية</a>
+      </section>
+    </div>
   </main>
+  <template id="health-metrics-template">
+    <div class="health-metrics">
+      <div class="health-metric" data-health-calories hidden>
+        <svg class="activity-icon" aria-hidden="true" focusable="false"><use href="#activity-icon-calories"></use></svg>
+        <strong data-health-calories-value></strong>
+        <span data-label="healthTodayCalories"></span>
+      </div>
+      <div class="health-metric" data-health-steps hidden>
+        <svg class="activity-icon" aria-hidden="true" focusable="false"><use href="#activity-icon-steps"></use></svg>
+        <strong data-health-steps-value></strong>
+        <span data-label="healthTodaySteps"></span>
+      </div>
+    </div>
+  </template>
+  <div id="app-bottom-navigation"></div>
+  <script src="app-header.js?v=23"></script>
 </body>
 </html>

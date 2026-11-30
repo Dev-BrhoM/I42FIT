@@ -7,15 +7,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="I42FIT">
-<meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" href="icon.png">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="navigation.css">
+<meta name="theme-color" content="#edf3f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101b2e" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
+<link rel="icon" href="icon.png?v=23">
+<link rel="manifest" href="manifest.json?v=24">
+<link rel="stylesheet" href="navigation.css?v=21">
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
   // يطبّق اللغة والوضع المحفوظين قبل رسم الصفحة لتفادي الوميض
   try {
@@ -29,25 +29,35 @@
 @media (max-width:520px){ .stats{grid-template-columns:repeat(3,1fr)} .stat b{font-size:1.15rem} th,td{padding:8px 6px;font-size:.88rem} }
 .sub{color:var(--muted);margin:0 0 20px}
 .panel{display:none}.panel.on{display:block}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:16px;margin-bottom:14px}
+.workout-disclosure > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+.workout-disclosure > summary::-webkit-details-marker{display:none}
+.workout-disclosure > summary::after{content:"";width:8px;height:8px;margin-inline-end:4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.workout-disclosure[open] > summary::after{transform:rotate(225deg)}
+.workout-disclosure > summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.exercise-log-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#addExerciseButton{display:grid;place-items:center;flex:none;align-self:center;width:44px;height:44px;padding:0}
+#addExerciseButton svg{width:22px;height:22px}
+#addExerciseButton[aria-expanded="true"] svg{transform:rotate(45deg)}
+#addExerciseButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#exForm{margin-block:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
 .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.8rem;padding:2px 10px;border-radius:99px;font-weight:600}
 form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-input,select{font:inherit;font-size:16px;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;width:100%}
+input,select{font:inherit;font-size:16px;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--control-radius);padding:9px 10px;width:100%}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;padding:10px 18px;font:600 1rem var(--sans);cursor:pointer;align-self:end}
+.btn{background:var(--action);color:var(--action-ink);border:0;border-radius:var(--control-radius);padding:10px 18px;font:600 1rem var(--sans);cursor:pointer;align-self:end}
 .btn:hover{filter:brightness(.95)}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:var(--control-radius);padding:4px 10px;cursor:pointer;font:inherit}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:500;font-size:.85rem}
 .tablewrap{overflow-x:auto}
 .empty{color:var(--muted);text-align:center;padding:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.stat{background:var(--surface2);border-radius:10px;padding:10px;text-align:center}
-.stat b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--accent)}
-.meal ul{margin:6px 0 0;padding-inline-start:18px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{min-width:0;background:var(--surface2);border-radius:var(--control-radius);padding:10px;text-align:center}
+.stat b{display:block;font-size:1.32rem;color:var(--accent);font-variant-numeric:tabular-nums}
 a{color:var(--accent)}
 .food{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .food img,.food .ph{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--surface2);flex:none}
@@ -59,7 +69,6 @@ a{color:var(--accent)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:99px;padding:8px 16px;font:600 .95rem var(--sans);cursor:pointer;min-height:40px}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-[hidden]{display:none!important}
 .prog{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .prog .info{flex:1;min-width:0}
 .prog .n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none}
@@ -80,6 +89,12 @@ a{color:var(--accent)}
 .puddle{transform-origin:12px 22px;animation:puddle 2s ease-in-out infinite}
 @keyframes puddle{0%,50%,100%{transform:scaleX(.7);opacity:.2}70%{transform:scaleX(1.15);opacity:.45}}
 @media (prefers-reduced-motion:reduce){ .ico *{animation:none!important} body,.bar i{transition:none!important}}
+.meal-capture-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+#mealTextForm{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#mealReview{margin-top:12px}
+.meal-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,92px) auto;align-items:center;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
+.meal-item b{overflow-wrap:anywhere}
+.meal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 #foodForm{grid-template-columns:minmax(0,1fr) auto auto}
 @media (max-width:360px){
   #foodForm{grid-template-columns:minmax(0,1fr) auto}
@@ -101,32 +116,56 @@ a{color:var(--accent)}
 #reader video{width:100%!important;display:block}
 .meta{color:var(--muted);font-size:.85rem}
 .bar{height:5px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.bar i{display:block;height:100%;width:0;background:var(--metric,var(--accent));transition:width .3s}
+.nutrition-metrics .stat{background:var(--metric-bg);color:var(--metric);text-align:start}
+.nutrition-metrics .stat[data-nutrient="calories"]{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:14px}
+.nutrition-metrics .stat b{color:var(--metric);line-height:1.3;margin-block:4px;overflow-wrap:anywhere}
+.nutrition-metrics .stat[data-nutrient="calories"] b{font-size:clamp(1.32rem,5vw,1.85rem)}
+.nutrient-label{display:flex;align-items:center;gap:4px;color:var(--text);font-size:.82rem;font-weight:600;line-height:1.3}
+.nutrient-label .ico{width:20px;height:20px;margin:0;flex:none}
+.nutrition-metrics [data-nutrient="calories"] .nutrient-label{font-size:.95rem}
+.nutrition-metrics [data-nutrient="calories"] .bar{grid-column:1/-1}
+.nutrition-metrics .bar{height:6px;background:var(--line);background:color-mix(in srgb,currentColor 22%,transparent)}
+.nutrition-metrics [data-nutrient="calories"]{--metric:var(--energy);--metric-bg:var(--energy-soft)}
+.nutrition-metrics [data-nutrient="protein"]{--metric:var(--protein);--metric-bg:var(--protein-soft)}
+.nutrition-metrics [data-nutrient="carbs"]{--metric:var(--carbs);--metric-bg:var(--carbs-soft)}
+.nutrition-metrics [data-nutrient="fat"]{--metric:var(--fat);--metric-bg:var(--fat-soft)}
+[dir="rtl"] .nutrient-value{text-align:right}
+.nutrient-value small{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+[data-nutrient="calories"] .nutrient-value small{display:inline}
 @media (max-width:520px){ .food{flex-wrap:wrap} .food .add{width:100%} .food .add input{flex:1;width:auto} }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <div id="app-header"></div>
-  <script src="app-header.js"></script>
 
 
   <!-- التمارين -->
   <section class="panel on" id="workout">
-    <h2 data-i18n="workouts"></h2>
+    <h2 class="page-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10"/></svg>
+      <span data-i18n="workouts">التمارين</span>
+    </h2>
     <p class="sub" data-i18n="workoutsSub"></p>
 
-    <div class="card">
-      <h3 style="margin-bottom:10px" data-i18n="programs"></h3>
-      <div class="chips" id="progChips"></div>
+    <details class="card workout-disclosure">
+      <summary><h3 data-i18n="programs"></h3></summary>
+      <label for="progSelect" data-i18n="chooseProgram"></label>
+      <select id="progSelect"></select>
       <p class="meta" id="progDesc" style="margin:10px 0 4px"></p>
       <div id="progList"></div>
       <button class="btn" id="progAll" style="margin-top:12px;width:100%" data-i18n="addProgram"></button>
-    </div>
+    </details>
 
     <div class="card">
-      <h3 style="margin-bottom:12px" data-i18n="addExercise"></h3>
-      <form id="exForm">
+      <div class="exercise-log-header">
+        <h3 data-i18n="exLog"></h3>
+        <button class="btn" type="button" id="addExerciseButton" aria-controls="exForm" aria-expanded="false" data-i18n-title="addExercise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <form id="exForm" hidden>
         <label><span data-i18n="exName"></span><input name="name" required data-i18n-ph="exNamePh"></label>
         <label><span data-i18n="muscle"></span><select name="muscle" id="muscleSel"></select></label>
         <label><span data-i18n="equip"></span><select name="equip" id="equipSel"></select></label>
@@ -141,10 +180,6 @@ a{color:var(--accent)}
         <div class="stat"><b id="sSets">0</b><span data-i18n="setsN"></span></div>
         <div class="stat"><b id="sVol">0</b><span data-i18n="volume"></span></div>
       </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-bottom:8px" data-i18n="exLog"></h3>
       <div class="tablewrap"><table>
         <thead><tr><th data-i18n="thEx"></th><th data-i18n="muscle"></th><th data-i18n="thEquip"></th><th data-i18n="thWeight"></th><th data-i18n="thSetsReps"></th><th data-i18n="thVideo"></th><th></th></tr></thead>
         <tbody id="exBody"></tbody>
@@ -153,20 +188,49 @@ a{color:var(--accent)}
 
     <div id="myVideos"></div>
 
-    <div class="card">
-      <h3 data-i18n="library"></h3>
+    <details class="card workout-disclosure">
+      <summary><h3 data-i18n="library"></h3></summary>
       <p class="meta" style="margin:4px 0 12px" data-i18n="librarySub"></p>
       <div class="chips" id="libChips"></div>
-      <input id="libSearch" data-i18n-ph="searchEx" style="margin:12px 0 4px">
+      <input id="libSearch" type="search" data-i18n-ph="searchEx" data-i18n-aria="searchEx" style="margin:12px 0 4px">
       <div id="libList"></div>
       <a class="btn" href="https://www.youtube.com/@JeffNippard/videos" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px" data-i18n="allVideos"></a>
-    </div>
+    </details>
   </section>
 
   <!-- التغذية -->
   <section class="panel" id="nutrition">
-    <h2 data-i18n="nutrition"></h2>
+    <h2 class="page-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11-9h-4V8a5 5 0 0 1 4-5v18"/></svg>
+      <span data-i18n="nutrition">التغذية</span>
+    </h2>
     <p class="sub" data-i18n="nutritionSub"></p>
+
+    <section class="card" aria-labelledby="nutrition-summary-title">
+      <h3 id="nutrition-summary-title" data-i18n="todayLog"></h3>
+      <div class="stats nutrition-metrics">
+        <div class="stat" data-nutrient="calories">
+          <span class="nutrient-label"><span class="ico" data-ico="kcal" aria-hidden="true"></span><span data-i18n="calories"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tKcal">0</span><small id="gKcal" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pKcal"></i></div>
+        </div>
+        <div class="stat" data-nutrient="protein">
+          <span class="nutrient-label"><span class="ico" data-ico="pro" aria-hidden="true"></span><span data-i18n="proteinG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tPro">0</span><small id="gPro" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pPro"></i></div>
+        </div>
+        <div class="stat" data-nutrient="carbs">
+          <span class="nutrient-label"><span class="ico" data-ico="carb" aria-hidden="true"></span><span data-i18n="carbsG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tCarb">0</span><small id="gCarb" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pCarb"></i></div>
+        </div>
+        <div class="stat" data-nutrient="fat">
+          <span class="nutrient-label"><span class="ico" data-ico="fat" aria-hidden="true"></span><span data-i18n="fatG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tFat">0</span><small id="gFat" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pFat"></i></div>
+        </div>
+      </div>
+    </section>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><h3 data-i18n="calc"></h3><button class="ghost" type="button" id="editProfile" data-i18n="editProfile" hidden></button></div>
@@ -178,12 +242,51 @@ a{color:var(--accent)}
         <label><span data-i18n="goal"></span><select name="goal"><option value="-400" data-i18n="cut"></option><option value="0" data-i18n="maintain"></option><option value="300" data-i18n="bulk"></option></select></label>
         <button class="btn" type="submit" data-i18n="calculate"></button><button class="ghost" type="button" id="cancelProfile" data-i18n="cancelProfile" hidden></button>
       </form>
-      <div class="stats">
-        <div class="stat"><span class="ico" data-ico="kcal"></span><b id="cKcal">—</b><span data-i18n="kcal"></span></div>
-        <div class="stat"><span class="ico" data-ico="pro"></span><b id="cPro">—</b><span data-i18n="proteinG"></span></div>
-        <div class="stat"><span class="ico" data-ico="carb"></span><b id="cCarb">—</b><span data-i18n="carbsG"></span></div>
+      <div class="stats nutrition-metrics">
+        <div class="stat" data-nutrient="calories">
+          <span class="nutrient-label"><span class="ico" data-ico="kcal" aria-hidden="true"></span><span data-i18n="calories"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="cKcal">—</span></b>
+        </div>
+        <div class="stat" data-nutrient="protein">
+          <span class="nutrient-label"><span class="ico" data-ico="pro" aria-hidden="true"></span><span data-i18n="proteinG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="cPro">—</span></b>
+        </div>
+        <div class="stat" data-nutrient="carbs">
+          <span class="nutrient-label"><span class="ico" data-ico="carb" aria-hidden="true"></span><span data-i18n="carbsG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="cCarb">—</span></b>
+        </div>
+        <div class="stat" data-nutrient="fat">
+          <span class="nutrient-label"><span class="ico" data-ico="fat" aria-hidden="true"></span><span data-i18n="fatG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="cFat">—</span></b>
+        </div>
       </div>
     </div>
+
+    <section class="card" aria-labelledby="meal-capture-title">
+      <h3 id="meal-capture-title" data-i18n="mealCapture"></h3>
+      <p class="meta" data-i18n="mealCaptureHelp"></p>
+      <div class="meal-capture-actions" id="mealNativeActions" hidden>
+        <button class="btn" type="button" id="mealCamera" data-i18n="mealCamera"></button>
+        <button class="ghost" type="button" id="mealLibrary" data-i18n="mealLibrary"></button>
+        <button class="ghost" type="button" id="mealVoice" data-i18n="mealSpeak"></button>
+      </div>
+      <form id="mealTextForm">
+        <label>
+          <span data-i18n="mealIngredients"></span>
+          <input id="mealText" maxlength="600" required data-i18n-ph="mealExample">
+        </label>
+        <button class="btn" type="submit" id="mealAnalyze" data-i18n="mealCalculate"></button>
+      </form>
+      <p class="meta" id="mealCaptureStatus" role="status"></p>
+      <div id="mealReview" hidden>
+        <p class="meta" data-i18n="mealEstimate"></p>
+        <div id="mealItems"></div>
+        <div class="meal-total">
+          <strong id="mealTotal"></strong>
+          <button class="btn" type="button" id="mealSave" data-i18n="mealSave"></button>
+        </div>
+      </div>
+    </section>
 
     <div class="card">
       <h3 style="margin-bottom:4px" data-i18n="foodSearch"></h3>
@@ -195,25 +298,14 @@ a{color:var(--accent)}
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
         </button>
       </form>
-      <div class="chips" id="foodShortcuts" style="margin-top:8px">
-        <button class="chip" type="button" data-food="eggs" data-i18n="eggs"></button>
-        <button class="chip" type="button" data-food="toast" data-i18n="toast"></button>
-        <button class="chip" type="button" data-food="lusine" data-i18n="lusine"></button>
-      </div>
       <label style="margin-top:8px"><select id="foodRegion" data-i18n-aria="saFood"><option value="sa" data-i18n="saFood"></option><option value="all" data-i18n="allFood"></option></select></label><div id="foodStatus" role="status" aria-live="polite" class="empty" style="display:none"></div>
       <div id="foodResults"></div>
     </div>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <h3 data-i18n="todayLog"></h3>
+        <h3 data-i18n="loggedFoods"></h3>
         <button class="ghost" id="clearLog" data-i18n="clearToday"></button>
-      </div>
-      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
-        <div class="stat"><span class="ico" data-ico="kcal"></span><b id="tKcal">0</b><span data-i18n="kcal"></span><div class="bar"><i id="pKcal"></i></div></div>
-        <div class="stat"><span class="ico" data-ico="pro"></span><b id="tPro">0</b><span data-i18n="proteinG"></span><div class="bar"><i id="pPro"></i></div></div>
-        <div class="stat"><span class="ico" data-ico="carb"></span><b id="tCarb">0</b><span data-i18n="carbsG"></span><div class="bar"><i id="pCarb"></i></div></div>
-        <div class="stat"><span class="ico" data-ico="fat"></span><b id="tFat">0</b><span data-i18n="fatG"></span><div class="bar"><i id="pFat"></i></div></div>
       </div>
       <div class="tablewrap" style="margin-top:12px"><table>
         <thead><tr><th data-i18n="thFood"></th><th data-i18n="thBrand"></th><th data-i18n="thQty"></th><th data-i18n="kcal"></th><th data-i18n="P"></th><th data-i18n="C"></th><th data-i18n="F"></th><th></th></tr></thead>
@@ -221,14 +313,8 @@ a{color:var(--accent)}
       </table></div>
     </div>
 
-    <div class="grid" id="meals"></div>
-
-    <h3 style="margin:24px 0 12px" data-i18n="nutVideos"></h3>
-    <div class="grid" id="nutVids"></div>
   </section>
-</div>
 
-<div class="wrap" style="padding-top:0">
   <div class="card">
     <h3 data-i18n="yourData"></h3>
     <p class="meta" style="margin:4px 0 12px" data-i18n="yourDataSub"></p>
@@ -237,7 +323,7 @@ a{color:var(--accent)}
       <label class="ghost" style="display:grid;place-items:center;padding:8px 16px;cursor:pointer"><span data-i18n="restore"></span><input type="file" accept="application/json,.json" id="importFile" hidden></label>
     </div>
   </div>
-</div>
+</main>
 
 <dialog id="videoPreview" aria-labelledby="previewTitle">
   <div class="preview-header">
@@ -262,6 +348,8 @@ a{color:var(--accent)}
   </div>
 </div>
 
+<div id="app-bottom-navigation"></div>
+<script src="app-header.js?v=23"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -294,9 +382,9 @@ const ytSearch = q => 'https://www.youtube.com/results?search_query=' + encodeUR
 const T = {
 ar: {
   offline:'بدون إنترنت', theme:'الوضع', light:'نهاري', dark:'ليلي',
-  workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', navigation:'التنقل الرئيسي',
+  workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', log:'السجل', settings:'الإعدادات', navigation:'التنقل الرئيسي',
   workoutsSub:'شاهد طريقة الأداء الصحيحة، وسجّل تمارينك بالأوزان والمعدات.',
-  programs:'البرامج الجاهزة', addProgram:'أضف البرنامج كاملاً للسجل', added:'✓ أُضيف — عدّل الأوزان من السجل', addOne:'+ أضف',
+  programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج كاملاً للسجل', added:'✓ أُضيف — عدّل الأوزان من السجل', addOne:'+ أضف',
   addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
   exercisesN:'تمارين', setsN:'مجموعات', volume:'الحجم (كجم)', exLog:'سجل تمارينك',
@@ -307,17 +395,33 @@ ar: {
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
   nutritionSub:'احسب احتياجك اليومي واتبع وجبات متوازنة.', calc:'حاسبة السعرات', heightCm:'الطول (سم)', age:'العمر', sex:'الجنس',
   male:'ذكر', female:'أنثى', goal:'الهدف', cut:'خسارة دهون', maintain:'ثبات', bulk:'بناء عضل', calculate:'احسب',
+  mealCapture:'حساب الوجبة', mealCaptureHelp:'على الآيفون، يبدأ التحليل تلقائيًا بمجرد اعتماد صورة الطبق. يمكنك أيضًا إدخال المكونات بالكتابة أو الصوت.',
+  mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'سجّل وصفًا', mealStop:'إنهاء التسجيل',
+  mealIngredients:'المكونات والكميات', mealExample:'١٠٠ جرام دجاج و١٥٠ جرام رز', mealCalculate:'احسب',
+  mealEstimate:'راجع المكونات وعدّل الأوزان قبل الحفظ. الأوزان من الصورة والقيم الغذائية تقديرية.',
+  mealSave:'حفظ في سجل اليوم', mealSaved:'حُفظت الوجبة في سجل اليوم.', mealTotal:'المجموع التقريبي', mealRemove:'حذف المكوّن',
+  mealOpeningPhoto:'جارٍ فتح الكاميرا أو الصور…', mealCameraDenied:'اسمح لـ I42FIT باستخدام الكاميرا من إعدادات الآيفون، أو اختر صورة.',
+  mealCameraUnavailable:'الكاميرا غير متاحة هنا. اختر صورة من المكتبة.',
+  mealReadingPhoto:'جارٍ تحليل صورة الطبق…', mealReadingText:'جارٍ تحليل المكونات…', mealWaitingVoice:'جارٍ تجهيز التسجيل…',
+  mealRecording:'اذكر المكونات والكميات ثم اضغط إنهاء التسجيل.', mealTranscribing:'جارٍ تحويل التسجيل إلى نص…',
+  mealCancelled:'توقف الإدخال. يمكنك المحاولة مجددًا.',
+  mealVoiceDenied:'اسمح لـ I42FIT باستخدام الميكروفون والتعرّف على الكلام من إعدادات الآيفون.',
+  mealVoiceUnavailable:'تعذّر التعرّف على الصوت. يمكنك إملاء الوصف بلوحة المفاتيح أو كتابته.',
+  mealAIUnavailable:'يتطلب تحليل الصور iOS 27 أو أحدث وتمكين Apple Intelligence على جهاز يدعمه.',
+  mealNothingFound:'لم تظهر مكونات واضحة. جرّب صورة أوضح أو اكتب المكونات.',
+  mealFailed:'تعذّر إكمال التحليل. جرّب مجددًا أو اكتب المكونات وكمياتها.',
+  mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
+  mealTooMany:'يمكن مراجعة ١٢ مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
   kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
-  eggs:'بيض', toast:'توست', lusine:'لوزين', labelSource:'ملصق الشركة', editProfile:'تعديل بياناتي', cancelProfile:'إلغاء', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو رقم الباركود. الأطعمة الأساسية بقيم تقريبية، والمنتجات من ملصقات الشركات وOpen Food Facts.',
+  labelSource:'ملصق الشركة', editProfile:'تعديل بياناتي', cancelProfile:'إلغاء', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو رقم الباركود. الأطعمة الأساسية بقيم تقريبية، والمنتجات من ملصقات الشركات وOpen Food Facts.',
   foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
   searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
   per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
-  todayLog:'سجل اليوم', clearToday:'مسح اليوم', clearConfirm:'مسح سجل اليوم؟', noFood:'لم تسجّل أي طعام اليوم',
+  calories:'السعرات الحرارية', loggedFoods:'الأطعمة المسجّلة اليوم', todayLog:'ملخص اليوم', clearToday:'مسح اليوم', clearConfirm:'مسح سجل اليوم؟', noFood:'لم تسجّل أي طعام اليوم',
   thFood:'الطعام', thBrand:'الشركة', thQty:'الكمية',
   scanTitle:'امسح الباركود', scanPhoto:'اختر صورة الباركود', scanAim:'وجّه الكاميرا نحو باركود المنتج',
   scanLoadErr:'تعذّر تحميل الماسح — تحقق من الإنترنت', scanCamErr:'لا يمكن تشغيل الكاميرا هنا (تحتاج إذن الكاميرا ورابط https). استخدم خيار التقاط صورة بالأسفل.',
   scanReading:'جارٍ قراءة الصورة…', scanNone:'لم يُعثر على باركود في الصورة، حاول مرة أخرى بإضاءة أفضل',
-  nutVideos:'فيديوهات التغذية', meal:'وجبة', tagNut:'تغذية',
   yourData:'بياناتك', yourDataSub:'كل تمارينك وأكلك محفوظة على جهازك فقط. خذ نسخة احتياطية لنقلها لجهاز آخر.',
   backup:'حفظ نسخة احتياطية', restore:'استرجاع نسخة', badFile:'الملف غير صالح',
   // العضلات والمعدات والبرامج
@@ -329,9 +433,9 @@ ar: {
 },
 en: {
   offline:'Offline', theme:'Theme', light:'Light', dark:'Dark',
-  workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', navigation:'Main navigation',
+  workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', log:'Log', settings:'Settings', navigation:'Main navigation',
   workoutsSub:'Watch proper form, and log your workouts with weights and equipment.',
-  programs:'Ready-made programs', addProgram:'Add whole program to log', added:'✓ Added — adjust weights in your log', addOne:'+ Add',
+  programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add whole program to log', added:'✓ Added — adjust weights in your log', addOne:'+ Add',
   addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
   exercisesN:'Exercises', setsN:'Sets', volume:'Volume (kg)', exLog:'Your workout log',
@@ -342,17 +446,33 @@ en: {
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
   nutritionSub:'Work out your daily needs and follow balanced meals.', calc:'Calorie calculator', heightCm:'Height (cm)', age:'Age', sex:'Sex',
   male:'Male', female:'Female', goal:'Goal', cut:'Lose fat', maintain:'Maintain', bulk:'Build muscle', calculate:'Calculate',
+  mealCapture:'Meal calculator', mealCaptureHelp:'On iPhone, your plate photo is analyzed as soon as you confirm it. You can also enter ingredients by typing or speaking.',
+  mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Record description', mealStop:'Stop recording',
+  mealIngredients:'Ingredients and amounts', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
+  mealEstimate:'Review the ingredients and adjust the weights before saving. Photo portions and nutrition values are estimates.',
+  mealSave:'Save to today’s log', mealSaved:'Meal saved to today’s log.', mealTotal:'Estimated total', mealRemove:'Remove ingredient',
+  mealOpeningPhoto:'Opening the camera or photo library…', mealCameraDenied:'Allow camera access in iPhone Settings, or choose an existing photo.',
+  mealCameraUnavailable:'The camera is unavailable. Choose an existing photo.',
+  mealReadingPhoto:'Analyzing the plate photo…', mealReadingText:'Analyzing ingredients…', mealWaitingVoice:'Preparing to record…',
+  mealRecording:'Say the ingredients and amounts, then tap Stop recording.', mealTranscribing:'Transcribing the recording…',
+  mealCancelled:'Input ended. You can try again.',
+  mealVoiceDenied:'Allow I42FIT to use your microphone and speech recognition in iPhone Settings.',
+  mealVoiceUnavailable:'Speech recognition was unavailable. Try keyboard dictation or type the description.',
+  mealAIUnavailable:'Photo analysis needs iOS 27 or later and Apple Intelligence on a supported iPhone.',
+  mealNothingFound:'No clear ingredients were found. Try a clearer photo or enter the ingredients.',
+  mealFailed:'Could not complete the analysis. Try again or enter the ingredients and amounts.',
+  mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
+  mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
   kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
-  eggs:'Eggs', toast:'Toast', lusine:"L’usine", labelSource:'Manufacturer label', editProfile:'Edit my profile', cancelProfile:'Cancel', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand or barcode. Generic foods use approximate values; products use manufacturer labels and Open Food Facts.',
+  labelSource:'Manufacturer label', editProfile:'Edit my profile', cancelProfile:'Cancel', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand or barcode. Generic foods use approximate values; products use manufacturer labels and Open Food Facts.',
   foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
   searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
   per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
-  todayLog:'Today\'s log', clearToday:'Clear today', clearConfirm:'Clear today\'s log?', noFood:'Nothing logged today',
+  calories:'Calories', loggedFoods:'Foods logged today', todayLog:'Today\'s summary', clearToday:'Clear today', clearConfirm:'Clear today\'s log?', noFood:'Nothing logged today',
   thFood:'Food', thBrand:'Brand', thQty:'Amount',
   scanTitle:'Scan barcode', scanPhoto:'Choose a barcode photo', scanAim:'Point the camera at the product barcode',
   scanLoadErr:'Couldn\'t load the scanner — check your connection', scanCamErr:'Can\'t start the camera here (needs camera permission and an https link). Use the photo option below.',
   scanReading:'Reading photo…', scanNone:'No barcode found in the photo. Try again with better light.',
-  nutVideos:'Nutrition videos', meal:'Meal', tagNut:'Nutrition',
   yourData:'Your data', yourDataSub:'All your workouts and food are stored on this device only. Make a backup to move them to another device.',
   backup:'Save backup', restore:'Restore backup', badFile:'That file isn\'t a valid backup',
   chest:'Chest', back:'Back', legs:'Legs', shoulders:'Shoulders', arms:'Arms', abs:'Abs', cardio:'Cardio',
@@ -380,7 +500,6 @@ function applyStatic(){
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); });
   const keep = (sel, list) => { const s = $(sel), v = s.value; s.innerHTML = list.map(k => `<option value="${k}">${t(k)}</option>`).join(''); if (v) s.value = v; };
   keep('#muscleSel', MUSCLES); keep('#equipSel', EQUIP);
-  document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
 }
 
 // tabs
@@ -389,7 +508,7 @@ function selectPanel(tab) {
   panelTabs.forEach(button => {
     const selected = button.dataset.t === tab;
     button.classList.toggle('on', selected);
-    if (selected) button.setAttribute('aria-current', 'true');
+    if (selected) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
   document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('on', panel.id === tab));
@@ -398,27 +517,10 @@ panelTabs.forEach(tab => tab.onclick = event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   selectPanel(tab.dataset.t);
+  scrollTo(0, 0);
 });
 const requestedPanel = new URLSearchParams(location.search).get('tab');
 selectPanel(requestedPanel === 'nutrition' ? 'nutrition' : 'workout');
-
-// ===== الوضع النهاري / الليلي =====
-function currentTheme(){
-  const r = document.documentElement;
-  return r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-}
-function paintTheme(){ document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.themeSet === currentTheme())); }
-$('#themeSeg').onclick = ev => {
-  const b = ev.target.closest('button'); if (!b) return;
-  document.documentElement.dataset.theme = b.dataset.themeSet; store.set('theme', b.dataset.themeSet); paintTheme();
-};
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', paintTheme);
-
-// ===== اللغة =====
-$('#langSeg').onclick = ev => {
-  const b = ev.target.closest('button'); if (!b || b.dataset.lang === lang) return;
-  lang = b.dataset.lang; store.set('lang', lang); renderAll();
-};
 
 // ===== بيانات التمارين =====
 // [عربي، إنجليزي (مفتاح الفيديو)]
@@ -508,13 +610,25 @@ function renderEx(){
   $('#myVideos').innerHTML = vids.length ? `<h3 style="margin:8px 0 12px">${t('myVideos')}</h3><div class="grid">${vids.map(e =>
     `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3><a class="btn" data-video-preview href="${ytWatch(ytId(e.video))}" target="_blank" rel="noopener">${t('videoPreview')}</a></div>`).join('')}</div>` : '';
 }
-$('#exForm').onsubmit = ev => {
+const exerciseForm = $('#exForm');
+const addExerciseButton = $('#addExerciseButton');
+function setExerciseFormOpen(open) {
+  exerciseForm.hidden = !open;
+  addExerciseButton.setAttribute('aria-expanded', String(open));
+  if (open) exerciseForm.elements.namedItem('name').focus();
+}
+addExerciseButton.onclick = () => setExerciseFormOpen(exerciseForm.hidden);
+exerciseForm.onsubmit = ev => {
   ev.preventDefault();
   const entry = Object.fromEntries(new FormData(ev.target));
   entry.name = entry.name.trim();
   if(!entry.name || !Number.isInteger(+entry.sets) || +entry.sets < 1 || +entry.sets > 100 || !Number.isInteger(+entry.reps) || +entry.reps < 1 || +entry.reps > 3600 || (entry.weight !== '' && (!Number.isFinite(+entry.weight) || +entry.weight < 0 || +entry.weight > 2000))) { alert(lang === 'ar' ? 'تحقق من بيانات التمرين.' : 'Check the exercise details.'); return; }
+  entry.date = today();
+  entry.equipLabel = { ar: T.ar[entry.equip] ?? entry.equip, en: T.en[entry.equip] ?? entry.equip };
   ex.unshift(entry);
   store.set('exercises', ex); ev.target.reset(); renderEx();
+  setExerciseFormOpen(false);
+  addExerciseButton.focus({ preventScroll: true });
 };
 $('#exBody').onclick = ev => { const i = ev.target.dataset.del; if (i !== undefined){ ex.splice(i,1); store.set('exercises', ex); renderEx(); } };
 
@@ -523,17 +637,23 @@ const OLD_PROG = { 'شامل':'full', 'دفع':'push', 'سحب':'pull', 'أرج�
 let prog = store.get('prog', 'full'); prog = OLD_PROG[prog] || (programs[prog] ? prog : 'full');
 const toEx = e => ({ name: progName(e), ar: e[0], en: e[6] || title(e[1]), key: e[1], muscle: e[2], equip: e[3], weight:'', sets: e[4], reps: e[5], video:'' });
 function renderProg(){
-  $('#progChips').innerHTML = Object.keys(programs).map(k => `<button class="chip ${k===prog?'on':''}" data-p="${k}">${t(k)}</button>`).join('');
+  const selector = $('#progSelect');
+  selector.innerHTML = Object.keys(programs).map(key => `<option value="${key}">${t(key)}</option>`).join('');
+  selector.value = prog;
   $('#progDesc').textContent = t(progDesc[prog]);
   $('#progList').innerHTML = programs[prog].map((e,i) => `<div class="prog"><span class="n">${(i+1).toLocaleString(loc())}</span>
     <div class="info"><b>${progName(e)}</b><div class="meta">${t(e[3])} · ${e[4]} × ${e[5]}</div></div>
     <a class="ghost" data-video-preview href="${vidFor(e[0], e[1])}" aria-label="${t('howTo')}" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px">▶</a>
     <button class="ghost" data-pi="${i}">${t('addOne')}</button></div>`).join('');
 }
-$('#progChips').onclick = ev => { if (ev.target.dataset.p){ prog = ev.target.dataset.p; store.set('prog', prog); renderProg(); } };
+$('#progSelect').onchange = event => {
+  prog = event.target.value;
+  store.set('prog', prog);
+  renderProg();
+};
 $('#progList').onclick = ev => {
   const i = ev.target.dataset.pi; if (i === undefined) return;
-  ex.unshift(toEx(programs[prog][i])); store.set('exercises', ex); renderEx();
+  { const e = toEx(programs[prog][i]); ex.unshift({ ...e, date: today(), equipLabel: { ar: T.ar[e.equip] ?? e.equip, en: T.en[e.equip] ?? e.equip } }); } store.set('exercises', ex); renderEx();
   ev.target.textContent = '✓'; setTimeout(() => ev.target.textContent = t('addOne'), 900);
 };
 $('#progAll').onclick = () => {
@@ -558,8 +678,8 @@ $('#libSearch').oninput = renderLib;
 
 // ===== أيقونات متحركة للماكروز =====
 const ICONS = {
-  kcal: `<svg viewBox="0 0 24 24"><path class="flame" d="M12 2c1 3.5 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3 0-6 1-9z" fill="var(--accent)"/><path class="flame2" d="M12 11c.6 1.6 2.5 2.4 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.3.8-2.2 1.5-2.6 0-.9.4-1.5 1-2z" fill="#9CDCFB"/></svg>`,
-  pro: `<svg viewBox="0 0 24 24" class="lift"><rect x="2" y="9" width="3" height="6" rx="1" fill="#086BA8"/><rect x="5" y="7.5" width="2.5" height="9" rx="1" fill="#086BA8"/><rect x="7.5" y="11" width="9" height="2" rx="1" fill="#B8A99A"/><rect x="16.5" y="7.5" width="2.5" height="9" rx="1" fill="#086BA8"/><rect x="19" y="9" width="3" height="6" rx="1" fill="#086BA8"/></svg>`,
+  kcal: `<svg viewBox="0 0 24 24"><path class="flame" d="M12 2c1 3.5 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3 0-6 1-9z" fill="var(--metric, var(--accent))"/><path class="flame2" d="M12 11c.6 1.6 2.5 2.4 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.3.8-2.2 1.5-2.6 0-.9.4-1.5 1-2z" fill="#9CDCFB"/></svg>`,
+  pro: `<svg viewBox="0 0 24 24" class="lift"><rect x="2" y="9" width="3" height="6" rx="1" fill="var(--metric, var(--accent))"/><rect x="5" y="7.5" width="2.5" height="9" rx="1" fill="var(--metric, var(--accent))"/><rect x="7.5" y="11" width="9" height="2" rx="1" fill="#B8A99A"/><rect x="16.5" y="7.5" width="2.5" height="9" rx="1" fill="var(--metric, var(--accent))"/><rect x="19" y="9" width="3" height="6" rx="1" fill="var(--metric, var(--accent))"/></svg>`,
   carb: `<svg viewBox="0 0 24 24"><g class="sway"><path d="M12 22V6" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round"/>
     <ellipse class="g1" cx="9.6" cy="8" rx="1.6" ry="2.6" transform="rotate(-30 9.6 8)" fill="#E2B85C"/><ellipse class="g1" cx="14.4" cy="8" rx="1.6" ry="2.6" transform="rotate(30 14.4 8)" fill="#E2B85C"/>
     <ellipse class="g2" cx="9.6" cy="12.5" rx="1.6" ry="2.6" transform="rotate(-30 9.6 12.5)" fill="#D9A646"/><ellipse class="g2" cx="14.4" cy="12.5" rx="1.6" ry="2.6" transform="rotate(30 14.4 12.5)" fill="#D9A646"/>
@@ -568,27 +688,6 @@ const ICONS = {
   fat: `<svg viewBox="0 0 24 24"><g class="drip"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="#E9B949"/><path d="M9.2 14.2a3 3 0 0 0 2.3 3" stroke="#FFF4D1" stroke-width="1.5" stroke-linecap="round" fill="none"/></g><ellipse class="puddle" cx="12" cy="22" rx="4" ry=".9" fill="#E9B949" opacity=".35"/></svg>`,
 };
 document.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = ICONS[el.dataset.ico]);
-
-// ===== فيديوهات التغذية والوجبات =====
-const nutVids = [
-  ['وجبة ما قبل التمرين', 'Pre-workout meal', 'An0yx-10fes'],
-  ['حساب الماكروز', 'Counting macros', 'M4K0s792wAU'],
-  ['مصادر البروتين', 'Protein sources', 'Pok0Jg2JAkE'],
-];
-const meals = [
-  [['الإفطار','٤ بيضات، شوفان بالحليب، موزة'], ['Breakfast','4 eggs, oats with milk, banana']],
-  [['الغداء','صدر دجاج ٢٠٠غ، أرز، سلطة خضراء'], ['Lunch','200g chicken breast, rice, green salad']],
-  [['قبل التمرين','خبز أسمر مع زبدة فول سوداني، تمر'], ['Pre-workout','Wholegrain bread with peanut butter, dates']],
-  [['العشاء','سمك أو لحم قليل الدسم، بطاطا حلوة، خضار'], ['Dinner','Fish or lean meat, sweet potato, vegetables']],
-];
-function renderNutStatic(){
-  const L = lang === 'ar' ? 0 : 1;
-  $('#nutVids').innerHTML = nutVids.map(v => { const title = v[L]; return `<div class="card">
-    <a data-video-preview href="${ytWatch(v[2])}" target="_blank" rel="noopener" style="text-decoration:none">
-      <div class="video" style="display:grid;place-items:center"><svg width="54" height="54" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></div></a>
-    <div style="margin-top:10px"><span class="tag">${t('tagNut')}</span><h3 style="margin-top:6px">${title}</h3></div></div>`; }).join('');
-  $('#meals').innerHTML = meals.map(m => { const [title, items] = m[L]; return `<div class="card meal"><span class="tag">${t('meal')}</span><h3 style="margin-top:6px">${title}</h3><ul>${items.split(/،\s|,\s/).map(i=>`<li>${i}</li>`).join('')}</ul></div>`; }).join('');
-}
 
 // ===== حاسبة السعرات =====
 $('#calForm').onsubmit = ev => {
@@ -612,9 +711,13 @@ $('#editProfile').onclick = () => {
 };
 $('#cancelProfile').onclick=()=>setProfileEditing(false);
 setProfileEditing(false);
+const nutrients = { Kcal:'kcal', Pro:'pro', Carb:'carb', Fat:'fat' };
 function showTarget(){
-  const tg = store.get('target'); if (!tg) return;
-  $('#cKcal').textContent = fmt(tg.kcal); $('#cPro').textContent = fmt(tg.pro); $('#cCarb').textContent = fmt(tg.carb);
+  const target = store.get('target');
+  for (const [id, key] of Object.entries(nutrients)) {
+    const value = target?.[key];
+    $('#c'+id).textContent = Number.isFinite(value) ? fmt(value) : '—';
+  }
 }
 
 // ===== البحث عن الأطعمة (Open Food Facts) =====
@@ -635,6 +738,7 @@ const stapleRows=[
 ['تمر','Dates','تمر تمور dates date',282,2.5,75,0.4,24],
 ['حليب كامل الدسم','Whole milk','حليب milk',61,3.2,4.8,3.3,100],
 ['بطاطس مسلوقة','Boiled potato','بطاطس بطاطا potato',87,1.9,20.1,0.1,150],
+['بطاطس مقلية','French fries','بطاطس بطاطا مقلية مقلي fries fried potato',312,3.4,41.4,14.7,100],
 ['تونة بالماء مصفاة','Tuna in water drained','تونة تونه tuna',116,25.5,0,0.8,100],
 ['عدس مطبوخ','Cooked lentils','عدس lentils',116,9,20.1,0.4,100]];
 const saudiBreads = [
@@ -673,13 +777,6 @@ const foodCategories = new Map([
   ['بيض','eggs'],['بيضه','eggs'],['egg','eggs'],['eggs','eggs'],
   ['توست','sliced-breads'],['toast','sliced-breads'],['خبز','breads'],['bread','breads']
 ]);
-$('#foodShortcuts').onclick = ev => {
-  const key = ev.target.dataset.food;
-  if (!key) return;
-  const form = $('#foodForm');
-  form.elements.q.value = t(key);
-  form.requestSubmit();
-};
 const FIELDS = 'code,product_name,product_name_ar,product_name_en,brands,serving_size,serving_quantity,image_front_small_url,nutriments';
 let results = [], lastStatus = '', searchSequence = 0;
 const foodJSON = async (url, allowMissing=false) => { const response = await fetch(url); if(allowMissing && response.status===404) return {}; if (!response.ok) throw Error('HTTP '+response.status); return response.json(); };
@@ -761,6 +858,201 @@ $('#foodResults').onclick = ev => {
   saveLog(); ev.target.textContent = '✓'; setTimeout(() => ev.target.textContent = t('add'), 900);
 };
 
+// ===== حساب الوجبة من وصف أو صورة =====
+const mealBridge = window.webkit?.messageHandlers?.i42Meal;
+const mealText = $('#mealText');
+let mealItems = [];
+let mealPending = null;
+let mealStatus = '';
+let mealTimeout;
+
+const normalizeMealText = text => text.normalize('NFKC')
+  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
+  .replace(/٫/g, '.').replace(/[.!؟?]+$/u, '');
+const mealUnit = '(?:kilograms?|kg|كيلو(?:\\s?غرام)?|كجم|grams?|gr|g|جرام(?:ات)?|غرام(?:ات)?|جم|غ)(?![\\p{L}])';
+const weightFirst = new RegExp('^(\\d+(?:\\.\\d+)?)\\s*(' + mealUnit + ')?\\s*(.+)$','iu');
+const foodFirst = new RegExp('^(.+?)\\s+(\\d+(?:\\.\\d+)?)\\s*(' + mealUnit + ')?$','iu');
+const mealKeys = {
+  'دجاج':'Cooked chicken breast', 'chicken':'Cooked chicken breast',
+  'رز':'Cooked white rice','ارز':'Cooked white rice','rice':'Cooked white rice',
+  'بطاطس':'Boiled potato','بطاطا':'Boiled potato','potatoes':'Boiled potato','potato':'Boiled potato',
+  'بطاطس مقليه':'French fries','بطاطا مقليه':'French fries','fries':'French fries',
+  'بيض':'Boiled egg','eggs':'Boiled egg','egg':'Boiled egg',
+};
+function mealReference(name) {
+  const normalized = normalizeFood(name).replace(/\s+/g,' ').replace(/^ال/, '');
+  const key = mealKeys[normalized];
+  return stapleRows.find(row => row[1] === key || row.slice(0,2).some(value => normalizeFood(value) === normalized))
+    ?? (() => {
+      const candidates = stapleRows.filter(row => foodWordsMatch(name, row.slice(0,3).join(' ')));
+      return candidates.length === 1 ? candidates[0] : null;
+    })();
+}
+const ingredientFromReference = ([ar,en,,kcal,protein,carbs,fat], grams) =>
+  ({ar,en,grams,kcal,protein,carbs,fat});
+function parseMeal(text) {
+  const parts = normalizeMealText(text).split(/\s+و\s*|\s+and\s+|[،,;؛+\n]+/iu).map(s=>s.trim()).filter(Boolean);
+  if (!parts.length || parts.length > 12) return null;
+  const items = [];
+  for (const part of parts) {
+    let [, amount, unit, name] = part.match(weightFirst) ?? [];
+    if (!amount) [, name, amount, unit] = part.match(foodFirst) ?? [];
+    if (!amount || !name || /\d/u.test(name)) return null;
+    const grams = Number(amount) * (/^k|^ك/iu.test(unit ?? '') ? 1000 : 1);
+    const ref = mealReference(name.trim());
+    if (!ref || grams < 1 || grams > 5000) return null;
+    items.push(ingredientFromReference(ref, grams));
+  }
+  return items;
+}
+function mealLogItem(item) {
+  const scale = item.grams / 100;
+  return {
+    name: item[lang], brand: '', g: item.grams, kcal: item.kcal * scale,
+    pro: item.protein * scale, carb: item.carbs * scale, fat: item.fat * scale,
+  };
+}
+function updateMealTotal() {
+  const valid = mealItems.length && mealItems.every(item => item.grams >= 1 && item.grams <= 5000);
+  $('#mealSave').disabled = !valid || Boolean(mealPending);
+  $('#mealTotal').textContent = valid
+    ? t('mealTotal') + ' · ' + fmt(mealItems.reduce((total,item) => total + mealLogItem(item).kcal, 0)) + ' ' + t('kcal')
+    : '—';
+  $('#mealItems').querySelectorAll('[data-meal-kcal]').forEach((label, index) => {
+    const item = mealItems[index];
+    label.textContent = item.grams >= 1 && item.grams <= 5000
+      ? fmt(mealLogItem(item).kcal) + ' ' + t('kcal') : '—';
+  });
+}
+function renderMeal() {
+  $('#mealNativeActions').hidden = !mealBridge;
+  $('#mealReview').hidden = !mealItems.length;
+  $('#mealCaptureStatus').textContent = mealStatus ? t(mealStatus) : '';
+  const recording = mealStatus === 'mealRecording';
+  $('#mealVoice').textContent = t(recording ? 'mealStop' : 'mealSpeak');
+  $('#mealVoice').disabled = Boolean(mealPending) && !recording;
+  for (const id of ['mealCamera','mealLibrary','mealAnalyze']) $('#'+id).disabled = Boolean(mealPending);
+  $('#mealItems').innerHTML = mealItems.map((item, index) =>
+    '<div class="meal-item"><div><b>' + esc(item[lang]) + '</b><div class="meta" data-meal-kcal></div></div>'
+    + '<label><span>' + t('grams') + '</span><input type="number" min="1" max="5000" step="any" data-meal-grams="'
+    + index + '" value="' + (Number.isFinite(item.grams) ? item.grams : '') + '"></label>'
+    + '<button class="ghost" type="button" data-meal-remove="' + index + '" aria-label="' + t('mealRemove')
+    + '">×</button></div>').join('');
+  updateMealTotal();
+}
+function acceptMeal(items, clearText = true) {
+  if (!items.length) mealStatus = 'mealNothingFound';
+  else if (mealItems.length + items.length > 12) mealStatus = 'mealTooMany';
+  else {
+    mealItems.push(...items);
+    mealStatus = '';
+    if (clearText) mealText.value = '';
+  }
+  renderMeal();
+}
+function startMealTimeout(id) {
+  clearTimeout(mealTimeout);
+  mealTimeout = setTimeout(() => {
+    if (mealPending?.id !== id) return;
+    mealBridge.postMessage({action:'cancel', id});
+    mealPending = null;
+    mealStatus = 'mealFailed';
+    renderMeal();
+  }, 55_000);
+}
+function beginMeal(action, status) {
+  mealPending = { id: crypto.randomUUID(), action };
+  mealStatus = status;
+  renderMeal();
+  if (action !== 'photo') startMealTimeout(mealPending.id);
+  return mealPending.id;
+}
+const mealCatalog = stapleRows.map(row => row[1]).join(', ');
+function analyzeMealText() {
+  const text = mealText.value.trim();
+  if (!text || mealPending) return;
+  const items = parseMeal(text);
+  if (items) { acceptMeal(items); return; }
+  if (!mealBridge) {
+    mealStatus = 'mealTextFallback';
+    renderMeal();
+    return;
+  }
+  const id = beginMeal('text', 'mealReadingText');
+  mealBridge.postMessage({action:'text', id, text:text.slice(0,600), catalog:mealCatalog});
+}
+function openMealPhoto(action) {
+  if (mealPending) return;
+  const id = beginMeal('photo', 'mealOpeningPhoto');
+  mealBridge.postMessage({action, id, catalog:mealCatalog, lang});
+}
+window.i42MealUpdate = update => {
+  if (update.id !== mealPending?.id) return;
+  if (['mealRecording','mealTranscribing','mealReadingPhoto'].includes(update.status)) {
+    if (update.status === 'mealReadingPhoto') startMealTimeout(update.id);
+    mealStatus = update.status;
+    renderMeal();
+    return;
+  }
+  const action = mealPending.action;
+  clearTimeout(mealTimeout);
+  mealPending = null;
+  mealStatus = update.status === 'mealPhotoCancelled' ? '' : update.status;
+  if (update.status === 'mealVoiceReady') {
+    mealText.value = String(update.text ?? '').slice(0,600);
+    analyzeMealText();
+  } else if (update.status === 'mealReady') {
+    const items = update.items.map(item => {
+      const reference = stapleRows.find(row => normalizeFood(row[1]) === normalizeFood(item.en));
+      return reference ? ingredientFromReference(reference, item.grams) : item;
+    });
+    acceptMeal(items, action !== 'photo');
+    return;
+  } else if (action === 'text' && update.status === 'mealAIUnavailable') {
+    mealStatus = 'mealTextFallback';
+  }
+  renderMeal();
+};
+$('#mealTextForm').onsubmit = event => { event.preventDefault(); analyzeMealText(); };
+$('#mealItems').oninput = event => {
+  const item = mealItems[event.target.dataset.mealGrams];
+  if (!item) return;
+  item.grams = event.target.valueAsNumber;
+  updateMealTotal();
+};
+$('#mealItems').onclick = event => {
+  const index = event.target.closest('button[data-meal-remove]')?.dataset.mealRemove;
+  if (index === undefined) return;
+  mealItems.splice(Number(index), 1);
+  renderMeal();
+};
+$('#mealSave').onclick = () => {
+  if ($('#mealSave').disabled) return;
+  syncDay();
+  log.unshift(...mealItems.map(mealLogItem));
+  saveLog();
+  mealItems = [];
+  mealStatus = 'mealSaved';
+  renderMeal();
+};
+if (mealBridge) {
+  $('#mealCamera').onclick = () => openMealPhoto('capturePhoto');
+  $('#mealLibrary').onclick = () => openMealPhoto('pickPhoto');
+  $('#mealVoice').onclick = () => {
+    if (mealStatus === 'mealRecording') {
+      mealBridge.postMessage({action:'stopVoice',id:mealPending.id});
+    } else if (!mealPending) {
+      const id = beginMeal('voice', 'mealWaitingVoice');
+      mealBridge.postMessage({action:'startVoice',id,lang});
+    }
+  };
+  $('#app-navigation [data-t="workout"]').addEventListener('click', () => {
+    if (!mealPending) return;
+    mealBridge.postMessage({action:'cancel',id:mealPending.id});
+    window.i42MealUpdate({id:mealPending.id,status:'mealCancelled'});
+  });
+}
+
 // ===== ماسح الباركود =====
 let scanner = null, scanKey = 'scanAim', cameraStart, cameraStop, readingPhoto = false;
 const scanMsg = k => { scanKey = k; $('#scanMsg').textContent = t(k); };
@@ -841,10 +1133,14 @@ function renderLog(){
     : `<tr><td colspan="8" class="empty">${t('noFood')}</td></tr>`;
   const sum = log.reduce((a,e) => ({kcal:a.kcal+e.kcal, pro:a.pro+e.pro, carb:a.carb+e.carb, fat:a.fat+e.fat}), {kcal:0,pro:0,carb:0,fat:0});
   const goal = store.get('target', null);
-  [['Kcal','kcal'],['Pro','pro'],['Carb','carb'],['Fat','fat']].forEach(([id,k]) => {
-    $('#t'+id).textContent = fmt(sum[k]) + (goal ? ' / ' + fmt(goal[k]) : '');
-    $('#p'+id).style.width = goal && goal[k] ? Math.min(100, sum[k]/goal[k]*100) + '%' : '0';
-  });
+  for (const [id, key] of Object.entries(nutrients)) {
+    const target = goal?.[key];
+    const targetLabel = $('#g'+id);
+    $('#t'+id).textContent = fmt(sum[key]);
+    targetLabel.hidden = !Number.isFinite(target);
+    targetLabel.textContent = targetLabel.hidden ? '' : '/ ' + fmt(target);
+    $('#p'+id).style.width = target > 0 ? Math.min(100, sum[key] / target * 100) + '%' : '0';
+  }
 }
 $('#logBody').onclick = ev => { const i = ev.target.dataset.rm; if (i !== undefined){ const oldDate = logDate; syncDay(); if(oldDate !== logDate || !/^\d+$/.test(i) || +i >= log.length) return; log.splice(i,1); saveLog(); } };
 $('#clearLog').onclick = () => { syncDay(); const confirmedDate = logDate; if (confirm(t('clearConfirm'))) { syncDay(); if(logDate !== confirmedDate) return; log = []; saveLog(); } };
@@ -894,12 +1190,23 @@ $('#importFile').onchange = async ev => {
 
 // ===== رسم كل شيء (عند التشغيل وعند تغيير اللغة) =====
 function renderAll(){
-  applyStatic(); paintTheme();
-  renderProg(); renderEx(); renderLib(); renderNutStatic(); renderLog(); showTarget(); renderResults();
+  applyStatic();
+  renderProg(); renderEx(); renderLib(); renderLog(); showTarget(); renderResults(); renderMeal();
   if (lastStatus) status(lastStatus);
   $('#scanMsg').textContent = t(scanKey);
 }
 renderAll();
+addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  const theme = store.get('theme', null);
+  if (theme) document.documentElement.dataset.theme = theme;
+  else delete document.documentElement.dataset.theme;
+  const savedLanguage = store.get('lang', 'ar');
+  if (savedLanguage !== lang) {
+    lang = savedLanguage;
+    renderAll();
+  }
+});
 </script>
 </body>
 </html>
