@@ -7,12 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="I42FIT">
-<meta name="theme-color" content="#edf3f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101b2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=21">
+<link rel="stylesheet" href="navigation.css?v=22">
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,6 +70,18 @@ a{color:var(--accent)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .prog{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .prog .info{flex:1;min-width:0}
+.play-video{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:none;padding:0;text-decoration:none;color:var(--accent)}
+.play-video svg{width:16px;height:16px;fill:currentColor}
+.plan-day{margin-block:10px}
+.plan-exercise{border-bottom:1px solid var(--line);padding-block:8px}
+.plan-exercise .prog{padding-block:0 8px;border:0;flex-wrap:wrap}
+.plan-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.plan-last{margin:0 0 8px}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:8px}
+.rest-timer{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:2;display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-block:12px;padding:10px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--control-radius)}
+.rest-timer label{flex:1;min-width:7rem}
+.rest-timer output{align-self:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.plan-exercise button{margin-block-start:8px}
 .prog .n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none}
 .ico{display:block;width:30px;height:30px;margin:0 auto 2px}
 .ico svg{width:100%;height:100%;overflow:visible}
@@ -107,7 +118,11 @@ a{color:var(--accent)}
 .sheet{background:var(--surface);width:100%;max-width:480px;border-radius:18px 18px 0 0;max-height:calc(100% - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:18px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @media (min-width:600px){ .modal{align-items:center} .sheet{border-radius:18px} }
 #videoPreview{width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
-#videoPreview::backdrop{background:rgb(0 0 0 / 62%)}
+#exerciseEdit{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
+#exerciseEditForm{display:block}
+#exerciseEdit .plan-fields{margin-block:12px}
+.exercise-actions{display:flex;gap:6px}
+#exerciseEdit::backdrop,#videoPreview::backdrop{background:rgb(0 0 0 / 62%)}
 .preview-header,.preview-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .preview-actions{justify-content:flex-end;margin-top:10px}
 .preview-actions a{display:grid;place-items:center;text-decoration:none}
@@ -154,6 +169,24 @@ a{color:var(--accent)}
       <label for="progSelect" data-i18n="chooseProgram"></label>
       <select id="progSelect"></select>
       <p class="meta" id="progDesc" style="margin:10px 0 4px"></p>
+      <div id="planDayField" class="plan-day" hidden>
+        <label for="planDay" data-i18n="planDay"></label>
+        <select id="planDay"></select>
+      </div>
+      <div id="workoutRest" class="rest-timer" hidden>
+        <label for="restDuration">
+          <span data-i18n="restDuration"></span>
+          <select id="restDuration">
+            <option value="60">1:00</option>
+            <option value="90" selected>1:30</option>
+            <option value="120">2:00</option>
+            <option value="180">3:00</option>
+          </select>
+        </label>
+        <output id="restCountdown" dir="ltr" data-i18n-aria="workoutRest" aria-live="off" hidden></output>
+        <span id="restStatus" class="meta" role="status"></span>
+        <button type="button" class="ghost" id="stopRest" data-i18n="stopRest" hidden></button>
+      </div>
       <div id="progList"></div>
       <button class="btn" id="progAll" style="margin-top:12px;width:100%" data-i18n="addProgram"></button>
     </details>
@@ -325,6 +358,22 @@ a{color:var(--accent)}
   </div>
 </main>
 
+<dialog id="exerciseEdit" aria-labelledby="exerciseEditTitle">
+  <h3 id="exerciseEditTitle" data-i18n="editExercise"></h3>
+  <p class="meta" id="exerciseEditName"></p>
+  <form id="exerciseEditForm">
+    <div class="plan-fields">
+      <label><span data-i18n="weightKg"></span><input name="weight" type="number" min="0" max="2000" step="any"></label>
+      <label><span data-i18n="sets"></span><input name="sets" type="number" min="1" max="100" required></label>
+      <label><span data-i18n="reps"></span><input name="reps" type="number" min="1" max="3600" required></label>
+    </div>
+    <div class="exercise-actions">
+      <button class="btn" type="submit" data-i18n="saveExercise"></button>
+      <button class="ghost" id="cancelExerciseEdit" type="button" data-i18n="close"></button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="videoPreview" aria-labelledby="previewTitle">
   <div class="preview-header">
     <h3 id="previewTitle" data-i18n="videoPreview">معاينة الفيديو</h3>
@@ -375,7 +424,14 @@ function ytId(value) {
     return null;
   }
 }
-const ytWatch = id => 'https://www.youtube.com/watch?v=' + id;
+const ytWatch = (id, start = 0) => 'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start + 's' : '');
+function ytStart(url) {
+  try {
+    const params = new URL(url.includes('://') ? url : 'https://' + url).searchParams;
+    const seconds = (params.get('t') ?? params.get('start') ?? '').match(/^(\d{1,5})s?$/);
+    return seconds ? Number(seconds[1]) : 0;
+  } catch { return 0; }
+}
 const ytSearch = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 
 // ===== الترجمة =====
@@ -384,13 +440,18 @@ ar: {
   offline:'بدون إنترنت', theme:'الوضع', light:'نهاري', dark:'ليلي',
   workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', log:'السجل', settings:'الإعدادات', navigation:'التنقل الرئيسي',
   workoutsSub:'شاهد طريقة الأداء الصحيحة، وسجّل تمارينك بالأوزان والمعدات.',
-  programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج كاملاً للسجل', added:'✓ أُضيف — عدّل الأوزان من السجل', addOne:'+ أضف',
+  programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج كاملاً للسجل', added:'✓ أُضيف للسجل', addOne:'+ أضف',
+  fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
+  restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
+  lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف تمارين اليوم للسجل',
+  planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
+  editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
   addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
   exercisesN:'تمارين', setsN:'مجموعات', volume:'الحجم (كجم)', exLog:'سجل تمارينك',
   thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
   noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', myVideos:'فيديوهاتي',
-  library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لمشاهدة شرحه من قناة Jeff Nippard.', searchEx:'ابحث عن تمرين…',
+  library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
   all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
   nutritionSub:'احسب احتياجك اليومي واتبع وجبات متوازنة.', calc:'حاسبة السعرات', heightCm:'الطول (سم)', age:'العمر', sex:'الجنس',
@@ -427,21 +488,26 @@ ar: {
   // العضلات والمعدات والبرامج
   chest:'الصدر', back:'الظهر', legs:'الأرجل', shoulders:'الأكتاف', arms:'الذراعين', abs:'البطن', cardio:'كارديو',
   barbell:'بار حديد', dumbbell:'دمبل', cable:'جهاز كيبل', smith:'جهاز سميث', legpress:'جهاز ضغط أرجل', bodyweight:'وزن الجسم', kettlebell:'كيتل بل', treadmill:'جهاز مشي', machine:'جهاز',
-  full:'شامل', push:'دفع', pull:'سحب', legsDay:'أرجل',
-  fullDesc:'تمرين لكامل الجسم — ٣ أيام بالأسبوع مع يوم راحة بينها.', pushDesc:'Push — الصدر والأكتاف والترايسبس.',
+  push:'دفع', pull:'سحب', legsDay:'أرجل',
+  pushDesc:'Push — الصدر والأكتاف والترايسبس.',
   pullDesc:'Pull — الظهر والبايسبس والكتف الخلفي.', legsDesc:'Legs — الفخذ الأمامي والخلفي والمؤخرة والسمانة.',
 },
 en: {
   offline:'Offline', theme:'Theme', light:'Light', dark:'Dark',
   workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', log:'Log', settings:'Settings', navigation:'Main navigation',
   workoutsSub:'Watch proper form, and log your workouts with weights and equipment.',
-  programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add whole program to log', added:'✓ Added — adjust weights in your log', addOne:'+ Add',
+  programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add whole program to log', added:'✓ Added to log', addOne:'+ Add',
+  fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
+  restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
+  lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add this day to the log',
+  planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
+  editExercise:'Edit exercise', saveExercise:'Save changes',
   addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
   exercisesN:'Exercises', setsN:'Sets', volume:'Volume (kg)', exLog:'Your workout log',
   thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
   noEx:'No exercises yet — add your first one above', myVideos:'My videos',
-  library:'Exercise library', librarySub:'Tap any exercise to watch the explanation from Jeff Nippard\'s channel.', searchEx:'Search exercises…',
+  library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
   all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
   nutritionSub:'Work out your daily needs and follow balanced meals.', calc:'Calorie calculator', heightCm:'Height (cm)', age:'Age', sex:'Sex',
@@ -477,8 +543,8 @@ en: {
   backup:'Save backup', restore:'Restore backup', badFile:'That file isn\'t a valid backup',
   chest:'Chest', back:'Back', legs:'Legs', shoulders:'Shoulders', arms:'Arms', abs:'Abs', cardio:'Cardio',
   barbell:'Barbell', dumbbell:'Dumbbell', cable:'Cable', smith:'Smith machine', legpress:'Leg press machine', bodyweight:'Bodyweight', kettlebell:'Kettlebell', treadmill:'Treadmill', machine:'Machine',
-  full:'Full body', push:'Push', pull:'Pull', legsDay:'Legs',
-  fullDesc:'Full-body workout — 3 days a week with a rest day between.', pushDesc:'Chest, shoulders and triceps.',
+  push:'Push', pull:'Pull', legsDay:'Legs',
+  pushDesc:'Chest, shoulders and triceps.',
   pullDesc:'Back, biceps and rear delts.', legsDesc:'Quads, hamstrings, glutes and calves.',
 }};
 let lang = store.get('lang', 'ar');
@@ -528,7 +594,7 @@ const libGroups = {
   chest: [['بنش برس','bench press'],['بنش مائل','incline press'],['بنش بالدمبل','dumbbell press'],['تفتيح صدر كيبل','cable fly'],['ديبس','dips'],['ضغط (بوش أب)','push up'],['تفتيح بالجهاز','pec deck']],
   back: [['ديدلفت','deadlift'],['عقلة','pull up'],['سحب أمامي','lat pulldown'],['تجديف بالبار','barbell row'],['تجديف كيبل جالس','seated cable row'],['تجديف بالدمبل','dumbbell row'],['تي بار رو','t-bar row'],['بول أوفر','pullover']],
   legs: [['سكوات','squat'],['رومانيان ديدلفت','romanian deadlift'],['ضغط أرجل','leg press'],['هاك سكوات','hack squat'],['بلغاري سبليت سكوات','bulgarian split squat'],['لانجز','lunge'],['ليق إكستنشن','leg extension'],['ليق كيرل','leg curl'],['هيب ثرست','hip thrust'],['سمانة','calf raise']],
-  shoulders: [['ضغط أكتاف','overhead press'],['رفرفة جانبية','lateral raise'],['فيس بول','face pull'],['كتف خلفي','rear delt fly'],['شرغ (ترابيس)','shrug']],
+  shoulders: [['ضغط أكتاف','overhead press'],['بوش برس بالبار','push press'],['رفرفة جانبية','lateral raise'],['فيس بول','face pull'],['كتف خلفي','rear delt fly'],['شرغ (ترابيس)','shrug']],
   arms: [['بايسبس كيرل','bicep curl'],['هامر كيرل','hammer curl'],['بريتشر كيرل','preacher curl'],['ترايسبس بوش داون','tricep pushdown'],['ترايسبس فوق الرأس','overhead tricep extension'],['سكل كراشر','skull crusher']],
   abs: [['بلانك','plank'],['كرنش كيبل','cable crunch'],['رفع أرجل معلق','hanging leg raise'],['آب رولر','ab wheel']],
 };
@@ -537,9 +603,6 @@ const exName = (ar, en) => lang === 'ar' ? ar : title(en);
 
 // البرامج: [عربي، مفتاح إنجليزي، عضلة، معدة، مجموعات، تكرارات، اسم إنجليزي اختياري]
 const programs = {
-  full: [['سكوات بالبار','squat','legs','barbell',4,8,'Barbell Squat'], ['بنش برس','bench press','chest','barbell',4,8], ['تجديف بالبار','barbell row','back','barbell',3,10],
-    ['ضغط أكتاف بالدمبل','overhead press','shoulders','dumbbell',3,10,'Dumbbell Shoulder Press'], ['رومانيان ديدلفت','romanian deadlift','legs','barbell',3,10], ['سحب أمامي','lat pulldown','back','cable',3,12],
-    ['بايسبس كيرل','bicep curl','arms','dumbbell',2,12], ['بلانك (ثواني)','plank','abs','bodyweight',3,45,'Plank (seconds)']],
   push: [['بنش برس','bench press','chest','barbell',4,8], ['بنش مائل بالدمبل','incline press','chest','dumbbell',3,10,'Incline Dumbbell Press'], ['ضغط أكتاف','overhead press','shoulders','dumbbell',3,10],
     ['رفرفة جانبية','lateral raise','shoulders','dumbbell',3,15], ['تفتيح صدر كيبل','cable fly','chest','cable',3,12], ['ترايسبس بوش داون','tricep pushdown','arms','cable',3,12],
     ['ترايسبس فوق الرأس','overhead tricep extension','arms','dumbbell',3,12]],
@@ -550,11 +613,69 @@ const programs = {
     ['لانجز بالدمبل','lunge','legs','dumbbell',3,10,'Dumbbell Lunge'], ['ليق إكستنشن','leg extension','legs','machine',3,15], ['ليق كيرل','leg curl','legs','machine',3,12],
     ['سمانة واقف','calf raise','legs','smith',4,15,'Standing Calf Raise']],
 };
-const progDesc = { full:'fullDesc', push:'pushDesc', pull:'pullDesc', legsDay:'legsDesc' };
+// Machine variations use distinct keys so saved exercises keep the correct tutorial.
+const planExercises = {
+  legPress: ['ضغط أرجل بالجهاز', 'leg press machine', 'legs', 'legpress'],
+  chest: ['ضغط صدر بالجهاز', 'machine chest press', 'chest', 'machine'],
+  row: ['تجديف جالس بالجهاز', 'seated row machine', 'back', 'machine'],
+  shoulder: ['ضغط أكتاف بالجهاز', 'machine shoulder press', 'shoulders', 'machine'],
+  seatedCurl: ['ثني الرجلين جالسًا بالجهاز', 'seated leg curl', 'legs', 'machine'],
+  preacher: ['بايسبس بريتشر بالجهاز', 'machine preacher curl', 'arms', 'machine'],
+  pushdown: ['دفع ترايسبس بالكيبل', 'cable triceps pushdown', 'arms', 'cable'],
+  calf: ['رفع السمانة واقفًا بالجهاز', 'standing machine calf raise', 'legs', 'machine'],
+  hack: ['هاك سكوات بالجهاز', 'hack squat machine', 'legs', 'machine'],
+  incline: ['ضغط صدر مائل بالجهاز', 'incline chest press machine', 'chest', 'machine'],
+  pulldown: ['سحب أمامي بالجهاز', 'lat pulldown machine', 'back', 'machine'],
+  lateral: ['رفرفة جانبية بالجهاز', 'machine lateral raise', 'shoulders', 'machine'],
+  lyingCurl: ['ثني الرجلين مستلقيًا بالجهاز', 'lying leg curl', 'legs', 'machine'],
+  cableCurl: ['بايسبس بالكيبل', 'cable curl', 'arms', 'cable'],
+  extension: ['تمديد ترايسبس بالجهاز', 'machine triceps extension', 'arms', 'machine'],
+  crunch: ['كرنش بالكيبل', 'cable abdominal crunch', 'abs', 'cable'],
+  legExtension: ['مدّ الرجلين بالجهاز', 'machine leg extension', 'legs', 'machine'],
+  tbar: ['تجديف تي بار بالجهاز', 'machine t-bar row', 'back', 'machine'],
+  hipThrust: ['دفع الورك بالجهاز', 'machine hip thrust', 'legs', 'machine'],
+  reverseCurl: ['بايسبس عكسي بالكيبل', 'cable reverse curl', 'arms', 'cable'],
+};
+const planDays = [
+  [['legPress',6,10],['chest',6,10],['row',6,10],['shoulder',6,10],['seatedCurl',8,12],['preacher',8,12],['pushdown',8,12],['calf',8,12]],
+  [['hack',6,10],['incline',6,10],['pulldown',6,10],['lateral',8,12],['lyingCurl',8,12],['cableCurl',8,12],['extension',8,12],['crunch',8,12]],
+  [['legExtension',8,12],['chest',6,10],['tbar',8,12],['hipThrust',8,12],['reverseCurl',10,15],['calf',8,12],['crunch',8,12]],
+  [['legPress',6,10],['incline',6,10],['row',6,10],['shoulder',6,10],['seatedCurl',8,12],['cableCurl',8,12],['extension',8,12]],
+];
+const jeffClips = {
+  legPress: ['nDh_BlnLCGc'],
+  chest: ['fGm-ef-4PVk', 276],
+  seatedCurl: ['jf9PBwwNAMs'],
+  calf: ['8Qpl_zdEo8k', 170],
+  crunch: ['8Qpl_zdEo8k', 531],
+  legExtension: ['8Qpl_zdEo8k', 1411],
+};
+// Use a technique video for the same variation when Jeff has no matching clip.
+const alternateClips = {
+  row: 'TeFo51Q_Nsc',
+  shoulder: '3R14MnZbcpw',
+  preacher: 'F33L5PuiCH8',
+  pushdown: '-zLyUAo1gMw',
+  hack: 'hrciyIRwFzs',
+  incline: 'LiDArz1R2NU',
+  pulldown: 'U3Y_NsyDq60',
+  lateral: 'zet_tot8CrE',
+  lyingCurl: 'SbSNUXPRkc8',
+  cableCurl: 'OsQupgowb00',
+  extension: '1AFJTda1btg',
+  tbar: '8QD9fJtRsVo',
+  hipThrust: '01rcKtWWvwE',
+  reverseCurl: 'fZJTIydOIxg',
+};
+const planVideoLinks = new Map(Object.entries(planExercises).map(([key, [,name]]) => {
+  const [id, start] = jeffClips[key] ?? [alternateClips[key]];
+  return [name, ytWatch(id, start)];
+}));
+const progDesc = { fullFour:'planSource', push:'pushDesc', pull:'pullDesc', legsDay:'legsDesc' };
 const progName = e => lang === 'ar' ? e[0] : (e[6] || title(e[1]));
 
-// فيديو الشرح المباشر لكل تمرين من قناة Jeff Nippard
-const VID = {"bench press":"hWbUlkb5Ms4","incline press":"xGMqmmn5Z7Q","dumbbell press":"B_2meD6SSNA","cable fly":"qg3B1Uu6dto","dips":"yN6Q1UI_xkE","push up":"7RFG9k99AOU","pec deck":"3TN4otAxzZk","deadlift":"ZaTM37cfiDs","pull up":"Hdc7Mw6BIEE","lat pulldown":"hnSqbBk15tw","barbell row":"axoeDmW0oAY","seated cable row":"PAXkl-AdJFg","dumbbell row":"djKXLt7kv7Q","t-bar row":"1mGXae-LCiM","pullover":"jLvqKgW-_G8","squat":"PPmvh7gBTi0","romanian deadlift":"_oyxCn2iSjU","leg press":"nDh_BlnLCGc","hack squat":"FmNpOsEWms4","bulgarian split squat":"A9OxBT-6Mw0","lunge":"rGpIVqAQc-Y","leg extension":"ztNBgrGy6FQ","leg curl":"Lh3iMIcbkBQ","hip thrust":"xDmFkJxPzeM","calf raise":"baEXLy09Ncc","overhead press":"_RlRDWO2jfg","lateral raise":"f_OGBg2KxgY","face pull":"zEuseRjS7vg","rear delt fly":"zEuseRjS7vg","shrug":"r74q9EF_ni4","bicep curl":"_GziHDdJY10","hammer curl":"_GziHDdJY10","preacher curl":"_GziHDdJY10","tricep pushdown":"5YaWrGPtIIE","overhead tricep extension":"5YaWrGPtIIE","skull crusher":"5YaWrGPtIIE","cable crunch":"2RrGnjxSsiA","hanging leg raise":"eLCBC6fjtQU","ab wheel":"1G0y8D5rFDc","plank":"1G0y8D5rFDc"};
+// فيديوهات الشرح المباشرة لمكتبة التمارين
+const VID = {"bench press":"hWbUlkb5Ms4","incline press":"xGMqmmn5Z7Q","dumbbell press":"B_2meD6SSNA","cable fly":"qg3B1Uu6dto","dips":"yN6Q1UI_xkE","push up":"7RFG9k99AOU","pec deck":"3TN4otAxzZk","deadlift":"ZaTM37cfiDs","pull up":"Hdc7Mw6BIEE","lat pulldown":"hnSqbBk15tw","barbell row":"axoeDmW0oAY","seated cable row":"PAXkl-AdJFg","dumbbell row":"djKXLt7kv7Q","t-bar row":"1mGXae-LCiM","pullover":"jLvqKgW-_G8","squat":"PPmvh7gBTi0","romanian deadlift":"_oyxCn2iSjU","leg press":"nDh_BlnLCGc","hack squat":"FmNpOsEWms4","bulgarian split squat":"A9OxBT-6Mw0","lunge":"rGpIVqAQc-Y","leg extension":"ztNBgrGy6FQ","leg curl":"Lh3iMIcbkBQ","hip thrust":"xDmFkJxPzeM","calf raise":"baEXLy09Ncc","overhead press":"_RlRDWO2jfg","push press":"X6-DMh-t4nQ","lateral raise":"f_OGBg2KxgY","face pull":"zEuseRjS7vg","rear delt fly":"zEuseRjS7vg","shrug":"r74q9EF_ni4","bicep curl":"_GziHDdJY10","hammer curl":"_GziHDdJY10","preacher curl":"_GziHDdJY10","tricep pushdown":"5YaWrGPtIIE","overhead tricep extension":"5YaWrGPtIIE","skull crusher":"5YaWrGPtIIE","cable crunch":"2RrGnjxSsiA","hanging leg raise":"eLCBC6fjtQU","ab wheel":"1G0y8D5rFDc","plank":"1G0y8D5rFDc"};
 // الاسم (عربي أو إنجليزي) → مفتاح الفيديو
 const KEY = {};
 Object.values(libGroups).flat().forEach(([ar,en]) => { KEY[ar] = en; KEY[en] = en; });
@@ -564,11 +685,21 @@ Object.assign(KEY, { 'بنش برس بالبار':'bench press', 'ضغط أكت�
 const keyOf = name => { const normalized = String(name).toLowerCase().trim(); const k = Object.prototype.hasOwnProperty.call(KEY,name) ? KEY[name] : Object.prototype.hasOwnProperty.call(KEY,normalized) ? KEY[normalized] : ''; return typeof k === 'string' ? k : ''; };
 const vidId = (name, key) => { const id = VID[key || keyOf(name)]; return typeof id === 'string' && /^[\w-]{11}$/.test(id) ? id : ''; };
 function vidFor(name, key, savedURL) {
-  const id = ytId(savedURL) || vidId(name, key);
+  const savedID = ytId(savedURL);
+  if (savedID) return ytWatch(savedID, ytStart(savedURL));
+  const lesson = planVideoLinks.get(key);
+  if (lesson) return lesson;
+  const id = vidId(name, key);
   if (id) return ytWatch(id);
   const exercise = key || keyOf(name);
-  if (exercise || /[a-z]/i.test(name)) return ytSearch('Jeff Nippard ' + (exercise || name) + ' technique');
+  if (exercise || /[a-z]/i.test(name)) return ytSearch((exercise || name) + ' exercise technique');
   return ytSearch((lang === 'ar' ? 'طريقة أداء تمرين ' : 'how to ') + name);
+}
+
+function videoButton(href) {
+  const label = esc(t('howTo'));
+  return `<a class="ghost play-video" data-video-preview href="${esc(href)}" target="_blank" rel="noopener"
+    aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8Z"/></svg></a>`;
 }
 
 const preview = $('#videoPreview');
@@ -578,16 +709,17 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[data-video-preview]');
   const id = link && ytId(link.href);
   if (!id) return;
+  const start = ytStart(link.href);
   const nativePreview = window.webkit?.messageHandlers?.i42VideoPreview;
   if (nativePreview) {
     event.preventDefault();
-    nativePreview.postMessage({id, lang});
+    nativePreview.postMessage({id, lang, start: String(start)});
     return;
   }
   if (typeof preview.showModal !== 'function') return;
   event.preventDefault();
-  $('#previewExternal').href = ytWatch(id);
-  previewFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0';
+  $('#previewExternal').href = ytWatch(id, start);
+  previewFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0' + (start ? '&start=' + start : '');
   if (!preview.open) preview.showModal();
 });
 preview.addEventListener('close', () => previewFrame.removeAttribute('src'));
@@ -600,15 +732,18 @@ function renderEx(){
     const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
     return `<tr><td><b>${esc(name)}</b></td><td><span class="tag">${esc(tv(e.muscle))}</span></td><td>${esc(tv(e.equip))}</td>
     <td>${e.weight ? esc(e.weight)+' '+t('kg') : '—'}</td><td>${esc(e.sets)} × ${esc(e.reps)}</td>
-    <td><a data-video-preview href="${href}" target="_blank" rel="noopener" aria-label="${t('howTo')}">▶</a></td>
-    <td><button class="ghost" data-del="${i}">${t('del')}</button></td></tr>`; }).join('')
+    <td>${videoButton(href)}</td>
+    <td><div class="exercise-actions">
+      <button class="ghost" data-edit-exercise="${i}" aria-label="${t('editExercise')}" title="${t('editExercise')}">✎</button>
+      <button class="ghost" data-del="${i}">${t('del')}</button>
+    </div></td></tr>`; }).join('')
     : `<tr><td colspan="7" class="empty">${t('noEx')}</td></tr>`;
   $('#sCount').textContent = ex.length.toLocaleString(loc());
   $('#sSets').textContent = ex.reduce((a,e) => a + +e.sets, 0).toLocaleString(loc());
   $('#sVol').textContent = ex.reduce((a,e) => a + (+e.weight||0) * e.sets * e.reps, 0).toLocaleString(loc());
   const vids = ex.filter(e => ytId(e.video));
   $('#myVideos').innerHTML = vids.length ? `<h3 style="margin:8px 0 12px">${t('myVideos')}</h3><div class="grid">${vids.map(e =>
-    `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3><a class="btn" data-video-preview href="${ytWatch(ytId(e.video))}" target="_blank" rel="noopener">${t('videoPreview')}</a></div>`).join('')}</div>` : '';
+    `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3>${videoButton(vidFor(e.name, e.key, e.video))}</div>`).join('')}</div>` : '';
 }
 const exerciseForm = $('#exForm');
 const addExerciseButton = $('#addExerciseButton');
@@ -627,38 +762,207 @@ exerciseForm.onsubmit = ev => {
   entry.equipLabel = { ar: T.ar[entry.equip] ?? entry.equip, en: T.en[entry.equip] ?? entry.equip };
   ex.unshift(entry);
   store.set('exercises', ex); ev.target.reset(); renderEx();
+  refreshPlanHistory();
   setExerciseFormOpen(false);
   addExerciseButton.focus({ preventScroll: true });
 };
-$('#exBody').onclick = ev => { const i = ev.target.dataset.del; if (i !== undefined){ ex.splice(i,1); store.set('exercises', ex); renderEx(); } };
+const exerciseEdit = $('#exerciseEdit');
+const exerciseEditForm = $('#exerciseEditForm');
+let editedExercise = null;
+$('#exBody').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.del !== undefined) {
+    ex.splice(Number(button.dataset.del), 1);
+    store.set('exercises', ex);
+    renderEx();
+    refreshPlanHistory();
+  } else if (button.dataset.editExercise !== undefined) {
+    editedExercise = ex[Number(button.dataset.editExercise)];
+    $('#exerciseEditName').textContent = (lang === 'ar' ? editedExercise.ar : editedExercise.en) || editedExercise.name;
+    for (const field of ['weight', 'sets', 'reps']) exerciseEditForm.elements.namedItem(field).value = editedExercise[field];
+    exerciseEdit.showModal();
+  }
+};
+exerciseEditForm.onsubmit = event => {
+  event.preventDefault();
+  if (!editedExercise || !ex.includes(editedExercise)) return;
+  Object.assign(editedExercise, Object.fromEntries(new FormData(exerciseEditForm)));
+  store.set('exercises', ex);
+  exerciseEdit.close();
+  renderEx();
+  refreshPlanHistory();
+};
+$('#cancelExerciseEdit').onclick = () => exerciseEdit.close();
+exerciseEdit.addEventListener('close', () => { editedExercise = null; });
 
 // ===== البرامج الجاهزة =====
-const OLD_PROG = { 'شامل':'full', 'دفع':'push', 'سحب':'pull', 'أرجل':'legsDay' };
-let prog = store.get('prog', 'full'); prog = OLD_PROG[prog] || (programs[prog] ? prog : 'full');
+const OLD_PROG = { full:'fullFour', 'شامل':'fullFour', 'دفع':'push', 'سحب':'pull', 'أرجل':'legsDay' };
+const isProgram = key => Object.hasOwn(progDesc, key);
+let prog = store.get('prog', 'fullFour');
+prog = Object.hasOwn(OLD_PROG, prog) ? OLD_PROG[prog] : isProgram(prog) ? prog : 'fullFour';
+let planDay = 0;
+const planDrafts = new Map();
+let restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
+let restTick;
+
+function renderRest() {
+  const remaining = Math.max(0, Math.ceil((restDeadline - Date.now()) / 1000));
+  $('#restCountdown').hidden = remaining === 0;
+  $('#restCountdown').textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
+  $('#restStatus').textContent = restDeadline && !remaining ? t('restDone') : '';
+  $('#stopRest').hidden = !restDeadline;
+  if (!remaining && restTick !== undefined) {
+    clearInterval(restTick);
+    restTick = undefined;
+  }
+  return remaining;
+}
+
+function resumeRest() {
+  if (renderRest() && restTick === undefined) restTick = setInterval(renderRest, 250);
+}
+
+function startRest() {
+  restDeadline = Date.now() + Number($('#restDuration').value) * 1000;
+  store.set('workoutRestUntil', restDeadline);
+  resumeRest();
+}
+
+$('#stopRest').onclick = () => {
+  restDeadline = 0;
+  store.set('workoutRestUntil', 0);
+  renderRest();
+};
+document.addEventListener('visibilitychange', resumeRest);
+addEventListener('pageshow', () => {
+  restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
+  resumeRest();
+});
 const toEx = e => ({ name: progName(e), ar: e[0], en: e[6] || title(e[1]), key: e[1], muscle: e[2], equip: e[3], weight:'', sets: e[4], reps: e[5], video:'' });
+
+function planEntry(index) {
+  const [key, minReps] = planDays[planDay][index];
+  return toEx([...planExercises[key], 2, minReps]);
+}
+
+function lastWorkoutText(entry) {
+  const last = ex.find(saved => saved.key === entry.key ||
+    saved.name.toLowerCase().trim() === entry.en.toLowerCase() || saved.name === entry.ar);
+  if (!last) return t('noWorkoutHistory');
+  const weight = String(last.weight ?? '').trim();
+  const load = weight ? Number(weight).toLocaleString(loc()) + ' ' + t('kg') + ' · ' : '';
+  return t('lastWorkout') + ' · ' + load + Number(last.sets).toLocaleString(loc())
+    + ' × ' + Number(last.reps).toLocaleString(loc());
+}
+
+function refreshPlanHistory() {
+  if (prog !== 'fullFour') return;
+  for (const row of $('#progList').querySelectorAll('[data-plan-index]')) {
+    const label = row.querySelector('.plan-last');
+    label.textContent = lastWorkoutText(planEntry(Number(row.dataset.planIndex)));
+  }
+}
+
+function planRow(prescription, index) {
+  const [, minReps, maxReps] = prescription;
+  const entry = planEntry(index);
+  const values = planDrafts.get(planDay + ':' + index) ?? entry;
+  return `<div class="plan-exercise" data-plan-index="${index}">
+    <div class="prog">
+      <span class="n">${(index+1).toLocaleString(loc())}</span>
+      <div class="info"><b>${esc(entry.name)}</b><div class="meta">${t(entry.equip)} · <bdi>2–3 × ${minReps}–${maxReps}</bdi></div></div>
+      ${videoButton(planVideoLinks.get(entry.key))}
+    </div>
+    <p class="meta plan-last">${esc(lastWorkoutText(entry))}</p>
+    <div class="plan-fields">
+      <label>${t('weightKg')}<input name="weight" type="number" min="0" max="2000" step="any" value="${esc(values.weight)}" placeholder="—"></label>
+      <label>${t('sets')}<input name="sets" type="number" min="1" max="100" step="1" value="${esc(values.sets)}" required></label>
+      <label>${t('reps')}<input name="reps" type="number" min="1" max="3600" step="1" value="${esc(values.reps)}" required></label>
+    </div>
+    <div class="set-actions">
+      <button class="btn" type="button" data-pi="${index}" data-log-set>${t('logSet')}</button>
+      <button class="ghost" type="button" data-pi="${index}">${t('addOne')}</button>
+    </div>
+  </div>`;
+}
+
 function renderProg(){
   const selector = $('#progSelect');
-  selector.innerHTML = Object.keys(programs).map(key => `<option value="${key}">${t(key)}</option>`).join('');
+  selector.innerHTML = Object.keys(progDesc).map(key => `<option value="${key}">${t(key)}</option>`).join('');
   selector.value = prog;
   $('#progDesc').textContent = t(progDesc[prog]);
+  $('#planDayField').hidden = prog !== 'fullFour';
+  $('#workoutRest').hidden = prog !== 'fullFour';
+  resumeRest();
+  $('#progAll').textContent = t(prog === 'fullFour' ? 'addDay' : 'addProgram');
+  if (prog === 'fullFour') {
+    $('#planDay').innerHTML = ['A','B','C','D'].map((day, i) =>
+      `<option value="${i}">${lang === 'ar' ? 'اليوم ' + (i+1).toLocaleString(loc()) + ' · ' + day : 'Day ' + (i+1) + ' · ' + day}</option>`).join('');
+    $('#planDay').value = planDay;
+    $('#progList').innerHTML = planDays[planDay].map(planRow).join('');
+    return;
+  }
   $('#progList').innerHTML = programs[prog].map((e,i) => `<div class="prog"><span class="n">${(i+1).toLocaleString(loc())}</span>
     <div class="info"><b>${progName(e)}</b><div class="meta">${t(e[3])} · ${e[4]} × ${e[5]}</div></div>
-    <a class="ghost" data-video-preview href="${vidFor(e[0], e[1])}" aria-label="${t('howTo')}" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px">▶</a>
+    ${videoButton(vidFor(e[0], e[1]))}
     <button class="ghost" data-pi="${i}">${t('addOne')}</button></div>`).join('');
 }
+
 $('#progSelect').onchange = event => {
   prog = event.target.value;
   store.set('prog', prog);
   renderProg();
 };
+$('#planDay').onchange = event => {
+  planDay = Number(event.target.value);
+  renderProg();
+};
+function planValues(row) {
+  return Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.name, input.value]));
+}
+$('#progList').oninput = event => {
+  const row = event.target.closest('[data-plan-index]');
+  if (row) planDrafts.set(planDay + ':' + row.dataset.planIndex, planValues(row));
+};
+function readPlanRow(row, oneSet = false) {
+  const invalid = [...row.querySelectorAll('input')].find(input =>
+    (!oneSet || input.name !== 'sets') && !input.validity.valid);
+  if (invalid) { invalid.reportValidity(); return null; }
+  const values = planValues(row);
+  if (oneSet) values.sets = 1;
+  return {...planEntry(Number(row.dataset.planIndex)), ...values};
+}
+function addProgramEntries(entries) {
+  const date = today();
+  ex = entries.map(entry => ({...entry, date, equipLabel: {ar: T.ar[entry.equip], en: T.en[entry.equip]}})).concat(ex);
+  store.set('exercises', ex);
+  renderEx();
+  refreshPlanHistory();
+}
 $('#progList').onclick = ev => {
-  const i = ev.target.dataset.pi; if (i === undefined) return;
-  { const e = toEx(programs[prog][i]); ex.unshift({ ...e, date: today(), equipLabel: { ar: T.ar[e.equip] ?? e.equip, en: T.en[e.equip] ?? e.equip } }); } store.set('exercises', ex); renderEx();
-  ev.target.textContent = '✓'; setTimeout(() => ev.target.textContent = t('addOne'), 900);
+  const button = ev.target.closest('button[data-pi]');
+  if (!button) return;
+  const oneSet = button.hasAttribute('data-log-set');
+  const entry = prog === 'fullFour' ? readPlanRow(button.closest('[data-plan-index]'), oneSet) : toEx(programs[prog][button.dataset.pi]);
+  if (!entry) return;
+  addProgramEntries([entry]);
+  if (oneSet) startRest();
+  button.textContent = oneSet ? t('setLogged') : '✓';
+  setTimeout(() => button.textContent = t(oneSet ? 'logSet' : 'addOne'), 900);
 };
 $('#progAll').onclick = () => {
-  ex = programs[prog].map(toEx).concat(ex); store.set('exercises', ex); renderEx();
-  $('#progAll').textContent = t('added'); setTimeout(() => $('#progAll').textContent = t('addProgram'), 1800);
+  const entries = [];
+  if (prog === 'fullFour') {
+    for (const row of $('#progList').querySelectorAll('[data-plan-index]')) {
+      const entry = readPlanRow(row);
+      if (!entry) return;
+      entries.push(entry);
+    }
+  } else entries.push(...programs[prog].map(toEx));
+  addProgramEntries(entries);
+  $('#progAll').textContent = t('added');
+  setTimeout(() => $('#progAll').textContent = t(prog === 'fullFour' ? 'addDay' : 'addProgram'), 1800);
 };
 
 // ===== مكتبة التمارين =====
@@ -1157,7 +1461,7 @@ const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v 
 function validBackupValue(k,v){
   if(k==='lang') return ['ar','en'].includes(v);
   if(k==='theme') return v===null || ['light','dark'].includes(v);
-  if(k==='prog') return typeof v==='string' && (Object.prototype.hasOwnProperty.call(programs,v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
+  if(k==='prog') return typeof v==='string' && (isProgram(v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
   if(k==='profile') return v && ['w','h','a'].every(x=>['string','number'].includes(typeof v[x]) && String(v[x]).trim()!=='' && Number.isFinite(+v[x])) && +v.w>=25 && +v.w<=350 && +v.h>=100 && +v.h<=250 && +v.a>=18 && +v.a<=100 && ['m','f'].includes(v.g) && ['-400','0','300'].includes(String(v.goal));
   if(k==='target') return v && ['kcal','pro','carb','fat'].every(x=>finiteNonnegative(v[x]));
   if(k==='exercises') return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.muscle==='string' && typeof e.equip==='string' && (e.video===undefined || typeof e.video==='string') && (e.key===undefined || typeof e.key==='string') && (e.ar===undefined || typeof e.ar==='string') && (e.en===undefined || typeof e.en==='string') && [e.sets,e.reps].every(x=>['number','string'].includes(typeof x)&&Number.isInteger(+x)&&+x>0) && ['string','number'].includes(typeof e.weight) && Number.isFinite(+e.weight)&&+e.weight>=0);

@@ -83,6 +83,15 @@ html {
   scroll-padding-bottom: calc(24px + var(--bottom-nav-height) + var(--nav-offset) + env(safe-area-inset-bottom));
 }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 var(--sans); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: white;
+  pointer-events: none;
+  z-index: 60;
+}
 .wrap {
   max-width: 920px;
   margin: 0 auto;
