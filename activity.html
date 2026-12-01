@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navigation.css?v=24">
   <script src="app-theme.js?v=1" defer></script>
-  <link rel="stylesheet" href="activity.css?v=26">
-  <script src="activity.js?v=30" defer></script>
+  <link rel="stylesheet" href="activity.css?v=27">
+  <script src="activity.js?v=31" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
@@ -184,7 +184,18 @@
         <p id="daily-empty" class="hint" data-label="dailyEmpty">تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.</p>
         <label for="daily-kind" data-label="dailyKind">نوع التمرين</label>
         <select id="daily-kind"></select>
+        <p id="history-status" class="hint" role="status"></p>
         <ol id="daily"></ol>
+        <dialog id="history-remove" aria-labelledby="history-remove-title" aria-describedby="history-remove-description">
+          <form method="dialog">
+            <h3 id="history-remove-title" data-label="removeRecord">إزالة السجل</h3>
+            <p id="history-remove-description"></p>
+            <div class="buttons">
+              <button value="cancel" data-label="cancel" autofocus>إلغاء</button>
+              <button value="remove" class="danger" data-label="removeRecord">إزالة السجل</button>
+            </div>
+          </form>
+        </dialog>
       </section>
 
       <section class="card" aria-labelledby="history-title">
@@ -210,6 +221,33 @@
             <button type="button" data-theme-set="light" data-label="light">نهاري</button>
             <button type="button" data-theme-set="dark" data-label="dark">ليلي</button>
           </div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="calorie-calculator-title">
+        <div class="section-header calorie-heading">
+          <h3 id="calorie-calculator-title" class="activity-heading">
+            <svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-calories"></use></svg>
+            <span data-label="calorieCalculator">حاسبة السعرات</span>
+          </h3>
+          <button id="edit-calorie-profile" type="button" data-label="editCalorieProfile" hidden>تعديل بياناتي</button>
+        </div>
+        <form id="calorie-form">
+          <label><span data-label="calorieWeight">الوزن (كجم)</span><input name="w" type="number" min="25" max="350" step="0.1" required></label>
+          <label><span data-label="calorieHeight">الطول (سم)</span><input name="h" type="number" min="100" max="250" step="0.1" required></label>
+          <label><span data-label="calorieAge">العمر</span><input name="a" type="number" min="18" max="100" value="25" required></label>
+          <label><span data-label="calorieSex">الجنس</span><select name="g"><option value="m" data-label="calorieMale">ذكر</option><option value="f" data-label="calorieFemale">أنثى</option></select></label>
+          <label><span data-label="calorieGoal">الهدف</span><select name="goal"><option value="-400" data-label="calorieCut">خسارة دهون</option><option value="0" data-label="calorieMaintain">ثبات</option><option value="300" data-label="calorieBulk">بناء عضل</option></select></label>
+          <div class="buttons">
+            <button class="primary" type="submit" data-label="calculateCalories">احسب</button>
+            <button id="cancel-calorie-profile" type="button" data-label="cancel" hidden>إلغاء</button>
+          </div>
+          <p class="hint" id="calorie-error" role="alert"></p>
+        </form>
+        <div class="calorie-targets" aria-live="polite" hidden>
+          <div><span data-label="calorieTarget">السعرات الحرارية</span><output data-calorie-target="kcal">—</output></div>
+          <div><span data-label="calorieProtein">البروتين (غ)</span><output data-calorie-target="pro">—</output></div>
+          <div><span data-label="calorieCarbs">الكربوهيدرات (غ)</span><output data-calorie-target="carb">—</output></div>
+          <div><span data-label="calorieFat">الدهون (غ)</span><output data-calorie-target="fat">—</output></div>
         </div>
       </section>
       <section class="card" aria-labelledby="watch-title">

@@ -267,36 +267,6 @@ a{color:var(--accent)}
       </div>
     </section>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><h3 data-i18n="calc"></h3><button class="ghost" type="button" id="editProfile" data-i18n="editProfile" hidden></button></div>
-      <form id="calForm">
-        <label><span data-i18n="weightKg"></span><input name="w" type="number" min="25" max="350" step="0.1" required></label>
-        <label><span data-i18n="heightCm"></span><input name="h" type="number" min="100" max="250" step="0.1" required></label>
-        <label><span data-i18n="age"></span><input name="a" type="number" min="18" max="100" value="25" required></label>
-        <label><span data-i18n="sex"></span><select name="g"><option value="m" data-i18n="male"></option><option value="f" data-i18n="female"></option></select></label>
-        <label><span data-i18n="goal"></span><select name="goal"><option value="-400" data-i18n="cut"></option><option value="0" data-i18n="maintain"></option><option value="300" data-i18n="bulk"></option></select></label>
-        <button class="btn" type="submit" data-i18n="calculate"></button><button class="ghost" type="button" id="cancelProfile" data-i18n="cancelProfile" hidden></button>
-      </form>
-      <div class="stats nutrition-metrics">
-        <div class="stat" data-nutrient="calories">
-          <span class="nutrient-label"><span class="ico" data-ico="kcal" aria-hidden="true"></span><span data-i18n="calories"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="cKcal">—</span></b>
-        </div>
-        <div class="stat" data-nutrient="protein">
-          <span class="nutrient-label"><span class="ico" data-ico="pro" aria-hidden="true"></span><span data-i18n="proteinG"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="cPro">—</span></b>
-        </div>
-        <div class="stat" data-nutrient="carbs">
-          <span class="nutrient-label"><span class="ico" data-ico="carb" aria-hidden="true"></span><span data-i18n="carbsG"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="cCarb">—</span></b>
-        </div>
-        <div class="stat" data-nutrient="fat">
-          <span class="nutrient-label"><span class="ico" data-ico="fat" aria-hidden="true"></span><span data-i18n="fatG"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="cFat">—</span></b>
-        </div>
-      </div>
-    </div>
-
     <section class="card" aria-labelledby="meal-capture-title">
       <h3 id="meal-capture-title" data-i18n="mealCapture"></h3>
       <p class="meta" data-i18n="mealCaptureHelp"></p>
@@ -456,8 +426,7 @@ ar: {
   library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
   all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
-  nutritionSub:'احسب احتياجك اليومي واتبع وجبات متوازنة.', calc:'حاسبة السعرات', heightCm:'الطول (سم)', age:'العمر', sex:'الجنس',
-  male:'ذكر', female:'أنثى', goal:'الهدف', cut:'خسارة دهون', maintain:'ثبات', bulk:'بناء عضل', calculate:'احسب',
+  nutritionSub:'سجّل وجباتك وتابع السعرات والمغذيات خلال اليوم.',
   mealCapture:'حساب الوجبة', mealCaptureHelp:'على الآيفون، يبدأ التحليل تلقائيًا بمجرد اعتماد صورة الطبق. يمكنك أيضًا إدخال المكونات بالكتابة أو الصوت.',
   mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'سجّل وصفًا', mealStop:'إنهاء التسجيل',
   mealIngredients:'المكونات والكميات', mealExample:'١٠٠ جرام دجاج و١٥٠ جرام رز', mealCalculate:'احسب',
@@ -476,7 +445,7 @@ ar: {
   mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
   mealTooMany:'يمكن مراجعة ١٢ مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
   kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
-  labelSource:'ملصق الشركة', editProfile:'تعديل بياناتي', cancelProfile:'إلغاء', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو رقم الباركود. الأطعمة الأساسية بقيم تقريبية، والمنتجات من ملصقات الشركات وOpen Food Facts.',
+  labelSource:'ملصق الشركة', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو رقم الباركود. الأطعمة الأساسية بقيم تقريبية، والمنتجات من ملصقات الشركات وOpen Food Facts.',
   foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
   searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
   per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
@@ -512,8 +481,7 @@ en: {
   library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
   all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
-  nutritionSub:'Work out your daily needs and follow balanced meals.', calc:'Calorie calculator', heightCm:'Height (cm)', age:'Age', sex:'Sex',
-  male:'Male', female:'Female', goal:'Goal', cut:'Lose fat', maintain:'Maintain', bulk:'Build muscle', calculate:'Calculate',
+  nutritionSub:'Log meals and track your calories and macros throughout the day.',
   mealCapture:'Meal calculator', mealCaptureHelp:'On iPhone, your plate photo is analyzed as soon as you confirm it. You can also enter ingredients by typing or speaking.',
   mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Record description', mealStop:'Stop recording',
   mealIngredients:'Ingredients and amounts', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
@@ -532,7 +500,7 @@ en: {
   mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
   mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
   kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
-  labelSource:'Manufacturer label', editProfile:'Edit my profile', cancelProfile:'Cancel', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand or barcode. Generic foods use approximate values; products use manufacturer labels and Open Food Facts.',
+  labelSource:'Manufacturer label', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand or barcode. Generic foods use approximate values; products use manufacturer labels and Open Food Facts.',
   foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
   searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
   per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
@@ -998,36 +966,7 @@ const ICONS = {
 };
 document.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = ICONS[el.dataset.ico]);
 
-// ===== حاسبة السعرات =====
-$('#calForm').onsubmit = ev => {
-  ev.preventDefault();
-  const f = Object.fromEntries(new FormData(ev.target));
-  if (![f.w,f.h,f.a].every(x => x !== '' && Number.isFinite(Number(x))) || +f.w < 25 || +f.w > 350 || +f.h < 100 || +f.h > 250 || +f.a < 18 || +f.a > 100 || !['m','f'].includes(f.g) || !['-400','0','300'].includes(f.goal)) return;
-  const bmr = 10*f.w + 6.25*f.h - 5*f.a + (f.g === 'm' ? 5 : -161);
-  const kcal = Math.round(bmr*1.55 + +f.goal), pro = Math.round(f.w*2), fat = Math.round(kcal*.25/9);
-  const carb = Math.max(0, Math.round((kcal - pro*4 - fat*9)/4));
-  if (kcal < 1200 || pro*4 + fat*9 > kcal) { alert(lang === 'ar' ? 'الهدف المحسوب غير مناسب لهذه المدخلات. استشر مختصاً.' : 'The calculated target is unsuitable for these inputs. Consult a professional.'); return; }
-  store.set('target', {kcal, pro, carb, fat}); store.set('profile', f); setProfileEditing(false); showTarget(); renderLog();
-};
-function setProfileEditing(editing){
- const p=store.get('profile',null), form=$('#calForm');
- if(p) for(const k of ['w','h','a','g','goal']) if(form.elements[k]) form.elements[k].value=p[k];
- form.hidden=!!p&&!editing; $('#editProfile').hidden=!p||editing; $('#cancelProfile').hidden=!p||!editing;
-}
-$('#editProfile').onclick = () => {
-  setProfileEditing(true);
-  $('#calForm').elements.w.focus();
-};
-$('#cancelProfile').onclick=()=>setProfileEditing(false);
-setProfileEditing(false);
 const nutrients = { Kcal:'kcal', Pro:'pro', Carb:'carb', Fat:'fat' };
-function showTarget(){
-  const target = store.get('target');
-  for (const [id, key] of Object.entries(nutrients)) {
-    const value = target?.[key];
-    $('#c'+id).textContent = Number.isFinite(value) ? fmt(value) : '—';
-  }
-}
 
 // ===== البحث عن الأطعمة (Open Food Facts) =====
 const OFF = 'https://world.openfoodfacts.org';
@@ -1500,7 +1439,7 @@ $('#importFile').onchange = async ev => {
 // ===== رسم كل شيء (عند التشغيل وعند تغيير اللغة) =====
 function renderAll(){
   applyStatic();
-  renderProg(); renderEx(); renderLib(); renderLog(); showTarget(); renderResults(); renderMeal();
+  renderProg(); renderEx(); renderLib(); renderLog(); renderResults(); renderMeal();
   if (lastStatus) status(lastStatus);
   $('#scanMsg').textContent = t(scanKey);
 }
@@ -1510,11 +1449,30 @@ addEventListener('pageshow', event => {
   const theme = store.get('theme', null);
   if (theme) document.documentElement.dataset.theme = theme;
   else delete document.documentElement.dataset.theme;
+  ex = store.get('exercises', []);
+  logDate = today();
+  log = store.get('log-'+logDate, []);
   const savedLanguage = store.get('lang', 'ar');
   if (savedLanguage !== lang) {
     lang = savedLanguage;
     renderAll();
+  } else {
+    renderEx();
+    refreshPlanHistory();
+    renderLog();
   }
+});
+addEventListener('storage', event => {
+  if (event.key === 'exercises') {
+    ex = store.get('exercises', []);
+    renderEx();
+    refreshPlanHistory();
+  }
+  if (event.key === 'log-'+logDate) {
+    log = store.get('log-'+logDate, []);
+    renderLog();
+  }
+  if (event.key === 'target') renderLog();
 });
 </script>
 </body>

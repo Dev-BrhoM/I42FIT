@@ -169,17 +169,39 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 .saved-description { overflow-wrap: anywhere; white-space: pre-wrap; }
 
 #daily { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
-#daily li { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 12px; }
+#daily > li { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 12px; }
 #daily small { color: var(--muted); }
 .daily-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .9em; color: var(--muted); }
 .daily-stats > span { display: inline-flex; align-items: center; gap: 4px; }
 .daily-stats .activity-icon { width: 16px; height: 16px; }
 .daily-stats b { color: var(--text, inherit); }
 
+#daily details > summary { cursor: pointer; color: var(--accent); padding-block: 8px; font-weight: 600; }
+#daily details ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+#daily details li { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+#daily details li span { overflow-wrap: anywhere; }
+#daily details li button { flex: none; color: var(--energy); }
+#history-remove { width: min(440px, calc(100% - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: var(--card-radius); color: var(--text); background: var(--surface); }
+#history-remove::backdrop { background: rgb(0 0 0 / 55%); }
+#history-remove .danger { color: var(--energy); background: var(--energy-soft); }
+
 body[data-view="log"] .layout > .card:not(.daily-card), body[data-view="log"] .activity-intro, body[data-view="log"] main > h2.activity-heading { display: none !important; }
 body[data-view="log"] .layout { display: block; }
 body:not([data-view="log"]) .daily-card { display: none; }
 #daily-kind { width: 100%; margin: 4px 0 12px; padding: 10px 12px; border-radius: 10px; font: inherit; }
+
+.calorie-heading { flex-wrap: wrap; align-items: center; }
+#calorie-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-block-start: 12px; }
+#calorie-form label { margin: 0; }
+#calorie-form input, #calorie-form select { font-size: max(1rem, 16px); }
+#calorie-form .buttons, #calorie-form .hint { grid-column: 1 / -1; }
+.calorie-targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block-start: 12px; }
+.calorie-targets > div { display: grid; gap: 2px; padding: 8px; border-radius: var(--control-radius); background: var(--surface2); }
+.calorie-targets > div:first-child { grid-column: 1 / -1; background: var(--energy-soft); color: var(--energy); }
+.calorie-targets > div:nth-child(2) { background: var(--protein-soft); color: var(--protein); }
+.calorie-targets > div:nth-child(3) { background: var(--carbs-soft); color: var(--carbs); }
+.calorie-targets > div:nth-child(4) { background: var(--fat-soft); color: var(--fat); }
+.calorie-targets output { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .settings-view { display: none; max-width: 640px; margin-inline: auto; }
 body[data-view="settings"] .settings-view { display: grid; gap: 12px; }
