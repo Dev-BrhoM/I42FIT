@@ -79,6 +79,7 @@
 [hidden] { display: none !important; }
 html {
   background: var(--bg);
+  touch-action: manipulation;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-padding-bottom: calc(24px + var(--bottom-nav-height) + var(--nav-offset) + env(safe-area-inset-bottom));
