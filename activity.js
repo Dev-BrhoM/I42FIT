@@ -135,7 +135,7 @@ const labels = {
     mapFallback: 'The street map could not load. Your route is still visible.',
     watch: 'Smartwatch', watchHelp: 'Import a GPX or TCX route from your watch app. Direct pairing requires a device that broadcasts Bluetooth RSC cadence and a supported browser. For Apple Watch, use file import.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
-    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', daily: 'Daily log', log: 'Log', dailyKind: 'Exercise type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No days with this exercise type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
+    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', daily: 'History', log: 'History', dailyKind: 'Exercise type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No days with this exercise type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
     gpsWaiting: 'Finding your location… Keep this page open.', gpsWeak: 'Waiting for a stronger GPS signal…',
     gpsDenied: 'Location permission is unavailable. Step counting can continue if motion sensing is available.',
     gpsUnavailable: 'Location is currently unavailable.', tracking: 'Recording your route. Keep this page open.',
@@ -196,13 +196,18 @@ function paintTheme() {
   });
 }
 
+function updatePageTitle() {
+  const view = document.body.dataset.view;
+  document.title = t(view === 'log' || view === 'settings' ? view : 'activity') + ' | I42FIT';
+}
+
 function applyLanguage() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   formatNumber = new Intl.NumberFormat(lang);
   formatKm = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   formatDate = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' });
-  document.title = t('activity') + ' | I42FIT';
+  updatePageTitle();
   $('privacy-policy').href = 'privacy.html#settings-' + lang;
   document.querySelectorAll('[data-label], [data-i18n]').forEach(element => {
     element.textContent = t(element.dataset.label ?? element.dataset.i18n);
@@ -1195,6 +1200,7 @@ window.addEventListener('online', updateNetwork);
 window.addEventListener('offline', updateNetwork);
 updateNetwork();
 window.addEventListener('hashchange', () => {
+  updatePageTitle();
   if (document.body.dataset.view === 'activity') {
     map?.invalidateSize();
     renderRoute();
