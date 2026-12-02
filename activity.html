@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navigation.css?v=24">
   <script src="app-theme.js?v=1" defer></script>
-  <link rel="stylesheet" href="activity.css?v=28">
-  <script src="activity.js?v=32" defer></script>
+  <link rel="stylesheet" href="activity.css?v=29">
+  <script src="activity.js?v=33" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
@@ -184,9 +184,34 @@
         <p id="daily-empty" class="hint" data-label="dailyEmpty">تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.</p>
         <label for="daily-kind" data-label="dailyKind">نوع التمرين</label>
         <select id="daily-kind"></select>
-        <p id="history-status" class="hint" role="status"></p>
+        <div id="history-feedback" hidden>
+          <p id="history-status" role="status"></p>
+          <button id="history-undo" type="button" data-label="undoRecord" hidden>تراجع</button>
+          <button id="history-dismiss" type="button" aria-labelledby="history-dismiss-label">×</button>
+          <span id="history-dismiss-label" class="history-visually-hidden" data-label="dismissHistoryNotice">إغلاق الإشعار</span>
+        </div>
         <ol id="daily"></ol>
-        <dialog id="history-remove" aria-labelledby="history-remove-title" aria-describedby="history-remove-description">
+        <dialog id="history-edit" class="history-dialog" aria-labelledby="history-edit-title" aria-describedby="history-edit-entry">
+          <form id="history-edit-form">
+            <h3 id="history-edit-title"></h3>
+            <p id="history-edit-entry" class="hint"></p>
+            <fieldset id="history-workout-fields">
+              <label><span data-label="historyWeight">الوزن (كجم)</span><input name="weight" type="number" min="0" max="2000" step="any" inputmode="decimal"></label>
+              <label><span data-label="historySets">المجموعات</span><input name="sets" type="number" min="1" max="100" required></label>
+              <label><span data-label="historyReps">التكرارات</span><input name="reps" type="number" min="1" max="3600" required></label>
+            </fieldset>
+            <fieldset id="history-food-fields" hidden disabled>
+              <label><span data-label="historyAmount">الكمية (غ)</span><input id="history-food-grams" name="grams" type="number" min="1" max="5000" step="any" inputmode="decimal" required></label>
+              <output id="history-food-preview" for="history-food-grams"></output>
+            </fieldset>
+            <p id="history-edit-error" class="hint" role="alert"></p>
+            <div class="buttons">
+              <button class="primary" id="history-edit-save" type="submit"></button>
+              <button id="history-edit-cancel" type="button" data-label="cancel">إلغاء</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="history-remove" class="history-dialog" aria-labelledby="history-remove-title" aria-describedby="history-remove-description">
           <form method="dialog">
             <h3 id="history-remove-title" data-label="removeRecord">إزالة السجل</h3>
             <p id="history-remove-description"></p>

@@ -60,13 +60,18 @@ const labels = {
     mapFallback: 'تعذّر تحميل خريطة الشوارع. رسم المسار متاح.',
     watch: 'الساعة الذكية', watchHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك. الربط المباشر متاح للأجهزة التي تبثّ وتيرة الخطوات عبر Bluetooth RSC وفي المتصفحات الداعمة. على Apple Watch استخدم الاستيراد.',
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
-    manageRecords: 'إدارة السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
+    manageRecords: 'السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
+    historyMeals: 'الوجبات', allEntries: 'كل السجلات', editHistoryRecord: 'تعديل', repeatHistoryMeal: 'أضف لليوم',
+    editHistoryWorkout: 'تعديل التمرين', editHistoryMeal: 'تعديل الوجبة', historyWeight: 'الوزن (كجم)', historySets: 'المجموعات',
+    historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
+    saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
+    historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
     calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
     calorieTarget: 'السعرات الحرارية', calorieProtein: 'البروتين (غ)', calorieCarbs: 'الكربوهيدرات (غ)', calorieFat: 'الدهون (غ)',
     calorieInvalid: 'الهدف المحسوب غير مناسب لهذه المدخلات. استشر مختصاً.', calorieSaveFailed: 'تعذّر حفظ هدف السعرات على هذا الجهاز.',
-    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', history: 'سجل النشاط', daily: 'السجل اليومي', log: 'السجل', dailyKind: 'نوع التمرين', dailyAll: 'كل التمارين', gymKind: 'تمارين النادي', dailyNone: 'لا توجد أيام بهذا النوع من التمارين.', dailyEmpty: 'تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.', dailyWorkouts: 'التمارين', dailyEquip: 'المعدات', dailyKcalOut: 'سعرات نشطة من صحتي', dailyKcalIn: 'سعرات مأكولة', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
+    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', history: 'سجل النشاط', daily: 'السجل اليومي', log: 'السجل', dailyKind: 'نوع السجل', dailyAll: 'كل التمارين', gymKind: 'تمارين النادي', dailyNone: 'لا توجد سجلات من هذا النوع.', dailyEmpty: 'تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.', dailyWorkouts: 'التمارين', dailyEquip: 'المعدات', dailyKcalOut: 'سعرات نشطة من صحتي', dailyKcalIn: 'سعرات مأكولة', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
     gpsWaiting: 'جارٍ تحديد الموقع… أبقِ الصفحة مفتوحة.', gpsWeak: 'بانتظار إشارة GPS أدقّ…',
     gpsDenied: 'إذن الموقع غير متاح. يمكنك متابعة عدّ الخطوات إذا كان حساس الحركة متاحًا.',
     gpsUnavailable: 'تعذّر تحديد الموقع حاليًا.', tracking: 'يجري تسجيل المسار. أبقِ الصفحة مفتوحة.',
@@ -141,13 +146,18 @@ const labels = {
     mapFallback: 'The street map could not load. Your route is still visible.',
     watch: 'Smartwatch', watchHelp: 'Import a GPX or TCX route from your watch app. Direct pairing requires a device that broadcasts Bluetooth RSC cadence and a supported browser. For Apple Watch, use file import.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
-    manageRecords: 'Manage entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
+    manageRecords: 'Entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
+    historyMeals: 'Meals', allEntries: 'All entries', editHistoryRecord: 'Edit', repeatHistoryMeal: 'Add to today',
+    editHistoryWorkout: 'Edit workout', editHistoryMeal: 'Edit meal', historyWeight: 'Weight (kg)', historySets: 'Sets',
+    historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
+    saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
+    historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
     calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
     calorieTarget: 'Calories', calorieProtein: 'Protein (g)', calorieCarbs: 'Carbs (g)', calorieFat: 'Fat (g)',
     calorieInvalid: 'The calculated target is unsuitable for these inputs. Consult a professional.', calorieSaveFailed: 'The calorie target could not be saved on this device.',
-    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', daily: 'History', log: 'History', dailyKind: 'Exercise type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No days with this exercise type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
+    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', daily: 'History', log: 'History', dailyKind: 'Entry type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No entries of this type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
     gpsWaiting: 'Finding your location… Keep this page open.', gpsWeak: 'Waiting for a stronger GPS signal…',
     gpsDenied: 'Location permission is unavailable. Step counting can continue if motion sensing is available.',
     gpsUnavailable: 'Location is currently unavailable.', tracking: 'Recording your route. Keep this page open.',
@@ -655,7 +665,38 @@ function renderRoute() {
 const dayKey = time => { const d = new Date(time); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
 
 const historyRemove = $('history-remove');
+const historyEdit = $('history-edit');
+const historyEditForm = $('history-edit-form');
+const workoutFields = $('history-workout-fields');
+const foodFields = $('history-food-fields');
+const historyGrams = $('history-food-grams');
+const historyUndo = $('history-undo');
 let recordToRemove = null;
+let historyDraft = null;
+let removedHistoryRecord = null;
+let historyMessageTimer;
+
+function showHistoryMessage(key) {
+  clearTimeout(historyMessageTimer);
+  $('history-status').textContent = key ? t(key) : '';
+  $('history-feedback').hidden = !key;
+  historyUndo.hidden = !removedHistoryRecord;
+  if (key && !removedHistoryRecord) historyMessageTimer = setTimeout(() => showHistoryMessage(''), 4500);
+}
+
+function findHistoryRecord(record) {
+  const entries = read(record.key, []);
+  if (!Array.isArray(entries)) return null;
+  const index = record.id === undefined
+    ? JSON.stringify(entries) === record.snapshot ? record.index : -1
+    : entries.findIndex(item => item?.id === record.id);
+  return index >= 0 && index < entries.length ? {entries, index, item: entries[index]} : null;
+}
+
+function focusHistoryDay(date) {
+  const day = [...$('daily').children].find(item => item.dataset.date === date);
+  (day?.querySelector('summary') ?? $('daily-kind')).focus({preventScroll: true});
+}
 
 function requestRecordRemoval(record) {
   if (historyRemove.open) return;
@@ -669,27 +710,126 @@ historyRemove.addEventListener('close', () => {
   const record = recordToRemove;
   recordToRemove = null;
   if (!record || historyRemove.returnValue !== 'remove') return;
-  const entries = read(record.key, []);
-  let index = -1;
-  if (Array.isArray(entries)) {
-    if (record.id !== undefined) index = entries.findIndex(item => item?.id === record.id);
-    else if (JSON.stringify(entries) === record.snapshot) index = record.index;
-  }
+  const found = findHistoryRecord(record);
   let message = 'recordChanged';
-  if (index >= 0) {
+  if (found) {
+    const {entries, index, item} = found;
     try {
       entries.splice(index, 1);
       localStorage.setItem(record.key, JSON.stringify(entries));
+      removedHistoryRecord = {key: record.key, id: record.id, index, item, date: record.date};
       if (record.id !== undefined && selected?.id === record.id) selected = null;
       message = 'recordRemoved';
     } catch {
       message = 'recordRemoveFailed';
     }
   }
-  $('history-status').textContent = t(message);
+  showHistoryMessage(message);
   updateView();
-  const day = [...$('daily').children].find(item => item.dataset.date === record.date);
-  (day?.querySelector('summary') ?? $('daily-kind')).focus({preventScroll: true});
+  focusHistoryDay(record.date);
+});
+
+historyUndo.onclick = () => {
+  const record = removedHistoryRecord;
+  if (!record) return;
+  try {
+    const entries = read(record.key, []);
+    if (!Array.isArray(entries)) throw Error('Invalid history');
+    if (record.id === undefined || !entries.some(entry => entry?.id === record.id)) {
+      entries.splice(Math.min(record.index, entries.length), 0, record.item);
+      localStorage.setItem(record.key, JSON.stringify(entries));
+    }
+  } catch {
+    showHistoryMessage('historySaveFailed');
+    return;
+  }
+  removedHistoryRecord = null;
+  showHistoryMessage('recordRestored');
+  updateView();
+  focusHistoryDay(record.date);
+};
+$('history-dismiss').onclick = () => {
+  removedHistoryRecord = null;
+  showHistoryMessage('');
+  $('daily-kind').focus({preventScroll: true});
+};
+
+function adjustedHistoryFood(item, grams) {
+  const scale = grams / Number(item.g);
+  const nutrition = Object.fromEntries(['kcal', 'pro', 'carb', 'fat'].map(key => [key, Number(item[key]) * scale]));
+  return Object.values(nutrition).every(value => Number.isFinite(value) && value >= 0)
+    ? {...item, g: grams, ...nutrition} : null;
+}
+
+function previewHistoryFood() {
+  const food = historyGrams.validity.valid && historyDraft
+    ? adjustedHistoryFood(historyDraft.item, historyGrams.valueAsNumber) : null;
+  $('history-food-preview').textContent = food ? formatNumber.format(Math.round(food.kcal)) + ' ' + t('calorieUnit') : '';
+}
+
+function openHistoryEditor(record, repeat = false) {
+  const found = findHistoryRecord(record);
+  if (!found) {
+    showHistoryMessage('recordChanged');
+    renderDaily();
+    return;
+  }
+  const {item} = found;
+  const workout = record.key === 'exercises';
+  historyDraft = {record, item, workout, repeat};
+  workoutFields.disabled = workoutFields.hidden = !workout;
+  foodFields.disabled = foodFields.hidden = workout;
+  if (workout) {
+    for (const key of ['weight', 'sets', 'reps']) historyEditForm.elements.namedItem(key).value = item[key] ?? '';
+  } else {
+    historyGrams.value = item.g;
+    previewHistoryFood();
+  }
+  $('history-edit-title').textContent = t(workout ? 'editHistoryWorkout' : repeat ? 'repeatHistoryMeal' : 'editHistoryMeal');
+  $('history-edit-entry').textContent = record.label;
+  $('history-edit-save').textContent = t(repeat ? 'repeatHistoryMeal' : 'saveHistoryChanges');
+  $('history-edit-error').textContent = '';
+  historyEdit.showModal();
+}
+
+historyGrams.addEventListener('input', previewHistoryFood);
+$('history-edit-cancel').onclick = () => historyEdit.close();
+historyEdit.addEventListener('close', () => { historyDraft = null; });
+historyEditForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!historyDraft || !historyEditForm.reportValidity()) return;
+  const {record, workout, repeat} = historyDraft;
+  const found = findHistoryRecord(record);
+  if (!found) {
+    $('history-edit-error').textContent = t('recordChanged');
+    renderDaily();
+    return;
+  }
+  const {entries, index, item} = found;
+  const changed = workout ? {...item, ...Object.fromEntries(new FormData(historyEditForm))}
+    : adjustedHistoryFood(item, historyGrams.valueAsNumber);
+  if (!changed) {
+    $('history-edit-error').textContent = t('historySaveFailed');
+    return;
+  }
+  try {
+    if (repeat) {
+      const key = 'log-' + dayKey(Date.now());
+      const todayEntries = key === record.key ? entries : read(key, []);
+      if (!Array.isArray(todayEntries)) throw Error('Invalid history');
+      localStorage.setItem(key, JSON.stringify([changed, ...todayEntries]));
+    } else {
+      entries[index] = changed;
+      localStorage.setItem(record.key, JSON.stringify(entries));
+    }
+  } catch {
+    $('history-edit-error').textContent = t('historySaveFailed');
+    return;
+  }
+  historyEdit.close();
+  showHistoryMessage(repeat ? 'historyMealRepeated' : 'historyUpdated');
+  renderDaily();
+  focusHistoryDay(record.date);
 });
 
 function enableHistorySwipe(row, record) {
@@ -734,11 +874,11 @@ function enableHistorySwipe(row, record) {
 }
 
 function renderDaily() {
-  const openDays = new Set([...$('daily').children].filter(item => item.querySelector('details')?.open)
-    .map(item => item.dataset.date));
+  const dayStates = new Map([...$('daily').querySelectorAll('details')]
+    .map(details => [details.parentElement.dataset.date, details.open]));
   const days = new Map();
   const day = key => {
-    if (!days.has(key)) days.set(key, { kinds: new Set(), workouts: [], equip: new Set(), steps: 0, kcalOut: null, kcalIn: 0, records: [] });
+    if (!days.has(key)) days.set(key, { kinds: new Set(), workouts: 0, steps: 0, kcalOut: null, kcalIn: 0, records: [] });
     return days.get(key);
   };
   for (const session of savedSessions()) {
@@ -746,8 +886,8 @@ function renderDaily() {
     const entry = day(date);
     const label = t(session.kind) + ' · ' + formatKm.format(session.meters / 1000) + ' ' + t('km');
     entry.kinds.add(session.kind);
-    entry.workouts.push(label);
-    entry.records.push({key: storageKey, id: session.id, date, label});
+    entry.workouts++;
+    entry.records.push({key: storageKey, id: session.id, kind: session.kind, date, label});
     entry.steps += session.steps ?? 0;
   }
   const exercises = read('exercises', []);
@@ -759,9 +899,10 @@ function renderDaily() {
       const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : String(e.name);
       const label = name + ' · ' + formatNumber.format(+e.sets) + ' × ' + formatNumber.format(+e.reps);
       entry.kinds.add('gym');
-      entry.workouts.push(label);
-      entry.records.push({key: 'exercises', index, snapshot, date: e.date, label});
-      if (e.equip) entry.equip.add(String(e.equipLabel?.[lang] ?? e.equip));
+      entry.workouts++;
+      const detail = [e.weight !== '' && e.weight != null ? formatNumber.format(Number(e.weight)) + ' ' + t('historyKgUnit') : '',
+        e.equip ? String(e.equipLabel?.[lang] ?? e.equip) : ''].filter(Boolean).join(' · ');
+      entry.records.push({key: 'exercises', index, snapshot, kind: 'gym', date: e.date, label, detail});
     });
   }
   for (const h of nativeHealthState.days ?? []) {
@@ -781,9 +922,13 @@ function renderDaily() {
         if (!item || typeof item.name !== 'string') return;
         const entry = day(date);
         const kcal = Number(item.kcal) || 0;
+        entry.kinds.add('food');
         entry.kcalIn += kcal;
         const label = item.name + ' · ' + formatNumber.format(Math.round(kcal)) + ' ' + t('calorieUnit');
-        entry.records.push({key, index, snapshot, date, label});
+        const editable = Number.isFinite(Number(item.g)) && Number(item.g) > 0 &&
+          ['kcal', 'pro', 'carb', 'fat'].every(nutrient => Number.isFinite(Number(item[nutrient])) && Number(item[nutrient]) >= 0);
+        const detail = editable ? formatNumber.format(Number(item.g)) + ' ' + t('historyGramUnit') : '';
+        entry.records.push({key, index, snapshot, kind: 'food', date, label, detail, editable});
       });
     }
   } catch {}
@@ -791,10 +936,10 @@ function renderDaily() {
   const dayFormat = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' });
   const picker = $('daily-kind');
   const choice = picker.value || 'all';
-  picker.replaceChildren(...['all', ...activityKinds, 'gym'].map(value => {
+  picker.replaceChildren(...['all', 'food', 'gym', ...activityKinds].map(value => {
     const option = document.createElement('option');
     option.value = value;
-    option.textContent = value === 'all' ? t('dailyAll') : value === 'gym' ? t('gymKind') : t(value);
+    option.textContent = value === 'all' ? t('allEntries') : value === 'food' ? t('historyMeals') : value === 'gym' ? t('gymKind') : t(value);
     return option;
   }));
   picker.value = choice;
@@ -828,47 +973,55 @@ function renderDaily() {
       return span;
     };
     stats.append(
-      stat(t('dailyWorkouts'), formatNumber.format(d.workouts.length)),
+      stat(t('dailyWorkouts'), formatNumber.format(d.workouts)),
       stat(t('steps'), d.steps ? formatNumber.format(d.steps) : '—', 'steps'),
       stat(t('dailyKcalOut'), d.kcalOut == null ? '—' : formatNumber.format(d.kcalOut), 'calories'),
       stat(t('dailyKcalIn'), d.kcalIn ? formatNumber.format(Math.round(d.kcalIn)) : '—')
     );
     li.append(title, stats);
-    if (d.workouts.length) {
-      const list = document.createElement('small');
-      list.textContent = t('dailyWorkouts') + ': ' + d.workouts.join('، ');
-      li.append(list);
-    }
-    if (d.equip.size) {
-      const equip = document.createElement('small');
-      equip.textContent = t('dailyEquip') + ': ' + [...d.equip].join('، ');
-      li.append(equip);
-    }
-    if (d.records.length) {
+    const records = choice === 'all' ? d.records : d.records.filter(record => record.kind === choice);
+    if (records.length) {
       const details = document.createElement('details');
-      details.open = openDays.has(key);
+      details.open = dayStates.get(key) ?? key === todayKey;
       const summary = document.createElement('summary');
-      summary.textContent = t('manageRecords');
+      summary.textContent = t('manageRecords') + ' · ' + formatNumber.format(records.length);
       details.append(summary);
-      if (d.records.some(record => record.id === undefined)) {
+      if (records.some(record => record.id === undefined)) {
         const hint = document.createElement('p');
         hint.className = 'hint history-swipe-hint';
         hint.textContent = t('swipeToRemove');
         details.append(hint);
       }
       const list = document.createElement('ul');
-      for (const record of d.records) {
+      for (const record of records) {
         const row = document.createElement('li');
-        const name = document.createElement('span');
-        name.textContent = record.label;
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.textContent = t('removeRecord');
-        remove.setAttribute('aria-label', t('removeRecord') + ' · ' + record.label);
-        remove.onclick = () => requestRecordRemoval(record);
+        const name = document.createElement('div');
+        name.className = 'history-entry-name';
+        const label = document.createElement('span');
+        label.textContent = record.label;
+        name.append(label);
+        if (record.detail) {
+          const detail = document.createElement('small');
+          detail.textContent = record.detail;
+          name.append(detail);
+        }
+        const actions = document.createElement('div');
+        actions.className = 'history-entry-actions';
+        const action = (key, handler) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = t(key);
+          button.setAttribute('aria-label', t(key) + ' · ' + record.label);
+          button.onclick = handler;
+          actions.append(button);
+          return button;
+        };
+        if (record.key === 'exercises' || record.editable) action('editHistoryRecord', () => openHistoryEditor(record));
+        if (record.editable) action('repeatHistoryMeal', () => openHistoryEditor(record, true));
+        action('removeRecord', () => requestRecordRemoval(record)).className = 'history-remove-button';
         const content = document.createElement('div');
         content.className = 'history-entry-content';
-        content.append(name, remove);
+        content.append(name, actions);
         row.append(content);
         if (record.id === undefined) {
           row.className = 'history-entry-swipe';

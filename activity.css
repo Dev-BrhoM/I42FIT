@@ -186,7 +186,7 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 .history-swipe-hint { display: none; }
 @media (any-pointer: coarse) {
   .history-swipe-hint { display: block; }
-  #daily .history-entry-swipe button:not(:focus-visible) {
+  #daily .history-entry-swipe .history-remove-button:not(:focus-visible) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -199,10 +199,27 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
   }
 }
 #daily details li span { overflow-wrap: anywhere; }
-#daily details li button { flex: none; color: var(--energy); }
-#history-remove { width: min(440px, calc(100% - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: var(--card-radius); color: var(--text); background: var(--surface); }
-#history-remove::backdrop { background: rgb(0 0 0 / 55%); }
+.history-entry-name { min-width: 0; display: grid; }
+.history-entry-actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
+.history-entry-actions button { flex: none; padding-inline: 8px; font-size: .86rem; color: var(--accent); }
+.history-entry-actions .history-remove-button { color: var(--energy); }
+@media (max-width: 460px) {
+  .history-entry-content { flex-wrap: wrap; }
+  .history-entry-actions { justify-content: flex-start; }
+}
+.history-dialog { width: min(440px, calc(100% - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: var(--card-radius); color: var(--text); background: var(--surface); }
+.history-dialog::backdrop { background: rgb(0 0 0 / 55%); }
 #history-remove .danger { color: var(--energy); background: var(--energy-soft); }
+
+#history-edit fieldset { min-width: 0; border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+#history-workout-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#history-edit input { font-size: max(1rem, 16px); }
+#history-food-preview { color: var(--energy); font-weight: 700; }
+#history-feedback { position: fixed; z-index: 25; inset-inline: 12px; bottom: calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom), 8px) + 10px); max-width: 540px; margin-inline: auto; display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--control-radius); box-shadow: var(--nav-shadow); }
+#history-status { flex: 1; margin: 0; }
+#history-undo { color: var(--accent); }
+#history-dismiss { flex: none; min-width: 44px; }
+.history-visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 
 body[data-view="log"] .layout > .card:not(.daily-card), body[data-view="log"] .activity-intro, body[data-view="log"] main > h2.activity-heading { display: none !important; }
 body[data-view="log"] .layout { display: block; }
