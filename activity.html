@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navigation.css?v=25">
   <script src="app-theme.js?v=1" defer></script>
-  <link rel="stylesheet" href="activity.css?v=30">
-  <script src="activity.js?v=35" defer></script>
+  <link rel="stylesheet" href="activity.css?v=31">
+  <script src="activity.js?v=36" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
@@ -326,7 +326,10 @@
       <input id="route-weight" type="number" min="25" max="350" step="any" inputmode="decimal">
     </label>
     <p id="export-status" class="hint" role="status" hidden></p>
-    <button id="share-route-image" class="primary" type="button" data-label="routeSaveImage">مشاركة أو حفظ الصورة</button>
+    <div class="buttons route-share-actions">
+      <button id="share-route-image" class="primary" type="button" data-label="routeSaveImage" hidden>مشاركة الصورة</button>
+      <button id="download-route-image" class="primary" type="button" data-label="routeSaveDownload" hidden>تنزيل الصورة</button>
+    </div>
   </dialog>
   <div id="app-bottom-navigation"></div>
   <script src="app-header.js?v=24"></script>

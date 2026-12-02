@@ -4,7 +4,7 @@ const labels = {
   ar: {
     privacyPolicy: 'سياسة الخصوصية',
     exportRoute: 'مشاركة النشاط', routeShareTitle: 'معاينة المشاركة', routeShareClose: 'إغلاق', routeCardMode: 'بطاقة المسار',
-    routePhotoMode: 'اختر صورة', routeSaveImage: 'مشاركة أو حفظ الصورة', routeSaveDownload: 'تنزيل الصورة', routePhotoFailed: 'تعذّر فتح الصورة. جرّب صورة أخرى.',
+    routePhotoMode: 'اختر صورة', routeSaveImage: 'مشاركة الصورة', routeSaveDownload: 'تنزيل الصورة', routePhotoFailed: 'تعذّر فتح الصورة. جرّب صورة أخرى.',
     routePhotoLoading: 'جارٍ تجهيز الصورة…', routeNoGPS: 'لا يوجد مسار GPS لهذه الجلسة', routeSpeed: 'متوسط السرعة', routeSpeedUnit: 'كم/س', routeWeight: 'وزنك (كجم) لحساب الحرق التقديري',
     routeDistance: 'المسافة المقطوعة', routePace: 'متوسط الوتيرة', routeCalories: 'السعرات النشطة',
     routeBurnRate: 'متوسط معدل الحرق', routeCalorieUnit: 'سعرة', routeRateUnit: 'سعرة / ساعة',
@@ -92,7 +92,7 @@ const labels = {
   en: {
     privacyPolicy: 'Privacy Policy',
     exportRoute: 'Share activity', routeShareTitle: 'Share preview', routeShareClose: 'Close', routeCardMode: 'Route card',
-    routePhotoMode: 'Choose photo', routeSaveImage: 'Share or save image', routeSaveDownload: 'Download image', routePhotoFailed: 'Could not open the photo. Try another image.',
+    routePhotoMode: 'Choose photo', routeSaveImage: 'Share image', routeSaveDownload: 'Download image', routePhotoFailed: 'Could not open the photo. Try another image.',
     routePhotoLoading: 'Preparing photo…', routeNoGPS: 'No GPS route for this activity', routeSpeed: 'Average speed', routeSpeedUnit: 'km/h', routeWeight: 'Your weight (kg) for estimated burn',
     routeDistance: 'Distance covered', routePace: 'Average pace', routeCalories: 'Active calories',
     routeBurnRate: 'Average burn rate', routeCalorieUnit: 'kcal', routeRateUnit: 'kcal / hour',
@@ -244,7 +244,6 @@ function applyLanguage() {
   });
   $('app-navigation').setAttribute('aria-label', t('navigation'));
   $('route-preview').setAttribute('aria-label', t('mapAlt'));
-  $('share-route-image').textContent = t(nativeTracker || navigator.share ? 'routeSaveImage' : 'routeSaveDownload');
   $('distance-scrubber').setAttribute('aria-label', t('distanceChart'));
   document.querySelectorAll('#themeSeg button').forEach(button => {
     button.title = t(button.dataset.themeSet);
@@ -1167,6 +1166,12 @@ function drawActivityShareCard(canvas, session, stats, photo) {
 const routeShare = $('route-share');
 const shareCanvas = $('route-share-preview');
 const shareButton = $('share-route-image');
+const downloadButton = $('download-route-image');
+shareButton.hidden = !nativeTracker && typeof navigator.share !== 'function';
+downloadButton.hidden = Boolean(nativeTracker);
+function setRouteExportBusy(busy) {
+  shareButton.disabled = downloadButton.disabled = busy;
+}
 let shareSession = null;
 let sharePhoto = null;
 let photoRequest = 0;
@@ -1184,7 +1189,7 @@ function renderRouteShare() {
   const cardMode = !sharePhoto;
   $('route-share-card').classList.toggle('on', cardMode);
   $('route-share-card').setAttribute('aria-pressed', String(cardMode));
-  shareButton.disabled = false;
+  setRouteExportBusy(false);
 }
 
 $('export-route').onclick = () => {
@@ -1218,7 +1223,7 @@ $('route-photo').onchange = async event => {
   if (!file || !routeShare.open) return;
   const request = ++photoRequest;
   let url;
-  shareButton.disabled = true;
+  setRouteExportBusy(true);
   routeShareStatus('routePhotoLoading');
   try {
     url = URL.createObjectURL(file);
@@ -1234,14 +1239,14 @@ $('route-photo').onchange = async event => {
     routeShareStatus('');
   } catch {
     if (request !== photoRequest || !routeShare.open) return;
-    shareButton.disabled = false;
+    setRouteExportBusy(false);
     routeShareStatus('routePhotoFailed');
   } finally {
     if (url) URL.revokeObjectURL(url);
   }
 };
 
-shareButton.onclick = async () => {
+async function exportRouteImage(share) {
   if (!shareSession || shareButton.disabled) return;
   routeShareStatus('');
   try {
@@ -1256,7 +1261,7 @@ shareButton.onclick = async () => {
     }
     const name = 'I42FIT-' + dayKey(shareSession.started) + (sharePhoto ? '-story.jpg' : '-activity.png');
     const file = new File([Uint8Array.from(atob(payload), character => character.charCodeAt(0))], name, {type:'image/' + format});
-    if (navigator.canShare?.({files:[file]})) {
+    if (share && navigator.canShare?.({files:[file]})) {
       await navigator.share({files:[file]});
       return;
     }
@@ -1267,7 +1272,9 @@ shareButton.onclick = async () => {
   } catch (error) {
     if (error.name !== 'AbortError') routeShareStatus('routeExportFailed');
   }
-};
+}
+shareButton.onclick = () => exportRouteImage(true);
+downloadButton.onclick = () => exportRouteImage(false);
 
 function renderHistory() {
   renderDaily();

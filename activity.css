@@ -71,7 +71,7 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 #route-share-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: min(53svh, 540px); margin: 0 auto 12px; border-radius: var(--control-radius); }
 #route-weight-label { margin-block: 10px; }
 #route-weight { font-size: max(1rem, 16px); }
-#share-route-image { width: 100%; }
+.route-share-actions > button { flex: 1 1 auto; }
 #map-empty { padding: 14px; margin: 0 12px; text-align: center; background: var(--panel); border-radius: 9px; }
 #import-details { margin-top: 12px; }
 #import-details .buttons { margin-top: 8px; }
