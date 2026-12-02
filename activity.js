@@ -61,7 +61,7 @@ const labels = {
     watch: 'الساعة الذكية', watchHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك. الربط المباشر متاح للأجهزة التي تبثّ وتيرة الخطوات عبر Bluetooth RSC وفي المتصفحات الداعمة. على Apple Watch استخدم الاستيراد.',
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
     manageRecords: 'السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
-    historyMeals: 'الوجبات', allEntries: 'كل السجلات', editHistoryRecord: 'تعديل', repeatHistoryMeal: 'أضف لليوم',
+    quickAdd: 'إضافة', historyMeals: 'الوجبات', allEntries: 'كل السجلات', editHistoryRecord: 'تعديل', repeatHistoryMeal: 'أضف لليوم',
     editHistoryWorkout: 'تعديل التمرين', editHistoryMeal: 'تعديل الوجبة', historyWeight: 'الوزن (كجم)', historySets: 'المجموعات',
     historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
     saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
@@ -147,7 +147,7 @@ const labels = {
     watch: 'Smartwatch', watchHelp: 'Import a GPX or TCX route from your watch app. Direct pairing requires a device that broadcasts Bluetooth RSC cadence and a supported browser. For Apple Watch, use file import.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
     manageRecords: 'Entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
-    historyMeals: 'Meals', allEntries: 'All entries', editHistoryRecord: 'Edit', repeatHistoryMeal: 'Add to today',
+    quickAdd: 'Add', historyMeals: 'Meals', allEntries: 'All entries', editHistoryRecord: 'Edit', repeatHistoryMeal: 'Add to today',
     editHistoryWorkout: 'Edit workout', editHistoryMeal: 'Edit meal', historyWeight: 'Weight (kg)', historySets: 'Sets',
     historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
     saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
@@ -817,7 +817,8 @@ historyEditForm.addEventListener('submit', event => {
       const key = 'log-' + dayKey(Date.now());
       const todayEntries = key === record.key ? entries : read(key, []);
       if (!Array.isArray(todayEntries)) throw Error('Invalid history');
-      localStorage.setItem(key, JSON.stringify([changed, ...todayEntries]));
+      const {mealId, ...entry} = changed;
+      localStorage.setItem(key, JSON.stringify([entry, ...todayEntries]));
     } else {
       entries[index] = changed;
       localStorage.setItem(record.key, JSON.stringify(entries));

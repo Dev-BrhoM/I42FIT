@@ -168,4 +168,7 @@ h3 { font-size: 1.12rem; }
 .seg button { min-height: 44px; border: 0; background: transparent; color: var(--muted); font: 600 .9rem var(--sans); min-width: 44px; padding: 0 10px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
 .seg button.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
 
+.app-header .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.quick-add-trigger { display: inline-flex; gap: 4px; align-items: center; justify-content: center; min-height: 44px; padding-inline: 12px; border-radius: var(--control-radius); background: var(--action); color: var(--action-ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+
 .app-header .pill { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; }

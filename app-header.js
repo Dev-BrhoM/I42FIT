@@ -6,6 +6,9 @@ document.getElementById('app-header').innerHTML = `<header class="app-header">
       <h1 class="word">I42<span>FIT</span></h1>
     </div>
     <div class="tools">
+      <a class="quick-add-trigger" id="quick-add-trigger" href="gym-app.html?tab=nutrition&amp;add=1">
+        <span aria-hidden="true">＋</span><span data-i18n="quickAdd">إضافة</span>
+      </a>
       <span class="pill" id="netPill" hidden data-i18n="offline"></span>
     </div>
   </header>`;

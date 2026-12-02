@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=24">
+<link rel="stylesheet" href="navigation.css?v=25">
 <script src="app-theme.js?v=1" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,7 +101,6 @@ a{color:var(--accent)}
 .puddle{transform-origin:12px 22px;animation:puddle 2s ease-in-out infinite}
 @keyframes puddle{0%,50%,100%{transform:scaleX(.7);opacity:.2}70%{transform:scaleX(1.15);opacity:.45}}
 @media (prefers-reduced-motion:reduce){ .ico *{animation:none!important} body,.bar i{transition:none!important}}
-.meal-capture-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 #mealTextForm{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 #mealReview{margin-top:12px}
 .meal-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,92px) auto;align-items:center;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
@@ -118,6 +117,21 @@ a{color:var(--accent)}
 .modal.on{display:flex}
 .sheet{background:var(--surface);width:100%;max-width:480px;border-radius:18px 18px 0 0;max-height:calc(100% - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:18px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @media (min-width:600px){ .modal{align-items:center} .sheet{border-radius:18px} }
+#quickAdd{width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100% - env(safe-area-inset-top) - 24px);padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text);overscroll-behavior:contain}
+#quickAdd::backdrop{background:rgb(0 0 0 / 55%)}
+.quick-heading,.quick-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quick-heading form{display:flex}
+.quick-options button:disabled{opacity:.55;cursor:default}
+.quick-options,.quick-filter{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.quick-options button{flex:1 1 130px}
+.quick-filter button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.quick-list{padding:0;margin:6px 0 14px;list-style:none}
+.quick-row{padding:6px 0;border-bottom:1px solid var(--line)}
+.quick-row-name{min-width:0;overflow-wrap:anywhere}
+.quick-row-actions{display:flex;flex:none;gap:4px}
+.quick-star{min-width:44px;font-size:1.15rem}
+.quick-star[aria-pressed="true"]{color:var(--energy)}
+.quick-toast{position:fixed;z-index:25;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom), 8px) + 10px);max-width:460px;margin:0 auto;padding:10px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface);color:var(--text);box-shadow:var(--nav-shadow)}
 #videoPreview{width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
 #exerciseEdit{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
 #exerciseEditForm{display:block}
@@ -267,14 +281,10 @@ a{color:var(--accent)}
       </div>
     </section>
 
-    <section class="card" aria-labelledby="meal-capture-title">
+    <section class="card" id="meal-capture" aria-labelledby="meal-capture-title">
       <h3 id="meal-capture-title" data-i18n="mealCapture"></h3>
       <p class="meta" data-i18n="mealCaptureHelp"></p>
-      <div class="meal-capture-actions" id="mealNativeActions" hidden>
-        <button class="btn" type="button" id="mealCamera" data-i18n="mealCamera"></button>
-        <button class="ghost" type="button" id="mealLibrary" data-i18n="mealLibrary"></button>
-        <button class="ghost" type="button" id="mealVoice" data-i18n="mealSpeak"></button>
-      </div>
+      <button class="ghost" type="button" id="mealStop" data-i18n="mealStop" hidden></button>
       <form id="mealTextForm">
         <label>
           <span data-i18n="mealIngredients"></span>
@@ -346,6 +356,33 @@ a{color:var(--accent)}
   </form>
 </dialog>
 
+<dialog id="quickAdd" aria-labelledby="quick-add-title">
+  <div class="quick-heading">
+    <h3 id="quick-add-title" data-i18n="quickAdd"></h3>
+    <form method="dialog"><button class="ghost" data-i18n="close" autofocus></button></form>
+  </div>
+  <div class="quick-options">
+    <button class="ghost" type="button" id="mealCamera" data-i18n="mealCamera"></button>
+    <button class="ghost" type="button" id="mealLibrary" data-i18n="mealLibrary"></button>
+    <button class="ghost" type="button" id="mealVoice" data-i18n="mealSpeak"></button>
+    <button class="ghost" type="button" id="quick-write" data-i18n="quickWrite"></button>
+    <button class="ghost" type="button" id="quick-workout" data-i18n="quickNewWorkout"></button>
+  </div>
+  <p class="meta" id="quick-web-hint" data-i18n="quickWebHint" hidden></p>
+  <div class="quick-filter" role="group" data-i18n-aria="quickFilter">
+    <button class="ghost" type="button" data-quick-kind="food" data-i18n="quickMeals"></button>
+    <button class="ghost" type="button" data-quick-kind="workout" data-i18n="workouts"></button>
+  </div>
+  <h3 data-i18n="quickFavorites"></h3>
+  <p class="meta" id="quick-favorites-empty" data-i18n="quickNoFavorites"></p>
+  <ul class="quick-list" id="quick-favorites"></ul>
+  <h3 data-i18n="quickRecent"></h3>
+  <p class="meta" id="quick-recent-empty" data-i18n="quickNoRecent"></p>
+  <ul class="quick-list" id="quick-recent"></ul>
+  <p class="meta" id="quick-error" role="status"></p>
+</dialog>
+<p class="quick-toast" id="quick-toast" role="status" hidden></p>
+
 <dialog id="videoPreview" aria-labelledby="previewTitle">
   <div class="preview-header">
     <h3 id="previewTitle" data-i18n="videoPreview">معاينة الفيديو</h3>
@@ -370,13 +407,13 @@ a{color:var(--accent)}
 </div>
 
 <div id="app-bottom-navigation"></div>
-<script src="app-header.js?v=23"></script>
+<script src="app-header.js?v=24"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const store = {
   get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true }catch(e){ return false } }
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ytId(value) {
@@ -428,6 +465,12 @@ ar: {
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
   nutritionSub:'سجّل وجباتك وتابع السعرات والمغذيات خلال اليوم.',
   mealCapture:'حساب الوجبة', mealCaptureHelp:'على الآيفون، يبدأ التحليل تلقائيًا بمجرد اعتماد صورة الطبق. يمكنك أيضًا إدخال المكونات بالكتابة أو الصوت.',
+  quickAdd:'إضافة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
+  quickFavorites:'المفضلة', quickRecent:'الأخيرة', quickNoFavorites:'اضغط ☆ بجانب عنصر لإضافته إلى المفضلة.',
+  quickNoRecent:'ستظهر هنا العناصر الأخيرة التي لم تضفها إلى المفضلة.', quickLog:'سجّل', quickSaved:'أُضيف إلى سجل اليوم.',
+  quickFavoriteOn:'أضف إلى المفضلة', quickFavoriteOff:'أزل من المفضلة', quickSaveFailed:'تعذّر الحفظ على هذا الجهاز.',
+  quickWebHint:'تحليل الصور متاح في تطبيق الآيفون. للصوت في Safari، استخدم ميكروفون لوحة المفاتيح.',
+  quickDictate:'إملاء الوجبة', quickDictationHint:'اضغط ميكروفون لوحة المفاتيح لإملاء المكونات والكميات.',
   mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'سجّل وصفًا', mealStop:'إنهاء التسجيل',
   mealIngredients:'المكونات والكميات', mealExample:'١٠٠ جرام دجاج و١٥٠ جرام رز', mealCalculate:'احسب',
   mealEstimate:'راجع المكونات وعدّل الأوزان قبل الحفظ. الأوزان من الصورة والقيم الغذائية تقديرية.',
@@ -483,6 +526,12 @@ en: {
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
   nutritionSub:'Log meals and track your calories and macros throughout the day.',
   mealCapture:'Meal calculator', mealCaptureHelp:'On iPhone, your plate photo is analyzed as soon as you confirm it. You can also enter ingredients by typing or speaking.',
+  quickAdd:'Add', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
+  quickFavorites:'Favorites', quickRecent:'Recent', quickNoFavorites:'Tap ☆ beside an item to save it to Favorites.',
+  quickNoRecent:'Recent items outside your favorites appear here.', quickLog:'Log', quickSaved:'Added to today’s log.',
+  quickFavoriteOn:'Add to favorites', quickFavoriteOff:'Remove from favorites', quickSaveFailed:'Could not save on this device.',
+  quickWebHint:'Photo analysis is available in the iPhone app. In Safari, use the keyboard microphone for voice input.',
+  quickDictate:'Dictate meal', quickDictationHint:'Tap the keyboard microphone to dictate ingredients and amounts.',
   mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Record description', mealStop:'Stop recording',
   mealIngredients:'Ingredients and amounts', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
   mealEstimate:'Review the ingredients and adjust the weights before saving. Photo portions and nutrition values are estimates.',
@@ -1173,13 +1222,15 @@ function updateMealTotal() {
   });
 }
 function renderMeal() {
-  $('#mealNativeActions').hidden = !mealBridge;
   $('#mealReview').hidden = !mealItems.length;
   $('#mealCaptureStatus').textContent = mealStatus ? t(mealStatus) : '';
   const recording = mealStatus === 'mealRecording';
-  $('#mealVoice').textContent = t(recording ? 'mealStop' : 'mealSpeak');
-  $('#mealVoice').disabled = Boolean(mealPending) && !recording;
-  for (const id of ['mealCamera','mealLibrary','mealAnalyze']) $('#'+id).disabled = Boolean(mealPending);
+  $('#mealStop').hidden = !recording;
+  $('#mealVoice').textContent = t(mealBridge ? 'mealSpeak' : 'quickDictate');
+  $('#mealVoice').disabled = Boolean(mealPending);
+  for (const id of ['mealCamera','mealLibrary']) $('#'+id).disabled = !mealBridge || Boolean(mealPending);
+  $('#mealAnalyze').disabled = Boolean(mealPending);
+  $('#quick-web-hint').hidden = Boolean(mealBridge);
   $('#mealItems').innerHTML = mealItems.map((item, index) =>
     '<div class="meal-item"><div><b>' + esc(item[lang]) + '</b><div class="meta" data-meal-kcal></div></div>'
     + '<label><span>' + t('grams') + '</span><input type="number" min="1" max="5000" step="any" data-meal-grams="'
@@ -1277,23 +1328,45 @@ $('#mealItems').onclick = event => {
 $('#mealSave').onclick = () => {
   if ($('#mealSave').disabled) return;
   syncDay();
-  log.unshift(...mealItems.map(mealLogItem));
+  log.unshift(...groupMealItems(mealItems.map(mealLogItem)));
   saveLog();
   mealItems = [];
   mealStatus = 'mealSaved';
   renderMeal();
 };
+function showMealComposer(focus = false) {
+  quickAdd.close();
+  selectPanel('nutrition');
+  if (focus) mealText.focus({preventScroll: true});
+  $('#meal-capture').scrollIntoView({block:'start'});
+}
+
+$('#mealCamera').onclick = () => {
+  showMealComposer();
+  openMealPhoto('capturePhoto');
+};
+$('#mealLibrary').onclick = () => {
+  showMealComposer();
+  openMealPhoto('pickPhoto');
+};
+$('#quick-write').onclick = () => showMealComposer(true);
+$('#mealVoice').onclick = () => {
+  showMealComposer(!mealBridge);
+  if (!mealBridge) {
+    if (!mealStatus) $('#mealCaptureStatus').textContent = t('quickDictationHint');
+    return;
+  }
+  if (!mealPending) {
+    const id = beginMeal('voice', 'mealWaitingVoice');
+    mealBridge.postMessage({action:'startVoice',id,lang});
+  }
+};
+$('#mealStop').onclick = () => {
+  if (mealPending && mealStatus === 'mealRecording') {
+    mealBridge.postMessage({action:'stopVoice',id:mealPending.id});
+  }
+};
 if (mealBridge) {
-  $('#mealCamera').onclick = () => openMealPhoto('capturePhoto');
-  $('#mealLibrary').onclick = () => openMealPhoto('pickPhoto');
-  $('#mealVoice').onclick = () => {
-    if (mealStatus === 'mealRecording') {
-      mealBridge.postMessage({action:'stopVoice',id:mealPending.id});
-    } else if (!mealPending) {
-      const id = beginMeal('voice', 'mealWaitingVoice');
-      mealBridge.postMessage({action:'startVoice',id,lang});
-    }
-  };
   $('#app-navigation [data-t="workout"]').addEventListener('click', () => {
     if (!mealPending) return;
     mealBridge.postMessage({action:'cancel',id:mealPending.id});
@@ -1393,6 +1466,189 @@ function renderLog(){
 $('#logBody').onclick = ev => { const i = ev.target.dataset.rm; if (i !== undefined){ const oldDate = logDate; syncDay(); if(oldDate !== logDate || !/^\d+$/.test(i) || +i >= log.length) return; log.splice(i,1); saveLog(); } };
 $('#clearLog').onclick = () => { syncDay(); const confirmedDate = logDate; if (confirm(t('clearConfirm'))) { syncDay(); if(logDate !== confirmedDate) return; log = []; saveLog(); } };
 
+// Quick entry uses the same daily logs and workout records as the main forms.
+const quickAdd = $('#quickAdd');
+const quickTrigger = $('#quick-add-trigger');
+const quickFavoritesKey = 'i42-quick-favorites';
+let quickKind = 'food';
+let quickToastTimer;
+
+function groupMealItems(items) {
+  const mealId = crypto.randomUUID();
+  return items.map(item => ({...item, mealId}));
+}
+
+function validQuickFood(item) {
+  return item && typeof item.name === 'string' && typeof item.brand === 'string' &&
+    item.g > 0 && ['g','kcal','pro','carb','fat'].every(key => Number.isFinite(item[key]) && item[key] >= 0);
+}
+
+function validQuickWorkout(item) {
+  return item && typeof item.name === 'string' && typeof item.muscle === 'string' && typeof item.equip === 'string' &&
+    [item.sets,item.reps].every(value => Number.isInteger(Number(value)) && Number(value) > 0) &&
+    (typeof item.weight === 'string' || typeof item.weight === 'number') && Number.isFinite(Number(item.weight)) && Number(item.weight) >= 0;
+}
+
+function quickEntryKey(kind, entry) {
+  return kind === 'food'
+    ? JSON.stringify(entry.map(item => JSON.stringify([normalizeFood(item.name), normalizeFood(item.brand)])).sort())
+    : JSON.stringify([entry.key || normalizeFood(entry.name), entry.muscle, entry.equip]);
+}
+
+function validQuickFavorites(value) {
+  return value && Array.isArray(value.food) && Array.isArray(value.workout) &&
+    value.food.every(items => Array.isArray(items) && items.length > 0 && items.every(validQuickFood)) &&
+    value.workout.every(validQuickWorkout);
+}
+
+function quickFavorites() {
+  const value = store.get(quickFavoritesKey, null);
+  return validQuickFavorites(value) ? value : {food:[],workout:[]};
+}
+
+function recentQuickEntries(kind, excluded) {
+  const recent = [];
+  const seen = new Set(excluded);
+  function take(entry) {
+    const key = quickEntryKey(kind, entry);
+    if (seen.has(key)) return;
+    seen.add(key);
+    recent.push(entry);
+  }
+  if (kind === 'workout') {
+    const workouts = store.get('exercises', []);
+    if (!Array.isArray(workouts)) return recent;
+    for (const item of workouts) {
+      if (validQuickWorkout(item)) take(item);
+      if (recent.length === 6) break;
+    }
+  } else {
+    try {
+      const days = Object.keys(localStorage).filter(key => /^log-\d{4}-\d{2}-\d{2}$/.test(key)).sort().reverse();
+      for (const day of days) {
+        const groups = new Map();
+        const entries = store.get(day, []);
+        if (!Array.isArray(entries)) continue;
+        for (const [index, item] of entries.entries()) {
+          if (!validQuickFood(item)) continue;
+          const group = typeof item.mealId === 'string' ? item.mealId : index;
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push(item);
+        }
+        for (const meal of groups.values()) {
+          take(meal);
+          if (recent.length === 6) return recent;
+        }
+      }
+    } catch {}
+  }
+  return recent;
+}
+
+function quickEntryName(kind, entry) {
+  return kind === 'food' ? entry.map(item => item.name).join(lang === 'ar' ? '، ' : ', ')
+    : (entry.ar && entry.en ? entry[lang] : entry.name);
+}
+
+function saveQuickEntry(kind, entry) {
+  const date = today();
+  if (kind === 'food') {
+    const next = [...groupMealItems(entry), ...store.get('log-'+date, [])];
+    if (!store.set('log-'+date, next)) return false;
+    logDate = date;
+    log = next;
+    renderLog();
+  } else {
+    const next = [{...entry, date}, ...store.get('exercises', [])];
+    if (!store.set('exercises', next)) return false;
+    ex = next;
+    renderEx();
+    refreshPlanHistory();
+  }
+  return true;
+}
+
+function renderQuickAdd() {
+  const favorites = quickFavorites();
+  const starred = new Set(favorites[quickKind].map(entry => quickEntryKey(quickKind, entry)));
+  document.querySelectorAll('[data-quick-kind]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.quickKind === quickKind)));
+  const render = (section, entries, favorite) => {
+    $('#quick-'+section+'-empty').hidden = entries.length > 0;
+    $('#quick-'+section).replaceChildren(...entries.map(entry => {
+      const kind = quickKind;
+      const name = quickEntryName(kind, entry);
+      const detail = kind === 'food'
+        ? fmt(entry.reduce((total, item) => total + item.kcal, 0)) + ' ' + t('kcal')
+        : fmt(entry.sets) + ' × ' + fmt(entry.reps) + (Number(entry.weight) ? ' · ' + Number(entry.weight).toLocaleString(loc()) + ' ' + t('kg') : '');
+      const row = document.createElement('li');
+      row.className = 'quick-row';
+      row.innerHTML = '<div class="quick-row-name"><b>'+esc(name)+'</b><div class="meta">'+esc(detail)+'</div></div>'+
+        '<div class="quick-row-actions"><button type="button" class="ghost quick-star">'+(favorite ? '★' : '☆')+'</button>'+
+        '<button type="button" class="btn">'+esc(t('quickLog'))+'</button></div>';
+      const [star, add] = row.querySelectorAll('button');
+      star.setAttribute('aria-label', t(favorite ? 'quickFavoriteOff' : 'quickFavoriteOn')+' · '+name);
+      star.setAttribute('aria-pressed', String(favorite));
+      add.setAttribute('aria-label', t('quickLog')+' · '+name);
+      star.onclick = () => {
+        const key = quickEntryKey(kind, entry);
+        const next = quickFavorites();
+        next[kind] = favorite ? next[kind].filter(item => quickEntryKey(kind, item) !== key) : [entry, ...next[kind]];
+        if (!store.set(quickFavoritesKey, next)) {
+          $('#quick-error').textContent = t('quickSaveFailed');
+          return;
+        }
+        $('#quick-error').textContent = '';
+        renderQuickAdd();
+        const control = [...quickAdd.querySelectorAll('.quick-star')].find(button =>
+          button.getAttribute('aria-label') === t(favorite ? 'quickFavoriteOn' : 'quickFavoriteOff')+' · '+name);
+        (control ?? quickAdd.querySelector('[aria-pressed="true"][data-quick-kind]')).focus({preventScroll:true});
+      };
+      add.onclick = () => {
+        if (!saveQuickEntry(kind, entry)) {
+          $('#quick-error').textContent = t('quickSaveFailed');
+          return;
+        }
+        quickAdd.close();
+        selectPanel(kind === 'food' ? 'nutrition' : 'workout');
+        scrollTo(0, 0);
+        const toast = $('#quick-toast');
+        toast.textContent = t('quickSaved')+' '+name;
+        toast.hidden = false;
+        clearTimeout(quickToastTimer);
+        quickToastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+      };
+      return row;
+    }));
+  };
+  render('favorites', favorites[quickKind], true);
+  render('recent', recentQuickEntries(quickKind, starred), false);
+}
+
+function openQuickAdd() {
+  quickKind = $('#workout.on') ? 'workout' : 'food';
+  $('#quick-error').textContent = '';
+  renderQuickAdd();
+  if (!quickAdd.open) quickAdd.showModal();
+}
+
+quickTrigger.setAttribute('aria-haspopup','dialog');
+quickTrigger.setAttribute('aria-controls','quickAdd');
+quickTrigger.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openQuickAdd();
+};
+document.querySelectorAll('[data-quick-kind]').forEach(button => {
+  button.onclick = () => { quickKind = button.dataset.quickKind; renderQuickAdd(); };
+});
+$('#quick-workout').onclick = () => {
+  quickAdd.close();
+  selectPanel('workout');
+  setExerciseFormOpen(true);
+  exerciseForm.scrollIntoView({block:'center'});
+};
+
 // ===== العمل بدون إنترنت =====
 const net = () => { $('#netPill').hidden = navigator.onLine; };
 addEventListener('online', net); addEventListener('offline', net); net();
@@ -1400,9 +1656,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 // ===== نسخة احتياطية =====
-const backupKey = k => ['lang','theme','prog','exercises','target','profile'].includes(k) || /^log-\d{4}-\d{2}-\d{2}$/.test(k);
+const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey].includes(k) || /^log-\d{4}-\d{2}-\d{2}$/.test(k);
 const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 function validBackupValue(k,v){
+  if(k===quickFavoritesKey) return validQuickFavorites(v);
   if(k==='lang') return ['ar','en'].includes(v);
   if(k==='theme') return v===null || ['light','dark'].includes(v);
   if(k==='prog') return typeof v==='string' && (isProgram(v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
@@ -1444,6 +1701,12 @@ function renderAll(){
   $('#scanMsg').textContent = t(scanKey);
 }
 renderAll();
+const initialURL = new URL(location.href);
+if (initialURL.searchParams.has('add')) {
+  initialURL.searchParams.delete('add');
+  try { history.replaceState(null, '', initialURL); } catch {}
+  openQuickAdd();
+}
 addEventListener('pageshow', event => {
   if (!event.persisted) return;
   const theme = store.get('theme', null);
@@ -1473,6 +1736,7 @@ addEventListener('storage', event => {
     renderLog();
   }
   if (event.key === 'target') renderLog();
+  if (quickAdd.open && (event.key === quickFavoritesKey || event.key === 'exercises' || /^log-\d/.test(event.key))) renderQuickAdd();
 });
 </script>
 </body>
