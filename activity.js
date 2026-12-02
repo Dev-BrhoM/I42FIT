@@ -1266,9 +1266,14 @@ async function exportRouteImage(share) {
       return;
     }
     const link = document.createElement('a');
-    link.href = image;
+    const url = URL.createObjectURL(file);
+    link.href = url;
     link.download = name;
+    link.hidden = true;
+    document.body.append(link);
     link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
   } catch (error) {
     if (error.name !== 'AbortError') routeShareStatus('routeExportFailed');
   }
