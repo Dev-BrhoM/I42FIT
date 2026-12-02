@@ -178,7 +178,26 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 
 #daily details > summary { cursor: pointer; color: var(--accent); padding-block: 8px; font-weight: 600; }
 #daily details ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
-#daily details li { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+#daily details li { border-top: 1px solid var(--line); }
+.history-entry-content { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 8px; padding: 6px 8px; background: var(--panel); }
+.history-entry-swipe { position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.history-entry-swipe.is-swiping .history-entry-content { transform: translateX(var(--swipe-x, 0px)); user-select: none; }
+.history-swipe-action { position: absolute; inset: 0; display: grid; align-items: center; padding-right: 12px; justify-items: end; direction: ltr; background: var(--energy-soft); color: var(--energy); font-weight: 700; }
+.history-swipe-hint { display: none; }
+@media (any-pointer: coarse) {
+  .history-swipe-hint { display: block; }
+  #daily .history-entry-swipe button:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 #daily details li span { overflow-wrap: anywhere; }
 #daily details li button { flex: none; color: var(--energy); }
 #history-remove { width: min(440px, calc(100% - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: var(--card-radius); color: var(--text); background: var(--surface); }

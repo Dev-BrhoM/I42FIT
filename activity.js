@@ -60,7 +60,7 @@ const labels = {
     mapFallback: 'تعذّر تحميل خريطة الشوارع. رسم المسار متاح.',
     watch: 'الساعة الذكية', watchHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك. الربط المباشر متاح للأجهزة التي تبثّ وتيرة الخطوات عبر Bluetooth RSC وفي المتصفحات الداعمة. على Apple Watch استخدم الاستيراد.',
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
-    manageRecords: 'إدارة السجلات', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
+    manageRecords: 'إدارة السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
     calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
@@ -141,7 +141,7 @@ const labels = {
     mapFallback: 'The street map could not load. Your route is still visible.',
     watch: 'Smartwatch', watchHelp: 'Import a GPX or TCX route from your watch app. Direct pairing requires a device that broadcasts Bluetooth RSC cadence and a supported browser. For Apple Watch, use file import.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
-    manageRecords: 'Manage entries', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
+    manageRecords: 'Manage entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
     calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
@@ -658,6 +658,7 @@ const historyRemove = $('history-remove');
 let recordToRemove = null;
 
 function requestRecordRemoval(record) {
+  if (historyRemove.open) return;
   recordToRemove = record;
   historyRemove.returnValue = '';
   $('history-remove-description').textContent = t('removeRecordPrompt') + ' ' + record.label;
@@ -690,6 +691,47 @@ historyRemove.addEventListener('close', () => {
   const day = [...$('daily').children].find(item => item.dataset.date === record.date);
   (day?.querySelector('summary') ?? $('daily-kind')).focus({preventScroll: true});
 });
+
+function enableHistorySwipe(row, record) {
+  let gesture;
+  const reset = () => {
+    gesture = undefined;
+    row.classList.remove('is-swiping');
+    row.style.removeProperty('--swipe-x');
+  };
+
+  row.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, swiping: false};
+  });
+  row.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x;
+    const dy = Math.abs(event.clientY - gesture.y);
+    if (!gesture.swiping) {
+      if (Math.max(Math.abs(dx), dy) < 10) return;
+      if (-dx < dy * 1.4 || dx >= 0) {
+        reset();
+        return;
+      }
+      gesture.swiping = true;
+      row.setPointerCapture(event.pointerId);
+      row.classList.add('is-swiping');
+    }
+    row.style.setProperty('--swipe-x', Math.max(-row.clientWidth, Math.min(0, dx)) + 'px');
+  });
+  row.addEventListener('pointerup', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const distance = gesture.x - event.clientX;
+    const threshold = Math.min(88, row.clientWidth * .35);
+    const shouldRemove = gesture.swiping && distance >= threshold;
+    reset();
+    if (shouldRemove) requestRecordRemoval(record);
+  });
+  row.addEventListener('pointercancel', reset);
+  row.addEventListener('lostpointercapture', reset);
+  row.addEventListener('pointerleave', () => { if (!gesture?.swiping) reset(); });
+}
 
 function renderDaily() {
   const openDays = new Set([...$('daily').children].filter(item => item.querySelector('details')?.open)
@@ -807,6 +849,13 @@ function renderDaily() {
       details.open = openDays.has(key);
       const summary = document.createElement('summary');
       summary.textContent = t('manageRecords');
+      details.append(summary);
+      if (d.records.some(record => record.id === undefined)) {
+        const hint = document.createElement('p');
+        hint.className = 'hint history-swipe-hint';
+        hint.textContent = t('swipeToRemove');
+        details.append(hint);
+      }
       const list = document.createElement('ul');
       for (const record of d.records) {
         const row = document.createElement('li');
@@ -817,10 +866,22 @@ function renderDaily() {
         remove.textContent = t('removeRecord');
         remove.setAttribute('aria-label', t('removeRecord') + ' · ' + record.label);
         remove.onclick = () => requestRecordRemoval(record);
-        row.append(name, remove);
+        const content = document.createElement('div');
+        content.className = 'history-entry-content';
+        content.append(name, remove);
+        row.append(content);
+        if (record.id === undefined) {
+          row.className = 'history-entry-swipe';
+          const reveal = document.createElement('span');
+          reveal.className = 'history-swipe-action';
+          reveal.textContent = t('removeRecord');
+          reveal.setAttribute('aria-hidden', 'true');
+          row.prepend(reveal);
+          enableHistorySwipe(row, record);
+        }
         list.append(row);
       }
-      details.append(summary, list);
+      details.append(list);
       li.append(details);
     }
     return li;
