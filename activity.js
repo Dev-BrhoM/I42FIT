@@ -3,7 +3,9 @@
 const labels = {
   ar: {
     privacyPolicy: 'سياسة الخصوصية',
-    exportRoute: 'تصدير صورة المسار', routeWeight: 'وزنك (كجم) لحساب الحرق التقديري',
+    exportRoute: 'مشاركة النشاط', routeShareTitle: 'معاينة المشاركة', routeShareClose: 'إغلاق', routeCardMode: 'بطاقة المسار',
+    routePhotoMode: 'اختر صورة', routeSaveImage: 'مشاركة أو حفظ الصورة', routeSaveDownload: 'تنزيل الصورة', routePhotoFailed: 'تعذّر فتح الصورة. جرّب صورة أخرى.',
+    routePhotoLoading: 'جارٍ تجهيز الصورة…', routeNoGPS: 'لا يوجد مسار GPS لهذه الجلسة', routeSpeed: 'متوسط السرعة', routeSpeedUnit: 'كم/س', routeWeight: 'وزنك (كجم) لحساب الحرق التقديري',
     routeDistance: 'المسافة المقطوعة', routePace: 'متوسط الوتيرة', routeCalories: 'السعرات النشطة',
     routeBurnRate: 'متوسط معدل الحرق', routeCalorieUnit: 'سعرة', routeRateUnit: 'سعرة / ساعة',
     routeEstimated: 'السعرات ومعدل الحرق تقدير على أساس نوع النشاط والوزن.',
@@ -89,7 +91,9 @@ const labels = {
   },
   en: {
     privacyPolicy: 'Privacy Policy',
-    exportRoute: 'Export route image', routeWeight: 'Your weight (kg) for estimated burn',
+    exportRoute: 'Share activity', routeShareTitle: 'Share preview', routeShareClose: 'Close', routeCardMode: 'Route card',
+    routePhotoMode: 'Choose photo', routeSaveImage: 'Share or save image', routeSaveDownload: 'Download image', routePhotoFailed: 'Could not open the photo. Try another image.',
+    routePhotoLoading: 'Preparing photo…', routeNoGPS: 'No GPS route for this activity', routeSpeed: 'Average speed', routeSpeedUnit: 'km/h', routeWeight: 'Your weight (kg) for estimated burn',
     routeDistance: 'Distance covered', routePace: 'Average pace', routeCalories: 'Active calories',
     routeBurnRate: 'Average burn rate', routeCalorieUnit: 'kcal', routeRateUnit: 'kcal / hour',
     routeEstimated: 'Calories and burn rate are estimated from activity type and weight.',
@@ -240,6 +244,7 @@ function applyLanguage() {
   });
   $('app-navigation').setAttribute('aria-label', t('navigation'));
   $('route-preview').setAttribute('aria-label', t('mapAlt'));
+  $('share-route-image').textContent = t(nativeTracker || navigator.share ? 'routeSaveImage' : 'routeSaveDownload');
   $('distance-scrubber').setAttribute('aria-label', t('distanceChart'));
   document.querySelectorAll('#themeSeg button').forEach(button => {
     button.title = t(button.dataset.themeSet);
@@ -632,8 +637,6 @@ function renderRoute() {
   const distance = $('map-distance');
   distance.hidden = !points.length;
   distance.textContent = t('routeDistance') + ' · ' + formatKm.format((session?.meters ?? 0) / 1000) + ' ' + t('km');
-  $('route-export').hidden = points.length < 2;
-  $('route-weight-label').hidden = Number.isFinite(session?.importedCalories) || validRouteWeight(read('profile', null)?.w);
   $('map-empty').hidden = Boolean(points.length);
   $('map').hidden = !map || !points.length;
   $('route-preview').hidden = Boolean(map) || !points.length;
@@ -1061,6 +1064,7 @@ function routeExportStats(session, weight, seconds = session.seconds) {
     km,
     duration: elapsed(Math.max(0, seconds)),
     pace: km >= .02 && hours > 0 ? elapsed(seconds / km) : null,
+    speed: km >= .02 && hours > 0 ? km / hours : null,
     calories,
     rate,
     source: imported ? 'routeImportedCalories' : calories != null ? 'routeEstimated'
@@ -1068,93 +1072,192 @@ function routeExportStats(session, weight, seconds = session.seconds) {
   };
 }
 
-function routeImage(session, stats) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080;
-  canvas.height = 1060;
+function drawActivityShareCard(canvas, session, stats, photo) {
+  const width = 1080;
+  const height = photo ? 1920 : 1350;
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext('2d');
   const rtl = lang === 'ar';
-  ctx.direction = rtl ? 'rtl' : 'ltr';
-  const text = (value, x, y, size, color, weight = 400, maxWidth) => {
+  const ink = '#eef6ff';
+  const muted = '#b9cee6';
+  const mint = '#63efba';
+  const anchor = rtl ? width - 72 : 72;
+
+  function text(value, x, y, size, color, weight, maxWidth) {
     ctx.font = weight + ' ' + size + 'px system-ui, sans-serif';
     ctx.fillStyle = color;
+    ctx.direction = rtl ? 'rtl' : 'ltr';
     ctx.textAlign = rtl ? 'right' : 'left';
-    if (maxWidth) ctx.fillText(value, x, y, maxWidth);
-    else ctx.fillText(value, x, y);
-  };
-  ctx.fillStyle = '#f5f4ee';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  text('I42FIT', rtl ? 1028 : 52, 70, 28, '#086ba8', 700);
-  text(t(session.kind) + ' · ' + t('route'), rtl ? 1028 : 52, 125, 42, '#1f1e1d', 700);
-  text(formatDate.format(session.started), rtl ? 1028 : 52, 170, 26, '#514f48');
-
-  ctx.save();
-  ctx.translate(52, 200);
-  const plotWidth = 976, plotHeight = 470;
-  ctx.fillStyle = '#e9f5fa';
-  ctx.fillRect(0, 0, plotWidth, plotHeight);
-  ctx.strokeStyle = '#cfe1e9';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = 32; x < plotWidth; x += 32) {
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, plotHeight);
+    ctx.fillText(value, x, y, maxWidth);
   }
-  for (let y = 32; y < plotHeight; y += 32) {
-    ctx.moveTo(0, y);
-    ctx.lineTo(plotWidth, y);
+  function fillBox(x, y, w, h, radius, fill) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fillStyle = fill;
+    ctx.fill();
   }
-  ctx.stroke();
-  const position = drawRoutePath(ctx, session.paths, plotWidth, plotHeight, '#086ba8', 7);
-  ctx.beginPath();
-  ctx.arc(...position(session.paths.find(path => path.length)[0]), 9, 0, Math.PI * 2);
-  ctx.fillStyle = '#137c5c';
-  ctx.fill();
-  ctx.restore();
 
-  const metricValue = (value, unit) => value == null ? '—' : formatNumber.format(Math.round(value)) + ' ' + t(unit);
+  ctx.fillStyle = '#101b2e';
+  ctx.fillRect(0, 0, width, height);
+  if (photo) {
+    const scale = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
+    const w = photo.naturalWidth * scale;
+    const h = photo.naturalHeight * scale;
+    ctx.drawImage(photo, (width - w) / 2, (height - h) / 2, w, h);
+    const shade = ctx.createLinearGradient(0, 0, 0, height);
+    shade.addColorStop(0, 'rgba(5, 13, 26, .78)');
+    shade.addColorStop(.32, 'rgba(5, 13, 26, 0)');
+    shade.addColorStop(.74, 'rgba(5, 13, 26, .36)');
+    shade.addColorStop(1, 'rgba(5, 13, 26, .88)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  text('I42FIT', anchor, 116, 42, mint, 800, 936);
+  text(t(session.kind), anchor, 195, 72, ink, 800, 936);
+  text(formatDate.format(session.started), anchor, 251, 30, ink, 500, 936);
+
+  const panelTop = photo ? 1050 : 300;
+  const plotHeight = photo ? 300 : 468;
+  const plotWidth = 936;
+  const plotX = 72;
+  const hasRoute = session.paths.some(path => path.length > 1);
+  if (photo) fillBox(40, panelTop - 30, 1000, 807, 48, 'rgba(11, 25, 45, .88)');
+  fillBox(plotX, panelTop, plotWidth, plotHeight, 32, photo ? 'rgba(27,49,72,.56)' : '#1b304d');
+  if (hasRoute) {
+    ctx.save();
+    ctx.translate(plotX + 28, panelTop + 24);
+    const project = drawRoutePath(ctx, session.paths, plotWidth - 56, plotHeight - 48, mint, 11);
+    const origin = session.paths.find(path => path.length)[0];
+    ctx.beginPath();
+    ctx.arc(...project(origin), 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.restore();
+  } else {
+    text(t('routeNoGPS'), rtl ? plotX + plotWidth - 28 : plotX + 28, panelTop + plotHeight / 2 + 11, 34, muted, 600, plotWidth - 56);
+  }
+
+  const withUnit = (value, unit) => value == null ? '—' : formatNumber.format(Math.round(value)) + ' ' + t(unit);
+  const cycling = session.kind === 'bike';
   const metrics = [
     ['routeDistance', formatKm.format(stats.km) + ' ' + t('km')],
     ['elapsed', stats.duration],
-    ['routePace', stats.pace ? stats.pace + ' ' + t('pace') : '—'],
-    ['routeCalories', metricValue(stats.calories, 'routeCalorieUnit')],
-    ['routeBurnRate', metricValue(stats.rate, 'routeRateUnit')],
+    cycling
+      ? ['routeSpeed', stats.speed == null ? '—' : formatKm.format(stats.speed) + ' ' + t('routeSpeedUnit')]
+      : ['routePace', stats.pace ? stats.pace + ' ' + t('pace') : '—'],
+    ['steps', session.steps == null ? '—' : formatNumber.format(Math.round(session.steps))],
+    ['routeCalories', withUnit(stats.calories, 'routeCalorieUnit')],
+    ['routeBurnRate', withUnit(stats.rate, 'routeRateUnit')],
   ];
-  metrics.forEach(([label, value], i) => {
-    const column = i % 3;
-    const x = 52 + (rtl ? 2 - column : column) * 328;
-    const y = 695 + Math.floor(i / 3) * 135;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(x, y, 320, 120);
-    const anchor = rtl ? x + 299 : x + 21;
-    text(t(label), anchor, y + 40, 24, '#514f48', 500, 278);
-    text(value, anchor, y + 90, 33, '#086ba8', 700, 278);
+  const metricsTop = panelTop + plotHeight + 30;
+  metrics.forEach(([label, value], index) => {
+    const column = rtl ? 1 - index % 2 : index % 2;
+    const x = 72 + column * 478;
+    const y = metricsTop + Math.floor(index / 2) * 136;
+    fillBox(x, y, 458, 120, 20, photo ? 'rgba(36, 61, 89, .78)' : '#213752');
+    const edge = rtl ? x + 434 : x + 24;
+    text(t(label), edge, y + 38, 27, muted, 600, 410);
+    text(value, edge, y + 91, 43, ink, 800, 410);
   });
-  text(t(stats.source),
-    rtl ? 1028 : 52, 1010, 24, '#514f48', 400, 976);
-  return canvas.toDataURL('image/png');
+  text(t(stats.source), anchor, metricsTop + 433, 25, muted, 500, 936);
 }
 
-$('export-route').onclick = async () => {
-  const session = current ?? pendingImport ?? selected;
-  if (!session || session.paths.reduce((count, path) => count + path.length, 0) < 2) return;
-  const status = $('export-status');
-  status.hidden = true;
+const routeShare = $('route-share');
+const shareCanvas = $('route-share-preview');
+const shareButton = $('share-route-image');
+let shareSession = null;
+let sharePhoto = null;
+let photoRequest = 0;
+
+function routeShareStatus(message) {
+  $('export-status').textContent = message ? t(message) : '';
+  $('export-status').hidden = !message;
+}
+
+function renderRouteShare() {
+  const profileWeight = read('profile', null)?.w;
+  $('route-weight-label').hidden = Number.isFinite(shareSession.importedCalories) || validRouteWeight(profileWeight);
+  const weight = validRouteWeight(profileWeight) ? profileWeight : $('route-weight').valueAsNumber;
+  drawActivityShareCard(shareCanvas, shareSession, routeExportStats(shareSession, weight), sharePhoto);
+  const cardMode = !sharePhoto;
+  $('route-share-card').classList.toggle('on', cardMode);
+  $('route-share-card').setAttribute('aria-pressed', String(cardMode));
+  shareButton.disabled = false;
+}
+
+$('export-route').onclick = () => {
+  if (!selected || current || pendingImport) return;
+  shareSession = selected;
+  sharePhoto = null;
+  $('route-photo').value = '';
+  $('route-weight').value = '';
+  routeShareStatus('');
+  renderRouteShare();
+  routeShare.showModal();
+};
+$('route-share-card').onclick = () => {
+  photoRequest++;
+  sharePhoto = null;
+  $('route-photo').value = '';
+  routeShareStatus('');
+  renderRouteShare();
+};
+$('route-weight').oninput = () => {
+  if (!shareButton.disabled) renderRouteShare();
+};
+routeShare.addEventListener('close', () => {
+  photoRequest++;
+  shareSession = sharePhoto = null;
+  $('route-photo').value = '';
+});
+$('route-photo').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || !routeShare.open) return;
+  const request = ++photoRequest;
+  let url;
+  shareButton.disabled = true;
+  routeShareStatus('routePhotoLoading');
   try {
-    const profileWeight = read('profile', null)?.w;
-    const weight = validRouteWeight(profileWeight) ? profileWeight : $('route-weight').valueAsNumber;
-    const seconds = current ? Math.max(0, (Date.now() - current.started) / 1000) : session.seconds;
-    const image = routeImage(session, routeExportStats(session, weight, seconds));
+    url = URL.createObjectURL(file);
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = url;
+    });
+    if (request !== photoRequest || !routeShare.open) return;
+    sharePhoto = image;
+    renderRouteShare();
+    routeShareStatus('');
+  } catch {
+    if (request !== photoRequest || !routeShare.open) return;
+    shareButton.disabled = false;
+    routeShareStatus('routePhotoFailed');
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+  }
+};
+
+shareButton.onclick = async () => {
+  if (!shareSession || shareButton.disabled) return;
+  routeShareStatus('');
+  try {
+    const format = sharePhoto ? 'jpeg' : 'png';
+    let image = shareCanvas.toDataURL('image/' + format, .88);
+    if (nativeTracker && image.length > 2_900_000) image = shareCanvas.toDataURL('image/jpeg', .68);
     const payload = image.split(',')[1];
-    if (!payload) throw new Error('No PNG');
+    if (!payload || (nativeTracker && payload.length > 2_900_000)) throw Error('Export exceeds the supported size');
     if (nativeTracker) {
-      nativeTracker.postMessage({ action: 'shareRoute', image: payload });
+      nativeTracker.postMessage({action:'shareRoute', image:payload});
       return;
     }
-    const name = 'I42FIT-route-' + dayKey(session.started) + '.png';
-    const file = new File([Uint8Array.from(atob(payload), c => c.charCodeAt(0))], name, { type:'image/png' });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file] });
+    const name = 'I42FIT-' + dayKey(shareSession.started) + (sharePhoto ? '-story.jpg' : '-activity.png');
+    const file = new File([Uint8Array.from(atob(payload), character => character.charCodeAt(0))], name, {type:'image/' + format});
+    if (navigator.canShare?.({files:[file]})) {
+      await navigator.share({files:[file]});
       return;
     }
     const link = document.createElement('a');
@@ -1162,9 +1265,7 @@ $('export-route').onclick = async () => {
     link.download = name;
     link.click();
   } catch (error) {
-    if (error.name === 'AbortError') return;
-    status.textContent = t('routeExportFailed');
-    status.hidden = false;
+    if (error.name !== 'AbortError') routeShareStatus('routeExportFailed');
   }
 };
 
@@ -1223,6 +1324,7 @@ function updateView() {
   $('start').disabled = Boolean(pendingImport);
   $('stop').hidden = !current;
   $('stop').disabled = nativeSaving;
+  $('export-route').hidden = !selected || Boolean(current || pendingImport);
   $('kind').disabled = Boolean(current);
   $('use-gps').disabled = Boolean(current);
   $('import').disabled = Boolean(current || pendingImport);

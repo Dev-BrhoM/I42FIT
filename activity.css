@@ -60,8 +60,18 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
   font-weight: 600;
   pointer-events: none;
 }
-.route-export { margin-block-start: 10px; }
-.route-export label { max-width: 17rem; margin-block-end: 8px; }
+#route-share { width: min(560px, calc(100% - 20px)); max-width: none; max-height: calc(100% - env(safe-area-inset-top) - 22px); padding: 14px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); color: var(--text); overscroll-behavior: contain; }
+#route-share::backdrop { background: var(--bg); }
+.route-share-heading { align-items: center; }
+.route-share-heading h2 { font-size: 1.25rem; margin: 0; }
+.route-share-options { margin-block: 10px; }
+.route-photo-picker { position: relative; display: grid; place-items: center; min-height: 44px; padding-inline: 12px; margin: 0; color: var(--accent); cursor: pointer; }
+.route-photo-picker:focus-within { outline: 2px solid var(--accent); border-radius: 9px; }
+.route-photo-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#route-share-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: min(53svh, 540px); margin: 0 auto 12px; border-radius: var(--control-radius); }
+#route-weight-label { margin-block: 10px; }
+#route-weight { font-size: max(1rem, 16px); }
+#share-route-image { width: 100%; }
 #map-empty { padding: 14px; margin: 0 12px; text-align: center; background: var(--panel); border-radius: 9px; }
 #import-details { margin-top: 12px; }
 #import-details .buttons { margin-top: 8px; }

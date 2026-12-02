@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navigation.css?v=25">
   <script src="app-theme.js?v=1" defer></script>
-  <link rel="stylesheet" href="activity.css?v=29">
-  <script src="activity.js?v=34" defer></script>
+  <link rel="stylesheet" href="activity.css?v=30">
+  <script src="activity.js?v=35" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
@@ -118,6 +118,7 @@
         <div class="buttons">
           <button id="start" class="primary" data-label="start">ابدأ التسجيل</button>
           <button id="stop" class="primary" data-label="stop" hidden>إنهاء وحفظ</button>
+          <button id="export-route" class="primary" type="button" data-label="exportRoute" hidden>مشاركة النشاط</button>
         </div>
         <p id="tracking-status" class="hint" role="status" data-label="ready">أبقِ صفحة النشاط مفتوحة أثناء التسجيل.</p>
       </section>
@@ -131,14 +132,6 @@
           <p id="map-empty" data-label="mapEmpty">ابدأ التسجيل أو استورد مسارًا لعرضه هنا.</p>
         </div>
         <p id="map-status" class="hint" role="status" hidden></p>
-        <div id="route-export" class="route-export" hidden>
-          <label id="route-weight-label" hidden>
-            <span data-label="routeWeight"></span>
-            <input id="route-weight" type="number" min="25" max="350" step="any" inputmode="decimal">
-          </label>
-          <button id="export-route" type="button" data-label="exportRoute"></button>
-          <p id="export-status" class="hint" role="status" hidden></p>
-        </div>
         <a id="google-endpoint" class="map-link" data-label="googleEndpoint" hidden>افتح نقطة نهاية المسار في خرائط Google</a>
         <section class="split-section" id="distance-section" aria-labelledby="distance-title">
           <div class="section-header">
@@ -315,6 +308,26 @@
       </div>
     </div>
   </template>
+  <dialog id="route-share" aria-labelledby="route-share-title">
+    <div class="section-header route-share-heading">
+      <h2 id="route-share-title" data-label="routeShareTitle">معاينة المشاركة</h2>
+      <form method="dialog"><button type="submit" data-label="routeShareClose" autofocus>إغلاق</button></form>
+    </div>
+    <div class="seg route-share-options" role="group" aria-labelledby="route-share-title">
+      <button type="button" id="route-share-card" data-label="routeCardMode">بطاقة المسار</button>
+      <label class="route-photo-picker">
+        <span data-label="routePhotoMode">اختر صورة</span>
+        <input type="file" id="route-photo" accept="image/*">
+      </label>
+    </div>
+    <canvas id="route-share-preview" width="1080" height="1350" role="img" aria-labelledby="route-share-title"></canvas>
+    <label id="route-weight-label" hidden>
+      <span data-label="routeWeight"></span>
+      <input id="route-weight" type="number" min="25" max="350" step="any" inputmode="decimal">
+    </label>
+    <p id="export-status" class="hint" role="status" hidden></p>
+    <button id="share-route-image" class="primary" type="button" data-label="routeSaveImage">مشاركة أو حفظ الصورة</button>
+  </dialog>
   <div id="app-bottom-navigation"></div>
   <script src="app-header.js?v=24"></script>
 </body>
