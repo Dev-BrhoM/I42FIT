@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=25">
+<link rel="stylesheet" href="navigation.css?v=27">
 <script src="app-theme.js?v=1" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +41,12 @@
 #addExerciseButton[aria-expanded="true"] svg{transform:rotate(45deg)}
 #addExerciseButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #exForm{margin-block:12px}
+.log-programs{margin-block:12px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--bg)}
+.log-programs > summary{font-weight:700;color:var(--accent)}
+.log-programs[open]{padding-block-end:12px}
+#progAll{width:100%;margin-block:4px 12px}
+.program-log-status{margin:8px 0;color:var(--accent)}
+.program-log-status:empty{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
 .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.8rem;padding:2px 10px;border-radius:99px;font-weight:600}
 form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -79,9 +85,10 @@ a{color:var(--accent)}
 .plan-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .plan-last{margin:0 0 8px}
 .set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:8px}
-.rest-timer{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:2;display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-block:12px;padding:10px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--control-radius)}
-.rest-timer label{flex:1;min-width:7rem}
-.rest-timer output{align-self:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.rest-timer{position:fixed;z-index:26;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom),8px) + 10px);max-width:360px;margin-inline:auto;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--control-radius);box-shadow:var(--nav-shadow)}
+.rest-timer-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rest-timer label{flex:1;min-width:5rem}
+.rest-timer output{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
 .plan-exercise button{margin-block-start:8px}
 .prog .n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none}
 .ico{display:block;width:30px;height:30px;margin:0 auto 2px}
@@ -132,11 +139,21 @@ a{color:var(--accent)}
 .quick-star{min-width:44px;font-size:1.15rem}
 .quick-star[aria-pressed="true"]{color:var(--energy)}
 .quick-toast{position:fixed;z-index:25;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom), 8px) + 10px);max-width:460px;margin:0 auto;padding:10px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface);color:var(--text);box-shadow:var(--nav-shadow)}
+body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}
 #videoPreview{width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
 #exerciseEdit{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
 #exerciseEditForm{display:block}
 #exerciseEdit .plan-fields{margin-block:12px}
 .exercise-actions{display:flex;gap:6px}
+#exBody .exercise-name{touch-action:pan-y}
+#exBody .exercise-name.is-swiping{background:var(--energy-soft);user-select:none}
+#exBody .exercise-name.is-swiping b{display:inline-block;transform:translateX(max(-16px,var(--swipe-x,0px)))}
+.exercise-swipe-hint{display:none}
+@media (pointer:coarse){.exercise-swipe-hint:not([hidden]){display:block}}
+#exerciseRemove{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
+#exerciseRemove::backdrop{background:rgb(0 0 0 / 62%)}
+#exerciseRemove form{display:flex;justify-content:flex-end;flex-wrap:wrap}
+#exerciseRemove button[value="remove"]{color:var(--energy)}
 #exerciseEdit::backdrop{background:rgb(0 0 0 / 62%)}
 #videoPreview::backdrop{background:var(--bg)}
 .preview-header,.preview-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -180,36 +197,9 @@ a{color:var(--accent)}
     </h2>
     <p class="sub" data-i18n="workoutsSub"></p>
 
-    <details class="card workout-disclosure">
-      <summary><h3 data-i18n="programs"></h3></summary>
-      <label for="progSelect" data-i18n="chooseProgram"></label>
-      <select id="progSelect"></select>
-      <p class="meta" id="progDesc" style="margin:10px 0 4px"></p>
-      <div id="planDayField" class="plan-day" hidden>
-        <label for="planDay" data-i18n="planDay"></label>
-        <select id="planDay"></select>
-      </div>
-      <div id="workoutRest" class="rest-timer" hidden>
-        <label for="restDuration">
-          <span data-i18n="restDuration"></span>
-          <select id="restDuration">
-            <option value="60">1:00</option>
-            <option value="90" selected>1:30</option>
-            <option value="120">2:00</option>
-            <option value="180">3:00</option>
-          </select>
-        </label>
-        <output id="restCountdown" dir="ltr" data-i18n-aria="workoutRest" aria-live="off" hidden></output>
-        <span id="restStatus" class="meta" role="status"></span>
-        <button type="button" class="ghost" id="stopRest" data-i18n="stopRest" hidden></button>
-      </div>
-      <div id="progList"></div>
-      <button class="btn" id="progAll" style="margin-top:12px;width:100%" data-i18n="addProgram"></button>
-    </details>
-
-    <div class="card">
+    <section class="card" aria-labelledby="exerciseLogTitle">
       <div class="exercise-log-header">
-        <h3 data-i18n="exLog"></h3>
+        <h3 id="exerciseLogTitle" tabindex="-1" data-i18n="exLog"></h3>
         <button class="btn" type="button" id="addExerciseButton" aria-controls="exForm" aria-expanded="false" data-i18n-title="addExercise">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
         </button>
@@ -224,16 +214,53 @@ a{color:var(--accent)}
         <label><span data-i18n="videoLink"></span><input name="video" type="url" data-i18n-ph="videoPh"></label>
         <button class="btn" type="submit" data-i18n="add"></button>
       </form>
+      <button class="btn" id="beginSet" type="button" data-i18n="beginSet" aria-controls="workoutRest"></button>
+      <details id="logPrograms" class="workout-disclosure log-programs">
+        <summary><span data-i18n="programs"></span></summary>
+        <label for="progSelect" data-i18n="chooseProgram"></label>
+        <select id="progSelect"></select>
+        <p class="meta" id="progDesc" style="margin:10px 0 4px"></p>
+        <div id="planDayField" class="plan-day" hidden>
+          <label for="planDay" data-i18n="planDay"></label>
+          <select id="planDay"></select>
+        </div>
+        <button class="btn" id="progAll" type="button"></button>
+        <div id="progList"></div>
+      </details>
+      <p id="programLogStatus" class="meta program-log-status" role="status"></p>
       <div class="stats">
         <div class="stat"><b id="sCount">0</b><span data-i18n="exercisesN"></span></div>
         <div class="stat"><b id="sSets">0</b><span data-i18n="setsN"></span></div>
         <div class="stat"><b id="sVol">0</b><span data-i18n="volume"></span></div>
       </div>
+      <p id="exerciseSwipeHint" class="meta exercise-swipe-hint" data-i18n="exerciseSwipeHint" hidden></p>
+      <div id="exerciseRemovalFeedback" hidden>
+        <span class="meta" id="exerciseRemovalStatus" role="status"></span>
+        <button class="ghost" type="button" id="undoExerciseRemove" data-i18n="undoExerciseRemove" hidden></button>
+      </div>
       <div class="tablewrap"><table>
         <thead><tr><th data-i18n="thEx"></th><th data-i18n="muscle"></th><th data-i18n="thEquip"></th><th data-i18n="thWeight"></th><th data-i18n="thSetsReps"></th><th data-i18n="thVideo"></th><th></th></tr></thead>
         <tbody id="exBody"></tbody>
       </table></div>
-    </div>
+    </section>
+
+    <aside id="workoutRest" class="rest-timer" aria-labelledby="restTitle" hidden>
+      <h3 id="restTitle" data-i18n="workoutRest"></h3>
+      <div class="rest-timer-controls">
+        <output id="restCountdown" dir="ltr" data-i18n-aria="workoutRest" aria-live="off" hidden></output>
+        <span id="restStatus" class="meta" role="status"></span>
+        <label id="restDurationLabel" for="restDuration">
+          <span data-i18n="restDuration"></span>
+          <select id="restDuration">
+            <option value="60">1:00</option>
+            <option value="90" selected>1:30</option>
+            <option value="120">2:00</option>
+            <option value="180">3:00</option>
+          </select>
+        </label>
+        <button type="button" class="ghost" id="stopRest" data-i18n="stopRest"></button>
+      </div>
+    </aside>
 
     <div id="myVideos"></div>
 
@@ -256,7 +283,10 @@ a{color:var(--accent)}
     <p class="sub" data-i18n="nutritionSub"></p>
 
     <section class="card" aria-labelledby="nutrition-summary-title">
-      <h3 id="nutrition-summary-title" data-i18n="todayLog"></h3>
+      <div class="exercise-log-header">
+        <h3 id="nutrition-summary-title" data-i18n="todayLog"></h3>
+        <button class="btn" type="button" id="quick-add-trigger" aria-haspopup="dialog" aria-controls="quickAdd" data-i18n="quickAddMeal"></button>
+      </div>
       <div class="stats nutrition-metrics">
         <div class="stat" data-nutrient="calories">
           <span class="nutrient-label"><span class="ico" data-ico="kcal" aria-hidden="true"></span><span data-i18n="calories"></span></span>
@@ -356,6 +386,15 @@ a{color:var(--accent)}
   </form>
 </dialog>
 
+<dialog id="exerciseRemove" aria-labelledby="exerciseRemoveTitle" aria-describedby="exerciseRemoveName">
+  <h3 id="exerciseRemoveTitle" data-i18n="removeWorkoutTitle"></h3>
+  <p id="exerciseRemoveName"></p>
+  <form method="dialog">
+    <button class="ghost" value="cancel" data-i18n="close" autofocus></button>
+    <button class="ghost" value="remove" data-i18n="del"></button>
+  </form>
+</dialog>
+
 <dialog id="quickAdd" aria-labelledby="quick-add-title">
   <div class="quick-heading">
     <h3 id="quick-add-title" data-i18n="quickAdd"></h3>
@@ -407,7 +446,7 @@ a{color:var(--accent)}
 </div>
 
 <div id="app-bottom-navigation"></div>
-<script src="app-header.js?v=24"></script>
+<script src="app-header.js?v=27"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -449,12 +488,15 @@ ar: {
   offline:'بدون إنترنت', theme:'الوضع', light:'نهاري', dark:'ليلي',
   workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', log:'السجل', settings:'الإعدادات', navigation:'التنقل الرئيسي',
   workoutsSub:'شاهد طريقة الأداء الصحيحة، وسجّل تمارينك بالأوزان والمعدات.',
-  programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج كاملاً للسجل', added:'✓ أُضيف للسجل', addOne:'+ أضف',
+  programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج للسجل', added:'أُضيفت التمارين إلى سجل اليوم.', programSaveFailed:'تعذّر حفظ التمارين. حاول مرة أخرى.', addOne:'+ أضف',
   fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
-  restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
-  lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف تمارين اليوم للسجل',
+  beginSet:'ابدأ المجموعة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
+  lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف كل تمارين اليوم للسجل',
   planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
   editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
+  exerciseSwipeHint:'اسحب اسم التمرين لليسار لحذفه.', removeWorkoutTitle:'حذف هذا التمرين من السجل؟',
+  workoutRemoved:'تم حذف التمرين.', workoutRestored:'تم استرجاع التمرين.', undoExerciseRemove:'تراجع',
+  workoutLogChanged:'تغيّر السجل. اختر التمرين مرة أخرى.',
   addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
   exercisesN:'تمارين', setsN:'مجموعات', volume:'الحجم (كجم)', exLog:'سجل تمارينك',
@@ -465,7 +507,7 @@ ar: {
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
   nutritionSub:'سجّل وجباتك وتابع السعرات والمغذيات خلال اليوم.',
   mealCapture:'حساب الوجبة', mealCaptureHelp:'على الآيفون، يبدأ التحليل تلقائيًا بمجرد اعتماد صورة الطبق. يمكنك أيضًا إدخال المكونات بالكتابة أو الصوت.',
-  quickAdd:'إضافة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
+  quickAdd:'إضافة', quickAddMeal:'إضافة وجبة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
   quickFavorites:'المفضلة', quickRecent:'الأخيرة', quickNoFavorites:'اضغط ☆ بجانب عنصر لإضافته إلى المفضلة.',
   quickNoRecent:'ستظهر هنا العناصر الأخيرة التي لم تضفها إلى المفضلة.', quickLog:'سجّل', quickSaved:'أُضيف إلى سجل اليوم.',
   quickFavoriteOn:'أضف إلى المفضلة', quickFavoriteOff:'أزل من المفضلة', quickSaveFailed:'تعذّر الحفظ على هذا الجهاز.',
@@ -510,12 +552,15 @@ en: {
   offline:'Offline', theme:'Theme', light:'Light', dark:'Dark',
   workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', log:'History', settings:'Settings', navigation:'Main navigation',
   workoutsSub:'Watch proper form, and log your workouts with weights and equipment.',
-  programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add whole program to log', added:'✓ Added to log', addOne:'+ Add',
+  programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add program to log', added:'Exercises added to today’s log.', programSaveFailed:'Could not save the exercises. Try again.', addOne:'+ Add',
   fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
-  restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
-  lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add this day to the log',
+  beginSet:'Begin set', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
+  lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add all exercises for this day',
   planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
   editExercise:'Edit exercise', saveExercise:'Save changes',
+  exerciseSwipeHint:'Swipe the exercise name left to delete it.', removeWorkoutTitle:'Delete this exercise from the log?',
+  workoutRemoved:'Exercise deleted.', workoutRestored:'Exercise restored.', undoExerciseRemove:'Undo',
+  workoutLogChanged:'The log changed. Select the exercise again.',
   addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
   exercisesN:'Exercises', setsN:'Sets', volume:'Volume (kg)', exLog:'Your workout log',
@@ -526,7 +571,7 @@ en: {
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
   nutritionSub:'Log meals and track your calories and macros throughout the day.',
   mealCapture:'Meal calculator', mealCaptureHelp:'On iPhone, your plate photo is analyzed as soon as you confirm it. You can also enter ingredients by typing or speaking.',
-  quickAdd:'Add', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
+  quickAdd:'Add', quickAddMeal:'Add meal', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
   quickFavorites:'Favorites', quickRecent:'Recent', quickNoFavorites:'Tap ☆ beside an item to save it to Favorites.',
   quickNoRecent:'Recent items outside your favorites appear here.', quickLog:'Log', quickSaved:'Added to today’s log.',
   quickFavoriteOn:'Add to favorites', quickFavoriteOff:'Remove from favorites', quickSaveFailed:'Could not save on this device.',
@@ -752,7 +797,7 @@ function renderEx(){
   $('#exBody').innerHTML = ex.length ? ex.map((e,i) => {
     const href = vidFor(e.name, e.key, e.video);
     const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
-    return `<tr><td><b>${esc(name)}</b></td><td><span class="tag">${esc(tv(e.muscle))}</span></td><td>${esc(tv(e.equip))}</td>
+    return `<tr><td class="exercise-name" data-swipe-exercise="${i}"><b>${esc(name)}</b></td><td><span class="tag">${esc(tv(e.muscle))}</span></td><td>${esc(tv(e.equip))}</td>
     <td>${e.weight ? esc(e.weight)+' '+t('kg') : '—'}</td><td>${esc(e.sets)} × ${esc(e.reps)}</td>
     <td>${videoButton(href)}</td>
     <td><div class="exercise-actions">
@@ -760,6 +805,10 @@ function renderEx(){
       <button class="ghost" data-del="${i}">${t('del')}</button>
     </div></td></tr>`; }).join('')
     : `<tr><td colspan="7" class="empty">${t('noEx')}</td></tr>`;
+  $('#exerciseSwipeHint').hidden = !ex.length;
+  for (const cell of $('#exBody').querySelectorAll('[data-swipe-exercise]')) {
+    enableLeftSwipe(cell, () => requestExerciseRemoval(Number(cell.dataset.swipeExercise)));
+  }
   $('#sCount').textContent = ex.length.toLocaleString(loc());
   $('#sSets').textContent = ex.reduce((a,e) => a + +e.sets, 0).toLocaleString(loc());
   $('#sVol').textContent = ex.reduce((a,e) => a + (+e.weight||0) * e.sets * e.reps, 0).toLocaleString(loc());
@@ -782,23 +831,78 @@ exerciseForm.onsubmit = ev => {
   if(!entry.name || !Number.isInteger(+entry.sets) || +entry.sets < 1 || +entry.sets > 100 || !Number.isInteger(+entry.reps) || +entry.reps < 1 || +entry.reps > 3600 || (entry.weight !== '' && (!Number.isFinite(+entry.weight) || +entry.weight < 0 || +entry.weight > 2000))) { alert(lang === 'ar' ? 'تحقق من بيانات التمرين.' : 'Check the exercise details.'); return; }
   entry.date = today();
   entry.equipLabel = { ar: T.ar[entry.equip] ?? entry.equip, en: T.en[entry.equip] ?? entry.equip };
-  ex.unshift(entry);
-  store.set('exercises', ex); ev.target.reset(); renderEx();
+  const next = [entry, ...store.get('exercises', [])];
+  if (!store.set('exercises', next)) { alert(t('quickSaveFailed')); return; }
+  ex = next;
+  ev.target.reset();
+  renderEx();
   refreshPlanHistory();
+  startRest();
   setExerciseFormOpen(false);
   addExerciseButton.focus({ preventScroll: true });
 };
 const exerciseEdit = $('#exerciseEdit');
 const exerciseEditForm = $('#exerciseEditForm');
+const exerciseRemove = $('#exerciseRemove');
+let exerciseToRemove = null;
+let removedExercise = null;
 let editedExercise = null;
+
+function showExerciseRemoval(message) {
+  $('#exerciseRemovalStatus').textContent = t(message);
+  $('#exerciseRemovalFeedback').hidden = false;
+  $('#undoExerciseRemove').hidden = !removedExercise;
+}
+
+function requestExerciseRemoval(index) {
+  const exercise = ex[index];
+  if (!exercise || exerciseRemove.open) return;
+  exerciseToRemove = { index, snapshot: JSON.stringify(ex) };
+  exerciseRemove.returnValue = '';
+  $('#exerciseRemoveName').textContent = (lang === 'ar' ? exercise.ar : exercise.en) || exercise.name;
+  exerciseRemove.showModal();
+}
+
+exerciseRemove.addEventListener('close', () => {
+  const request = exerciseToRemove;
+  exerciseToRemove = null;
+  if (!request || exerciseRemove.returnValue !== 'remove') return;
+  const next = store.get('exercises', []);
+  if (JSON.stringify(next) !== request.snapshot) {
+    ex = next;
+    renderEx();
+    refreshPlanHistory();
+    showExerciseRemoval('workoutLogChanged');
+    return;
+  }
+  const [entry] = next.splice(request.index, 1);
+  if (!store.set('exercises', next)) { showExerciseRemoval('quickSaveFailed'); return; }
+  removedExercise = { index: request.index, entry };
+  ex = next;
+  renderEx();
+  refreshPlanHistory();
+  showExerciseRemoval('workoutRemoved');
+  $('#undoExerciseRemove').focus({preventScroll: true});
+});
+
+$('#undoExerciseRemove').onclick = () => {
+  if (!removedExercise) return;
+  const next = store.get('exercises', []);
+  next.splice(removedExercise.index, 0, removedExercise.entry);
+  if (!store.set('exercises', next)) { showExerciseRemoval('quickSaveFailed'); return; }
+  removedExercise = null;
+  ex = next;
+  renderEx();
+  refreshPlanHistory();
+  showExerciseRemoval('workoutRestored');
+  $('#exerciseLogTitle').focus({preventScroll: true});
+};
+
 $('#exBody').onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.del !== undefined) {
-    ex.splice(Number(button.dataset.del), 1);
-    store.set('exercises', ex);
-    renderEx();
-    refreshPlanHistory();
+    requestExerciseRemoval(Number(button.dataset.del));
   } else if (button.dataset.editExercise !== undefined) {
     editedExercise = ex[Number(button.dataset.editExercise)];
     $('#exerciseEditName').textContent = (lang === 'ar' ? editedExercise.ar : editedExercise.en) || editedExercise.name;
@@ -821,6 +925,9 @@ exerciseEdit.addEventListener('close', () => { editedExercise = null; });
 // ===== البرامج الجاهزة =====
 const OLD_PROG = { full:'fullFour', 'شامل':'fullFour', 'دفع':'push', 'سحب':'pull', 'أرجل':'legsDay' };
 const isProgram = key => Object.hasOwn(progDesc, key);
+const logPrograms = $('#logPrograms');
+const programLogStatus = $('#programLogStatus');
+const planDayLabels = ['A', 'B', 'C', 'D'];
 let prog = store.get('prog', 'fullFour');
 prog = Object.hasOwn(OLD_PROG, prog) ? OLD_PROG[prog] : isProgram(prog) ? prog : 'fullFour';
 let planDay = 0;
@@ -828,17 +935,27 @@ const planDrafts = new Map();
 let restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
 let restTick;
 
+function workoutDayLabel(index) {
+  const day = (index + 1).toLocaleString(loc());
+  return (lang === 'ar' ? 'اليوم ' : 'Day ') + day + ' · ' + planDayLabels[index];
+}
+
 function renderRest() {
-  const remaining = Math.max(0, Math.ceil((restDeadline - Date.now()) / 1000));
+  const ms = restDeadline - Date.now();
+  const visible = restDeadline > 0 && ms > -15_000;
+  const remaining = Math.max(0, Math.ceil(ms / 1000));
+  $('#workoutRest').hidden = !visible;
   $('#restCountdown').hidden = remaining === 0;
   $('#restCountdown').textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
-  $('#restStatus').textContent = restDeadline && !remaining ? t('restDone') : '';
-  $('#stopRest').hidden = !restDeadline;
-  if (!remaining && restTick !== undefined) {
+  const status = visible && !remaining ? t('restDone') : '';
+  if ($('#restStatus').textContent !== status) $('#restStatus').textContent = status;
+  $('#restDurationLabel').hidden = !remaining;
+  $('#stopRest').textContent = t(remaining ? 'stopRest' : 'close');
+  if (!visible && restTick !== undefined) {
     clearInterval(restTick);
     restTick = undefined;
   }
-  return remaining;
+  return visible;
 }
 
 function resumeRest() {
@@ -856,6 +973,8 @@ $('#stopRest').onclick = () => {
   store.set('workoutRestUntil', 0);
   renderRest();
 };
+$('#beginSet').onclick = startRest;
+$('#restDuration').onchange = startRest;
 document.addEventListener('visibilitychange', resumeRest);
 addEventListener('pageshow', () => {
   restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
@@ -915,12 +1034,11 @@ function renderProg(){
   selector.value = prog;
   $('#progDesc').textContent = t(progDesc[prog]);
   $('#planDayField').hidden = prog !== 'fullFour';
-  $('#workoutRest').hidden = prog !== 'fullFour';
   resumeRest();
   $('#progAll').textContent = t(prog === 'fullFour' ? 'addDay' : 'addProgram');
   if (prog === 'fullFour') {
-    $('#planDay').innerHTML = ['A','B','C','D'].map((day, i) =>
-      `<option value="${i}">${lang === 'ar' ? 'اليوم ' + (i+1).toLocaleString(loc()) + ' · ' + day : 'Day ' + (i+1) + ' · ' + day}</option>`).join('');
+    $('#planDay').innerHTML = planDays.map((_, i) =>
+      `<option value="${i}">${workoutDayLabel(i)}</option>`).join('');
     $('#planDay').value = planDay;
     $('#progList').innerHTML = planDays[planDay].map(planRow).join('');
     return;
@@ -936,6 +1054,9 @@ $('#progSelect').onchange = event => {
   store.set('prog', prog);
   renderProg();
 };
+logPrograms.addEventListener('toggle', () => {
+  if (logPrograms.open) programLogStatus.textContent = '';
+});
 $('#planDay').onchange = event => {
   planDay = Number(event.target.value);
   renderProg();
@@ -957,19 +1078,28 @@ function readPlanRow(row, oneSet = false) {
 }
 function addProgramEntries(entries) {
   const date = today();
-  ex = entries.map(entry => ({...entry, date, equipLabel: {ar: T.ar[entry.equip], en: T.en[entry.equip]}})).concat(ex);
-  store.set('exercises', ex);
+  const source = prog === 'fullFour' ? {program: prog, programDay: planDay} : {program: prog};
+  const added = entries.map(entry => ({
+    ...entry, ...source, date, equipLabel: {ar: T.ar[entry.equip], en: T.en[entry.equip]},
+  }));
+  const next = added.concat(store.get('exercises', []));
+  if (!store.set('exercises', next)) {
+    programLogStatus.textContent = t('programSaveFailed');
+    return false;
+  }
+  ex = next;
+  programLogStatus.textContent = '';
   renderEx();
   refreshPlanHistory();
+  startRest();
+  return true;
 }
 $('#progList').onclick = ev => {
   const button = ev.target.closest('button[data-pi]');
   if (!button) return;
   const oneSet = button.hasAttribute('data-log-set');
   const entry = prog === 'fullFour' ? readPlanRow(button.closest('[data-plan-index]'), oneSet) : toEx(programs[prog][button.dataset.pi]);
-  if (!entry) return;
-  addProgramEntries([entry]);
-  if (oneSet) startRest();
+  if (!entry || !addProgramEntries([entry])) return;
   button.textContent = oneSet ? t('setLogged') : '✓';
   setTimeout(() => button.textContent = t(oneSet ? 'logSet' : 'addOne'), 900);
 };
@@ -982,9 +1112,10 @@ $('#progAll').onclick = () => {
       entries.push(entry);
     }
   } else entries.push(...programs[prog].map(toEx));
-  addProgramEntries(entries);
-  $('#progAll').textContent = t('added');
-  setTimeout(() => $('#progAll').textContent = t(prog === 'fullFour' ? 'addDay' : 'addProgram'), 1800);
+  if (!addProgramEntries(entries)) return;
+  logPrograms.open = false;
+  programLogStatus.textContent = t('added');
+  $('#exerciseLogTitle').focus();
 };
 
 // ===== مكتبة التمارين =====
@@ -1612,6 +1743,7 @@ function renderQuickAdd() {
         quickAdd.close();
         selectPanel(kind === 'food' ? 'nutrition' : 'workout');
         scrollTo(0, 0);
+        if (kind === 'workout') startRest();
         const toast = $('#quick-toast');
         toast.textContent = t('quickSaved')+' '+name;
         toast.hidden = false;
@@ -1632,13 +1764,7 @@ function openQuickAdd() {
   if (!quickAdd.open) quickAdd.showModal();
 }
 
-quickTrigger.setAttribute('aria-haspopup','dialog');
-quickTrigger.setAttribute('aria-controls','quickAdd');
-quickTrigger.onclick = event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  openQuickAdd();
-};
+quickTrigger.onclick = openQuickAdd;
 document.querySelectorAll('[data-quick-kind]').forEach(button => {
   button.onclick = () => { quickKind = button.dataset.quickKind; renderQuickAdd(); };
 });

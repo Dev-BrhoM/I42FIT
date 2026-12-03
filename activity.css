@@ -76,7 +76,8 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 #import-details { margin-top: 12px; }
 #import-details .buttons { margin-top: 8px; }
 #sessions { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
-#sessions button { width: 100%; display: grid; text-align: start; }
+#sessions .session-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#sessions .session-summary { flex: 1 1 11rem; min-width: 0; display: grid; text-align: start; }
 #sessions button[aria-current="true"] { border-color: var(--accent); background: var(--soft); }
 #sessions small { color: var(--muted); font-weight: 400; }
 @media (min-width: 720px) {
@@ -165,7 +166,7 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 .activity-metric { justify-content: center; flex-wrap: wrap; gap: 3px 5px; }
 .activity-intro { color: var(--muted); margin: 0 0 16px; }
 .note-label { margin-top: 12px; }
-#activity-description {
+#activity-description, #history-activity-fields textarea {
   display: block;
   width: 100%;
   border: 1px solid var(--line);
@@ -190,7 +191,7 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 #daily details ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 #daily details li { border-top: 1px solid var(--line); }
 .history-entry-content { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 8px; padding: 6px 8px; background: var(--panel); }
-.history-entry-swipe { position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.history-entry-swipe { position: relative; overflow: clip; touch-action: pan-y; }
 .history-entry-swipe.is-swiping .history-entry-content { transform: translateX(var(--swipe-x, 0px)); user-select: none; }
 .history-swipe-action { position: absolute; inset: 0; display: grid; align-items: center; padding-right: 12px; justify-items: end; direction: ltr; background: var(--energy-soft); color: var(--energy); font-weight: 700; }
 .history-swipe-hint { display: none; }
@@ -223,7 +224,7 @@ button.primary { background: var(--action); color: var(--action-ink); border-col
 
 #history-edit fieldset { min-width: 0; border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 #history-workout-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#history-edit input { font-size: max(1rem, 16px); }
+#history-edit :is(input, select, textarea) { font-size: max(1rem, 16px); }
 #history-food-preview { color: var(--energy); font-weight: 700; }
 #history-feedback { position: fixed; z-index: 25; inset-inline: 12px; bottom: calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom), 8px) + 10px); max-width: 540px; margin-inline: auto; display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--control-radius); box-shadow: var(--nav-shadow); }
 #history-status { flex: 1; margin: 0; }

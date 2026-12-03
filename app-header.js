@@ -6,9 +6,6 @@ document.getElementById('app-header').innerHTML = `<header class="app-header">
       <h1 class="word">I42<span>FIT</span></h1>
     </div>
     <div class="tools">
-      <a class="quick-add-trigger" id="quick-add-trigger" href="gym-app.html?tab=nutrition&amp;add=1">
-        <span aria-hidden="true">＋</span><span data-i18n="quickAdd">إضافة</span>
-      </a>
       <span class="pill" id="netPill" hidden data-i18n="offline"></span>
     </div>
   </header>`;
@@ -53,4 +50,47 @@ if (document.body.dataset.page === 'activity') {
     selectActivityView();
     scrollTo(0, 0);
   });
+}
+
+function enableLeftSwipe(row, onSwipe) {
+  let gesture;
+  const reset = () => {
+    gesture = undefined;
+    row.classList.remove('is-swiping');
+    row.style.removeProperty('--swipe-x');
+  };
+
+  row.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button, a, input, select, textarea')) return;
+    gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, swiping: false};
+  });
+  row.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x;
+    const dy = Math.abs(event.clientY - gesture.y);
+    if (!gesture.swiping) {
+      if (Math.max(Math.abs(dx), dy) < 10) return;
+      if (-dx < dy * 1.4 || dx >= 0) {
+        reset();
+        return;
+      }
+      gesture.swiping = true;
+      row.setPointerCapture(event.pointerId);
+      row.classList.add('is-swiping');
+    }
+    row.style.setProperty('--swipe-x', Math.max(-row.clientWidth, Math.min(0, dx)) + 'px');
+  });
+  row.addEventListener('pointerup', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const distance = gesture.x - event.clientX;
+    const threshold = Math.max(34, Math.min(88, row.clientWidth * .35));
+    const shouldRemove = gesture.swiping && distance >= threshold;
+    reset();
+    if (shouldRemove) onSwipe();
+  });
+  row.addEventListener('pointercancel', reset);
+  row.addEventListener('lostpointercapture', event => {
+    if (event.target === row) reset();
+  });
+  row.addEventListener('pointerleave', () => { if (!gesture?.swiping) reset(); });
 }

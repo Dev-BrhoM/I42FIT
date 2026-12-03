@@ -5,6 +5,7 @@ const labels = {
     privacyPolicy: 'سياسة الخصوصية',
     exportRoute: 'مشاركة النشاط', routeShareTitle: 'معاينة المشاركة', routeShareClose: 'إغلاق', routeCardMode: 'بطاقة المسار',
     routePhotoMode: 'اختر صورة', routeSaveImage: 'مشاركة الصورة', routeSaveDownload: 'تنزيل الصورة', routePhotoFailed: 'تعذّر فتح الصورة. جرّب صورة أخرى.',
+    routeSavePhotos: 'حفظ في الصور', routePhotoSaved: 'تم حفظ الصورة في تطبيق الصور.', routePhotoAccess: 'اسمح لـ I42FIT بإضافة الصور من إعدادات الآيفون ثم أعد المحاولة.',
     routePhotoLoading: 'جارٍ تجهيز الصورة…', routeNoGPS: 'لا يوجد مسار GPS لهذه الجلسة', routeSpeed: 'متوسط السرعة', routeSpeedUnit: 'كم/س', routeWeight: 'وزنك (كجم) لحساب الحرق التقديري',
     routeDistance: 'المسافة المقطوعة', routePace: 'متوسط الوتيرة', routeCalories: 'السعرات النشطة',
     routeBurnRate: 'متوسط معدل الحرق', routeCalorieUnit: 'سعرة', routeRateUnit: 'سعرة / ساعة',
@@ -64,7 +65,7 @@ const labels = {
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
     manageRecords: 'السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
     quickAdd: 'إضافة', historyMeals: 'الوجبات', allEntries: 'كل السجلات', editHistoryRecord: 'تعديل', repeatHistoryMeal: 'أضف لليوم',
-    editHistoryWorkout: 'تعديل التمرين', editHistoryMeal: 'تعديل الوجبة', historyWeight: 'الوزن (كجم)', historySets: 'المجموعات',
+    editHistoryWorkout: 'تعديل التمرين', editHistoryMeal: 'تعديل الوجبة', editHistoryActivity: 'تعديل النشاط', historyWeight: 'الوزن (كجم)', historySets: 'المجموعات',
     historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
     saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
     historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
@@ -93,6 +94,7 @@ const labels = {
     privacyPolicy: 'Privacy Policy',
     exportRoute: 'Share activity', routeShareTitle: 'Share preview', routeShareClose: 'Close', routeCardMode: 'Route card',
     routePhotoMode: 'Choose photo', routeSaveImage: 'Share image', routeSaveDownload: 'Download image', routePhotoFailed: 'Could not open the photo. Try another image.',
+    routeSavePhotos: 'Save to Photos', routePhotoSaved: 'Image saved to Photos.', routePhotoAccess: 'Allow I42FIT to add photos in iPhone Settings, then try again.',
     routePhotoLoading: 'Preparing photo…', routeNoGPS: 'No GPS route for this activity', routeSpeed: 'Average speed', routeSpeedUnit: 'km/h', routeWeight: 'Your weight (kg) for estimated burn',
     routeDistance: 'Distance covered', routePace: 'Average pace', routeCalories: 'Active calories',
     routeBurnRate: 'Average burn rate', routeCalorieUnit: 'kcal', routeRateUnit: 'kcal / hour',
@@ -152,7 +154,7 @@ const labels = {
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
     manageRecords: 'Entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
     quickAdd: 'Add', historyMeals: 'Meals', allEntries: 'All entries', editHistoryRecord: 'Edit', repeatHistoryMeal: 'Add to today',
-    editHistoryWorkout: 'Edit workout', editHistoryMeal: 'Edit meal', historyWeight: 'Weight (kg)', historySets: 'Sets',
+    editHistoryWorkout: 'Edit workout', editHistoryMeal: 'Edit meal', editHistoryActivity: 'Edit activity', historyWeight: 'Weight (kg)', historySets: 'Sets',
     historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
     saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
     historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
@@ -671,6 +673,9 @@ const historyEdit = $('history-edit');
 const historyEditForm = $('history-edit-form');
 const workoutFields = $('history-workout-fields');
 const foodFields = $('history-food-fields');
+const activityFields = $('history-activity-fields');
+const historyActivityKind = historyEditForm.elements.namedItem('kind');
+const historyActivityDescription = historyEditForm.elements.namedItem('description');
 const historyGrams = $('history-food-grams');
 const historyUndo = $('history-undo');
 let recordToRemove = null;
@@ -696,6 +701,10 @@ function findHistoryRecord(record) {
 }
 
 function focusHistoryDay(date) {
+  if (document.body.dataset.view !== 'log') {
+    $('history-title').focus({preventScroll: true});
+    return;
+  }
   const day = [...$('daily').children].find(item => item.dataset.date === date);
   (day?.querySelector('summary') ?? $('daily-kind')).focus({preventScroll: true});
 }
@@ -720,7 +729,11 @@ historyRemove.addEventListener('close', () => {
       entries.splice(index, 1);
       localStorage.setItem(record.key, JSON.stringify(entries));
       removedHistoryRecord = {key: record.key, id: record.id, index, item, date: record.date};
-      if (record.id !== undefined && selected?.id === record.id) selected = null;
+      if (record.key === storageKey && selected?.id === record.id) {
+        selected = null;
+        $('tracking-status').textContent = '';
+        $('import-status').textContent = '';
+      }
       message = 'recordRemoved';
     } catch {
       message = 'recordRemoveFailed';
@@ -753,7 +766,7 @@ historyUndo.onclick = () => {
 $('history-dismiss').onclick = () => {
   removedHistoryRecord = null;
   showHistoryMessage('');
-  $('daily-kind').focus({preventScroll: true});
+  focusHistoryDay();
 };
 
 function adjustedHistoryFood(item, grams) {
@@ -773,21 +786,29 @@ function openHistoryEditor(record, repeat = false) {
   const found = findHistoryRecord(record);
   if (!found) {
     showHistoryMessage('recordChanged');
-    renderDaily();
+    renderHistory();
     return;
   }
   const {item} = found;
   const workout = record.key === 'exercises';
-  historyDraft = {record, item, workout, repeat};
+  const activity = record.key === storageKey;
+  historyDraft = {record, item, workout, activity, repeat};
   workoutFields.disabled = workoutFields.hidden = !workout;
-  foodFields.disabled = foodFields.hidden = workout;
-  if (workout) {
+  foodFields.disabled = foodFields.hidden = workout || activity;
+  activityFields.disabled = activityFields.hidden = !activity;
+  if (activity) {
+    historyActivityKind.replaceChildren(...activityKinds.map(kind => new Option(t(kind), kind)));
+    historyActivityKind.value = item.kind;
+    historyActivityDescription.value = item.description ?? '';
+  } else if (workout) {
     for (const key of ['weight', 'sets', 'reps']) historyEditForm.elements.namedItem(key).value = item[key] ?? '';
   } else {
     historyGrams.value = item.g;
     previewHistoryFood();
   }
-  $('history-edit-title').textContent = t(workout ? 'editHistoryWorkout' : repeat ? 'repeatHistoryMeal' : 'editHistoryMeal');
+  const title = activity ? 'editHistoryActivity'
+    : workout ? 'editHistoryWorkout' : repeat ? 'repeatHistoryMeal' : 'editHistoryMeal';
+  $('history-edit-title').textContent = t(title);
   $('history-edit-entry').textContent = record.label;
   $('history-edit-save').textContent = t(repeat ? 'repeatHistoryMeal' : 'saveHistoryChanges');
   $('history-edit-error').textContent = '';
@@ -800,16 +821,23 @@ historyEdit.addEventListener('close', () => { historyDraft = null; });
 historyEditForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!historyDraft || !historyEditForm.reportValidity()) return;
-  const {record, workout, repeat} = historyDraft;
+  const {record, workout, activity, repeat} = historyDraft;
   const found = findHistoryRecord(record);
   if (!found) {
     $('history-edit-error').textContent = t('recordChanged');
-    renderDaily();
+    renderHistory();
     return;
   }
   const {entries, index, item} = found;
-  const changed = workout ? {...item, ...Object.fromEntries(new FormData(historyEditForm))}
-    : adjustedHistoryFood(item, historyGrams.valueAsNumber);
+  let changed;
+  if (activity) {
+    const kind = historyActivityKind.value;
+    if (activityKinds.includes(kind)) changed = {...item, kind, description: historyActivityDescription.value.trim().slice(0, 280)};
+  } else if (workout) {
+    changed = {...item, ...Object.fromEntries(new FormData(historyEditForm))};
+  } else {
+    changed = adjustedHistoryFood(item, historyGrams.valueAsNumber);
+  }
   if (!changed) {
     $('history-edit-error').textContent = t('historySaveFailed');
     return;
@@ -831,49 +859,34 @@ historyEditForm.addEventListener('submit', event => {
   }
   historyEdit.close();
   showHistoryMessage(repeat ? 'historyMealRepeated' : 'historyUpdated');
-  renderDaily();
+  if (activity) {
+    if (selected?.id === record.id) {
+      selected = changed;
+      if (!current && !pendingImport) selectKind(changed.kind);
+    }
+    updateView();
+  } else {
+    renderDaily();
+  }
   focusHistoryDay(record.date);
 });
 
-function enableHistorySwipe(row, record) {
-  let gesture;
-  const reset = () => {
-    gesture = undefined;
-    row.classList.remove('is-swiping');
-    row.style.removeProperty('--swipe-x');
+function activityHistoryRecord(session) {
+  return {
+    key: storageKey, id: session.id, kind: session.kind, date: dayKey(session.started),
+    label: t(session.kind) + ' · ' + formatKm.format(session.meters / 1000) + ' ' + t('km'),
+    detail: session.description,
   };
+}
 
-  row.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
-    gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, swiping: false};
-  });
-  row.addEventListener('pointermove', event => {
-    if (gesture?.id !== event.pointerId) return;
-    const dx = event.clientX - gesture.x;
-    const dy = Math.abs(event.clientY - gesture.y);
-    if (!gesture.swiping) {
-      if (Math.max(Math.abs(dx), dy) < 10) return;
-      if (-dx < dy * 1.4 || dx >= 0) {
-        reset();
-        return;
-      }
-      gesture.swiping = true;
-      row.setPointerCapture(event.pointerId);
-      row.classList.add('is-swiping');
-    }
-    row.style.setProperty('--swipe-x', Math.max(-row.clientWidth, Math.min(0, dx)) + 'px');
-  });
-  row.addEventListener('pointerup', event => {
-    if (gesture?.id !== event.pointerId) return;
-    const distance = gesture.x - event.clientX;
-    const threshold = Math.min(88, row.clientWidth * .35);
-    const shouldRemove = gesture.swiping && distance >= threshold;
-    reset();
-    if (shouldRemove) requestRecordRemoval(record);
-  });
-  row.addEventListener('pointercancel', reset);
-  row.addEventListener('lostpointercapture', reset);
-  row.addEventListener('pointerleave', () => { if (!gesture?.swiping) reset(); });
+function historyAction(record, key, handler) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = t(key);
+  button.setAttribute('aria-label', t(key) + ' · ' + record.label);
+  button.onclick = () => handler(record);
+  if (key === 'removeRecord') button.className = 'history-remove-button';
+  return button;
 }
 
 function renderDaily() {
@@ -887,10 +900,9 @@ function renderDaily() {
   for (const session of savedSessions()) {
     const date = dayKey(session.started);
     const entry = day(date);
-    const label = t(session.kind) + ' · ' + formatKm.format(session.meters / 1000) + ' ' + t('km');
     entry.kinds.add(session.kind);
     entry.workouts++;
-    entry.records.push({key: storageKey, id: session.id, kind: session.kind, date, label});
+    entry.records.push(activityHistoryRecord(session));
     entry.steps += session.steps ?? 0;
   }
   const exercises = read('exercises', []);
@@ -1010,18 +1022,11 @@ function renderDaily() {
         }
         const actions = document.createElement('div');
         actions.className = 'history-entry-actions';
-        const action = (key, handler) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = t(key);
-          button.setAttribute('aria-label', t(key) + ' · ' + record.label);
-          button.onclick = handler;
-          actions.append(button);
-          return button;
-        };
-        if (record.key === 'exercises' || record.editable) action('editHistoryRecord', () => openHistoryEditor(record));
-        if (record.editable) action('repeatHistoryMeal', () => openHistoryEditor(record, true));
-        action('removeRecord', () => requestRecordRemoval(record)).className = 'history-remove-button';
+        if (record.key === storageKey || record.key === 'exercises' || record.editable) {
+          actions.append(historyAction(record, 'editHistoryRecord', openHistoryEditor));
+        }
+        if (record.editable) actions.append(historyAction(record, 'repeatHistoryMeal', entry => openHistoryEditor(entry, true)));
+        actions.append(historyAction(record, 'removeRecord', requestRecordRemoval));
         const content = document.createElement('div');
         content.className = 'history-entry-content';
         content.append(name, actions);
@@ -1033,7 +1038,7 @@ function renderDaily() {
           reveal.textContent = t('removeRecord');
           reveal.setAttribute('aria-hidden', 'true');
           row.prepend(reveal);
-          enableHistorySwipe(row, record);
+          enableLeftSwipe(row, () => requestRecordRemoval(record));
         }
         list.append(row);
       }
@@ -1167,10 +1172,15 @@ const routeShare = $('route-share');
 const shareCanvas = $('route-share-preview');
 const shareButton = $('share-route-image');
 const downloadButton = $('download-route-image');
+const savePhotosButton = $('save-route-photos');
 shareButton.hidden = !nativeTracker && typeof navigator.share !== 'function';
 downloadButton.hidden = Boolean(nativeTracker);
+savePhotosButton.hidden = !nativeTracker;
+let routeSaveSequence = 0;
+let pendingRouteSave = null;
 function setRouteExportBusy(busy) {
   shareButton.disabled = downloadButton.disabled = busy;
+  savePhotosButton.disabled = busy || pendingRouteSave !== null;
 }
 let shareSession = null;
 let sharePhoto = null;
@@ -1214,6 +1224,7 @@ $('route-weight').oninput = () => {
 };
 routeShare.addEventListener('close', () => {
   photoRequest++;
+  pendingRouteSave = null;
   shareSession = sharePhoto = null;
   $('route-photo').value = '';
 });
@@ -1246,8 +1257,8 @@ $('route-photo').onchange = async event => {
   }
 };
 
-async function exportRouteImage(share) {
-  if (!shareSession || shareButton.disabled) return;
+async function exportRouteImage(destination) {
+  if (!shareSession || shareButton.disabled || (destination === 'photos' && savePhotosButton.disabled)) return;
   routeShareStatus('');
   try {
     const format = sharePhoto ? 'jpeg' : 'png';
@@ -1256,12 +1267,19 @@ async function exportRouteImage(share) {
     const payload = image.split(',')[1];
     if (!payload || (nativeTracker && payload.length > 2_900_000)) throw Error('Export exceeds the supported size');
     if (nativeTracker) {
-      nativeTracker.postMessage({action:'shareRoute', image:payload});
+      if (destination === 'photos') {
+        const id = String(++routeSaveSequence);
+        nativeTracker.postMessage({action:'saveRoutePhoto', id, image:payload});
+        pendingRouteSave = id;
+        savePhotosButton.disabled = true;
+      } else {
+        nativeTracker.postMessage({action:'shareRoute', image:payload});
+      }
       return;
     }
     const name = 'I42FIT-' + dayKey(shareSession.started) + (sharePhoto ? '-story.jpg' : '-activity.png');
     const file = new File([Uint8Array.from(atob(payload), character => character.charCodeAt(0))], name, {type:'image/' + format});
-    if (share && navigator.canShare?.({files:[file]})) {
+    if (destination === 'share' && navigator.canShare?.({files:[file]})) {
       await navigator.share({files:[file]});
       return;
     }
@@ -1278,21 +1296,31 @@ async function exportRouteImage(share) {
     if (error.name !== 'AbortError') routeShareStatus('routeExportFailed');
   }
 }
-shareButton.onclick = () => exportRouteImage(true);
-downloadButton.onclick = () => exportRouteImage(false);
+shareButton.onclick = () => exportRouteImage('share');
+downloadButton.onclick = () => exportRouteImage('download');
+savePhotosButton.onclick = () => exportRouteImage('photos');
+window.i42RoutePhotoResult = ({id, status}) => {
+  if (id !== pendingRouteSave) return;
+  pendingRouteSave = null;
+  savePhotosButton.disabled = shareButton.disabled;
+  if (routeShare.open) routeShareStatus(status);
+};
 
 function renderHistory() {
   renderDaily();
   const sessions = savedSessions();
   $('history-empty').hidden = Boolean(sessions.length);
   $('sessions').replaceChildren(...sessions.map(session => {
+    const record = activityHistoryRecord(session);
     const li = document.createElement('li');
+    li.className = 'session-row';
     const button = document.createElement('button');
     button.type = 'button';
+    button.className = 'session-summary';
     button.disabled = Boolean(current || pendingImport);
     if (selected?.id === session.id) button.setAttribute('aria-current', 'true');
     const name = document.createElement('strong');
-    name.textContent = t(session.kind) + ' · ' + formatKm.format(session.meters / 1000) + ' ' + t('km');
+    name.textContent = record.label;
     const date = document.createElement('small');
     date.textContent = formatDate.format(session.started);
     button.append(name, date);
@@ -1308,7 +1336,10 @@ function renderHistory() {
       updateView();
       $('session-title').focus();
     };
-    li.append(button);
+    const actions = document.createElement('div');
+    actions.className = 'history-entry-actions';
+    actions.append(historyAction(record, 'editHistoryRecord', openHistoryEditor), historyAction(record, 'removeRecord', requestRecordRemoval));
+    li.append(button, actions);
     return li;
   }));
 }
@@ -1706,7 +1737,7 @@ window.addEventListener('pageshow', event => {
 });
 window.addEventListener('storage', event => {
   if (event.key === storageKey || event.key === 'exercises' || /^log-\d{4}-\d\d-\d\d$/.test(event.key)) {
-    if (selected && !savedSessions().some(session => session.id === selected.id)) selected = null;
+    if (selected && event.key === storageKey) selected = savedSessions().find(session => session.id === selected.id) ?? null;
     updateView();
   }
 });

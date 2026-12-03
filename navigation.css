@@ -9,7 +9,8 @@
   --accent: #09699c;
   --accent-ink: #fff;
   --accent-soft: #d9eefb;
-  --action: #08764d;
+  --action: #0b63b6;
+  --action-pressed: #095194;
   --action-ink: #fff;
   --energy: #a13e12;
   --energy-soft: #fff0e6;
@@ -39,8 +40,9 @@
     --accent: #63ceff;
     --accent-ink: #102335;
     --accent-soft: #183e57;
-    --action: #43d99a;
-    --action-ink: #102b24;
+    --action: #6cc5ff;
+    --action-pressed: #9bd9ff;
+    --action-ink: #102335;
     --energy: #ffad70;
     --energy-soft: #382b2e;
     --protein: #ffa1c1;
@@ -63,8 +65,9 @@
   --accent: #63ceff;
   --accent-ink: #102335;
   --accent-soft: #183e57;
-  --action: #43d99a;
-  --action-ink: #102b24;
+  --action: #6cc5ff;
+  --action-pressed: #9bd9ff;
+  --action-ink: #102335;
   --energy: #ffad70;
   --energy-soft: #382b2e;
   --protein: #ffa1c1;
@@ -169,6 +172,6 @@ h3 { font-size: 1.12rem; }
 .seg button.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
 
 .app-header .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
-.quick-add-trigger { display: inline-flex; gap: 4px; align-items: center; justify-content: center; min-height: 44px; padding-inline: 12px; border-radius: var(--control-radius); background: var(--action); color: var(--action-ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+:is(.btn, button.primary):active { background: var(--action-pressed); filter: none; }
 
 .app-header .pill { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
