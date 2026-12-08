@@ -26,7 +26,7 @@
 </script>
 <style>
 .btn,.ghost{min-height:44px;touch-action:manipulation}
-@media (max-width:520px){ .stats{grid-template-columns:repeat(3,1fr)} .stat b{font-size:1.15rem} th,td{padding:8px 6px;font-size:.88rem} }
+@media (max-width:520px){ .stats{grid-template-columns:repeat(2,1fr)} .stat b{font-size:1.15rem} th,td{padding:8px 6px;font-size:.88rem} }
 .sub{color:var(--muted);margin:0 0 20px}
 .panel{display:none}.panel.on{display:block}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:16px;margin-bottom:14px}
@@ -76,7 +76,7 @@ table.is-empty thead{display:none}
   .cards-mobile td:last-child .exercise-actions{justify-content:flex-end}
   .cards-mobile td:last-child:not(:first-child){text-align:end}
 }
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .stat{min-width:0;background:var(--surface2);border-radius:var(--control-radius);padding:10px;text-align:center}
 .stat b{display:block;font-size:1.32rem;color:var(--accent);font-variant-numeric:tabular-nums}
 a{color:var(--accent)}
@@ -264,7 +264,6 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
       <div class="stats">
         <div class="stat"><b id="sCount">0</b><span data-i18n="exercisesN"></span></div>
         <div class="stat"><b id="sSets">0</b><span data-i18n="setsN"></span></div>
-        <div class="stat"><b id="sVol">0</b><span data-i18n="volume"></span></div>
       </div>
       <p id="exerciseSwipeHint" class="meta exercise-swipe-hint" data-i18n="exerciseSwipeHint" hidden></p>
       <div id="exerciseRemovalFeedback" hidden>
@@ -535,7 +534,7 @@ ar: {
   workoutLogChanged:'تغيّر السجل. اختر التمرين مرة أخرى.',
   lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
-  exercisesN:'تمارين', setsN:'مجموعات', volume:'الحجم (كجم)', exLog:'سجل تمارينك',
+  exercisesN:'تمارين', setsN:'مجموعات', exLog:'سجل تمارينك',
   thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
   noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', noExFriendly:'سجلّك فارغ اليوم. أضف أول تمرين أو اختر برنامجًا جاهزًا 💪', myVideos:'فيديوهاتي',
   library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
@@ -566,10 +565,10 @@ ar: {
   mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
   mealTooMany:'يمكن مراجعة ١٢ مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
   kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
-  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو المطعم أو الباركود. النتائج من قاعدة USDA الحكومية، وملصقات المنتجات عبر Open Food Facts، والقيم الرسمية للمطاعم.',
+  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو المطعم أو الباركود. النتائج من قاعدة بيانات غذائية عامة، وملصقات المنتجات عبر Open Food Facts، والقيم الرسمية للمطاعم.',
   foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
   searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
-  kcalLeft:'متبقٍّ {n} سعرة من هدفك ({g})', kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcUsda:'USDA (قيم مخبرية)', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
+  kcalLeft:'متبقٍّ {n} سعرة من هدفك ({g})', kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
   calories:'السعرات الحرارية', loggedFoods:'الأطعمة المسجّلة اليوم', todayLog:'ملخص اليوم', clearToday:'مسح اليوم', clearConfirm:'مسح سجل اليوم؟', noFood:'لم تسجّل أي طعام اليوم',
   thFood:'الطعام', thBrand:'الشركة', thQty:'الكمية',
   scanTitle:'امسح الباركود', scanPhoto:'اختر صورة الباركود', scanAim:'وجّه الكاميرا نحو باركود المنتج',
@@ -599,7 +598,7 @@ en: {
   workoutLogChanged:'The log changed. Select the exercise again.',
   lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
-  exercisesN:'Exercises', setsN:'Sets', volume:'Volume (kg)', exLog:'Your workout log',
+  exercisesN:'Exercises', setsN:'Sets', exLog:'Your workout log',
   thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
   noEx:'No exercises yet — add your first one above', noExFriendly:'Your log is empty today. Add your first exercise or pick a ready-made program 💪', myVideos:'My videos',
   library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
@@ -630,10 +629,10 @@ en: {
   mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
   mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
   kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
-  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand, restaurant or barcode. Results come from the USDA database, product labels via Open Food Facts, and official restaurant values.',
+  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand, restaurant or barcode. Results come from a general food database, product labels via Open Food Facts, and official restaurant values.',
   foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
   searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
-  kcalLeft:'{n} kcal left of your {g} goal', kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcUsda:'USDA (lab values)', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
+  kcalLeft:'{n} kcal left of your {g} goal', kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
   calories:'Calories', loggedFoods:'Foods logged today', todayLog:'Today\'s summary', clearToday:'Clear today', clearConfirm:'Clear today\'s log?', noFood:'Nothing logged today',
   thFood:'Food', thBrand:'Brand', thQty:'Amount',
   scanTitle:'Scan barcode', scanPhoto:'Choose a barcode photo', scanAim:'Point the camera at the product barcode',
@@ -848,7 +847,6 @@ function renderEx(){
   }
   $('#sCount').textContent = ex.length.toLocaleString(loc());
   $('#sSets').textContent = ex.reduce((a,e) => a + +e.sets, 0).toLocaleString(loc());
-  $('#sVol').textContent = ex.reduce((a,e) => a + (+e.weight||0) * e.sets * e.reps, 0).toLocaleString(loc());
   const vids = ex.filter(e => ytId(e.video));
   $('#myVideos').innerHTML = vids.length ? `<h3 style="margin:8px 0 12px">${t('myVideos')}</h3><div class="grid">${vids.map(e =>
     `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3>${videoButton(vidFor(e.name, e.key, e.video))}</div>`).join('')}</div>` : '';
@@ -1486,7 +1484,7 @@ $('#foodForm').onsubmit = async ev => {
 };
 function foodSourceBadge(f){
   if (f.source === 'restaurant') return `<span class="src rest">${esc(t('srcRestaurant'))}${f.region && f.region !== 'SA' ? ' · ' + esc(f.region) : ''}</span>`;
-  if (f.source === 'usda') return `<span class="src usda">${esc(t('srcUsda'))}</span>`;
+  if (f.source === 'usda') return '';
   if (f.source === 'localFood') return `<span class="src">${esc(t('localFood'))}</span>`;
   return `<span class="src">${esc(t('srcOff'))}</span>`;
 }
