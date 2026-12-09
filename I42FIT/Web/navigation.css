@@ -100,12 +100,12 @@ body::before {
 .wrap {
   max-width: 920px;
   margin: 0 auto;
-  padding: calc(18px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+  padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
     calc(24px + var(--bottom-nav-height) + var(--nav-offset) + env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
 }
 h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.3; }
-h2 { font-size: clamp(1.6rem, 5vw, 2rem); margin-bottom: 6px; }
+h2 { font-size: clamp(1.4rem, 4.5vw, 1.75rem); margin-bottom: 4px; }
 h3 { font-size: 1.12rem; }
 .page-heading { display: flex; align-items: center; gap: 6px; }
 .page-heading > svg {
@@ -162,10 +162,10 @@ h3 { font-size: 1.12rem; }
 .bottom-nav .tab.on { background: var(--accent-soft); color: var(--accent); }
 .bottom-nav .tab:focus-visible { outline-offset: -3px; }
 
-.app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .brand { display: flex; align-items: center; gap: 9px; }
-.logo { display: block; width: 38px; height: 38px; border-radius: 11px; flex: none; }
-.word { direction: ltr; font-size: 1.5rem; letter-spacing: -.04em; line-height: 1; }
+.logo { display: block; width: 30px; height: 30px; border-radius: 9px; flex: none; }
+.word { direction: ltr; font-size: 1.25rem; letter-spacing: -.04em; line-height: 1; }
 .word span { color: var(--accent); }
 .seg { display: flex; background: var(--surface2); border-radius: var(--control-radius); padding: 3px; gap: 2px; }
 .seg button { min-height: 44px; border: 0; background: transparent; color: var(--muted); font: 600 .9rem var(--sans); min-width: 44px; padding: 0 10px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
@@ -173,6 +173,9 @@ h3 { font-size: 1.12rem; }
 
 .app-header .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
 :is(.btn, button.primary):active { background: var(--action-pressed); filter: none; }
+/* Tap feedback: buttons, chips and tabs shrink slightly while pressed. */
+:is(button, .btn, .chip, .bottom-nav .tab) { transition: transform .12s ease; }
+:is(button, .btn, .chip, .bottom-nav .tab):active:not(:disabled) { transform: scale(.96); }
 
 .app-header .pill { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
 

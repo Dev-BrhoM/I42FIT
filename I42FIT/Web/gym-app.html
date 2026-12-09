@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=28">
+<link rel="stylesheet" href="navigation.css?v=29">
 <script src="app-theme.js?v=1" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
 <style>
 .btn,.ghost{min-height:44px;touch-action:manipulation}
 @media (max-width:520px){ .stats{grid-template-columns:repeat(2,1fr)} .stat b{font-size:1.15rem} th,td{padding:8px 6px;font-size:.88rem} }
-.sub{color:var(--muted);margin:0 0 20px}
+.sub{color:var(--muted);margin:0 0 14px}
 .panel{display:none}.panel.on{display:block}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:16px;margin-bottom:14px}
 .workout-disclosure > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
@@ -36,7 +36,7 @@
 .workout-disclosure[open] > summary::after{transform:rotate(225deg)}
 .workout-disclosure > summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .exercise-log-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-#addExerciseButton{display:grid;place-items:center;flex:none;align-self:center;width:44px;height:44px;padding:0}
+#addExerciseButton{display:flex;align-items:center;gap:6px;flex:none;align-self:center;min-height:44px;padding:0 14px;font-weight:700}
 #addExerciseButton svg{width:22px;height:22px}
 #addExerciseButton[aria-expanded="true"] svg{transform:rotate(45deg)}
 #addExerciseButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -197,6 +197,9 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 .bar{height:5px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--metric,var(--accent));transition:width .3s}
 .nutrition-metrics .stat{background:var(--metric-bg);color:var(--metric);text-align:start}
+.stats.nutrition-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nutrition-metrics .stat:not([data-nutrient="calories"]){padding:10px 8px}
+.nutrition-metrics .stat:not([data-nutrient="calories"]) .nutrient-label{font-size:.8rem}
 .nutrition-metrics .stat[data-nutrient="calories"]{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:14px}
 .nutrition-metrics .stat b{color:var(--metric);line-height:1.3;margin-block:4px;overflow-wrap:anywhere}
 .nutrition-metrics .stat[data-nutrient="calories"] b{font-size:clamp(1.32rem,5vw,1.85rem)}
@@ -233,6 +236,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         <h3 id="exerciseLogTitle" tabindex="-1" data-i18n="exLog"></h3>
         <button class="btn" type="button" id="addExerciseButton" aria-controls="exForm" aria-expanded="false" data-i18n-title="addExercise">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="addExercise"></span>
         </button>
       </div>
       <form id="exForm" hidden>
@@ -522,14 +526,14 @@ const T = {
 ar: {
   offline:'بدون إنترنت', theme:'الوضع', light:'نهاري', dark:'ليلي',
   workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', log:'السجل', settings:'الإعدادات', navigation:'التنقل الرئيسي',
-  workoutsSub:'شاهد طريقة الأداء الصحيحة، وسجّل تمارينك بالأوزان والمعدات.',
+  workoutsSub:'سجّل تمارينك وتابع تقدّمك.',
   programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج للسجل', added:'أُضيفت التمارين إلى سجل اليوم.', programSaveFailed:'تعذّر حفظ التمارين. حاول مرة أخرى.', addOne:'+ أضف',
   fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
   beginSet:'ابدأ المجموعة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
   lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف كل تمارين اليوم للسجل',
   planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
   editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
-  exerciseSwipeHint:'اسحب اسم التمرين لليسار لحذفه.', removeWorkoutTitle:'حذف هذا التمرين من السجل؟',
+  exerciseSwipeHint:'اسحب لليسار للحذف.', removeWorkoutTitle:'حذف هذا التمرين من السجل؟',
   workoutRemoved:'تم حذف التمرين.', workoutRestored:'تم استرجاع التمرين.', undoExerciseRemove:'تراجع',
   workoutLogChanged:'تغيّر السجل. اختر التمرين مرة أخرى.',
   lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
@@ -540,8 +544,8 @@ ar: {
   library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
   all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
-  nutritionSub:'سجّل وجباتك وتابع السعرات والمغذيات خلال اليوم.',
-  mealCapture:'حساب الوجبة', mealCaptureHelp:'على الآيفون، يبدأ التحليل تلقائيًا بمجرد اعتماد صورة الطبق. يمكنك أيضًا إدخال المكونات بالكتابة أو الصوت.',
+  nutritionSub:'سجّل وجباتك وتابع سعراتك.',
+  mealCapture:'حساب الوجبة', mealCaptureHelp:'صوّر طبقك، أو اكتب المكونات أو قلها بصوتك.',
   quickAdd:'إضافة', quickAddMeal:'إضافة وجبة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
   quickFavorites:'المفضلة', quickRecent:'الأخيرة', quickNoFavorites:'اضغط ☆ بجانب عنصر لإضافته إلى المفضلة.',
   quickNoRecent:'ستظهر هنا العناصر الأخيرة التي لم تضفها إلى المفضلة.', quickLog:'سجّل', quickSaved:'أُضيف إلى سجل اليوم.',
@@ -565,7 +569,7 @@ ar: {
   mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
   mealTooMany:'يمكن مراجعة ١٢ مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
   kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
-  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو الشركة أو المطعم أو الباركود. النتائج من قاعدة بيانات غذائية عامة، وملصقات المنتجات عبر Open Food Facts، والقيم الرسمية للمطاعم.',
+  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو المطعم أو الباركود.',
   foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
   searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
   kcalLeft:'متبقٍّ {n} سعرة من هدفك ({g})', kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
@@ -586,14 +590,14 @@ ar: {
 en: {
   offline:'Offline', theme:'Theme', light:'Light', dark:'Dark',
   workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', log:'History', settings:'Settings', navigation:'Main navigation',
-  workoutsSub:'Watch proper form, and log your workouts with weights and equipment.',
+  workoutsSub:'Log your workouts and track your progress.',
   programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add program to log', added:'Exercises added to today’s log.', programSaveFailed:'Could not save the exercises. Try again.', addOne:'+ Add',
   fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
   beginSet:'Begin set', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
   lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add all exercises for this day',
   planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
   editExercise:'Edit exercise', saveExercise:'Save changes',
-  exerciseSwipeHint:'Swipe the exercise name left to delete it.', removeWorkoutTitle:'Delete this exercise from the log?',
+  exerciseSwipeHint:'Swipe left to delete.', removeWorkoutTitle:'Delete this exercise from the log?',
   workoutRemoved:'Exercise deleted.', workoutRestored:'Exercise restored.', undoExerciseRemove:'Undo',
   workoutLogChanged:'The log changed. Select the exercise again.',
   lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
@@ -604,8 +608,8 @@ en: {
   library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
   all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
-  nutritionSub:'Log meals and track your calories and macros throughout the day.',
-  mealCapture:'Meal calculator', mealCaptureHelp:'On iPhone, your plate photo is analyzed as soon as you confirm it. You can also enter ingredients by typing or speaking.',
+  nutritionSub:'Log meals and track your calories.',
+  mealCapture:'Meal calculator', mealCaptureHelp:'Snap your plate, or type or say the ingredients.',
   quickAdd:'Add', quickAddMeal:'Add meal', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
   quickFavorites:'Favorites', quickRecent:'Recent', quickNoFavorites:'Tap ☆ beside an item to save it to Favorites.',
   quickNoRecent:'Recent items outside your favorites appear here.', quickLog:'Log', quickSaved:'Added to today’s log.',
@@ -629,7 +633,7 @@ en: {
   mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
   mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
   kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
-  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, brand, restaurant or barcode. Results come from a general food database, product labels via Open Food Facts, and official restaurant values.',
+  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, restaurant or barcode.',
   foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
   searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
   kcalLeft:'{n} kcal left of your {g} goal', kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
@@ -2047,7 +2051,7 @@ function validBackupValue(k,v){
   if(k==='lang') return ['ar','en'].includes(v);
   if(k==='theme') return v===null || ['light','dark'].includes(v);
   if(k==='prog') return typeof v==='string' && (isProgram(v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
-  if(k==='profile') return v && ['w','h','a'].every(x=>['string','number'].includes(typeof v[x]) && String(v[x]).trim()!=='' && Number.isFinite(+v[x])) && +v.w>=25 && +v.w<=350 && +v.h>=100 && +v.h<=250 && +v.a>=18 && +v.a<=100 && ['m','f'].includes(v.g) && ['-400','0','300'].includes(String(v.goal));
+  if(k==='profile') return v && ['w','h','a'].every(x=>['string','number'].includes(typeof v[x]) && String(v[x]).trim()!=='' && Number.isFinite(+v[x])) && +v.w>=25 && +v.w<=350 && +v.h>=100 && +v.h<=250 && +v.a>=18 && +v.a<=100 && ['m','f'].includes(v.g) && ['-400','0','300'].includes(String(v.goal)) && (v.act===undefined || ['1.2','1.375','1.55','1.725','1.9'].includes(String(v.act)));
   if(k==='target') return v && ['kcal','pro','carb','fat'].every(x=>finiteNonnegative(v[x]));
   if(k==='exercises') return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.muscle==='string' && typeof e.equip==='string' && (e.video===undefined || typeof e.video==='string') && (e.key===undefined || typeof e.key==='string') && (e.ar===undefined || typeof e.ar==='string') && (e.en===undefined || typeof e.en==='string') && [e.sets,e.reps].every(x=>['number','string'].includes(typeof x)&&Number.isInteger(+x)&&+x>0) && ['string','number'].includes(typeof e.weight) && Number.isFinite(+e.weight)&&+e.weight>=0);
   return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.brand==='string' && ['g','kcal','pro','carb','fat'].every(x=>finiteNonnegative(e[x])) && e.g>0);

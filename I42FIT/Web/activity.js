@@ -22,7 +22,7 @@ const labels = {
     healthManage: 'إدارة الربط', healthTodayCalories: 'السعرات النشطة اليوم', kcalUnit: 'سعرة',
     healthCaloriesMissing: 'لا توجد سعرات نشطة متاحة لليوم. راجع إذن قراءة الطاقة النشطة لـ I42FIT في تطبيق صحتي.',
     appleHealth: 'صحتي (Apple Health)', healthConnect: 'ربط تطبيق صحتي', healthDisconnect: 'إيقاف المزامنة',
-    healthHelp: 'اعرض خطوات اليوم والسعرات النشطة من صحتي، واحفظ جلسات I42FIT الجديدة مع المدة والمسافة ومسار GPS عند توفره.',
+    healthHelp: 'اعرض خطواتك وسعراتك من صحتي، واحفظ جلساتك فيها.',
     healthOff: 'المزامنة متوقفة.', healthRequesting: 'بانتظار اختيار أذونات صحتي…',
     healthOn: 'المزامنة مفعّلة.', healthTodaySteps: 'خطوات اليوم',
     healthWorkoutDenied: 'فعّل إذن كتابة التمارين لـ I42FIT من تطبيق صحتي.',
@@ -39,7 +39,7 @@ const labels = {
     googleEndpoint: 'افتح نقطة نهاية المسار في خرائط Google',
     pace: 'دقيقة / كم', speed: 'كم / ساعة', heartLive: 'النبض (نبضة/د)', heartAverage: 'متوسط النبض',
     heartMax: 'أقصى نبض', cadence: 'خطوة / دقيقة', splits: 'تقسيمات الكيلومتر', splitTime: 'زمن كل كم',
-    sessionSummary: 'ملخص النشاط', sensorHelp: 'فعّل بث النبض أو وتيرة الخطوات من الساعة ثم ابحث عنها هنا. يدعم التطبيق أجهزة Bluetooth LE التي تبثّ HR أو RSC. تتزامن خطوات Apple Watch والسعرات النشطة عبر صحتي.',
+    sessionSummary: 'ملخص النشاط', sensorHelp: 'شغّل بث النبض في جهازك ثم ابحث عنه هنا.',
     sensorReady: 'جاهز للبحث عن ساعة أو حساس.', sensorStarting: 'جارٍ تهيئة Bluetooth…',
     sensorScanning: 'جارٍ البحث عن الأجهزة القريبة…', sensorChoose: 'اختر الجهاز الذي تريد ربطه.',
     sensorConnecting: 'جارٍ ربط الجهاز…', sensorConnected: 'متصل', sensorDisconnected: 'انقطع اتصال الجهاز.',
@@ -61,7 +61,7 @@ const labels = {
     ready: 'أبقِ صفحة النشاط مفتوحة والشاشة قيد التشغيل أثناء التسجيل.',
     route: 'خريطة المسار', mapEmpty: 'ابدأ التسجيل لعرض مسارك هنا.', mapAlt: 'رسم المسار',
     mapFallback: 'تعذّر تحميل خريطة الشوارع. رسم المسار متاح.',
-    watch: 'الساعة الذكية', watchHelp: 'الربط المباشر متاح للأجهزة التي تبثّ وتيرة الخطوات عبر Bluetooth RSC وفي المتصفحات الداعمة. تتزامن خطوات Apple Watch والسعرات النشطة عبر صحتي في تطبيق I42FIT على iPhone.',
+    watch: 'الساعة الذكية', watchHelp: 'Apple Watch تتزامن تلقائياً عبر صحتي.',
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
     manageRecords: 'السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
     quickAdd: 'إضافة', historyMeals: 'الوجبات', allEntries: 'كل السجلات', editHistoryRecord: 'تعديل', repeatHistoryMeal: 'أضف لليوم',
@@ -71,6 +71,7 @@ const labels = {
     historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
     calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
+    calorieActivity: 'مستوى النشاط', actSedentary: 'خامل (بدون رياضة)', actLight: 'خفيف (1–3 أيام)', actModerate: 'متوسط (3–5 أيام)', actHigh: 'عالٍ (6–7 أيام)', actAthlete: 'رياضي (مرتين يومياً)',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
     calorieTarget: 'السعرات الحرارية', calorieProtein: 'البروتين (غ)', calorieCarbs: 'الكربوهيدرات (غ)', calorieFat: 'الدهون (غ)',
     calorieInvalid: 'الهدف المحسوب غير مناسب لهذه المدخلات. استشر مختصاً.', calorieSaveFailed: 'تعذّر حفظ هدف السعرات على هذا الجهاز.',
@@ -111,7 +112,7 @@ const labels = {
     healthManage: 'Manage connection', healthTodayCalories: 'Today’s active calories', kcalUnit: 'kcal',
     healthCaloriesMissing: 'No active calories are available today. Check I42FIT’s Active Energy read permission in the Health app.',
     appleHealth: 'Apple Health', healthConnect: 'Connect Apple Health', healthDisconnect: 'Turn off syncing',
-    healthHelp: 'See today’s steps and active calories from Apple Health and save new I42FIT workouts with duration, distance, and GPS route when available.',
+    healthHelp: 'See your steps and calories from Apple Health, and save your sessions there.',
     healthOff: 'Syncing is off.', healthRequesting: 'Waiting for your Apple Health permissions…',
     healthOn: 'Syncing is on.', healthTodaySteps: 'Today’s steps',
     healthWorkoutDenied: 'Allow I42FIT to write workouts in the Health app.',
@@ -128,7 +129,7 @@ const labels = {
     googleEndpoint: 'Open route endpoint in Google Maps',
     pace: 'Min / km', speed: 'Km / h', heartLive: 'Heart rate (bpm)', heartAverage: 'Avg. heart rate',
     heartMax: 'Peak heart rate', cadence: 'Steps / min', splits: 'Kilometer splits', splitTime: 'Time per km',
-    sessionSummary: 'Activity summary', sensorHelp: 'Enable heart rate or cadence broadcasting on your device, then scan. I42FIT supports Bluetooth LE devices broadcasting HR or RSC. Apple Watch steps and active calories sync through Apple Health.',
+    sessionSummary: 'Activity summary', sensorHelp: 'Turn on heart-rate broadcasting on your device, then scan here.',
     sensorReady: 'Ready to scan for a watch or sensor.', sensorStarting: 'Starting Bluetooth…',
     sensorScanning: 'Searching for nearby devices…', sensorChoose: 'Select the device to connect.',
     sensorConnecting: 'Connecting…', sensorConnected: 'Connected', sensorDisconnected: 'Device disconnected.',
@@ -150,7 +151,7 @@ const labels = {
     ready: 'Keep this page open and your screen awake while recording.',
     route: 'Route map', mapEmpty: 'Start recording to see your route here.', mapAlt: 'Route preview',
     mapFallback: 'The street map could not load. Your route is still visible.',
-    watch: 'Smartwatch', watchHelp: 'Direct pairing requires a device that broadcasts Bluetooth RSC cadence and a supported browser. Apple Watch steps and active calories sync through Apple Health in the I42FIT iPhone app.',
+    watch: 'Smartwatch', watchHelp: 'Apple Watch syncs automatically through Apple Health.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
     manageRecords: 'Entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
     quickAdd: 'Add', historyMeals: 'Meals', allEntries: 'All entries', editHistoryRecord: 'Edit', repeatHistoryMeal: 'Add to today',
@@ -160,6 +161,7 @@ const labels = {
     historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
     calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
+    calorieActivity: 'Activity level', actSedentary: 'Sedentary (no exercise)', actLight: 'Light (1–3 days)', actModerate: 'Moderate (3–5 days)', actHigh: 'High (6–7 days)', actAthlete: 'Athlete (twice daily)',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
     calorieTarget: 'Calories', calorieProtein: 'Protein (g)', calorieCarbs: 'Carbs (g)', calorieFat: 'Fat (g)',
     calorieInvalid: 'The calculated target is unsuitable for these inputs. Consult a professional.', calorieSaveFailed: 'The calorie target could not be saved on this device.',
@@ -262,6 +264,7 @@ function storePreference(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
 const calorieForm = $('calorie-form');
+const ACTIVITY_LEVELS = ['1.2', '1.375', '1.55', '1.725', '1.9'];
 const calorieTargets = document.querySelector('.calorie-targets');
 const calorieOutputs = [...calorieTargets.querySelectorAll('[data-calorie-target]')];
 let calorieError = '';
@@ -282,6 +285,8 @@ function setCalorieProfileEditing(editing) {
     for (const key of ['w', 'h', 'a', 'g', 'goal']) {
       calorieForm.elements.namedItem(key).value = profile[key];
     }
+    // Profiles saved before the activity selector existed used the moderate level.
+    calorieForm.elements.namedItem('act').value = ACTIVITY_LEVELS.includes(String(profile.act)) ? String(profile.act) : '1.55';
   } else if (!editing) {
     calorieForm.reset();
   }
@@ -296,10 +301,10 @@ calorieForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!calorieForm.reportValidity()) return;
   const profile = Object.fromEntries(new FormData(calorieForm));
-  const {w, h, a, g, goal} = profile;
-  if (!['m', 'f'].includes(g) || !['-400', '0', '300'].includes(goal)) return;
+  const {w, h, a, g, goal, act} = profile;
+  if (!['m', 'f'].includes(g) || !['-400', '0', '300'].includes(goal) || !ACTIVITY_LEVELS.includes(act)) return;
   const bmr = 10 * w + 6.25 * h - 5 * a + (g === 'm' ? 5 : -161);
-  const kcal = Math.round(bmr * 1.55 + Number(goal));
+  const kcal = Math.round(bmr * Number(act) + Number(goal));
   const pro = Math.round(w * 2);
   const fat = Math.round(kcal * .25 / 9);
   const carb = Math.max(0, Math.round((kcal - pro * 4 - fat * 9) / 4));
