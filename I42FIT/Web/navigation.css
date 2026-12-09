@@ -9,7 +9,8 @@
   --accent: #09699c;
   --accent-ink: #fff;
   --accent-soft: #d9eefb;
-  --action: #0b63b6;
+  --action: #0b6fc4;
+  --action-2: #3d55d6;
   --action-pressed: #095194;
   --action-ink: #fff;
   --energy: #a13e12;
@@ -26,21 +27,24 @@
   --bottom-nav-height: 72px;
   --nav-offset: 10px;
   --nav-shadow: 0 8px 28px rgb(16 39 64 / 16%);
+  --card-shadow: 0 1px 2px rgb(16 39 64 / 6%), 0 6px 18px rgb(16 39 64 / 6%);
+  --glow: rgb(11 111 196 / 10%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #101b2e;
-    --surface: #1a2940;
-    --surface2: #23354f;
+    --bg: #0c1524;
+    --surface: #16233a;
+    --surface2: #1f304b;
     --text: #f1f6ff;
     --muted: #aebed2;
     --line: #354861;
     --accent: #63ceff;
     --accent-ink: #102335;
     --accent-soft: #183e57;
-    --action: #6cc5ff;
+    --action: #5cc8ff;
+    --action-2: #6f8dff;
     --action-pressed: #9bd9ff;
     --action-ink: #102335;
     --energy: #ffad70;
@@ -52,20 +56,23 @@
     --fat: #6be5bf;
     --fat-soft: #173d40;
     --nav-shadow: 0 10px 30px rgb(0 0 0 / 32%);
+    --card-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 22%);
+    --glow: rgb(92 200 255 / 12%);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101b2e;
-  --surface: #1a2940;
-  --surface2: #23354f;
+  --bg: #0c1524;
+  --surface: #16233a;
+  --surface2: #1f304b;
   --text: #f1f6ff;
   --muted: #aebed2;
   --line: #354861;
   --accent: #63ceff;
   --accent-ink: #102335;
   --accent-soft: #183e57;
-  --action: #6cc5ff;
+  --action: #5cc8ff;
+  --action-2: #6f8dff;
   --action-pressed: #9bd9ff;
   --action-ink: #102335;
   --energy: #ffad70;
@@ -77,6 +84,8 @@
   --fat: #6be5bf;
   --fat-soft: #173d40;
   --nav-shadow: 0 10px 30px rgb(0 0 0 / 32%);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 22%);
+  --glow: rgb(92 200 255 / 12%);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -87,7 +96,25 @@ html {
   -webkit-tap-highlight-color: transparent;
   scroll-padding-bottom: calc(24px + var(--bottom-nav-height) + var(--nav-offset) + env(safe-area-inset-bottom));
 }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 var(--sans); }
+body { margin: 0; background: radial-gradient(120% 50% at 50% -10%, var(--glow), transparent 70%) no-repeat, var(--bg); color: var(--text); font: 1rem/1.55 var(--sans); }
+/* Shared look: soft card depth and gradient primary buttons. */
+.card { box-shadow: var(--card-shadow); }
+
+/* Custom background from the photo library (app-background.js). */
+#app-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+.app-bg-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.app-bg-shade { position: absolute; inset: 0; background: var(--bg); opacity: var(--bg-dim, .55); }
+#app-bg.drift img.app-bg-media { animation: bg-drift 40s ease-in-out infinite alternate; }
+@keyframes bg-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-2%, -3%); } }
+@media (prefers-reduced-motion: reduce) { #app-bg.drift img.app-bg-media { animation: none; } }
+html:has(body.has-bg), body.has-bg { background: transparent; }
+body.has-bg::before { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+body.has-bg { --tile: color-mix(in srgb, var(--surface2) calc(var(--panel-alpha, 80%) * .9), transparent); }
+body.has-bg .card { --surface2: var(--tile); background: color-mix(in srgb, var(--surface) var(--panel-alpha, 80%), transparent); -webkit-backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); }
+body.has-bg .bottom-nav { background: color-mix(in srgb, var(--surface) max(var(--panel-alpha, 80%), 45%), transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+body.has-bg :is(.sub, .page-heading, .app-header) { text-shadow: 0 1px 8px color-mix(in srgb, var(--bg) 80%, transparent); }
+:is(.btn, button.primary):not(.ghost, .secondary) { background: linear-gradient(135deg, var(--action), var(--action-2)); box-shadow: 0 4px 14px color-mix(in srgb, var(--action) 30%, transparent); }
+.btn.secondary { background: transparent; color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: none; }
 body::before {
   content: "";
   position: fixed;
@@ -159,7 +186,8 @@ h3 { font-size: 1.12rem; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.bottom-nav .tab.on { background: var(--accent-soft); color: var(--accent); }
+.bottom-nav .tab.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.bottom-nav .tab.on svg { stroke-width: 2.2; }
 .bottom-nav .tab:focus-visible { outline-offset: -3px; }
 
 .app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -172,7 +200,7 @@ h3 { font-size: 1.12rem; }
 .seg button.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
 
 .app-header .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
-:is(.btn, button.primary):active { background: var(--action-pressed); filter: none; }
+:is(.btn, button.primary):active { filter: brightness(1.08); }
 /* Tap feedback: buttons, chips and tabs shrink slightly while pressed. */
 :is(button, .btn, .chip, .bottom-nav .tab) { transition: transform .12s ease; }
 :is(button, .btn, .chip, .bottom-nav .tab):active:not(:disabled) { transform: scale(.96); }

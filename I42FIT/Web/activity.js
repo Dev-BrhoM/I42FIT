@@ -14,7 +14,7 @@ const labels = {
     routeNoDuration: 'المدة غير متاحة لحساب معدل الحرق.',
     routeImportedCalories: 'السعرات من ملف النشاط المستورد.',
     routeExportFailed: 'تعذّر تصدير الصورة. جرّب مرة أخرى.',
-    activityIntro: 'سجّل تمرينك وتابع الخطوات والمدة والمسافة. فعّل GPS لرسم المسار على الخريطة.',
+    activityIntro: 'سجّل نشاطك وتابع خطواتك ومسافتك.',
     activityDescription: 'وصف النشاط (اختياري)', descriptionPlaceholder: 'مثل مسار التمرين أو ملاحظاتك',
 
     settings: 'الإعدادات', preferences: 'المظهر واللغة', language: 'اللغة', importHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك.',
@@ -69,7 +69,7 @@ const labels = {
     historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
     saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
     historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
-    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
+    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', bgTitle: 'خلفية التطبيق', bgHelp: 'صورة، GIF أو فيديو', bgPick: 'اختيار', bgChange: 'تغيير', bgRemove: 'إزالة', bgDim: 'التعتيم', bgGlass: 'شفافية القوائم', bgMotion: 'تحريك الصور', bgSaving: 'جارٍ الحفظ…', bgSaved: 'تم.', bgRemoved: 'أُزيلت.', bgTooBig: 'الملف أكبر من 150 ميغابايت.', bgBadType: 'اختر صورة أو فيديو.', bgFailed: 'تعذّر الحفظ.', bgPhoto: 'صورة', bgVideo: 'فيديو', bgGif: 'GIF متحرك', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
     calorieActivity: 'مستوى النشاط', actSedentary: 'خامل (بدون رياضة)', actLight: 'خفيف (1–3 أيام)', actModerate: 'متوسط (3–5 أيام)', actHigh: 'عالٍ (6–7 أيام)', actAthlete: 'رياضي (مرتين يومياً)',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
@@ -104,7 +104,7 @@ const labels = {
     routeNoDuration: 'Burn rate needs the activity duration.',
     routeImportedCalories: 'Calories come from the imported activity file.',
     routeExportFailed: 'Could not export the image. Try again.',
-    activityIntro: 'Record your workout and see steps, time, and distance. Enable GPS to map your route.',
+    activityIntro: 'Record your activity and track steps and distance.',
     activityDescription: 'Activity description (optional)', descriptionPlaceholder: 'For example, your route or workout notes',
 
     settings: 'Settings', preferences: 'Appearance and language', language: 'Language', importHelp: 'Import a GPX or TCX route from your watch app.',
@@ -159,7 +159,7 @@ const labels = {
     historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
     saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
     historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
-    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
+    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', bgTitle: 'App background', bgHelp: 'Photo, GIF or video', bgPick: 'Choose', bgChange: 'Change', bgRemove: 'Remove', bgDim: 'Dim', bgGlass: 'Menu transparency', bgMotion: 'Animate photos', bgSaving: 'Saving…', bgSaved: 'Done.', bgRemoved: 'Removed.', bgTooBig: 'File is over 150 MB.', bgBadType: 'Pick a photo or video.', bgFailed: 'Could not save.', bgPhoto: 'Photo', bgVideo: 'Video', bgGif: 'Animated GIF', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
     calorieActivity: 'Activity level', actSedentary: 'Sedentary (no exercise)', actLight: 'Light (1–3 days)', actModerate: 'Moderate (3–5 days)', actHigh: 'High (6–7 days)', actAthlete: 'Athlete (twice daily)',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
@@ -336,6 +336,62 @@ $('edit-calorie-profile').onclick = () => {
 };
 $('cancel-calorie-profile').onclick = () => setCalorieProfileEditing(false);
 
+// ===== App background (photo, GIF or video from the library) =====
+let bgPreviewUrl = null;
+let bgStatusKey = '';
+async function renderBackgroundSettings() {
+  const bg = window.I42Background;
+  if (!bg) return;
+  const record = await bg.current();
+  const settings = bg.settings();
+  const preview = $('bg-preview');
+  if (bgPreviewUrl) URL.revokeObjectURL(bgPreviewUrl);
+  bgPreviewUrl = null;
+  preview.replaceChildren();
+  preview.hidden = !record;
+  $('bg-options').hidden = !record;
+  $('bg-remove').hidden = !record;
+  $('bg-remove').setAttribute('aria-label', t('bgRemove'));
+  document.querySelector('.bg-pick span').textContent = t(record ? 'bgChange' : 'bgPick');
+  $('bg-dim').value = String(Math.round(settings.dim * 100));
+  $('bg-glass').value = String(Math.round(settings.glass * 100));
+  showBackgroundValues();
+  $('bg-motion').checked = settings.motion;
+  $('bg-status').textContent = bgStatusKey ? t(bgStatusKey) : '';
+  if (!record) return;
+  bgPreviewUrl = URL.createObjectURL(record.blob);
+  const media = document.createElement(record.kind === 'video' ? 'video' : 'img');
+  if (record.kind === 'video') Object.assign(media, {muted: true, loop: true, autoplay: true, playsInline: true});
+  media.src = bgPreviewUrl;
+  preview.append(media);
+}
+function showBackgroundValues() {
+  $('bg-dim-value').textContent = $('bg-dim').value + '%';
+  $('bg-glass-value').textContent = $('bg-glass').value + '%';
+}
+$('bg-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || !window.I42Background) return;
+  bgStatusKey = 'bgSaving';
+  $('bg-status').textContent = t(bgStatusKey);
+  try {
+    await window.I42Background.set(file);
+    bgStatusKey = 'bgSaved';
+  } catch (error) {
+    bgStatusKey = error.message === 'size' ? 'bgTooBig' : error.message === 'type' ? 'bgBadType' : 'bgFailed';
+  }
+  renderBackgroundSettings();
+});
+$('bg-remove').onclick = async () => {
+  await window.I42Background?.clear();
+  bgStatusKey = 'bgRemoved';
+  renderBackgroundSettings();
+};
+$('bg-dim').addEventListener('input', event => { window.I42Background?.update({dim: Number(event.target.value) / 100}); showBackgroundValues(); });
+$('bg-glass').addEventListener('input', event => { window.I42Background?.update({glass: Number(event.target.value) / 100}); showBackgroundValues(); });
+$('bg-motion').addEventListener('change', event => window.I42Background?.update({motion: event.target.checked}));
+
 // Manual target: the user types the calories (and optionally macros) directly.
 const manualForm = $('manual-calorie-form');
 const manualToggle = $('manual-calorie-toggle');
@@ -410,6 +466,7 @@ window.addEventListener('storage', event => {
 applyLanguage();
 paintTheme();
 setCalorieProfileEditing(false);
+renderBackgroundSettings();
 
 let current = null;
 let pendingImport = null;
@@ -1726,6 +1783,7 @@ $('langSeg').onclick = event => {
     window.i42NativeHealth(nativeHealthState);
   }
   updateView();
+  renderBackgroundSettings();
 };
 
 $('themeSeg').onclick = event => {

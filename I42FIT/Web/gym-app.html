@@ -11,8 +11,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=29">
+<link rel="stylesheet" href="navigation.css?v=32">
 <script src="app-theme.js?v=1" defer></script>
+<script src="app-background.js?v=3" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -143,6 +144,15 @@ a{color:var(--accent)}
 #mealReview{margin-top:12px}
 .meal-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,92px) auto;align-items:center;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
 .meal-item b{overflow-wrap:anywhere}
+.meal-mic-row{display:flex;gap:8px;align-items:stretch;margin:12px 0 4px}
+#mealMic{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:1.05rem;font-weight:700}
+#mealMic svg{width:22px;height:22px;flex:none}
+#mealMic.is-recording{background:linear-gradient(135deg,#ff6b7a,#e0314b);color:#fff;animation:mic-pulse 1.2s ease-in-out infinite}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,95,109,.55)}50%{box-shadow:0 0 0 12px rgba(255,95,109,0)}}
+@media (prefers-reduced-motion:reduce){#mealMic.is-recording{animation:none}}
+.meal-mic-hint{margin:4px 0 10px}
+#mealCaptureStatus:not(:empty){margin-top:10px}
+.meal-undo{margin-top:6px;color:var(--action);border-color:currentColor}
 .meal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 #foodForm{grid-template-columns:minmax(0,1fr) auto auto}
 @media (max-width:360px){
@@ -176,6 +186,19 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 #exerciseEditForm{display:block}
 #exerciseEdit .plan-fields{margin-block:12px}
 .exercise-actions{display:flex;gap:6px}
+#beginSet{display:inline-flex;align-items:center;gap:8px}
+.btn-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#workout .stats .stat{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:8px 10px}
+#workout .stats .stat b{display:inline;font-size:1.25rem}
+.water{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--control-radius);background:var(--carbs-soft);color:var(--carbs)}
+.water-label{display:flex;align-items:center;gap:6px;font-weight:700;flex:1;min-width:0}
+.water-label svg{width:20px;height:20px;flex:none;fill:currentColor}
+.water-count{font-variant-numeric:tabular-nums;font-weight:700}
+.water-count small{color:var(--muted);font-weight:500}
+.water button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 1.2rem var(--sans);cursor:pointer;flex:none}
+.water button.add{background:currentColor}
+.water button.add span{color:var(--surface)}
+.water button:disabled{opacity:.4}
 @media (max-width:640px){
   #exTable tbody{display:grid;gap:10px;margin-top:12px}
   #exTable tr{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name video" "muscle equip equip equip" "w sets . ." "act act act act";align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface2)}
@@ -277,7 +300,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         <label><span data-i18n="videoLink"></span><input name="video" type="url" data-i18n-ph="videoPh"></label>
         <button class="btn" type="submit" data-i18n="add"></button>
       </form>
-      <button class="btn" id="beginSet" type="button" data-i18n="beginSet" aria-controls="workoutRest"></button>
+      <button class="btn secondary" id="beginSet" type="button" aria-controls="workoutRest"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10v4l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/></svg><span data-i18n="beginSet"></span></button>
       <details id="logPrograms" class="workout-disclosure log-programs">
         <summary><span data-i18n="programs"></span></summary>
         <label for="progSelect" data-i18n="chooseProgram"></label>
@@ -372,12 +395,21 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         </div>
       </div>
       <p class="kcal-left" id="kcalLeft" role="status"></p>
+      <div class="water" id="water">
+        <span class="water-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"/></svg><span data-i18n="water"></span></span>
+        <span class="water-count" id="waterCount" aria-live="polite"></span>
+        <button type="button" id="waterMinus" data-i18n-aria="waterLess">−</button>
+        <button type="button" class="add" id="waterPlus" data-i18n-aria="waterMore"><span>+</span></button>
+      </div>
     </section>
 
     <section class="card" id="meal-capture" aria-labelledby="meal-capture-title">
       <h3 id="meal-capture-title" data-i18n="mealCapture"></h3>
       <p class="meta" data-i18n="mealCaptureHelp"></p>
-      <button class="ghost" type="button" id="mealStop" data-i18n="mealStop" hidden></button>
+      <div class="meal-mic-row">
+        <button class="btn" type="button" id="mealMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="mealMic"></span></button>
+      </div>
+      <p class="meta meal-mic-hint" data-i18n="mealMicHint"></p>
       <form id="mealTextForm">
         <label>
           <span data-i18n="mealIngredients"></span>
@@ -386,6 +418,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         <button class="btn" type="submit" id="mealAnalyze" data-i18n="mealCalculate"></button>
       </form>
       <p class="meta" id="mealCaptureStatus" role="status"></p>
+      <button class="ghost meal-undo" type="button" id="mealUndo" data-i18n="mealUndo" hidden></button>
       <div id="mealReview" hidden>
         <p class="meta" data-i18n="mealEstimate"></p>
         <div id="mealItems"></div>
@@ -565,30 +598,33 @@ ar: {
   lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
   exercisesN:'تمارين', setsN:'مجموعات', exLog:'سجل تمارينك',
-  todayLabel:'اليوم', edit:'تعديل', setsShort:'مج', repsShort:'تكرار', thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
+  water:'الماء', waterLess:'كوب أقل', waterMore:'كوب ماء', glassesOf:'أكواب', todayLabel:'اليوم', edit:'تعديل', setsShort:'مج', repsShort:'تكرار', thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
   noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', noExFriendly:'سجلّك فارغ اليوم. أضف أول تمرين أو اختر برنامجًا جاهزًا 💪', myVideos:'فيديوهاتي',
   library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
   all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
   nutritionSub:'سجّل وجباتك وتابع سعراتك.',
-  mealCapture:'حساب الوجبة', mealCaptureHelp:'صوّر طبقك، أو اكتب المكونات أو قلها بصوتك.',
+  mealCapture:'حساب الوجبة', mealCaptureHelp:'تكلّم، اكتب أو صوّر طبقك.',
   quickAdd:'إضافة', quickAddMeal:'إضافة وجبة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
   quickFavorites:'المفضلة', quickRecent:'الأخيرة', quickNoFavorites:'اضغط ☆ بجانب عنصر لإضافته إلى المفضلة.',
   quickNoRecent:'ستظهر هنا العناصر الأخيرة التي لم تضفها إلى المفضلة.', quickLog:'سجّل', quickSaved:'أُضيف إلى سجل اليوم.',
   quickFavoriteOn:'أضف إلى المفضلة', quickFavoriteOff:'أزل من المفضلة', quickSaveFailed:'تعذّر الحفظ على هذا الجهاز.',
   quickWebHint:'تحليل الصور متاح في تطبيق الآيفون. للصوت في Safari، استخدم ميكروفون لوحة المفاتيح.',
   quickDictate:'إملاء الوجبة', quickDictationHint:'اضغط ميكروفون لوحة المفاتيح لإملاء المكونات والكميات.',
-  mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'سجّل وصفًا', mealStop:'إنهاء التسجيل',
+  mealMic:'قل وجبتك', mealMicStop:'إنهاء وإضافة', mealWaitingVoiceShort:'لحظة…',
+  mealMicHint:'مثال: «١٥٠ دجاج و١٥٠ رز»',
+  mealAdded:'أُضيف', mealUnknown:'لم أتعرّف على', mealTryGrams:'جرّب اسمًا أوضح.', mealUndo:'تراجع', mealUndone:'أُلغيت الإضافة.',
+  mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'قل وجبتك بصوتك', mealStop:'إنهاء التسجيل',
   mealIngredients:'المكونات والكميات', mealExample:'١٠٠ جرام دجاج و١٥٠ جرام رز', mealCalculate:'احسب',
   mealEstimate:'راجع المكونات وعدّل الأوزان قبل الحفظ. الأوزان من الصورة والقيم الغذائية تقديرية.',
   mealSave:'حفظ في سجل اليوم', mealSaved:'حُفظت الوجبة في سجل اليوم.', mealTotal:'المجموع التقريبي', mealRemove:'حذف المكوّن',
   mealOpeningPhoto:'جارٍ فتح الكاميرا أو الصور…', mealCameraDenied:'اسمح لـ I42FIT باستخدام الكاميرا من إعدادات الآيفون، أو اختر صورة.',
   mealCameraUnavailable:'الكاميرا غير متاحة هنا. اختر صورة من المكتبة.',
-  mealReadingPhoto:'جارٍ تحليل صورة الطبق…', mealReadingText:'جارٍ تحليل المكونات…', mealWaitingVoice:'جارٍ تجهيز التسجيل…',
-  mealRecording:'اذكر المكونات والكميات ثم اضغط إنهاء التسجيل.', mealTranscribing:'جارٍ تحويل التسجيل إلى نص…',
+  mealReadingPhoto:'جارٍ تحليل صورة الطبق…', mealReadingText:'جارٍ تحليل المكونات…', mealWaitingVoice:'لحظة…',
+  mealRecording:'أستمع… بالعربي أو الإنجليزي.', mealTranscribing:'جارٍ الفهم…',
   mealCancelled:'توقف الإدخال. يمكنك المحاولة مجددًا.',
   mealVoiceDenied:'اسمح لـ I42FIT باستخدام الميكروفون والتعرّف على الكلام من إعدادات الآيفون.',
-  mealVoiceUnavailable:'تعذّر التعرّف على الصوت. يمكنك إملاء الوصف بلوحة المفاتيح أو كتابته.',
+  mealVoiceUnavailable:'لم أفهم الصوت. حاول مجددًا أو اكتب.',
   mealAIUnavailable:'يتطلب تحليل الصور iOS 27 أو أحدث وتمكين Apple Intelligence على جهاز يدعمه.',
   mealNothingFound:'لم تظهر مكونات واضحة. جرّب صورة أوضح أو اكتب المكونات.',
   mealFailed:'تعذّر إكمال التحليل. جرّب مجددًا أو اكتب المكونات وكمياتها.',
@@ -629,30 +665,33 @@ en: {
   lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
   exercisesN:'Exercises', setsN:'Sets', exLog:'Your workout log',
-  todayLabel:'Today', edit:'Edit', setsShort:'sets', repsShort:'reps', thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
+  water:'Water', waterLess:'One glass less', waterMore:'Add a glass', glassesOf:'glasses', todayLabel:'Today', edit:'Edit', setsShort:'sets', repsShort:'reps', thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
   noEx:'No exercises yet — add your first one above', noExFriendly:'Your log is empty today. Add your first exercise or pick a ready-made program 💪', myVideos:'My videos',
   library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
   all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
   nutritionSub:'Log meals and track your calories.',
-  mealCapture:'Meal calculator', mealCaptureHelp:'Snap your plate, or type or say the ingredients.',
+  mealCapture:'Meal calculator', mealCaptureHelp:'Speak, type or snap your plate.',
   quickAdd:'Add', quickAddMeal:'Add meal', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
   quickFavorites:'Favorites', quickRecent:'Recent', quickNoFavorites:'Tap ☆ beside an item to save it to Favorites.',
   quickNoRecent:'Recent items outside your favorites appear here.', quickLog:'Log', quickSaved:'Added to today’s log.',
   quickFavoriteOn:'Add to favorites', quickFavoriteOff:'Remove from favorites', quickSaveFailed:'Could not save on this device.',
   quickWebHint:'Photo analysis is available in the iPhone app. In Safari, use the keyboard microphone for voice input.',
   quickDictate:'Dictate meal', quickDictationHint:'Tap the keyboard microphone to dictate ingredients and amounts.',
-  mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Record description', mealStop:'Stop recording',
+  mealMic:'Say your meal', mealMicStop:'Stop and add', mealWaitingVoiceShort:'One moment…',
+  mealMicHint:'e.g. “150 g chicken and 150 g rice”',
+  mealAdded:'Added', mealUnknown:'Not recognized', mealTryGrams:'Try a clearer name.', mealUndo:'Undo', mealUndone:'Removed.',
+  mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Say your meal', mealStop:'Stop recording',
   mealIngredients:'Ingredients and amounts', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
   mealEstimate:'Review the ingredients and adjust the weights before saving. Photo portions and nutrition values are estimates.',
   mealSave:'Save to today’s log', mealSaved:'Meal saved to today’s log.', mealTotal:'Estimated total', mealRemove:'Remove ingredient',
   mealOpeningPhoto:'Opening the camera or photo library…', mealCameraDenied:'Allow camera access in iPhone Settings, or choose an existing photo.',
   mealCameraUnavailable:'The camera is unavailable. Choose an existing photo.',
-  mealReadingPhoto:'Analyzing the plate photo…', mealReadingText:'Analyzing ingredients…', mealWaitingVoice:'Preparing to record…',
-  mealRecording:'Say the ingredients and amounts, then tap Stop recording.', mealTranscribing:'Transcribing the recording…',
+  mealReadingPhoto:'Analyzing the plate photo…', mealReadingText:'Analyzing ingredients…', mealWaitingVoice:'One moment…',
+  mealRecording:'Listening… Arabic or English.', mealTranscribing:'Understanding…',
   mealCancelled:'Input ended. You can try again.',
   mealVoiceDenied:'Allow I42FIT to use your microphone and speech recognition in iPhone Settings.',
-  mealVoiceUnavailable:'Speech recognition was unavailable. Try keyboard dictation or type the description.',
+  mealVoiceUnavailable:'Couldn’t catch that. Try again or type it.',
   mealAIUnavailable:'Photo analysis needs iOS 27 or later and Apple Intelligence on a supported iPhone.',
   mealNothingFound:'No clear ingredients were found. Try a clearer photo or enter the ingredients.',
   mealFailed:'Could not complete the analysis. Try again or enter the ingredients and amounts.',
@@ -1286,7 +1325,7 @@ const stapleRows=[
 ['بياض البيض','Egg white','بيض بياض egg whites',52,10.9,0.7,0.2,33],
 ['توست أبيض','White bread','توست خبز ابيض شريحة toast bread',266,8.9,49.4,3.3,28],
 ['توست قمح كامل','Whole wheat bread','توست اسمر بر خبز toast whole wheat bread',247,12.5,41.2,3.4,28],
-['أرز أبيض مطبوخ','Cooked white rice','رز ارز rice',130,2.7,28.2,0.3,150],
+['أرز أبيض مطبوخ','Cooked white rice','رز ارز بسمتي rice basmati',130,2.7,28.2,0.3,150],
 ['صدر دجاج مطبوخ','Cooked chicken breast','دجاج صدور chicken',165,31,0,3.6,150],
 ['موز','Banana','موز banana',89,1.1,22.8,0.3,118],
 ['تفاح','Apple','تفاح apple',52,0.3,13.8,0.2,182],
@@ -1574,45 +1613,255 @@ let mealItems = [];
 let mealPending = null;
 let mealStatus = '';
 let mealTimeout;
+let mealAuto = false, mealBusy = false, mealNote = '', mealUndoId = null, mealLookup = 0;
 
-const normalizeMealText = text => text.normalize('NFKC')
-  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
-  .replace(/٫/g, '.').replace(/[.!؟?]+$/u, '');
-const mealUnit = '(?:kilograms?|kg|كيلو(?:\\s?غرام)?|كجم|grams?|gr|g|جرام(?:ات)?|غرام(?:ات)?|جم|غ)(?![\\p{L}])';
-const weightFirst = new RegExp('^(\\d+(?:\\.\\d+)?)\\s*(' + mealUnit + ')?\\s*(.+)$','iu');
-const foodFirst = new RegExp('^(.+?)\\s+(\\d+(?:\\.\\d+)?)\\s*(' + mealUnit + ')?$','iu');
+// Approximate generic values per 100 g (USDA-style), used by the meal calculator and food search.
+stapleRows.push(
+['صدر دجاج مشوي','Grilled chicken breast','دجاج صدر صدور مشوي فراخ grilled chicken breast',165,31,0,3.6,150],
+['فخذ دجاج مطبوخ','Cooked chicken thigh','دجاج فخذ افخاذ وراك chicken thigh thighs',209,26,0,10.9,120],
+['لحم بقر مطبوخ','Cooked lean beef','لحم بقر عجل ستيك beef steak meat',217,26.1,0,11.8,150],
+['لحم غنم مطبوخ','Cooked lamb','لحم غنم ضان خروف لحم lamb mutton',258,25.6,0,16.5,150],
+['سمك مشوي','Grilled white fish','سمك هامور فيليه fish',105,22.8,0,0.9,150],
+['سلمون مطبوخ','Cooked salmon','سلمون salmon',206,22.1,0,12.4,150],
+['روبيان مطبوخ','Cooked shrimp','روبيان جمبري ربيان shrimp prawns',99,24,0.2,0.3,100],
+['أرز بني مطبوخ','Cooked brown rice','رز ارز بني اسمر brown rice',123,2.7,25.6,1,150],
+['مكرونة مطبوخة','Cooked pasta','مكرونه معكرونه باستا اسباجيتي pasta spaghetti macaroni',158,5.8,30.9,0.9,150],
+['خبز عربي','Arabic bread','خبز عربي رغيف تميس صامولي pita bread',275,9.1,55.7,1.2,60],
+['حمص','Hummus','حمص متبل hummus',166,7.9,14.3,9.6,60],
+['فول مدمس','Fava beans (ful)','فول مدمس ful fava beans',110,7.6,19.6,0.4,150],
+['زبادي','Plain yogurt','زبادي روب yogurt',61,3.5,4.7,3.3,170],
+['زبادي يوناني','Greek yogurt','زبادي يوناني greek yogurt',59,10.2,3.6,0.4,170],
+['لبن','Laban (buttermilk)','لبن laban buttermilk',40,3.3,4.8,0.9,250],
+['حليب قليل الدسم','Low-fat milk','حليب قليل الدسم خالي low fat skim milk',42,3.4,5,1,250],
+['جبن أبيض','White cheese','جبن جبنه بيضاء فيتا cheese feta',264,14.2,4.1,21.3,30],
+['لبنة','Labneh','لبنه labneh',175,6.5,4,15,30],
+['زيت زيتون','Olive oil','زيت زيتون olive oil',884,0,0,100,14],
+['عسل','Honey','عسل honey',304,0.3,82.4,0,21],
+['سكر','Sugar','سكر sugar',387,0,100,0,4],
+['برتقال','Orange','برتقال برتقاله orange oranges',47,0.9,11.8,0.1,130],
+['عنب','Grapes','عنب grapes grape',69,0.7,18.1,0.2,100],
+['فراولة','Strawberries','فراوله فراولة strawberry strawberries',32,0.7,7.7,0.3,150],
+['بطيخ','Watermelon','بطيخ حبحب watermelon',30,0.6,7.6,0.2,280],
+['مانجو','Mango','مانجو منجا mango',60,0.8,15,0.4,200],
+['أفوكادو','Avocado','افوكادو avocado',160,2,8.5,14.7,150],
+['خيار','Cucumber','خيار cucumber',15,0.7,3.6,0.1,100],
+['طماطم','Tomato','طماطم طماطه بندوره tomato tomatoes',18,0.9,3.9,0.2,120],
+['سلطة خضراء','Green salad','سلطه خضار خس salad lettuce greens',15,1.4,2.9,0.2,100],
+['بروكلي مطبوخ','Cooked broccoli','بروكلي broccoli',35,2.4,7.2,0.4,100],
+['بطاطا حلوة','Sweet potato','بطاطا حلوه sweet potato',90,2,20.7,0.2,150],
+['برغل مطبوخ','Cooked bulgur','برغل bulgur',83,3.1,18.6,0.2,150],
+['كينوا مطبوخة','Cooked quinoa','كينوا quinoa',120,4.4,21.3,1.9,150],
+['لوز','Almonds','لوز almonds almond',579,21.2,21.6,49.9,28],
+['زبدة فول سوداني','Peanut butter','زبده فول سوداني peanut butter',588,25,20,50,32],
+['بروتين واي','Whey protein powder','بروتين واي whey protein',400,80,8,6,30],
+['كبسة دجاج','Chicken kabsa','كبسه كبسة دجاج kabsa kabsah',150,9,18,4.5,350],
+['مندي دجاج','Chicken mandi','مندي مندى mandi',160,10,17,5.5,350],
+['شاورما دجاج','Chicken shawarma sandwich','شاورما شاورمه shawarma sandwich',200,11,20,8,250],
+['فلافل','Falafel','فلافل طعميه falafel',333,13.3,31.8,17.8,17],
+);
 const mealKeys = {
-  'دجاج':'Cooked chicken breast', 'chicken':'Cooked chicken breast',
+  'دجاج':'Cooked chicken breast','chicken':'Cooked chicken breast','صدر':'Cooked chicken breast',
   'رز':'Cooked white rice','ارز':'Cooked white rice','rice':'Cooked white rice',
   'بطاطس':'Boiled potato','بطاطا':'Boiled potato','potatoes':'Boiled potato','potato':'Boiled potato',
   'بطاطس مقليه':'French fries','بطاطا مقليه':'French fries','fries':'French fries',
-  'بيض':'Boiled egg','eggs':'Boiled egg','egg':'Boiled egg',
+  'بيض':'Boiled egg','بيضه':'Boiled egg','eggs':'Boiled egg','egg':'Boiled egg',
+  'خبز':'Arabic bread','bread':'White bread','توست':'White bread','toast':'White bread',
+  'حليب':'Whole milk','milk':'Whole milk','لحم':'Cooked lean beef','meat':'Cooked lean beef','beef':'Cooked lean beef',
+  'سمك':'Grilled white fish','fish':'Grilled white fish','زبادي':'Plain yogurt','yogurt':'Plain yogurt',
+  'جبن':'White cheese','جبنه':'White cheese','cheese':'White cheese','بروتين':'Whey protein powder','protein':'Whey protein powder',
 };
-function mealReference(name) {
-  const normalized = normalizeFood(name).replace(/\s+/g,' ').replace(/^ال/, '');
-  const key = mealKeys[normalized];
-  return stapleRows.find(row => row[1] === key || row.slice(0,2).some(value => normalizeFood(value) === normalized))
-    ?? (() => {
-      const candidates = stapleRows.filter(row => foodWordsMatch(name, row.slice(0,3).join(' ')));
-      return candidates.length === 1 ? candidates[0] : null;
-    })();
+// Foods counted by the piece ("two eggs", "بيضتين"), and per-spoon weights.
+const MEAL_COUNTABLE = new Set(['Falafel','Chicken shawarma sandwich','Boiled egg','Raw whole egg','Fried egg','Egg white','White bread','Whole wheat bread','Banana','Apple','Dates','Orange','Arabic bread','Avocado','Mango','Boiled potato','Sweet potato']);
+const MEAL_LIQUIDS = new Set(['Whole milk','Low-fat milk','Laban (buttermilk)','Plain yogurt','Greek yogurt']);
+const MEAL_SPOON = {'Olive oil':14,'Honey':21,'Peanut butter':16,'Sugar':12,'Hummus':15,'Labneh':15};
+const normalizeMealText = text => String(text).normalize('NFKC')
+  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
+  .replace(/(\d)٫(?=\d)/g, '$1.').replace(/[!؟?"«»“”]+/gu, ' ').replace(/\.(?!\d)|(?<!\d)\./g, ' ');
+const MEAL_NUMBERS = (() => {
+  const m = Object.create(null);
+  const add = (n, ...words) => words.forEach(w => { m[w] = n; });
+  add(1,'واحد','واحده','وحده','one'); add(2,'اثنين','اثنان','ثنتين','اتنين','two'); add(3,'ثلاث','ثلاثه','تلات','تلاته','three');
+  add(4,'اربع','اربعه','four'); add(5,'خمس','خمسه','five'); add(6,'ست','سته','six'); add(7,'سبع','سبعه','seven');
+  add(8,'ثمان','ثماني','ثمانيه','ثمنيه','تمنيه','eight'); add(9,'تسع','تسعه','nine'); add(10,'عشر','عشره','ten');
+  add(11,'احدعش','eleven'); add(12,'اثنعش','اطنعش','twelve'); add(13,'ثلطعش','thirteen'); add(14,'اربعطعش','fourteen');
+  add(15,'خمسطعش','fifteen'); add(16,'ستطعش','sixteen'); add(17,'سبعطعش','seventeen'); add(18,'ثمنطعش','eighteen'); add(19,'تسعطعش','nineteen');
+  add(20,'عشرين','twenty'); add(30,'ثلاثين','تلاتين','thirty'); add(40,'اربعين','forty'); add(50,'خمسين','fifty');
+  add(60,'ستين','sixty'); add(70,'سبعين','seventy'); add(80,'ثمانين','تمانين','eighty'); add(90,'تسعين','ninety');
+  add('h','ميه','مايه','hundred'); add(200,'ميتين','مايتين','ميتان');
+  [['ثلاث',3],['تلت',3],['ثلث',3],['اربع',4],['خمس',5],['ست',6],['سبع',7],['ثمان',8],['ثمن',8],['تسع',9]]
+    .forEach(([w, n]) => add(n * 100, w + 'ميه', w + 'مايه'));
+  add('k','الف','thousand'); add(0.5,'نص','نصف','half'); add(0.25,'ربع','quarter');
+  return m;
+})();
+const MEAL_UNITS = (() => {
+  const m = Object.create(null);
+  const add = (kind, count, ...words) => words.forEach(w => { m[w] = {kind, count}; });
+  add('g',1,'g','gr','gm','gram','grams','جرام','جرامات','غرام','غرامات','جم','غ','غم');
+  add('kg',1,'kg','kilo','kilos','kilogram','kilograms','كيلو','كيلوجرام','كيلوغرام','كجم');
+  add('piece',1,'حبه','حبات','قطعه','قطع','شريحه','شرائح','رغيف','ارغفه','piece','pieces','slice','slices','pcs');
+  add('piece',2,'حبتين','قطعتين','شريحتين','رغيفين');
+  add('spoon',1,'ملعقه','ملاعق','spoon','spoons','tablespoon','tablespoons','tbsp');
+  add('spoon',2,'ملعقتين');
+  add('cup',1,'كوب','اكواب','كاس','cup','cups','glass','glasses'); add('cup',2,'كوبين','كاسين');
+  add('scoop',1,'سكوب','scoop','scoops'); add('scoop',2,'سكوبين');
+  add('serving',1,'صحن','صحون','حصه','plate','plates','bowl','bowls','serving','servings'); add('serving',2,'صحنين');
+  return m;
+})();
+const MEAL_FILLER = new Set(['من','of','the','a','an','some','about','around','approximately','roughly','حوالي','تقريبا','i','ate','had','have','اكلت','تناولت','اضف','ضيف','add','please','بس','also','كمان','وكمان','عندي']);
+const MEAL_MODIFIERS = new Set(['مطبوخ','مطبوخه','مشوي','مشويه','مسلوق','مسلوقه','فرن','بالفرن','ابيض','بيضاء','عادي','طازج','cooked','grilled','boiled','baked','roasted','steamed','plain','white','fresh','regular']);
+const mealWord = w => w.replace(/ة/g, 'ه').replace(/^(ال|لل)(?=..)/, '');
+function mealWordForms(word) {
+  const w = mealWord(word), forms = [{w, dual: false}];
+  if (w.length > 4 && w.endsWith('تين')) forms.push({w: w.slice(0, -3), dual: true}, {w: w.slice(0, -3) + 'ه', dual: true});
+  if (w.length > 4 && w.endsWith('ين')) forms.push({w: w.slice(0, -2), dual: true});
+  if (w.length > 4 && w.endsWith('ات')) forms.push({w: w.slice(0, -2), dual: false});
+  if (w.length > 2 && w.endsWith('ه')) forms.push({w: w.slice(0, -1), dual: false});
+  if (/[a-z]es$/.test(w)) forms.push({w: w.slice(0, -2), dual: false});
+  if (/[a-z]s$/.test(w)) forms.push({w: w.slice(0, -1), dual: false});
+  return forms;
+}
+let mealFoodIndex = null;
+function mealFoods() {
+  if (mealFoodIndex) return mealFoodIndex;
+  const rows = stapleRows.map(row => ({row, tokens: new Set(normalizeFood(row.slice(0, 3).join(' ')).split(/\s+/).map(mealWord))}));
+  const all = new Set(rows.flatMap(r => [...r.tokens]));
+  return mealFoodIndex = {rows, all};
+}
+const mealIsNumber = w => /^\d+(?:\.\d+)?$/.test(w);
+const mealKnownWord = w => mealIsNumber(w) || MEAL_UNITS[w] || w in MEAL_NUMBERS
+  || mealWordForms(w).some(f => mealFoods().all.has(f.w));
+function mealSpokenNumbers(tokens) {
+  const out = [];
+  for (let i = 0; i < tokens.length;) {
+    let j = i, total = 0, current = 0, seen = false;
+    while (j < tokens.length) {
+      let w = tokens[j];
+      if (seen && (w === 'و' || w === 'and') && tokens[j + 1] in MEAL_NUMBERS) { j++; continue; }
+      if (seen && w.length > 1 && w[0] === 'و' && w.slice(1) in MEAL_NUMBERS) w = w.slice(1);
+      if (!(w in MEAL_NUMBERS)) break;
+      const v = MEAL_NUMBERS[w];
+      if (v === 'h') current = (current || 1) * 100;
+      else if (v === 'k') { total += (current || 1) * 1000; current = 0; }
+      else current += v;
+      seen = true; j++;
+    }
+    if (seen) { out.push(String(Math.round((total + current) * 100) / 100)); i = j; continue; }
+    const w = tokens[i];
+    if (w.length > 1 && w[0] === 'و' && w.slice(1) in MEAL_NUMBERS) { out.push('و'); tokens[i] = w.slice(1); continue; }
+    out.push(w); i++;
+  }
+  // "كيلو ونص" / "kilo and a half"
+  for (let k = 0; k < out.length; k++) {
+    if (MEAL_UNITS[out[k]]?.kind !== 'kg' || out[k + 1] !== 'و' || !['0.5', '0.25'].includes(out[k + 2])) continue;
+    const extra = Number(out[k + 2]);
+    if (mealIsNumber(out[k - 1] ?? '')) { out[k - 1] = String(Number(out[k - 1]) + extra); out.splice(k + 1, 2); }
+    else { out.splice(k + 1, 2); out.splice(k, 0, String(1 + extra)); k++; }
+  }
+  return out;
+}
+function mealParts(text) {
+  const clean = normalizeFood(normalizeMealText(text)).replace(/[،,;؛+\n]+/g, ' ، ');
+  const tokens = mealSpokenNumbers(clean.split(/\s+/).filter(Boolean));
+  const parts = [[]];
+  for (const tok of tokens) {
+    const current = parts[parts.length - 1];
+    if (['،', 'و', 'and', 'with', 'مع', 'plus', 'then', 'وبعدين', 'بعدين'].includes(tok)) { if (current.length) parts.push([]); continue; }
+    if (tok.length > 1 && tok[0] === 'و' && current.length && !mealKnownWord(tok) && mealKnownWord(tok.slice(1))) {
+      parts.push([tok.slice(1)]); continue;
+    }
+    // "150 دجاج 150 رز" without a separator
+    if (mealIsNumber(tok) && current.some(mealIsNumber) && current.some(w => !mealIsNumber(w) && !MEAL_UNITS[w] && !MEAL_FILLER.has(w))) {
+      parts.push([tok]); continue;
+    }
+    current.push(tok);
+  }
+  return parts.filter(part => part.length).map(part => part.join(' '));
+}
+function mealNear(a, b) {
+  if (Math.max(a.length, b.length) < 4 || Math.min(a.length, b.length) < 3 || Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+// Exact names first; then allow one wrong, missing or extra letter, which speech recognition often produces.
+const matchMealFood = words => findMealFood(words) ?? findMealFood(words, true);
+function findMealFood(words, fuzzy = false) {
+  const phrase = words.map(mealWord).join(' ');
+  const heads = mealWordForms(words[0]);
+  const preferred = mealKeys[phrase] ?? heads.map(f => mealKeys[f.w]).find(Boolean)
+    ?? (fuzzy ? mealKeys[Object.keys(mealKeys).find(key => heads.some(f => mealNear(f.w, key)))] : undefined);
+  let best = null;
+  for (const {row, tokens} of mealFoods().rows) {
+    let matched = 0, dual = false;
+    const missing = [];
+    for (const word of words) {
+      const forms = mealWordForms(word);
+      const form = forms.find(f => tokens.has(f.w))
+        ?? (fuzzy ? forms.find(f => [...tokens].some(t => mealNear(f.w, t))) : null);
+      if (form) { matched++; dual ||= form.dual; } else missing.push(mealWord(word));
+    }
+    if (!matched || missing.some(w => !MEAL_MODIFIERS.has(w))) continue;
+    const score = missing.length * 10 - (row[1] === preferred ? 5 : 0) + tokens.size / 100 + (fuzzy ? 1 : 0);
+    if (!best || score < best.score) best = {row, dual, score};
+  }
+  return best;
+}
+function mealGrams(amount, unit, row, dual) {
+  const [, en, , , , , , serving] = row;
+  const kind = unit?.kind;
+  const count = amount ?? (unit?.count > 1 ? unit.count : dual ? 2 : 1);
+  if (kind === 'g') return amount ?? serving;
+  if (kind === 'kg') return (amount ?? 1) * 1000;
+  if (kind === 'piece' || kind === 'serving') return count * serving;
+  if (kind === 'spoon') return count * (MEAL_SPOON[en] ?? 15);
+  if (kind === 'cup') return count * (MEAL_LIQUIDS.has(en) ? 240 : 160);
+  if (kind === 'scoop') return count * 30;
+  if (amount === null) return count * serving;
+  if (MEAL_COUNTABLE.has(en) && amount <= 12) return amount * serving;
+  if (amount <= 5) return amount * serving;
+  return amount;
+}
+function parseMealPart(part) {
+  let amount = null, unit = null;
+  const food = [];
+  for (const tok of part.split(/\s+/)) {
+    if (mealIsNumber(tok)) { amount ??= Number(tok); continue; }
+    const glued = tok.match(/^(\d+(?:\.\d+)?)(\D+)$/u);
+    if (glued && MEAL_UNITS[glued[2]]) { amount ??= Number(glued[1]); unit ??= MEAL_UNITS[glued[2]]; continue; }
+    if (MEAL_UNITS[tok]) { unit ??= MEAL_UNITS[tok]; continue; }
+    if (MEAL_FILLER.has(tok)) continue;
+    food.push(tok);
+  }
+  if (!food.length) return null;
+  const match = matchMealFood(food);
+  if (!match) return {unknown: food.join(' '), amount, unit};
+  const grams = Math.round(mealGrams(amount, unit, match.row, match.dual) * 10) / 10;
+  if (!(grams >= 1 && grams <= 5000)) return {unknown: food.join(' '), amount, unit};
+  return {item: ingredientFromReference(match.row, grams)};
 }
 const ingredientFromReference = ([ar,en,,kcal,protein,carbs,fat], grams) =>
   ({ar,en,grams,kcal,protein,carbs,fat});
+// Returns one entry per spoken item, in order: {item} when recognised, {unknown, amount, unit} otherwise.
 function parseMeal(text) {
-  const parts = normalizeMealText(text).split(/\s+و\s*|\s+and\s+|[،,;؛+\n]+/iu).map(s=>s.trim()).filter(Boolean);
-  if (!parts.length || parts.length > 12) return null;
-  const items = [];
-  for (const part of parts) {
-    let [, amount, unit, name] = part.match(weightFirst) ?? [];
-    if (!amount) [, name, amount, unit] = part.match(foodFirst) ?? [];
-    if (!amount || !name || /\d/u.test(name)) return null;
-    const grams = Number(amount) * (/^k|^ك/iu.test(unit ?? '') ? 1000 : 1);
-    const ref = mealReference(name.trim());
-    if (!ref || grams < 1 || grams > 5000) return null;
-    items.push(ingredientFromReference(ref, grams));
-  }
-  return items;
+  return mealParts(text).map(parseMealPart).filter(Boolean);
+}
+// Items the local list does not know are looked up in USDA FoodData Central (needs a connection).
+async function lookupMealFood(entry) {
+  const foods = await searchUsda(entry.unknown).catch(() => []);
+  const f = foods.find(food => food.per100);
+  if (!f) return null;
+  const {amount, unit} = entry, kind = unit?.kind;
+  const count = amount ?? unit?.count ?? 1;
+  const grams = kind === 'kg' ? (amount ?? 1) * 1000 : kind === 'g' ? (amount ?? 100)
+    : kind === 'spoon' ? count * 15 : kind === 'cup' ? count * 240 : kind === 'scoop' ? count * 30
+    : kind ? count * 100 : amount !== null && amount > 5 ? amount : (amount ?? 1) * 100;
+  if (!(grams >= 1 && grams <= 5000)) return null;
+  const {kcal, pro, carb, fat} = f.per100;
+  return {ar: entry.unknown, en: f.names.en, grams, kcal, protein: pro, carbs: carb, fat};
 }
 function mealLogItem(item) {
   const scale = item.grams / 100;
@@ -1623,7 +1872,7 @@ function mealLogItem(item) {
 }
 function updateMealTotal() {
   const valid = mealItems.length && mealItems.every(item => item.grams >= 1 && item.grams <= 5000);
-  $('#mealSave').disabled = !valid || Boolean(mealPending);
+  $('#mealSave').disabled = !valid || Boolean(mealPending) || mealBusy;
   $('#mealTotal').textContent = valid
     ? t('mealTotal') + ' · ' + fmt(mealItems.reduce((total,item) => total + mealLogItem(item).kcal, 0)) + ' ' + t('kcal')
     : '—';
@@ -1635,13 +1884,17 @@ function updateMealTotal() {
 }
 function renderMeal() {
   $('#mealReview').hidden = !mealItems.length;
-  $('#mealCaptureStatus').textContent = mealStatus ? t(mealStatus) : '';
+  $('#mealCaptureStatus').textContent = ['mealAutoAdded','mealPartial'].includes(mealStatus) ? mealNote : mealStatus ? t(mealStatus) : '';
+  $('#mealUndo').hidden = !(mealStatus === 'mealAutoAdded' && mealUndoId);
   const recording = mealStatus === 'mealRecording';
-  $('#mealStop').hidden = !recording;
+  const mic = $('#mealMic');
+  mic.classList.toggle('is-recording', recording);
+  mic.querySelector('span').textContent = t(recording ? 'mealMicStop' : mealPending?.action === 'voice' ? 'mealWaitingVoiceShort' : 'mealMic');
+  mic.disabled = (Boolean(mealPending) && !recording) || mealBusy;
   $('#mealVoice').textContent = t(mealBridge ? 'mealSpeak' : 'quickDictate');
   $('#mealVoice').disabled = Boolean(mealPending);
   for (const id of ['mealCamera','mealLibrary']) $('#'+id).disabled = !mealBridge || Boolean(mealPending);
-  $('#mealAnalyze').disabled = Boolean(mealPending);
+  $('#mealAnalyze').disabled = Boolean(mealPending) || mealBusy;
   $('#quick-web-hint').hidden = Boolean(mealBridge);
   $('#mealItems').innerHTML = mealItems.map((item, index) =>
     '<div class="meal-item"><div><b>' + esc(item[lang]) + '</b><div class="meta" data-meal-kcal></div></div>'
@@ -1679,18 +1932,68 @@ function beginMeal(action, status) {
   return mealPending.id;
 }
 const mealCatalog = stapleRows.map(row => row[1]).join(', ');
-function analyzeMealText() {
-  const text = mealText.value.trim();
-  if (!text || mealPending) return;
-  const items = parseMeal(text);
-  if (items) { acceptMeal(items); return; }
-  if (!mealBridge) {
-    mealStatus = 'mealTextFallback';
+// The phone transcribes the recording in Arabic and in English; keep the one the meal parser understands best.
+function transcriptScore({text = '', confidence = 0}) {
+  const entries = parseMeal(text);
+  const known = entries.filter(e => e.item).length;
+  return known * 10 - (entries.length - known) * 3 + (/\d/.test(normalizeMealText(text)) ? 1 : 0) + confidence;
+}
+function bestTranscript(update) {
+  const options = (update.texts?.length ? update.texts : [{text: update.text}]).filter(o => o.text);
+  return options.reduce((best, o) => !best || transcriptScore(o) > transcriptScore(best) ? o : best, null)?.text ?? '';
+}
+function mealSummary(items) {
+  const total = items.reduce((sum, item) => sum + mealLogItem(item).kcal, 0);
+  return items.map(item => item[lang] + ' ' + fmt(item.grams) + ' ' + t('g')).join('، ') + ' · ' + fmt(total) + ' ' + t('kcal');
+}
+// Voice input goes straight to today's log (with Undo); typed input opens the review list first.
+function finishMeal(items, unknown, auto) {
+  const missing = unknown.length ? t('mealUnknown') + ': ' + unknown.join('، ') : '';
+  if (!items.length) {
+    mealStatus = unknown.length ? 'mealPartial' : 'mealNothingFound';
+    mealNote = missing + (unknown.length ? ' — ' + t('mealTryGrams') : '');
     renderMeal();
     return;
   }
-  const id = beginMeal('text', 'mealReadingText');
-  mealBridge.postMessage({action:'text', id, text:text.slice(0,600), catalog:mealCatalog});
+  if (auto) {
+    syncDay();
+    const entries = groupMealItems(items.map(mealLogItem));
+    log.unshift(...entries);
+    saveLog();
+    mealUndoId = entries[0].mealId;
+    mealText.value = '';
+    mealStatus = 'mealAutoAdded';
+    mealNote = '✓ ' + t('mealAdded') + ': ' + mealSummary(items) + (missing ? ' — ' + missing : '');
+    renderMeal();
+    return;
+  }
+  acceptMeal(items);
+  if (missing && mealStatus === '') { mealStatus = 'mealPartial'; mealNote = missing; renderMeal(); }
+}
+async function analyzeMealText(auto = false) {
+  const text = mealText.value.trim();
+  if (!text || mealPending || mealBusy) return;
+  mealUndoId = null;
+  const entries = parseMeal(text);
+  if (entries.length > 12) { mealStatus = 'mealTooMany'; renderMeal(); return; }
+  if (entries.some(e => e.unknown)) {
+    const sequence = ++mealLookup;
+    mealBusy = true; mealStatus = 'mealReadingText'; renderMeal();
+    const found = await Promise.all(entries.map(e => e.unknown ? lookupMealFood(e) : null));
+    mealBusy = false;
+    if (sequence !== mealLookup) return;
+    found.forEach((item, index) => { if (item) entries[index] = {item}; });
+  }
+  const items = entries.filter(e => e.item).map(e => e.item);
+  const unknown = entries.filter(e => e.unknown).map(e => e.unknown);
+  if (!items.length && mealBridge) {
+    // Nothing matched locally: let the on-device model try, when the iPhone supports it.
+    mealAuto = auto;
+    const id = beginMeal('text', 'mealReadingText');
+    mealBridge.postMessage({action:'text', id, text:text.slice(0,600), catalog:mealCatalog});
+    return;
+  }
+  finishMeal(items, unknown, auto);
 }
 function openMealPhoto(action) {
   if (mealPending) return;
@@ -1710,17 +2013,20 @@ window.i42MealUpdate = update => {
   mealPending = null;
   mealStatus = update.status === 'mealPhotoCancelled' ? '' : update.status;
   if (update.status === 'mealVoiceReady') {
-    mealText.value = String(update.text ?? '').slice(0,600);
-    analyzeMealText();
+    mealText.value = bestTranscript(update).slice(0,600);
+    analyzeMealText(true);
+    return;
   } else if (update.status === 'mealReady') {
     const items = update.items.map(item => {
       const reference = stapleRows.find(row => normalizeFood(row[1]) === normalizeFood(item.en));
       return reference ? ingredientFromReference(reference, item.grams) : item;
     });
-    acceptMeal(items, action !== 'photo');
+    if (action === 'text' && mealAuto) finishMeal(items, [], true);
+    else acceptMeal(items, action !== 'photo');
     return;
-  } else if (action === 'text' && update.status === 'mealAIUnavailable') {
-    mealStatus = 'mealTextFallback';
+  } else if (action === 'text' && ['mealAIUnavailable','mealNothingFound','mealFailed'].includes(update.status)) {
+    mealStatus = 'mealPartial';
+    mealNote = t('mealUnknown') + ': ' + mealText.value.trim() + ' — ' + t('mealTryGrams');
   }
   renderMeal();
 };
@@ -1762,21 +2068,33 @@ $('#mealLibrary').onclick = () => {
   openMealPhoto('pickPhoto');
 };
 $('#quick-write').onclick = () => showMealComposer(true);
-$('#mealVoice').onclick = () => {
+function startMealVoice() {
   showMealComposer(!mealBridge);
   if (!mealBridge) {
     if (!mealStatus) $('#mealCaptureStatus').textContent = t('quickDictationHint');
     return;
   }
-  if (!mealPending) {
+  if (!mealPending && !mealBusy) {
     const id = beginMeal('voice', 'mealWaitingVoice');
-    mealBridge.postMessage({action:'startVoice',id,lang});
+    mealBridge.postMessage({action:'startVoice', id, lang});
   }
-};
-$('#mealStop').onclick = () => {
+}
+$('#mealVoice').onclick = startMealVoice;
+$('#mealMic').onclick = () => {
   if (mealPending && mealStatus === 'mealRecording') {
-    mealBridge.postMessage({action:'stopVoice',id:mealPending.id});
+    mealBridge.postMessage({action:'stopVoice', id: mealPending.id});
+    return;
   }
+  startMealVoice();
+};
+$('#mealUndo').onclick = () => {
+  if (!mealUndoId) return;
+  syncDay();
+  log = log.filter(entry => entry.mealId !== mealUndoId);
+  saveLog();
+  mealUndoId = null;
+  mealStatus = 'mealUndone';
+  renderMeal();
 };
 if (mealBridge) {
   $('#app-navigation [data-t="workout"]').addEventListener('click', () => {
@@ -2067,6 +2385,23 @@ $('#quick-workout').onclick = () => {
   exerciseForm.scrollIntoView({block:'center'});
 };
 
+// ===== الماء =====
+// Daily water glasses, stored per day like the food log.
+const WATER_GOAL = 8, WATER_MAX = 30;
+const waterKey = () => 'water-' + today();
+function renderWater(){
+  const n = store.get(waterKey(), 0);
+  $('#waterCount').innerHTML = `${n.toLocaleString(loc())} <small>/ ${WATER_GOAL.toLocaleString(loc())} ${t('glassesOf')}</small>`;
+  $('#waterMinus').disabled = n <= 0;
+}
+function changeWater(delta){
+  const n = Math.min(WATER_MAX, Math.max(0, store.get(waterKey(), 0) + delta));
+  store.set(waterKey(), n);
+  renderWater();
+}
+$('#waterPlus').onclick = () => changeWater(1);
+$('#waterMinus').onclick = () => changeWater(-1);
+
 // ===== العمل بدون إنترنت =====
 const net = () => { $('#netPill').hidden = navigator.onLine; };
 addEventListener('online', net); addEventListener('offline', net); net();
@@ -2074,11 +2409,12 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 // ===== نسخة احتياطية =====
-const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey].includes(k) || /^log-\d{4}-\d{2}-\d{2}$/.test(k);
+const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
 const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 function validBackupValue(k,v){
   if(k===quickFavoritesKey) return validQuickFavorites(v);
   if(k==='lang') return ['ar','en'].includes(v);
+  if(k.startsWith('water-')) return Number.isInteger(v) && v>=0 && v<=WATER_MAX;
   if(k==='theme') return v===null || ['light','dark'].includes(v);
   if(k==='prog') return typeof v==='string' && (isProgram(v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
   if(k==='profile') return v && ['w','h','a'].every(x=>['string','number'].includes(typeof v[x]) && String(v[x]).trim()!=='' && Number.isFinite(+v[x])) && +v.w>=25 && +v.w<=350 && +v.h>=100 && +v.h<=250 && +v.a>=18 && +v.a<=100 && ['m','f'].includes(v.g) && ['-400','0','300'].includes(String(v.goal)) && (v.act===undefined || ['1.2','1.375','1.55','1.725','1.9'].includes(String(v.act)));
@@ -2114,7 +2450,7 @@ $('#importFile').onchange = async ev => {
 // ===== رسم كل شيء (عند التشغيل وعند تغيير اللغة) =====
 function renderAll(){
   applyStatic();
-  renderProg(); renderEx(); renderLib(); renderLog(); renderResults(); renderMeal(); renderFoodPicks();
+  renderProg(); renderEx(); renderLib(); renderLog(); renderWater(); renderResults(); renderMeal(); renderFoodPicks();
   if (lastStatus) status(lastStatus);
   $('#scanMsg').textContent = t(scanKey);
 }

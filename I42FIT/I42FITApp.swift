@@ -62,6 +62,9 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
 
     override func loadView() {
         let configuration = WKWebViewConfiguration()
+        // Background videos from the photo library play muted, inline and on loop.
+        configuration.allowsInlineMediaPlayback = true
+        configuration.mediaTypesRequiringUserActionForPlayback = .audio
         let relay = MessageRelay(self)
         configuration.userContentController.add(relay, name: "i42Workout")
         configuration.userContentController.add(relay, name: "i42VideoPreview")
