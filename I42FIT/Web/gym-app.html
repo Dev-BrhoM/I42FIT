@@ -176,6 +176,32 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 #exerciseEditForm{display:block}
 #exerciseEdit .plan-fields{margin-block:12px}
 .exercise-actions{display:flex;gap:6px}
+@media (max-width:640px){
+  #exTable tbody{display:grid;gap:10px;margin-top:12px}
+  #exTable tr{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name video" "muscle equip equip equip" "w sets . ." "act act act act";align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface2)}
+  #exTable td[data-label]::before{display:none}
+  #exTable td.exercise-name{grid-area:name;display:flex;flex-direction:column;font-size:1.1rem}
+  #exTable .ex-date{color:var(--muted);font-size:.75rem;font-weight:500}
+  #exTable .ex-video{grid-area:video}
+  #exTable .ex-muscle{grid-area:muscle}
+  #exTable .ex-equip{grid-area:equip;color:var(--muted);font-size:.88rem}
+  #exTable .ex-chip{padding:6px 12px;border-radius:99px;background:var(--surface);font-size:.95rem;white-space:nowrap}
+  #exTable .ex-chip b{color:var(--accent);font-variant-numeric:tabular-nums}
+  #exTable .ex-chip small{color:var(--muted)}
+  #exTable .ex-chip:nth-of-type(4){grid-area:w}
+  #exTable .ex-chip.is-blank{display:none}
+  #exTable .ex-chip.is-blank + .ex-chip{grid-area:w}
+  #exTable .ex-chip b + small{margin-inline:2px 4px}
+  #exTable .ex-chip:nth-of-type(5){grid-area:sets}
+  #exTable td.ex-actions{grid-area:act;padding-top:8px;border-top:1px solid var(--line)}
+  #exTable .exercise-actions{justify-content:flex-end}
+  #exTable .exercise-actions .ghost{min-height:36px;padding:4px 12px}
+  #exTable .ex-del{color:var(--energy)}
+  #exTable td.empty{grid-column:1/-1}
+  #exTable.is-empty tr{display:block;border:0;background:none}
+}
+@keyframes exNew{from{box-shadow:0 0 0 3px var(--accent);transform:scale(.98)}to{box-shadow:0 0 0 0 transparent;transform:none}}
+#exTable tr.ex-new{animation:exNew 1.2s ease-out}
 #exBody .exercise-name{touch-action:pan-y}
 #exBody .exercise-name.is-swiping{background:var(--energy-soft);user-select:none}
 #exBody .exercise-name.is-swiping b{display:inline-block;transform:translateX(max(-16px,var(--swipe-x,0px)))}
@@ -539,7 +565,7 @@ ar: {
   lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
   exercisesN:'تمارين', setsN:'مجموعات', exLog:'سجل تمارينك',
-  thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
+  todayLabel:'اليوم', edit:'تعديل', setsShort:'مج', repsShort:'تكرار', thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
   noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', noExFriendly:'سجلّك فارغ اليوم. أضف أول تمرين أو اختر برنامجًا جاهزًا 💪', myVideos:'فيديوهاتي',
   library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
   all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
@@ -603,7 +629,7 @@ en: {
   lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
   exercisesN:'Exercises', setsN:'Sets', exLog:'Your workout log',
-  thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
+  todayLabel:'Today', edit:'Edit', setsShort:'sets', repsShort:'reps', thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
   noEx:'No exercises yet — add your first one above', noExFriendly:'Your log is empty today. Add your first exercise or pick a ready-made program 💪', myVideos:'My videos',
   library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
   all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
@@ -832,16 +858,18 @@ preview.addEventListener('close', () => previewFrame.removeAttribute('src'));
 
 // ===== سجل التمارين =====
 let ex = store.get('exercises', []);
+let justAddedExercise = -1;
 function renderEx(){
   $('#exBody').innerHTML = ex.length ? ex.map((e,i) => {
     const href = vidFor(e.name, e.key, e.video);
     const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
-    return `<tr><td class="exercise-name" data-swipe-exercise="${i}"><b>${esc(name)}</b></td><td data-label="${esc(t('muscle'))}"><span class="tag">${esc(tv(e.muscle))}</span></td><td data-label="${esc(t('thEquip'))}">${esc(tv(e.equip))}</td>
-    <td data-label="${esc(t('thWeight'))}">${e.weight ? esc(e.weight)+' '+t('kg') : '—'}</td><td data-label="${esc(t('thSetsReps'))}">${esc(e.sets)} × ${esc(e.reps)}</td>
-    <td data-label="${esc(t('thVideo'))}">${videoButton(href)}</td>
-    <td><div class="exercise-actions">
-      <button class="ghost" data-edit-exercise="${i}" aria-label="${t('editExercise')}" title="${t('editExercise')}">✎</button>
-      <button class="ghost" data-del="${i}">${t('del')}</button>
+    const when = e.date === today() ? t('todayLabel') : (e.date ? new Date(e.date + 'T12:00').toLocaleDateString(loc(), { day:'numeric', month:'short' }) : '');
+    return `<tr class="${i === justAddedExercise ? 'ex-new' : ''}"><td class="exercise-name" data-swipe-exercise="${i}"><b>${esc(name)}</b>${when ? `<small class="ex-date">${esc(when)}</small>` : ''}</td><td class="ex-muscle" data-label="${esc(t('muscle'))}"><span class="tag">${esc(tv(e.muscle))}</span></td><td class="ex-equip" data-label="${esc(t('thEquip'))}">${esc(tv(e.equip))}</td>
+    <td class="ex-chip${e.weight ? '' : ' is-blank'}" data-label="${esc(t('thWeight'))}">${e.weight ? `<b>${esc(e.weight)}</b> <small>${t('kg')}</small>` : '—'}</td><td class="ex-chip" data-label="${esc(t('thSetsReps'))}"><b>${esc(e.sets)}</b> <small>${t('setsShort')}</small> × <b>${esc(e.reps)}</b> <small>${t('repsShort')}</small></td>
+    <td class="ex-video" data-label="${esc(t('thVideo'))}">${videoButton(href)}</td>
+    <td class="ex-actions"><div class="exercise-actions">
+      <button class="ghost" data-edit-exercise="${i}" aria-label="${t('editExercise')}" title="${t('editExercise')}">✎ <span>${t('edit')}</span></button>
+      <button class="ghost ex-del" data-del="${i}">${t('del')}</button>
     </div></td></tr>`; }).join('')
     : `<tr><td colspan="7" class="empty">${t('noExFriendly')}<button type="button" class="btn" data-empty-add-exercise>${t('addExercise')}</button></td></tr>`;
   $('#exTable').classList.toggle('is-empty', !ex.length);
@@ -933,7 +961,9 @@ exerciseForm.onsubmit = ev => {
   ex = next;
   ev.target.reset();
   $('#lastHint').hidden = true;
+  justAddedExercise = 0;
   renderEx();
+  justAddedExercise = -1;
   refreshPlanHistory();
   startRest();
   setExerciseFormOpen(false);

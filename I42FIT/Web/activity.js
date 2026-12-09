@@ -69,13 +69,13 @@ const labels = {
     historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
     saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
     historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
-    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
+    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
     calorieActivity: 'مستوى النشاط', actSedentary: 'خامل (بدون رياضة)', actLight: 'خفيف (1–3 أيام)', actModerate: 'متوسط (3–5 أيام)', actHigh: 'عالٍ (6–7 أيام)', actAthlete: 'رياضي (مرتين يومياً)',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
     calorieTarget: 'السعرات الحرارية', calorieProtein: 'البروتين (غ)', calorieCarbs: 'الكربوهيدرات (غ)', calorieFat: 'الدهون (غ)',
     calorieInvalid: 'الهدف المحسوب غير مناسب لهذه المدخلات. استشر مختصاً.', calorieSaveFailed: 'تعذّر حفظ هدف السعرات على هذا الجهاز.',
-    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', history: 'سجل النشاط', daily: 'السجل اليومي', log: 'السجل', dailyKind: 'نوع السجل', dailyAll: 'كل التمارين', gymKind: 'تمارين النادي', dailyNone: 'لا توجد سجلات من هذا النوع.', dailyEmpty: 'تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.', dailyWorkouts: 'التمارين', dailyEquip: 'المعدات', dailyKcalOut: 'سعرات نشطة من صحتي', dailyKcalIn: 'سعرات مأكولة', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
+    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', save: 'حفظ', history: 'سجل النشاط', daily: 'السجل اليومي', log: 'السجل', dailyKind: 'نوع السجل', dailyAll: 'كل التمارين', gymKind: 'تمارين النادي', dailyNone: 'لا توجد سجلات من هذا النوع.', dailyEmpty: 'تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.', dailyWorkouts: 'التمارين', dailyEquip: 'المعدات', dailyKcalOut: 'سعرات نشطة من صحتي', dailyKcalIn: 'سعرات مأكولة', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
     gpsWaiting: 'جارٍ تحديد الموقع… أبقِ الصفحة مفتوحة.', gpsWeak: 'بانتظار إشارة GPS أدقّ…',
     gpsDenied: 'إذن الموقع غير متاح. يمكنك متابعة عدّ الخطوات إذا كان حساس الحركة متاحًا.',
     gpsUnavailable: 'تعذّر تحديد الموقع حاليًا.', tracking: 'يجري تسجيل المسار. أبقِ الصفحة مفتوحة.',
@@ -159,13 +159,13 @@ const labels = {
     historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
     saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
     historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
-    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
+    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
     calorieActivity: 'Activity level', actSedentary: 'Sedentary (no exercise)', actLight: 'Light (1–3 days)', actModerate: 'Moderate (3–5 days)', actHigh: 'High (6–7 days)', actAthlete: 'Athlete (twice daily)',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
     calorieTarget: 'Calories', calorieProtein: 'Protein (g)', calorieCarbs: 'Carbs (g)', calorieFat: 'Fat (g)',
     calorieInvalid: 'The calculated target is unsuitable for these inputs. Consult a professional.', calorieSaveFailed: 'The calorie target could not be saved on this device.',
-    saveImport: 'Save imported activity', cancel: 'Cancel', history: 'Activity history', daily: 'History', log: 'History', dailyKind: 'Entry type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No entries of this type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
+    saveImport: 'Save imported activity', cancel: 'Cancel', save: 'Save', history: 'Activity history', daily: 'History', log: 'History', dailyKind: 'Entry type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No entries of this type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
     gpsWaiting: 'Finding your location… Keep this page open.', gpsWeak: 'Waiting for a stronger GPS signal…',
     gpsDenied: 'Location permission is unavailable. Step counting can continue if motion sensing is available.',
     gpsUnavailable: 'Location is currently unavailable.', tracking: 'Recording your route. Keep this page open.',
@@ -335,6 +335,71 @@ $('edit-calorie-profile').onclick = () => {
   calorieForm.elements.namedItem('w').focus();
 };
 $('cancel-calorie-profile').onclick = () => setCalorieProfileEditing(false);
+
+// Manual target: the user types the calories (and optionally macros) directly.
+const manualForm = $('manual-calorie-form');
+const manualToggle = $('manual-calorie-toggle');
+function setManualCalorieOpen(open) {
+  manualForm.hidden = !open;
+  manualToggle.hidden = open;
+  manualToggle.setAttribute('aria-expanded', String(open));
+  $('manual-calorie-error').textContent = '';
+  if (!open) return;
+  touchedMacros.clear();
+  const target = read('target', null);
+  for (const key of ['kcal', 'pro', 'carb', 'fat']) {
+    manualForm.elements.namedItem(key).value = Number.isFinite(target?.[key]) ? target[key] : '';
+  }
+  manualForm.elements.namedItem('kcal').focus();
+}
+// Macros the user has not typed in follow the calories: cleared, with the suggested value as placeholder.
+const touchedMacros = new Set();
+function suggestMacros(kcal) {
+  const weight = Number(read('profile', null)?.w);
+  const pro = Math.round(weight > 0 ? weight * 2 : kcal * .3 / 4);
+  const fat = Math.round(kcal * .25 / 9);
+  return {pro, fat, carb: Math.max(0, Math.round((kcal - pro * 4 - fat * 9) / 4))};
+}
+for (const key of ['pro', 'carb', 'fat']) {
+  manualForm.elements.namedItem(key).addEventListener('input', () => touchedMacros.add(key));
+}
+manualForm.elements.namedItem('kcal').addEventListener('input', event => {
+  const kcal = Number(event.target.value);
+  const suggested = kcal >= 800 ? suggestMacros(kcal) : null;
+  for (const key of ['pro', 'carb', 'fat']) {
+    if (touchedMacros.has(key)) continue;
+    const input = manualForm.elements.namedItem(key);
+    input.value = '';
+    input.placeholder = suggested ? String(suggested[key]) : '';
+  }
+});
+manualToggle.onclick = () => setManualCalorieOpen(true);
+$('cancel-manual-calorie').onclick = () => setManualCalorieOpen(false);
+manualForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const field = key => manualForm.elements.namedItem(key).value.trim();
+  const kcal = Math.round(Number(field('kcal')));
+  const given = key => field(key) === '' ? null : Math.round(Number(field(key)));
+  let pro = given('pro'), fat = given('fat'), carb = given('carb');
+  // Fill empty fields with the calculator's split: 2 g/kg protein (or 30% of calories), 25% fat, carbs the rest.
+  const suggested = suggestMacros(kcal);
+  if (pro === null) pro = suggested.pro;
+  if (fat === null) fat = suggested.fat;
+  if (carb === null) carb = Math.max(0, Math.round((kcal - pro * 4 - fat * 9) / 4));
+  if (!Number.isFinite(kcal) || kcal < 800 || kcal > 10000 || [pro, carb, fat].some(v => !Number.isFinite(v) || v < 0 || v > 1000)
+      || pro * 4 + carb * 4 + fat * 9 > kcal * 1.15) {
+    $('manual-calorie-error').textContent = t('manualInvalid');
+    return;
+  }
+  try {
+    localStorage.setItem('target', JSON.stringify({kcal, pro, carb, fat}));
+  } catch {
+    $('manual-calorie-error').textContent = t('calorieSaveFailed');
+    return;
+  }
+  setManualCalorieOpen(false);
+  renderCalorieTarget();
+});
 window.addEventListener('pageshow', event => {
   if (event.persisted) setCalorieProfileEditing(false);
 });
