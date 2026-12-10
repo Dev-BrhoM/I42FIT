@@ -69,7 +69,7 @@ const labels = {
     historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
     saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
     historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
-    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', bgTitle: 'خلفية التطبيق', bgHelp: 'صورة، GIF أو فيديو', bgPick: 'اختيار', bgChange: 'تغيير', bgRemove: 'إزالة', bgDim: 'التعتيم', bgGlass: 'شفافية القوائم', bgMotion: 'تحريك الصور', bgSaving: 'جارٍ الحفظ…', bgSaved: 'تم.', bgRemoved: 'أُزيلت.', bgTooBig: 'الملف أكبر من 150 ميغابايت.', bgBadType: 'اختر صورة أو فيديو.', bgFailed: 'تعذّر الحفظ.', bgPhoto: 'صورة', bgVideo: 'فيديو', bgGif: 'GIF متحرك', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
+    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', bgTitle: 'خلفية التطبيق', bgHelp: 'صورة، GIF أو فيديو', bgPick: 'اختيار', bgChange: 'تغيير', bgRemove: 'إزالة', bgDim: 'التعتيم', bgGlass: 'شفافية القوائم', bgTune: 'ضبط الخلفية', bgMotion: 'تحريك الصور', bgSaving: 'جارٍ الحفظ…', bgSaved: 'تم.', bgRemoved: 'أُزيلت.', bgTooBig: 'الملف أكبر من 150 ميغابايت.', bgBadType: 'اختر صورة أو فيديو.', bgFailed: 'تعذّر الحفظ.', bgPhoto: 'صورة', bgVideo: 'فيديو', bgGif: 'GIF متحرك', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
     calorieActivity: 'مستوى النشاط', actSedentary: 'خامل (بدون رياضة)', actLight: 'خفيف (1–3 أيام)', actModerate: 'متوسط (3–5 أيام)', actHigh: 'عالٍ (6–7 أيام)', actAthlete: 'رياضي (مرتين يومياً)',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
@@ -159,7 +159,7 @@ const labels = {
     historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
     saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
     historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
-    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', bgTitle: 'App background', bgHelp: 'Photo, GIF or video', bgPick: 'Choose', bgChange: 'Change', bgRemove: 'Remove', bgDim: 'Dim', bgGlass: 'Menu transparency', bgMotion: 'Animate photos', bgSaving: 'Saving…', bgSaved: 'Done.', bgRemoved: 'Removed.', bgTooBig: 'File is over 150 MB.', bgBadType: 'Pick a photo or video.', bgFailed: 'Could not save.', bgPhoto: 'Photo', bgVideo: 'Video', bgGif: 'Animated GIF', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
+    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', bgTitle: 'App background', bgHelp: 'Photo, GIF or video', bgPick: 'Choose', bgChange: 'Change', bgRemove: 'Remove', bgDim: 'Dim', bgGlass: 'Menu transparency', bgTune: 'Adjust background', bgMotion: 'Animate photos', bgSaving: 'Saving…', bgSaved: 'Done.', bgRemoved: 'Removed.', bgTooBig: 'File is over 150 MB.', bgBadType: 'Pick a photo or video.', bgFailed: 'Could not save.', bgPhoto: 'Photo', bgVideo: 'Video', bgGif: 'Animated GIF', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
     calorieActivity: 'Activity level', actSedentary: 'Sedentary (no exercise)', actLight: 'Light (1–3 days)', actModerate: 'Moderate (3–5 days)', actHigh: 'High (6–7 days)', actAthlete: 'Athlete (twice daily)',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
@@ -339,6 +339,7 @@ $('cancel-calorie-profile').onclick = () => setCalorieProfileEditing(false);
 // ===== App background (photo, GIF or video from the library) =====
 let bgPreviewUrl = null;
 let bgStatusKey = '';
+let bgTuneOpen = false;
 async function renderBackgroundSettings() {
   const bg = window.I42Background;
   if (!bg) return;
@@ -349,7 +350,11 @@ async function renderBackgroundSettings() {
   bgPreviewUrl = null;
   preview.replaceChildren();
   preview.hidden = !record;
-  $('bg-options').hidden = !record;
+  if (!record) bgTuneOpen = false;
+  $('bg-options').hidden = !record || !bgTuneOpen;
+  $('bg-tune').hidden = !record;
+  $('bg-tune').setAttribute('aria-expanded', String(bgTuneOpen));
+  $('bg-tune').setAttribute('aria-label', t('bgTune'));
   $('bg-remove').hidden = !record;
   $('bg-remove').setAttribute('aria-label', t('bgRemove'));
   document.querySelector('.bg-pick span').textContent = t(record ? 'bgChange' : 'bgPick');
@@ -383,6 +388,11 @@ $('bg-file').addEventListener('change', async event => {
   }
   renderBackgroundSettings();
 });
+$('bg-tune').onclick = () => {
+  bgTuneOpen = !bgTuneOpen;
+  $('bg-options').hidden = !bgTuneOpen;
+  $('bg-tune').setAttribute('aria-expanded', String(bgTuneOpen));
+};
 $('bg-remove').onclick = async () => {
   await window.I42Background?.clear();
   bgStatusKey = 'bgRemoved';

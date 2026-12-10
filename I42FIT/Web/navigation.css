@@ -109,8 +109,22 @@ body { margin: 0; background: radial-gradient(120% 50% at 50% -10%, var(--glow),
 @media (prefers-reduced-motion: reduce) { #app-bg.drift img.app-bg-media { animation: none; } }
 html:has(body.has-bg), body.has-bg { background: transparent; }
 body.has-bg::before { background: color-mix(in srgb, var(--bg) 70%, transparent); }
-body.has-bg { --tile: color-mix(in srgb, var(--surface2) calc(var(--panel-alpha, 80%) * .9), transparent); }
-body.has-bg .card { --surface2: var(--tile); background: color-mix(in srgb, var(--surface) var(--panel-alpha, 80%), transparent); -webkit-backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); }
+/* Menu transparency: glass versions of every surface, built from the solid theme colors. */
+body.has-bg {
+  --glass-surface: color-mix(in srgb, var(--surface) var(--panel-alpha, 60%), transparent);
+  --glass-surface2: color-mix(in srgb, var(--surface2) var(--panel-alpha, 60%), transparent);
+  --glass-bg: color-mix(in srgb, var(--bg) var(--panel-alpha, 60%), transparent);
+  --glass-accent-soft: color-mix(in srgb, var(--accent-soft) var(--panel-alpha, 60%), transparent);
+  --glass-energy-soft: color-mix(in srgb, var(--energy-soft) var(--panel-alpha, 60%), transparent);
+  --glass-protein-soft: color-mix(in srgb, var(--protein-soft) var(--panel-alpha, 60%), transparent);
+  --glass-carbs-soft: color-mix(in srgb, var(--carbs-soft) var(--panel-alpha, 60%), transparent);
+  --glass-fat-soft: color-mix(in srgb, var(--fat-soft) var(--panel-alpha, 60%), transparent);
+}
+body.has-bg .card {
+  --surface: var(--glass-surface); --surface2: var(--glass-surface2); --bg: var(--glass-bg);
+  --accent-soft: var(--glass-accent-soft); --energy-soft: var(--glass-energy-soft); --protein-soft: var(--glass-protein-soft);
+  --carbs-soft: var(--glass-carbs-soft); --fat-soft: var(--glass-fat-soft);
+  background: var(--glass-surface); -webkit-backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); }
 body.has-bg .bottom-nav { background: color-mix(in srgb, var(--surface) max(var(--panel-alpha, 80%), 45%), transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 body.has-bg :is(.sub, .page-heading, .app-header) { text-shadow: 0 1px 8px color-mix(in srgb, var(--bg) 80%, transparent); }
 :is(.btn, button.primary):not(.ghost, .secondary) { background: linear-gradient(135deg, var(--action), var(--action-2)); box-shadow: 0 4px 14px color-mix(in srgb, var(--action) 30%, transparent); }

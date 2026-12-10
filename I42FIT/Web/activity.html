@@ -12,11 +12,11 @@
   <link rel="icon" href="icon.png?v=23">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navigation.css?v=32">
+  <link rel="stylesheet" href="navigation.css?v=33">
   <script src="app-theme.js?v=1" defer></script>
-  <script src="app-background.js?v=3" defer></script>
-  <link rel="stylesheet" href="activity.css?v=40">
-  <script src="activity.js?v=46" defer></script>
+  <script src="app-background.js?v=4" defer></script>
+  <link rel="stylesheet" href="activity.css?v=41">
+  <script src="activity.js?v=47" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
@@ -196,11 +196,12 @@
             <p class="hint" data-label="bgHelp">صورة، GIF أو فيديو</p>
           </div>
           <label class="primary bg-pick"><input type="file" id="bg-file" accept="image/*,video/*" hidden><span data-label="bgPick">اختيار</span></label>
-          <button type="button" id="bg-remove" class="bg-remove" aria-label="إزالة" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg></button>
+          <button type="button" id="bg-tune" class="bg-icon" aria-expanded="false" aria-controls="bg-options" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+          <button type="button" id="bg-remove" class="bg-icon" aria-label="إزالة" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg></button>
         </div>
         <div class="bg-options" id="bg-options" hidden>
           <label class="bg-range"><span data-label="bgDim">التعتيم</span><input type="range" id="bg-dim" min="0" max="85" step="5"><output id="bg-dim-value"></output></label>
-          <label class="bg-range"><span data-label="bgGlass">شفافية القوائم</span><input type="range" id="bg-glass" min="0" max="85" step="5"><output id="bg-glass-value"></output></label>
+          <label class="bg-range"><span data-label="bgGlass">شفافية القوائم</span><input type="range" id="bg-glass" min="0" max="95" step="5"><output id="bg-glass-value"></output></label>
           <label class="bg-toggle"><input type="checkbox" id="bg-motion"><span data-label="bgMotion">تحريك الصور</span></label>
         </div>
         <p class="hint" id="bg-status" role="status"></p>

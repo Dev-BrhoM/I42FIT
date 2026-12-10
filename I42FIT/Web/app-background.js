@@ -17,11 +17,11 @@
       return {
         dim: Number.isFinite(s.dim) ? Math.min(.85, Math.max(0, s.dim)) : .55,
         motion: s.motion !== false,
-        glass: Number.isFinite(s.glass) ? Math.min(.85, Math.max(0, s.glass)) : .2,
+        glass: Number.isFinite(s.glass) ? Math.min(.95, Math.max(0, s.glass)) : .4,
         active: s.active === true
       };
     } catch {
-      return {dim: .55, motion: true, glass: .2, active: false};
+      return {dim: .55, motion: true, glass: .4, active: false};
     }
   };
   const writeSettings = patch => {
@@ -63,7 +63,7 @@
     root.setProperty('--bg-dim', String(s.dim));
     // Menu transparency: how much of the background shows through cards and the tab bar.
     root.setProperty('--panel-alpha', Math.round((1 - s.glass) * 100) + '%');
-    root.setProperty('--panel-blur', Math.round(4 + 14 * (1 - s.glass)) + 'px');
+    root.setProperty('--panel-blur', Math.round(2 + 14 * (1 - s.glass)) + 'px');
     layer.classList.toggle('drift', s.motion);
   }
 
