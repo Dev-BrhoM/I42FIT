@@ -1,0 +1,230 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A42000000000000000000031 /* MealCameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000032 /* MealCameraController.swift */; };
+		A42000000000000000000029 /* MealCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000030 /* MealCapture.swift */; };
+		A42000000000000000000027 /* ActivityHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000028 /* ActivityHealth.swift */; };
+		A42000000000000000000019 /* I42FITApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000013 /* I42FITApp.swift */; };
+		A42000000000000000000020 /* WorkoutTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000014 /* WorkoutTracker.swift */; };
+		A42000000000000000000022 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000016 /* Web */; };
+		A42000000000000000000023 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000021 /* Assets.xcassets */; };
+		A42000000000000000000025 /* WorkoutSensors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42000000000000000000024 /* WorkoutSensors.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A42000000000000000000032 /* MealCameraController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealCameraController.swift; sourceTree = "<group>"; };
+		A42000000000000000000030 /* MealCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealCapture.swift; sourceTree = "<group>"; };
+		A42000000000000000000028 /* ActivityHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityHealth.swift; sourceTree = "<group>"; };
+		A42000000000000000000009 /* I42FIT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = I42FIT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A42000000000000000000013 /* I42FITApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = I42FITApp.swift; sourceTree = "<group>"; };
+		A42000000000000000000014 /* WorkoutTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTracker.swift; sourceTree = "<group>"; };
+		A42000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A42000000000000000000016 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		A42000000000000000000021 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A42000000000000000000024 /* WorkoutSensors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSensors.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		A42000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				A42000000000000000000008 /* I42FIT */,
+				A42000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A42000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A42000000000000000000009 /* I42FIT.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A42000000000000000000008 /* I42FIT */ = {
+			isa = PBXGroup;
+			children = (
+				A42000000000000000000013 /* I42FITApp.swift */,
+				A42000000000000000000014 /* WorkoutTracker.swift */,
+				A42000000000000000000024 /* WorkoutSensors.swift */,
+				A42000000000000000000028 /* ActivityHealth.swift */,
+				A42000000000000000000030 /* MealCapture.swift */,
+				A42000000000000000000032 /* MealCameraController.swift */,
+				A42000000000000000000015 /* Info.plist */,
+				A42000000000000000000016 /* Web */,
+				A42000000000000000000021 /* Assets.xcassets */,
+			);
+			path = I42FIT;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A42000000000000000000005 /* I42FIT */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A42000000000000000000010 /* Build configuration list for PBXNativeTarget "I42FIT" */;
+			buildPhases = (
+				A42000000000000000000011 /* Sources */,
+				A42000000000000000000012 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = I42FIT;
+			productName = I42FIT;
+			productReference = A42000000000000000000009 /* I42FIT.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A42000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					A42000000000000000000005 = {
+						SystemCapabilities = {
+							com.apple.HealthKit = { enabled = 1; };
+						};
+					};
+				};
+			};
+			buildConfigurationList = A42000000000000000000002 /* Build configuration list for PBXProject "I42FIT" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ar,
+				en,
+				Base,
+			);
+			mainGroup = A42000000000000000000003;
+			productRefGroup = A42000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A42000000000000000000005 /* I42FIT */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A42000000000000000000012 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A42000000000000000000022 /* Web in Resources */,
+				A42000000000000000000023 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A42000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A42000000000000000000019 /* I42FITApp.swift in Sources */,
+				A42000000000000000000020 /* WorkoutTracker.swift in Sources */,
+				A42000000000000000000025 /* WorkoutSensors.swift in Sources */,
+				A42000000000000000000027 /* ActivityHealth.swift in Sources */,
+				A42000000000000000000029 /* MealCapture.swift in Sources */,
+				A42000000000000000000031 /* MealCameraController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A42000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A42000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A42000000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = I42FIT/I42FIT.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = 37LUBD425U;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = I42FIT/Info.plist;
+				MARKETING_VERSION = 1.4.20;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.i42fit.activity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A42000000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = I42FIT/I42FIT.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = 37LUBD425U;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = I42FIT/Info.plist;
+				MARKETING_VERSION = 1.4.20;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.i42fit.activity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A42000000000000000000002 /* Build configuration list for PBXProject "I42FIT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A42000000000000000000006 /* Debug */,
+				A42000000000000000000007 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A42000000000000000000010 /* Build configuration list for PBXNativeTarget "I42FIT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A42000000000000000000017 /* Debug */,
+				A42000000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A42000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,249 @@
+:root {
+  color-scheme: light;
+  --bg: #edf3f9;
+  --surface: #ffffff;
+  --surface2: #e5edf6;
+  --text: #14243a;
+  --muted: #4a5d75;
+  --line: #ccd9e8;
+  --accent: #09699c;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9eefb;
+  --action: #0b6fc4;
+  --action-2: #3d55d6;
+  --action-pressed: #095194;
+  --action-ink: #ffffff;
+  --energy: #a13e12;
+  --energy-soft: #fff0e6;
+  --protein: #9c3158;
+  --protein-soft: #f9ebf2;
+  --carbs: #285fa6;
+  --carbs-soft: #e9f1ff;
+  --fat: #056e61;
+  --fat-soft: #e1f5ef;
+  --ring-move: #e0457a;
+  --ring-train: #0b6fc4;
+  --ring-water: #0a9e8a;
+  --sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --card-radius: 26px;
+  --control-radius: 14px;
+  --bottom-nav-height: 72px;
+  --nav-offset: 10px;
+  --nav-shadow: 0 8px 28px rgb(16 39 64 / 16%);
+  --card-shadow: 0 1px 2px rgb(16 39 64 / 6%), 0 6px 18px rgb(16 39 64 / 6%);
+  --glow: rgb(11 111 196 / 10%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c1524;
+    --surface: #16233a;
+    --surface2: #1f304b;
+    --text: #f1f6ff;
+    --muted: #bac8d9;
+    --line: #354861;
+    --accent: #63ceff;
+    --accent-ink: #102335;
+    --accent-soft: #183e57;
+    --action: #5cc8ff;
+    --action-2: #6f8dff;
+    --action-pressed: #9bd9ff;
+    --action-ink: #102335;
+    --energy: #ffad70;
+    --energy-soft: #382b2e;
+    --protein: #ffa1c1;
+    --protein-soft: #35283d;
+    --carbs: #91bcff;
+    --carbs-soft: #223555;
+    --fat: #6be5bf;
+    --fat-soft: #173d40;
+    --ring-move: #ff7aa2;
+    --ring-train: #5cc8ff;
+    --ring-water: #6be5bf;
+    --nav-shadow: 0 10px 30px rgb(0 0 0 / 32%);
+    --card-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 22%);
+    --glow: rgb(92 200 255 / 12%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1524;
+  --surface: #16233a;
+  --surface2: #1f304b;
+  --text: #f1f6ff;
+  --muted: #bac8d9;
+  --line: #354861;
+  --accent: #63ceff;
+  --accent-ink: #102335;
+  --accent-soft: #183e57;
+  --action: #5cc8ff;
+  --action-2: #6f8dff;
+  --action-pressed: #9bd9ff;
+  --action-ink: #102335;
+  --energy: #ffad70;
+  --energy-soft: #382b2e;
+  --protein: #ffa1c1;
+  --protein-soft: #35283d;
+  --carbs: #91bcff;
+  --carbs-soft: #223555;
+  --fat: #6be5bf;
+  --fat-soft: #173d40;
+  --ring-move: #ff7aa2;
+  --ring-train: #5cc8ff;
+  --ring-water: #6be5bf;
+  --nav-shadow: 0 10px 30px rgb(0 0 0 / 32%);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 22%);
+  --glow: rgb(92 200 255 / 12%);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  /* Follow the iPhone's text size setting (Dynamic Type). */
+  font: -apple-system-body;
+  font-family: var(--sans);
+  background: var(--bg);
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-bottom: calc(24px + var(--bottom-nav-height) + var(--nav-offset) + env(safe-area-inset-bottom));
+}
+body { margin: 0; background: radial-gradient(120% 50% at 50% -10%, var(--glow), transparent 70%) no-repeat, var(--bg); color: var(--text); font: 1rem/1.55 var(--sans); }
+/* Shared look: soft card depth and gradient primary buttons. */
+.card { box-shadow: var(--card-shadow); }
+
+/* Custom background from the photo library (app-background.js). */
+#app-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+.app-bg-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.app-bg-shade { position: absolute; inset: 0; background: var(--bg); opacity: var(--bg-dim, .55); }
+#app-bg.drift img.app-bg-media { animation: bg-drift 40s ease-in-out infinite alternate; }
+@keyframes bg-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-2%, -3%); } }
+@media (prefers-reduced-motion: reduce) { #app-bg.drift img.app-bg-media { animation: none; } }
+html:has(body.has-bg), body.has-bg { background: transparent; }
+body.has-bg::before { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+/* Menu transparency: glass versions of every surface, built from the solid theme colors. */
+body.has-bg {
+  --glass-surface: color-mix(in srgb, var(--surface) var(--panel-alpha, 60%), transparent);
+  --glass-surface2: color-mix(in srgb, var(--surface2) var(--panel-alpha, 60%), transparent);
+  --glass-bg: color-mix(in srgb, var(--bg) var(--panel-alpha, 60%), transparent);
+  --glass-accent-soft: color-mix(in srgb, var(--accent-soft) var(--panel-alpha, 60%), transparent);
+  --glass-energy-soft: color-mix(in srgb, var(--energy-soft) var(--panel-alpha, 60%), transparent);
+  --glass-protein-soft: color-mix(in srgb, var(--protein-soft) var(--panel-alpha, 60%), transparent);
+  --glass-carbs-soft: color-mix(in srgb, var(--carbs-soft) var(--panel-alpha, 60%), transparent);
+  --glass-fat-soft: color-mix(in srgb, var(--fat-soft) var(--panel-alpha, 60%), transparent);
+}
+body.has-bg .card {
+  --surface: var(--glass-surface); --surface2: var(--glass-surface2); --bg: var(--glass-bg);
+  --accent-soft: var(--glass-accent-soft); --energy-soft: var(--glass-energy-soft); --protein-soft: var(--glass-protein-soft);
+  --carbs-soft: var(--glass-carbs-soft); --fat-soft: var(--glass-fat-soft);
+  background: var(--glass-surface); -webkit-backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); }
+body.has-bg .bottom-nav { background: color-mix(in srgb, var(--surface) max(var(--panel-alpha, 80%), 45%), transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+body.has-bg :is(.sub, .page-heading, .app-header) { text-shadow: 0 1px 8px color-mix(in srgb, var(--bg) 80%, transparent); }
+:is(.btn, button.primary):not(.ghost, .secondary) { background: linear-gradient(135deg, var(--action), var(--action-2)); color: var(--action-ink); border-radius: 99px; font-weight: 700; box-shadow: 0 6px 18px color-mix(in srgb, var(--action) 30%, transparent); }
+.btn.secondary { background: transparent; color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 99px; box-shadow: none; }
+.card { border-color: var(--line) !important; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: var(--bg);
+  pointer-events: none;
+  z-index: 60;
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    calc(24px + var(--bottom-nav-height) + var(--nav-offset) + env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.3; }
+h2 { font-size: clamp(1.6rem, 6vw, 2rem); margin-bottom: 4px; letter-spacing: -.01em; font-weight: 800; }
+h3 { font-size: 1.12rem; }
+.page-heading { display: flex; align-items: center; gap: 6px; }
+.page-heading > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  inset: auto max(12px, env(safe-area-inset-right))
+    calc(var(--nav-offset) + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  max-width: 560px;
+  min-height: var(--bottom-nav-height);
+  margin-inline: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--nav-shadow);
+}
+.bottom-nav-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.bottom-nav .tab {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: calc(var(--bottom-nav-height) - 14px);
+  padding: 3px 1px;
+  border-radius: 99px;
+  color: var(--muted);
+  font: 600 .77rem/1.3 var(--sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.bottom-nav svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bottom-nav .tab.on { background: var(--accent-soft); color: var(--accent); }
+.bottom-nav .tab.on svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.bottom-nav .tab.on svg { stroke-width: 2.2; }
+.bottom-nav .tab:focus-visible { outline-offset: -3px; }
+
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.logo { display: block; width: 30px; height: 30px; border-radius: 9px; flex: none; }
+.word { direction: ltr; font-size: 1.25rem; letter-spacing: -.04em; line-height: 1; }
+.word span { color: var(--accent); }
+.seg { display: flex; background: var(--surface2); border-radius: 99px; padding: 4px; gap: 2px; }
+.seg button { min-height: 44px; border: 0; background: transparent; color: var(--muted); font: 600 .9rem var(--sans); min-width: 44px; padding: 0 14px; border-radius: 99px; cursor: pointer; display: grid; place-items: center; }
+.seg button.on { background: linear-gradient(135deg, var(--action), var(--action-2)); color: var(--action-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+
+.app-header .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+:is(.btn, button.primary):active { filter: brightness(1.08); }
+/* Tap feedback: buttons, chips and tabs shrink slightly while pressed. */
+:is(button, .btn, .chip, .bottom-nav .tab) { transition: transform .12s ease; }
+:is(button, .btn, .chip, .bottom-nav .tab):active:not(:disabled) { transform: scale(.96); }
+
+.app-header .pill { background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+
+/* Keep the tab bar out of the way while typing, so it never covers the field above the keyboard. */
+body:has(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"]):focus, textarea:focus) :is(.bottom-nav, .rest-timer, .quick-toast) { display: none !important; }
+
+/* Header round icon button (settings). */
+.header-icon { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.header-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.header-icon.on { background: linear-gradient(135deg, var(--action), var(--action-2)); color: var(--action-ink); border-color: transparent; }
