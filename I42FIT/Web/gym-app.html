@@ -1,0 +1,2819 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="I42FIT">
+<meta name="theme-color" content="#edf3f9">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
+<link rel="icon" href="icon.png?v=23">
+<link rel="manifest" href="manifest.json?v=24">
+<link rel="stylesheet" href="navigation.css?v=36">
+<script src="app-theme.js?v=1" defer></script>
+<script src="app-background.js?v=4" defer></script>
+<title>I42FIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // يطبّق اللغة والوضع المحفوظين قبل رسم الصفحة لتفادي الوميض
+  try {
+    const l = JSON.parse(localStorage.getItem('lang')) || 'ar', th = JSON.parse(localStorage.getItem('theme'));
+    document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    if (th) document.documentElement.dataset.theme = th;
+  } catch(e){}
+</script>
+<style>
+.btn,.ghost{min-height:44px;touch-action:manipulation}
+@media (max-width:520px){ .stats{grid-template-columns:repeat(2,1fr)} .stat b{font-size:1.15rem} th,td{padding:8px 6px;font-size:.88rem} }
+.sub{color:var(--muted);margin:0 0 14px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:16px;margin-bottom:14px}
+.workout-disclosure > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+.workout-disclosure > summary::-webkit-details-marker{display:none}
+.workout-disclosure > summary::after{content:"";width:8px;height:8px;margin-inline-end:4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.workout-disclosure[open] > summary::after{transform:rotate(225deg)}
+.workout-disclosure > summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.exercise-log-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#addExerciseButton{display:flex;align-items:center;gap:6px;flex:none;align-self:center;min-height:44px;padding:0 14px;font-weight:700}
+#addExerciseButton svg{width:22px;height:22px}
+#addExerciseButton[aria-expanded="true"] svg{transform:rotate(45deg)}
+#addExerciseButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#exForm{margin-block:12px}
+.last-hint{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:var(--control-radius);background:var(--accent-soft);color:var(--accent);font-size:.9rem;font-weight:600}
+.last-hint[hidden]{display:none}
+.last-hint .ghost{color:var(--accent);border-color:currentColor;background:var(--surface)}
+.log-programs{margin-block:12px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--bg)}
+.log-programs > summary{font-weight:700;color:var(--accent)}
+.log-programs[open]{padding-block-end:12px}
+#progAll{width:100%;margin-block:4px 12px}
+.program-log-status{margin:8px 0;color:var(--accent)}
+.program-log-status:empty{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.8rem;padding:2px 10px;border-radius:99px;font-weight:600}
+form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+input,select{font:inherit;font-size:16px;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--control-radius);padding:9px 10px;width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.btn{background:var(--action);color:var(--action-ink);border:0;border-radius:var(--control-radius);padding:10px 18px;font:600 1rem var(--sans);cursor:pointer;align-self:end}
+.btn:hover{filter:brightness(.95)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:var(--control-radius);padding:4px 10px;cursor:pointer;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:.85rem}
+.tablewrap{overflow-x:auto}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.empty .btn{display:block;margin:12px auto 0}
+table.is-empty thead{display:none}
+@media (max-width:640px){
+  .cards-mobile thead{display:none}
+  .cards-mobile tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cards-mobile td{border:0;padding:0;min-width:0}
+  .cards-mobile td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem;font-weight:500;margin-bottom:2px}
+  .cards-mobile td:first-child,.cards-mobile td:last-child{grid-column:1/-1}
+  .cards-mobile td:first-child{font-size:1.05rem}
+  .cards-mobile td:last-child .exercise-actions{justify-content:flex-end}
+  .cards-mobile td:last-child:not(:first-child){text-align:end}
+}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{min-width:0;background:var(--surface2);border-radius:var(--control-radius);padding:10px;text-align:center}
+.stat b{display:block;font-size:1.32rem;color:var(--accent);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+.food{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.food img,.food .ph{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--surface2);flex:none}
+.food .info{flex:1;min-width:0}
+.food{flex-wrap:wrap}
+.food .src{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);margin-inline-end:4px}
+.food .src.usda{background:#e3f1e6;color:#1d6b35}.food .src.rest{background:#fdeee2;color:#9a4b12}
+.macro-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.macro-pills span{font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--surface2);font-variant-numeric:tabular-nums}
+.macro-pills span:first-child{font-weight:700;color:var(--accent)}
+.food-picks{margin-top:12px;display:grid;gap:6px}
+.food-picks .chip{padding:6px 12px;min-height:36px;font-size:.88rem}
+.kcal-left{margin:12px 0 0;font-weight:600;color:var(--accent)}
+.kcal-left.over{color:#b42318}
+.kcal-left a{font-weight:600}
+@media (max-width:640px){
+  .food .ph{display:none}
+  .food .add{flex:1 1 100%;justify-content:flex-end}
+  .food .add input{flex:0 0 96px;width:96px;min-width:0}
+}
+.food .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.food .add{display:flex;gap:6px;align-items:center;flex:none}
+.food .add input{width:76px;padding:7px}
+.food .add .btn{padding:8px 12px;min-height:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:99px;padding:8px 16px;font:600 .95rem var(--sans);cursor:pointer;min-height:40px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.prog{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prog .info{flex:1;min-width:0}
+.play-video{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:none;padding:0;text-decoration:none;color:var(--accent)}
+.play-video svg{width:16px;height:16px;fill:currentColor}
+.plan-day{margin-block:10px}
+.plan-exercise{border-bottom:1px solid var(--line);padding-block:8px}
+.plan-exercise .prog{padding-block:0 8px;border:0;flex-wrap:wrap}
+.plan-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.plan-last{margin:0 0 8px}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:8px}
+.rest-timer{position:fixed;z-index:26;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom),8px) + 10px);max-width:360px;margin-inline:auto;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--control-radius);box-shadow:var(--nav-shadow)}
+.rest-timer-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rest-timer label{flex:1;min-width:5rem}
+.rest-timer output{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.plan-exercise button{margin-block-start:8px}
+.prog .n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none}
+.ico{display:block;width:30px;height:30px;margin:0 auto 2px}
+.ico svg{width:100%;height:100%;overflow:visible}
+.flame{transform-origin:12px 20px;animation:flick 1.4s ease-in-out infinite}
+.flame2{transform-origin:12px 18px;animation:flick 1s ease-in-out infinite reverse}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.92,1.08)}}
+.lift{animation:lift 1.6s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+.sway{transform-origin:12px 22px;animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.sway .g1,.sway .g2,.sway .g3{animation:grain 2.4s ease-in-out infinite}
+.sway .g2{animation-delay:.2s}.sway .g3{animation-delay:.4s}
+@keyframes grain{0%,100%{opacity:1}50%{opacity:.75}}
+.drip{transform-origin:12px 20px;animation:drip 2s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes drip{0%{transform:translateY(-3px) scale(1,1)}55%{transform:translateY(1px) scale(1,1)}70%{transform:translateY(1px) scale(1.12,.86)}85%{transform:translateY(0) scale(.96,1.05)}100%{transform:translateY(-3px) scale(1,1)}}
+.puddle{transform-origin:12px 22px;animation:puddle 2s ease-in-out infinite}
+@keyframes puddle{0%,50%,100%{transform:scaleX(.7);opacity:.2}70%{transform:scaleX(1.15);opacity:.45}}
+@media (prefers-reduced-motion:reduce){ .ico *{animation:none!important} body,.bar i{transition:none!important}}
+#mealTextForm{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#mealReview{margin-top:12px}
+.meal-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,92px) auto;align-items:center;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
+.meal-item b{overflow-wrap:anywhere}
+.meal-mic-row{display:flex;gap:8px;align-items:stretch;margin:12px 0 4px}
+#mealMic{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:1.05rem;font-weight:700}
+#mealMic svg{width:22px;height:22px;flex:none}
+#mealMic.is-recording{background:linear-gradient(135deg,#ff6b7a,#e0314b);color:#fff;animation:mic-pulse 1.2s ease-in-out infinite}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,95,109,.55)}50%{box-shadow:0 0 0 12px rgba(255,95,109,0)}}
+@media (prefers-reduced-motion:reduce){#mealMic.is-recording{animation:none}}
+.meal-mic-hint{margin:4px 0 10px}
+#mealCaptureStatus:not(:empty){margin-top:10px}
+.meal-undo{margin-top:6px;color:var(--action);border-color:currentColor}
+.meal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+#foodForm{grid-template-columns:minmax(0,1fr) auto auto}
+@media (max-width:360px){
+  #foodForm{grid-template-columns:minmax(0,1fr) auto}
+  #foodForm label{grid-column:1/-1}
+}
+@media (pointer:coarse){.chip,.seg button{min-height:44px;min-width:44px}}
+.scanbtn{display:grid;place-items:center;padding:10px 14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:480px;border-radius:18px 18px 0 0;max-height:calc(100% - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:18px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media (min-width:600px){ .modal{align-items:center} .sheet{border-radius:18px} }
+#quickAdd{width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100% - env(safe-area-inset-top) - 24px);padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text);overscroll-behavior:contain}
+#quickAdd::backdrop{background:rgb(0 0 0 / 55%)}
+.quick-heading,.quick-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quick-heading form{display:flex}
+.quick-options button:disabled{opacity:.55;cursor:default}
+.quick-options,.quick-filter{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.quick-options button{flex:1 1 130px}
+.quick-filter button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.quick-list{padding:0;margin:6px 0 14px;list-style:none}
+.quick-row{padding:6px 0;border-bottom:1px solid var(--line)}
+.quick-row-name{min-width:0;overflow-wrap:anywhere}
+.quick-row-actions{display:flex;flex:none;gap:4px}
+.quick-star{min-width:44px;font-size:1.15rem}
+.quick-star[aria-pressed="true"]{color:var(--energy)}
+.quick-toast{position:fixed;z-index:25;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom), 8px) + 10px);max-width:460px;margin:0 auto;padding:10px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface);color:var(--text);box-shadow:var(--nav-shadow)}
+body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}
+#videoPreview{width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
+#exerciseEdit{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
+#exerciseEditForm{display:block}
+#exerciseEdit .plan-fields{margin-block:12px}
+.exercise-actions{display:flex;gap:6px}
+#beginSet{display:inline-flex;align-items:center;gap:8px}
+.btn-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#workout .stats .stat{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:8px 10px}
+#workout .stats .stat b{display:inline;font-size:1.25rem}
+.water{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--control-radius);background:var(--carbs-soft);color:var(--carbs)}
+.water-label{display:flex;align-items:center;gap:6px;font-weight:700;flex:1;min-width:0}
+.water-label svg{width:20px;height:20px;flex:none;fill:currentColor}
+.water-count{font-variant-numeric:tabular-nums;font-weight:700}
+.water-count small{color:var(--muted);font-weight:500}
+.water button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 1.2rem var(--sans);cursor:pointer;flex:none}
+.water button.add{background:currentColor}
+.water button.add span{color:var(--surface)}
+.water button:disabled{opacity:.4}
+@media (max-width:640px){
+  #exTable tbody{display:grid;gap:10px;margin-top:12px}
+  #exTable tr{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name video" "muscle equip equip equip" "w sets . ." "act act act act";align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface2)}
+  #exTable td[data-label]::before{display:none}
+  #exTable td.exercise-name{grid-area:name;display:flex;flex-direction:column;font-size:1.1rem}
+  #exTable .ex-date{color:var(--muted);font-size:.75rem;font-weight:500}
+  #exTable .ex-video{grid-area:video}
+  #exTable .ex-muscle{grid-area:muscle}
+  #exTable .ex-equip{grid-area:equip;color:var(--muted);font-size:.88rem}
+  #exTable .ex-chip{padding:6px 12px;border-radius:99px;background:var(--surface);font-size:.95rem;white-space:nowrap}
+  #exTable .ex-chip b{color:var(--accent);font-variant-numeric:tabular-nums}
+  #exTable .ex-chip small{color:var(--muted)}
+  #exTable .ex-chip:nth-of-type(4){grid-area:w}
+  #exTable .ex-chip.is-blank{display:none}
+  #exTable .ex-chip.is-blank + .ex-chip{grid-area:w}
+  #exTable .ex-chip b + small{margin-inline:2px 4px}
+  #exTable .ex-chip:nth-of-type(5){grid-area:sets}
+  #exTable td.ex-actions{grid-area:act;padding-top:8px;border-top:1px solid var(--line)}
+  #exTable .exercise-actions{justify-content:flex-end}
+  #exTable .exercise-actions .ghost{min-height:36px;padding:4px 12px}
+  #exTable .ex-del{color:var(--energy)}
+  #exTable td.empty{grid-column:1/-1}
+  #exTable.is-empty tr{display:block;border:0;background:none}
+}
+@keyframes exNew{from{box-shadow:0 0 0 3px var(--accent);transform:scale(.98)}to{box-shadow:0 0 0 0 transparent;transform:none}}
+#exTable tr.ex-new{animation:exNew 1.2s ease-out}
+#exBody .exercise-name{touch-action:pan-y}
+#exBody .exercise-name.is-swiping{background:var(--energy-soft);user-select:none}
+#exBody .exercise-name.is-swiping b{display:inline-block;transform:translateX(max(-16px,var(--swipe-x,0px)))}
+.exercise-swipe-hint{display:none}
+@media (pointer:coarse){.exercise-swipe-hint:not([hidden]){display:block}}
+#exerciseRemove{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
+#exerciseRemove::backdrop{background:rgb(0 0 0 / 62%)}
+#exerciseRemove form{display:flex;justify-content:flex-end;flex-wrap:wrap}
+#exerciseRemove button[value="remove"]{color:var(--energy)}
+#exerciseEdit::backdrop{background:rgb(0 0 0 / 62%)}
+#videoPreview::backdrop{background:var(--bg)}
+.preview-header,.preview-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.preview-actions{justify-content:flex-end;margin-top:10px}
+.preview-actions a{display:grid;place-items:center;text-decoration:none}
+#previewFrame{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:9px;margin-top:12px;background:#000}
+#reader{width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:200px}
+#reader video{width:100%!important;display:block}
+.meta{color:var(--muted);font-size:.85rem}
+.bar{height:5px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--metric,var(--accent));transition:width .3s}
+.nutrition-metrics .stat{background:var(--metric-bg);color:var(--metric);text-align:start}
+.stats.nutrition-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nutrition-metrics .stat:not([data-nutrient="calories"]){padding:10px 8px}
+.nutrition-metrics .stat:not([data-nutrient="calories"]) .nutrient-label{font-size:.8rem}
+.nutrition-metrics .stat[data-nutrient="calories"]{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:14px}
+.nutrition-metrics .stat b{color:var(--metric);line-height:1.3;margin-block:4px;overflow-wrap:anywhere}
+.nutrition-metrics .stat[data-nutrient="calories"] b{font-size:clamp(1.32rem,5vw,1.85rem)}
+.nutrient-label{display:flex;align-items:center;gap:4px;color:var(--text);font-size:.82rem;font-weight:600;line-height:1.3}
+.nutrient-label .ico{width:20px;height:20px;margin:0;flex:none}
+.nutrition-metrics [data-nutrient="calories"] .nutrient-label{font-size:.95rem}
+.nutrition-metrics [data-nutrient="calories"] .bar{grid-column:1/-1}
+.nutrition-metrics .bar{height:6px;background:var(--line);background:color-mix(in srgb,currentColor 22%,transparent)}
+.nutrition-metrics [data-nutrient="calories"]{--metric:var(--energy);--metric-bg:var(--energy-soft)}
+.nutrition-metrics [data-nutrient="protein"]{--metric:var(--protein);--metric-bg:var(--protein-soft)}
+.nutrition-metrics [data-nutrient="carbs"]{--metric:var(--carbs);--metric-bg:var(--carbs-soft)}
+.nutrition-metrics [data-nutrient="fat"]{--metric:var(--fat);--metric-bg:var(--fat-soft)}
+[dir="rtl"] .nutrient-value{text-align:right}
+.nutrient-value small{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+[data-nutrient="calories"] .nutrient-value small{display:inline}
+@media (max-width:520px){ .food{flex-wrap:wrap} .food .add{width:100%} .food .add input{flex:1;width:auto} }
+/* ===== Home ===== */
+.home-hello{margin:2px 0 14px}
+.home-hello h2{margin:0;font-size:clamp(1.6rem,7vw,2rem)}
+.home-date{margin:0;color:var(--muted)}
+.home-card{padding:18px}
+.home-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.home-card-head h3{font-size:1.15rem;font-weight:800}
+.home-hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.home-pill{padding:3px 12px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.today-tile{display:grid;gap:2px;padding:12px 10px;border-radius:18px;background:var(--surface2);min-width:0}
+.today-tile span{font-size:.88rem;font-weight:600;color:var(--muted)}
+.today-tile b{font-size:clamp(1.35rem,6vw,1.7rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.today-tile small{font-size:.78rem;color:var(--muted)}
+.tile-eat b{color:var(--carbs)}
+.tile-burn{background:var(--energy-soft)}
+.tile-burn b,.tile-burn span{color:var(--energy)}
+.tile-left b{color:var(--fat)}
+.tile-left.over b{color:var(--protein)}
+.today-bar{height:8px;margin:14px 0 4px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.today-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--action),var(--action-2));transition:width .6s ease}
+.today-bar i.over{background:var(--protein)}
+.today-mini{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.today-mini li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface2);font-size:.9rem;font-weight:600}
+.today-mini li span{color:var(--muted);font-weight:500}
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.home-action{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);font:700 1rem var(--sans);text-align:start;text-decoration:none;cursor:pointer;box-shadow:var(--card-shadow)}
+.ha-text{display:grid;line-height:1.25}
+.ha-text small{color:var(--muted);font-weight:600;font-size:.82rem}
+.ha-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center}
+.ha-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ha-meal{background:var(--protein-soft);color:var(--protein)}
+.ha-train{background:var(--accent-soft);color:var(--accent)}
+.ha-water{background:var(--carbs-soft);color:var(--carbs)}
+.ha-run{background:var(--energy-soft);color:var(--energy)}
+.home-action.bump .ha-ico{animation:qa-bump .45s ease}
+@keyframes qa-bump{40%{transform:scale(1.15)}}
+.hero-card{position:relative;overflow:hidden;margin-bottom:14px;padding:20px;border-radius:var(--card-radius);color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgb(92 200 255 / 38%),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgb(111 141 255 / 30%),transparent 60%),linear-gradient(150deg,#16294a,#0a1220 75%);border:1px solid rgb(99 206 255 / 25%);box-shadow:var(--card-shadow)}
+.hero-art{position:absolute;inset-block-start:-30px;inset-inline-end:-40px;width:190px;height:190px;fill:none;stroke:rgb(99 206 255 / 45%);stroke-width:2;pointer-events:none}
+[dir=rtl] .hero-art{transform:scaleX(-1)}
+.hero-kicker{position:relative;color:#9bd9ff;font-weight:700;font-size:.92rem}
+.hero-card h3{position:relative;margin:2px 0;font-size:clamp(1.5rem,6.5vw,1.9rem);font-weight:800;color:#fff}
+.hero-meta{position:relative;margin:0 0 14px;color:rgb(255 255 255 / 82%)}
+.hero-go{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;font-size:1.05rem}
+.hero-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .hero-go svg{transform:scaleX(-1)}
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px}
+.week-bars div{display:grid;grid-template-rows:1fr auto;gap:6px;height:100%;justify-items:center}
+.week-bars i{align-self:end;width:100%;max-width:26px;min-height:6px;border-radius:99px;background:var(--surface2)}
+.week-bars i.on{background:linear-gradient(180deg,var(--action),var(--action-2))}
+.week-bars .is-today span{color:var(--accent);font-weight:800}
+.week-bars span{font-size:.8rem;color:var(--muted);font-weight:600}
+.home-more summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:1.15rem;font-weight:800;cursor:pointer;list-style:none}
+.home-more summary::-webkit-details-marker{display:none}
+.home-more summary::after{content:"";width:10px;height:10px;border-inline-end:2.5px solid var(--accent);border-block-end:2.5px solid var(--accent);transform:rotate(45deg);margin-inline-end:6px;transition:transform .2s}
+.home-more[open] summary::after{transform:rotate(-135deg)}
+.home-sub{margin:16px 0 4px;font-size:1.02rem}
+.strength-list,.muscle-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.strength-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.strength-ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700;text-align:center;line-height:1.15;padding:4px}
+.strength-name b{display:block;line-height:1.3}
+.strength-name small{color:var(--fat);font-weight:600;font-size:.85rem}
+.strength-name small.down{color:var(--protein)}
+.strength-val{display:grid;justify-items:end;gap:2px}
+.strength-val b{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.strength-val b small{font-size:.78rem;color:var(--muted);font-weight:500}
+.strength-val svg{width:80px;height:26px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .strength-val svg{transform:scaleX(-1)}
+.muscle-list{margin-top:10px}
+.muscle-list li{display:grid;grid-template-columns:6.5em 1fr 2em;align-items:center;gap:10px;font-weight:600}
+.muscle-list .track{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.muscle-list .track i{display:block;height:100%;border-radius:99px;background:var(--carbs)}
+.muscle-list .track i.top{background:linear-gradient(90deg,var(--action),var(--action-2))}
+.muscle-list b{text-align:end;font-variant-numeric:tabular-nums}
+.home-empty{color:var(--muted);font-size:.92rem;margin:0}
+.kcal-burned{margin:4px 0 0;color:var(--energy);font-weight:600;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.today-bar i{transition:none}.home-action.bump .ha-ico{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="app-header"></div>
+
+
+  <!-- الرئيسية -->
+  <section class="panel" id="home" aria-labelledby="homeGreeting">
+    <div class="home-hello">
+      <div class="home-hello-text">
+        <h2 id="homeGreeting"></h2>
+        <p class="home-date" id="homeDate"></p>
+      </div>
+    </div>
+
+    <section class="card home-card today-card" aria-labelledby="todayTitle">
+      <div class="home-card-head"><h3 id="todayTitle" data-i18n="todaySummary"></h3><span class="home-pill" id="burnSource"></span></div>
+      <div class="today-grid">
+        <div class="today-tile tile-eat"><span data-i18n="eatenLabel"></span><b id="tileEaten"></b><small data-i18n="kcal"></small></div>
+        <div class="today-tile tile-burn"><span data-i18n="burnedLabel"></span><b id="tileBurned"></b><small data-i18n="kcal"></small></div>
+        <div class="today-tile tile-left"><span id="tileLeftLabel" data-i18n="leftLabel"></span><b id="tileLeft"></b><small data-i18n="kcal"></small></div>
+      </div>
+      <div class="today-bar" aria-hidden="true"><i id="todayBar"></i></div>
+      <ul class="today-mini" id="todayMini"></ul>
+    </section>
+
+    <div class="home-actions">
+      <button type="button" class="home-action" data-home-action="meal"><span class="ha-ico ha-meal"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0M12 18v3"/></svg></span><span data-i18n="actMeal"></span></button>
+      <button type="button" class="home-action" data-home-action="exercise"><span class="ha-ico ha-train"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span data-i18n="actExercise"></span></button>
+      <button type="button" class="home-action" data-home-action="water"><span class="ha-ico ha-water"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg></span><span class="ha-text"><span data-i18n="actWater"></span><small id="actWaterCount"></small></span></button>
+      <a class="home-action" href="activity.html#activity"><span class="ha-ico ha-run"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span data-i18n="actActivity"></span></a>
+    </div>
+
+    <section class="hero-card" aria-labelledby="heroTitle">
+      <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="140" cy="70" r="70" />
+        <circle cx="140" cy="70" r="46" />
+        <circle cx="140" cy="70" r="22" />
+      </svg>
+      <span class="hero-kicker" data-i18n="todayWorkout"></span>
+      <h3 id="heroTitle"></h3>
+      <p class="hero-meta" id="heroMeta"></p>
+      <button class="btn hero-go" type="button" id="heroGo"><span data-i18n="startWorkout"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+    </section>
+
+    <section class="card home-card" aria-labelledby="weekTitle">
+      <div class="home-card-head"><h3 id="weekTitle" data-i18n="weekActivity"></h3><span class="home-pill" id="weekDays"></span></div>
+      <div class="week-bars" id="weekBars"></div>
+    </section>
+
+    <details class="card home-card home-more">
+      <summary><span data-i18n="progressTitle"></span></summary>
+      <h3 class="home-sub" data-i18n="strengthTitle"></h3>
+      <p class="home-hint" data-i18n="strengthHint"></p>
+      <ul class="strength-list" id="strengthList"></ul>
+      <h3 class="home-sub" data-i18n="musclesTitle"></h3>
+      <ul class="muscle-list" id="muscleList"></ul>
+    </details>
+  </section>
+
+  <!-- التمارين -->
+  <section class="panel" id="workout">
+    <h2 class="page-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10"/></svg>
+      <span data-i18n="workouts">التمارين</span>
+    </h2>
+    <p class="sub" data-i18n="workoutsSub"></p>
+
+    <section class="card" aria-labelledby="exerciseLogTitle">
+      <div class="exercise-log-header">
+        <h3 id="exerciseLogTitle" tabindex="-1" data-i18n="exLog"></h3>
+        <button class="btn" type="button" id="addExerciseButton" aria-controls="exForm" aria-expanded="false" data-i18n-title="addExercise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="addExercise"></span>
+        </button>
+      </div>
+      <form id="exForm" hidden>
+        <label><span data-i18n="exName"></span><input name="name" required data-i18n-ph="exNamePh" list="pastExercises" autocomplete="off"></label>
+        <datalist id="pastExercises"></datalist>
+        <div id="lastHint" class="last-hint" role="status" hidden><span id="lastHintText"></span><button type="button" class="ghost" id="useLast" data-i18n="useLast"></button></div>
+        <label><span data-i18n="muscle"></span><select name="muscle" id="muscleSel"></select></label>
+        <label><span data-i18n="equip"></span><select name="equip" id="equipSel"></select></label>
+        <label><span data-i18n="weightKg"></span><input name="weight" type="number" min="0" step="0.5" placeholder="60"></label>
+        <label><span data-i18n="sets"></span><input name="sets" type="number" min="1" max="100" required value="3"></label>
+        <label><span data-i18n="reps"></span><input name="reps" type="number" min="1" max="3600" required value="10"></label>
+        <label><span data-i18n="videoLink"></span><input name="video" type="url" data-i18n-ph="videoPh"></label>
+        <button class="btn" type="submit" data-i18n="add"></button>
+      </form>
+      <button class="btn secondary" id="beginSet" type="button" aria-controls="workoutRest"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10v4l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/></svg><span data-i18n="beginSet"></span></button>
+      <details id="logPrograms" class="workout-disclosure log-programs">
+        <summary><span data-i18n="programs"></span></summary>
+        <label for="progSelect" data-i18n="chooseProgram"></label>
+        <select id="progSelect"></select>
+        <p class="meta" id="progDesc" style="margin:10px 0 4px"></p>
+        <div id="planDayField" class="plan-day" hidden>
+          <label for="planDay" data-i18n="planDay"></label>
+          <select id="planDay"></select>
+        </div>
+        <button class="btn" id="progAll" type="button"></button>
+        <div id="progList"></div>
+      </details>
+      <p id="programLogStatus" class="meta program-log-status" role="status"></p>
+      <div class="stats">
+        <div class="stat"><b id="sCount">0</b><span data-i18n="exercisesN"></span></div>
+        <div class="stat"><b id="sSets">0</b><span data-i18n="setsN"></span></div>
+      </div>
+      <p id="exerciseSwipeHint" class="meta exercise-swipe-hint" data-i18n="exerciseSwipeHint" hidden></p>
+      <div id="exerciseRemovalFeedback" hidden>
+        <span class="meta" id="exerciseRemovalStatus" role="status"></span>
+        <button class="ghost" type="button" id="undoExerciseRemove" data-i18n="undoExerciseRemove" hidden></button>
+      </div>
+      <div class="tablewrap"><table id="exTable" class="cards-mobile">
+        <thead><tr><th data-i18n="thEx"></th><th data-i18n="muscle"></th><th data-i18n="thEquip"></th><th data-i18n="thWeight"></th><th data-i18n="thSetsReps"></th><th data-i18n="thVideo"></th><th></th></tr></thead>
+        <tbody id="exBody"></tbody>
+      </table></div>
+    </section>
+
+    <aside id="workoutRest" class="rest-timer" aria-labelledby="restTitle" hidden>
+      <h3 id="restTitle" data-i18n="workoutRest"></h3>
+      <div class="rest-timer-controls">
+        <output id="restCountdown" dir="ltr" data-i18n-aria="workoutRest" aria-live="off" hidden></output>
+        <span id="restStatus" class="meta" role="status"></span>
+        <label id="restDurationLabel" for="restDuration">
+          <span data-i18n="restDuration"></span>
+          <select id="restDuration">
+            <option value="60">1:00</option>
+            <option value="90" selected>1:30</option>
+            <option value="120">2:00</option>
+            <option value="180">3:00</option>
+          </select>
+        </label>
+        <button type="button" class="ghost" id="stopRest" data-i18n="stopRest"></button>
+      </div>
+    </aside>
+
+    <div id="myVideos"></div>
+
+    <details class="card workout-disclosure">
+      <summary><h3 data-i18n="library"></h3></summary>
+      <p class="meta" style="margin:4px 0 12px" data-i18n="librarySub"></p>
+      <div class="chips" id="libChips"></div>
+      <input id="libSearch" type="search" data-i18n-ph="searchEx" data-i18n-aria="searchEx" style="margin:12px 0 4px">
+      <div id="libList"></div>
+      <a class="btn" href="https://www.youtube.com/@JeffNippard/videos" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px" data-i18n="allVideos"></a>
+    </details>
+  </section>
+
+  <!-- التغذية -->
+  <section class="panel" id="nutrition">
+    <h2 class="page-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11-9h-4V8a5 5 0 0 1 4-5v18"/></svg>
+      <span data-i18n="nutrition">التغذية</span>
+    </h2>
+    <p class="sub" data-i18n="nutritionSub"></p>
+
+    <section class="card" aria-labelledby="nutrition-summary-title">
+      <div class="exercise-log-header">
+        <h3 id="nutrition-summary-title" data-i18n="todayLog"></h3>
+        <button class="btn" type="button" id="quick-add-trigger" aria-haspopup="dialog" aria-controls="quickAdd" data-i18n="quickAddMeal"></button>
+      </div>
+      <div class="stats nutrition-metrics">
+        <div class="stat" data-nutrient="calories">
+          <span class="nutrient-label"><span class="ico" data-ico="kcal" aria-hidden="true"></span><span data-i18n="calories"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tKcal">0</span><small id="gKcal" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pKcal"></i></div>
+        </div>
+        <div class="stat" data-nutrient="protein">
+          <span class="nutrient-label"><span class="ico" data-ico="pro" aria-hidden="true"></span><span data-i18n="proteinG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tPro">0</span><small id="gPro" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pPro"></i></div>
+        </div>
+        <div class="stat" data-nutrient="carbs">
+          <span class="nutrient-label"><span class="ico" data-ico="carb" aria-hidden="true"></span><span data-i18n="carbsG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tCarb">0</span><small id="gCarb" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pCarb"></i></div>
+        </div>
+        <div class="stat" data-nutrient="fat">
+          <span class="nutrient-label"><span class="ico" data-ico="fat" aria-hidden="true"></span><span data-i18n="fatG"></span></span>
+          <b class="nutrient-value" dir="ltr"><span id="tFat">0</span><small id="gFat" hidden></small></b>
+          <div class="bar" aria-hidden="true"><i id="pFat"></i></div>
+        </div>
+      </div>
+      <p class="kcal-left" id="kcalLeft" role="status"></p>
+      <p class="kcal-burned" id="kcalBurned"></p>
+      <div class="water" id="water">
+        <span class="water-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"/></svg><span data-i18n="water"></span></span>
+        <span class="water-count" id="waterCount" aria-live="polite"></span>
+        <button type="button" id="waterMinus" data-i18n-aria="waterLess">−</button>
+        <button type="button" class="add" id="waterPlus" data-i18n-aria="waterMore"><span>+</span></button>
+      </div>
+    </section>
+
+    <section class="card" id="meal-capture" aria-labelledby="meal-capture-title">
+      <h3 id="meal-capture-title" data-i18n="mealCapture"></h3>
+      <p class="meta" data-i18n="mealCaptureHelp"></p>
+      <div class="meal-mic-row">
+        <button class="btn" type="button" id="mealMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="mealMic"></span></button>
+      </div>
+      <p class="meta meal-mic-hint" data-i18n="mealMicHint"></p>
+      <form id="mealTextForm">
+        <label>
+          <span data-i18n="mealIngredients"></span>
+          <input id="mealText" maxlength="600" required data-i18n-ph="mealExample">
+        </label>
+        <button class="btn" type="submit" id="mealAnalyze" data-i18n="mealCalculate"></button>
+      </form>
+      <p class="meta" id="mealCaptureStatus" role="status"></p>
+      <button class="ghost meal-undo" type="button" id="mealUndo" data-i18n="mealUndo" hidden></button>
+      <div id="mealReview" hidden>
+        <p class="meta" data-i18n="mealEstimate"></p>
+        <div id="mealItems"></div>
+        <div class="meal-total">
+          <strong id="mealTotal"></strong>
+          <button class="btn" type="button" id="mealSave" data-i18n="mealSave"></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="card">
+      <h3 style="margin-bottom:4px" data-i18n="foodSearch"></h3>
+      <p class="sub" style="margin-bottom:12px;font-size:.9rem" data-i18n="foodSearchSub"></p>
+      <form id="foodForm">
+        <label><span data-i18n="foodQ"></span><input name="q" required data-i18n-ph="foodPh"></label>
+        <button class="btn" type="submit" data-i18n="search"></button>
+        <button class="btn scanbtn" type="button" id="scanBtn" data-i18n-aria="scanTitle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
+        </button>
+      </form>
+      <div class="food-picks" id="foodPicks" aria-labelledby="foodPicksTitle"><span class="meta" id="foodPicksTitle" data-i18n="quickPicks"></span><div class="chips" id="foodChips"></div></div>
+      <div class="food-picks" id="restaurantPicks" hidden><span class="meta" data-i18n="restaurants"></span><div class="chips" id="restaurantChips"></div></div>
+      <label style="margin-top:8px"><select id="foodRegion" data-i18n-aria="saFood"><option value="sa" data-i18n="saFood"></option><option value="all" data-i18n="allFood"></option></select></label><div id="foodStatus" role="status" aria-live="polite" class="empty" style="display:none"></div>
+      <div id="foodResults"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h3 data-i18n="loggedFoods"></h3>
+        <button class="ghost" id="clearLog" data-i18n="clearToday"></button>
+      </div>
+      <div class="tablewrap" style="margin-top:12px"><table id="logTable" class="cards-mobile">
+        <thead><tr><th data-i18n="thFood"></th><th data-i18n="thBrand"></th><th data-i18n="thQty"></th><th data-i18n="kcal"></th><th data-i18n="P"></th><th data-i18n="C"></th><th data-i18n="F"></th><th></th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table></div>
+    </div>
+
+  </section>
+
+  <div class="card">
+    <h3 data-i18n="yourData"></h3>
+    <p class="meta" style="margin:4px 0 12px" data-i18n="yourDataSub"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="exportBtn" data-i18n="backup"></button>
+      <label class="ghost" style="display:grid;place-items:center;padding:8px 16px;cursor:pointer"><span data-i18n="restore"></span><input type="file" accept="application/json,.json" id="importFile" hidden></label>
+    </div>
+  </div>
+</main>
+
+<dialog id="exerciseEdit" aria-labelledby="exerciseEditTitle">
+  <h3 id="exerciseEditTitle" data-i18n="editExercise"></h3>
+  <p class="meta" id="exerciseEditName"></p>
+  <form id="exerciseEditForm">
+    <div class="plan-fields">
+      <label><span data-i18n="weightKg"></span><input name="weight" type="number" min="0" max="2000" step="any"></label>
+      <label><span data-i18n="sets"></span><input name="sets" type="number" min="1" max="100" required></label>
+      <label><span data-i18n="reps"></span><input name="reps" type="number" min="1" max="3600" required></label>
+    </div>
+    <div class="exercise-actions">
+      <button class="btn" type="submit" data-i18n="saveExercise"></button>
+      <button class="ghost" id="cancelExerciseEdit" type="button" data-i18n="close"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="exerciseRemove" aria-labelledby="exerciseRemoveTitle" aria-describedby="exerciseRemoveName">
+  <h3 id="exerciseRemoveTitle" data-i18n="removeWorkoutTitle"></h3>
+  <p id="exerciseRemoveName"></p>
+  <form method="dialog">
+    <button class="ghost" value="cancel" data-i18n="close" autofocus></button>
+    <button class="ghost" value="remove" data-i18n="del"></button>
+  </form>
+</dialog>
+
+<dialog id="quickAdd" aria-labelledby="quick-add-title">
+  <div class="quick-heading">
+    <h3 id="quick-add-title" data-i18n="quickAdd"></h3>
+    <form method="dialog"><button class="ghost" data-i18n="close" autofocus></button></form>
+  </div>
+  <div class="quick-options">
+    <button class="ghost" type="button" id="mealCamera" data-i18n="mealCamera"></button>
+    <button class="ghost" type="button" id="mealLibrary" data-i18n="mealLibrary"></button>
+    <button class="ghost" type="button" id="mealVoice" data-i18n="mealSpeak"></button>
+    <button class="ghost" type="button" id="quick-write" data-i18n="quickWrite"></button>
+    <button class="ghost" type="button" id="quick-workout" data-i18n="quickNewWorkout"></button>
+  </div>
+  <p class="meta" id="quick-web-hint" data-i18n="quickWebHint" hidden></p>
+  <div class="quick-filter" role="group" data-i18n-aria="quickFilter">
+    <button class="ghost" type="button" data-quick-kind="food" data-i18n="quickMeals"></button>
+    <button class="ghost" type="button" data-quick-kind="workout" data-i18n="workouts"></button>
+  </div>
+  <h3 data-i18n="quickFavorites"></h3>
+  <p class="meta" id="quick-favorites-empty" data-i18n="quickNoFavorites"></p>
+  <ul class="quick-list" id="quick-favorites"></ul>
+  <h3 data-i18n="quickRecent"></h3>
+  <p class="meta" id="quick-recent-empty" data-i18n="quickNoRecent"></p>
+  <ul class="quick-list" id="quick-recent"></ul>
+  <p class="meta" id="quick-error" role="status"></p>
+</dialog>
+<p class="quick-toast" id="quick-toast" role="status" hidden></p>
+
+<dialog id="videoPreview" aria-labelledby="previewTitle">
+  <div class="preview-header">
+    <h3 id="previewTitle" data-i18n="videoPreview">معاينة الفيديو</h3>
+    <form method="dialog"><button class="ghost" data-i18n="close">إغلاق</button></form>
+  </div>
+  <iframe id="previewFrame" title="YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  <div class="preview-actions">
+    <a class="ghost" id="previewExternal" target="_blank" rel="noopener" data-i18n="watchVideo">شاهد على YouTube</a>
+  </div>
+</dialog>
+
+<div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitleHeading">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 id="scanTitleHeading" data-i18n="scanTitle"></h3><button class="ghost" id="scanClose" data-i18n="close"></button>
+    </div>
+    <div id="reader"></div>
+    <p class="meta" id="scanMsg" role="status" aria-live="polite" style="text-align:center;margin:10px 0"></p>
+    <button class="ghost" type="button" id="scanPhotoBtn" data-i18n="scanPhoto"></button>
+    <input type="file" accept="image/*" id="scanFile" hidden>
+  </div>
+</div>
+
+<div id="app-bottom-navigation"></div>
+<script src="app-header.js?v=28"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true }catch(e){ return false } }
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ytId(value) {
+  const input = String(value || '').trim();
+  if (!input) return null;
+  try {
+    const url = new URL(input.includes('://') ? input : 'https://' + input);
+    if (!['https:', 'http:'].includes(url.protocol)) return null;
+    const host = url.hostname.toLowerCase();
+    const [route, resource] = url.pathname.split('/').filter(Boolean);
+    const isYouTube = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'].includes(host);
+    const id = host === 'youtu.be' ? route : isYouTube && (route === 'watch'
+      ? url.searchParams.get('v')
+      : ['embed', 'shorts', 'live'].includes(route) ? resource : null);
+    return typeof id === 'string' && /^[\w-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+const ytWatch = (id, start = 0) => 'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start + 's' : '');
+function ytStart(url) {
+  try {
+    const params = new URL(url.includes('://') ? url : 'https://' + url).searchParams;
+    const seconds = (params.get('t') ?? params.get('start') ?? '').match(/^(\d{1,5})s?$/);
+    return seconds ? Number(seconds[1]) : 0;
+  } catch { return 0; }
+}
+const ytSearch = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+// ===== الترجمة =====
+const T = {
+ar: {
+  offline:'بدون إنترنت', theme:'الوضع', light:'نهاري', dark:'ليلي',
+  workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', log:'السجل', settings:'الإعدادات', navigation:'التنقل الرئيسي',
+  workoutsSub:'سجّل تمارينك وتابع تقدّمك.',
+  programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج للسجل', added:'أُضيفت التمارين إلى سجل اليوم.', programSaveFailed:'تعذّر حفظ التمارين. حاول مرة أخرى.', addOne:'+ أضف',
+  fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
+  beginSet:'ابدأ المجموعة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
+  lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف كل تمارين اليوم للسجل',
+  planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
+  editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
+  exerciseSwipeHint:'اسحب لليسار للحذف.', removeWorkoutTitle:'حذف هذا التمرين من السجل؟',
+  workoutRemoved:'تم حذف التمرين.', workoutRestored:'تم استرجاع التمرين.', undoExerciseRemove:'تراجع',
+  workoutLogChanged:'تغيّر السجل. اختر التمرين مرة أخرى.',
+  lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
+  weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
+  exercisesN:'تمارين', setsN:'مجموعات', exLog:'سجل تمارينك',
+  water:'الماء', waterLess:'كوب أقل', waterMore:'كوب ماء', glassesOf:'أكواب', todayLabel:'اليوم', edit:'تعديل', setsShort:'مج', repsShort:'تكرار', thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
+  noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', noExFriendly:'سجلّك فارغ اليوم. أضف أول تمرين أو اختر برنامجًا جاهزًا 💪', myVideos:'فيديوهاتي',
+  library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
+  all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
+  howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
+  nutritionSub:'سجّل وجباتك وتابع سعراتك.',
+  mealCapture:'حساب الوجبة', mealCaptureHelp:'تكلّم، اكتب أو صوّر طبقك.',
+  quickAdd:'إضافة', quickAddMeal:'إضافة وجبة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
+  quickFavorites:'المفضلة', quickRecent:'الأخيرة', quickNoFavorites:'اضغط ☆ بجانب عنصر لإضافته إلى المفضلة.',
+  quickNoRecent:'ستظهر هنا العناصر الأخيرة التي لم تضفها إلى المفضلة.', quickLog:'سجّل', quickSaved:'أُضيف إلى سجل اليوم.',
+  quickFavoriteOn:'أضف إلى المفضلة', quickFavoriteOff:'أزل من المفضلة', quickSaveFailed:'تعذّر الحفظ على هذا الجهاز.',
+  quickWebHint:'تحليل الصور متاح في تطبيق الآيفون. للصوت في Safari، استخدم ميكروفون لوحة المفاتيح.',
+  quickDictate:'إملاء الوجبة', quickDictationHint:'اضغط ميكروفون لوحة المفاتيح لإملاء المكونات والكميات.',
+  mealMic:'قل وجبتك', mealMicStop:'إنهاء وإضافة', mealWaitingVoiceShort:'لحظة…',
+  mealMicHint:'مثال: «١٥٠ دجاج و١٥٠ رز»',
+  mealAdded:'أُضيف', mealUnknown:'لم أتعرّف على', mealTryGrams:'جرّب اسمًا أوضح.', mealUndo:'تراجع', mealUndone:'أُلغيت الإضافة.',
+  mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'قل وجبتك بصوتك', mealStop:'إنهاء التسجيل',
+  mealIngredients:'المكونات والكميات', mealExample:'١٠٠ جرام دجاج و١٥٠ جرام رز', mealCalculate:'احسب',
+  mealEstimate:'راجع المكونات وعدّل الأوزان قبل الحفظ. الأوزان من الصورة والقيم الغذائية تقديرية.',
+  mealSave:'حفظ في سجل اليوم', mealSaved:'حُفظت الوجبة في سجل اليوم.', mealTotal:'المجموع التقريبي', mealRemove:'حذف المكوّن',
+  mealOpeningPhoto:'جارٍ فتح الكاميرا أو الصور…', mealCameraDenied:'اسمح لـ I42FIT باستخدام الكاميرا من إعدادات الآيفون، أو اختر صورة.',
+  mealCameraUnavailable:'الكاميرا غير متاحة هنا. اختر صورة من المكتبة.',
+  mealReadingPhoto:'جارٍ تحليل صورة الطبق…', mealReadingText:'جارٍ تحليل المكونات…', mealWaitingVoice:'لحظة…',
+  mealRecording:'أستمع… بالعربي أو الإنجليزي.', mealTranscribing:'جارٍ الفهم…',
+  mealCancelled:'توقف الإدخال. يمكنك المحاولة مجددًا.',
+  mealVoiceDenied:'اسمح لـ I42FIT باستخدام الميكروفون والتعرّف على الكلام من إعدادات الآيفون.',
+  mealVoiceUnavailable:'لم أفهم الصوت. حاول مجددًا أو اكتب.',
+  mealAIUnavailable:'يتطلب تحليل الصور iOS 27 أو أحدث وتمكين Apple Intelligence على جهاز يدعمه.',
+  mealNothingFound:'لم تظهر مكونات واضحة. جرّب صورة أوضح أو اكتب المكونات.',
+  mealFailed:'تعذّر إكمال التحليل. جرّب مجددًا أو اكتب المكونات وكمياتها.',
+  mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
+  mealTooMany:'يمكن مراجعة ١٢ مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
+  kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
+  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو المطعم أو الباركود.',
+  foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
+  searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
+  kcalLeft:'متبقٍّ {n} سعرة من هدفك ({g})', kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
+  calories:'السعرات الحرارية', loggedFoods:'الأطعمة المسجّلة اليوم', todayLog:'ملخص اليوم', clearToday:'مسح اليوم', clearConfirm:'مسح سجل اليوم؟', noFood:'لم تسجّل أي طعام اليوم',
+  thFood:'الطعام', thBrand:'الشركة', thQty:'الكمية',
+  scanTitle:'امسح الباركود', scanPhoto:'اختر صورة الباركود', scanAim:'وجّه الكاميرا نحو باركود المنتج',
+  scanLoadErr:'تعذّر تحميل الماسح — تحقق من الإنترنت', scanCamErr:'لا يمكن تشغيل الكاميرا هنا (تحتاج إذن الكاميرا ورابط https). استخدم خيار التقاط صورة بالأسفل.',
+  scanReading:'جارٍ قراءة الصورة…', scanNone:'لم يُعثر على باركود في الصورة، حاول مرة أخرى بإضاءة أفضل',
+  yourData:'بياناتك', yourDataSub:'كل تمارينك وأكلك محفوظة على جهازك فقط. خذ نسخة احتياطية لنقلها لجهاز آخر.',
+  backup:'حفظ نسخة احتياطية', restore:'استرجاع نسخة', badFile:'الملف غير صالح',
+  // العضلات والمعدات والبرامج
+  chest:'الصدر', back:'الظهر', legs:'الأرجل', shoulders:'الأكتاف', arms:'الذراعين', abs:'البطن', cardio:'كارديو',
+  barbell:'بار حديد', dumbbell:'دمبل', cable:'جهاز كيبل', smith:'جهاز سميث', legpress:'جهاز ضغط أرجل', bodyweight:'وزن الجسم', kettlebell:'كيتل بل', treadmill:'جهاز مشي', machine:'جهاز',
+  push:'دفع', pull:'سحب', legsDay:'أرجل',
+  pushDesc:'Push — الصدر والأكتاف والترايسبس.',
+  pullDesc:'Pull — الظهر والبايسبس والكتف الخلفي.', legsDesc:'Legs — الفخذ الأمامي والخلفي والمؤخرة والسمانة.',
+},
+en: {
+  offline:'Offline', theme:'Theme', light:'Light', dark:'Dark',
+  workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', log:'History', settings:'Settings', navigation:'Main navigation',
+  workoutsSub:'Log your workouts and track your progress.',
+  programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add program to log', added:'Exercises added to today’s log.', programSaveFailed:'Could not save the exercises. Try again.', addOne:'+ Add',
+  fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
+  beginSet:'Begin set', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
+  lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add all exercises for this day',
+  planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
+  editExercise:'Edit exercise', saveExercise:'Save changes',
+  exerciseSwipeHint:'Swipe left to delete.', removeWorkoutTitle:'Delete this exercise from the log?',
+  workoutRemoved:'Exercise deleted.', workoutRestored:'Exercise restored.', undoExerciseRemove:'Undo',
+  workoutLogChanged:'The log changed. Select the exercise again.',
+  lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
+  weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
+  exercisesN:'Exercises', setsN:'Sets', exLog:'Your workout log',
+  water:'Water', waterLess:'One glass less', waterMore:'Add a glass', glassesOf:'glasses', todayLabel:'Today', edit:'Edit', setsShort:'sets', repsShort:'reps', thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
+  noEx:'No exercises yet — add your first one above', noExFriendly:'Your log is empty today. Add your first exercise or pick a ready-made program 💪', myVideos:'My videos',
+  library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
+  all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
+  howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
+  nutritionSub:'Log meals and track your calories.',
+  mealCapture:'Meal calculator', mealCaptureHelp:'Speak, type or snap your plate.',
+  quickAdd:'Add', quickAddMeal:'Add meal', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
+  quickFavorites:'Favorites', quickRecent:'Recent', quickNoFavorites:'Tap ☆ beside an item to save it to Favorites.',
+  quickNoRecent:'Recent items outside your favorites appear here.', quickLog:'Log', quickSaved:'Added to today’s log.',
+  quickFavoriteOn:'Add to favorites', quickFavoriteOff:'Remove from favorites', quickSaveFailed:'Could not save on this device.',
+  quickWebHint:'Photo analysis is available in the iPhone app. In Safari, use the keyboard microphone for voice input.',
+  quickDictate:'Dictate meal', quickDictationHint:'Tap the keyboard microphone to dictate ingredients and amounts.',
+  mealMic:'Say your meal', mealMicStop:'Stop and add', mealWaitingVoiceShort:'One moment…',
+  mealMicHint:'e.g. “150 g chicken and 150 g rice”',
+  mealAdded:'Added', mealUnknown:'Not recognized', mealTryGrams:'Try a clearer name.', mealUndo:'Undo', mealUndone:'Removed.',
+  mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Say your meal', mealStop:'Stop recording',
+  mealIngredients:'Ingredients and amounts', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
+  mealEstimate:'Review the ingredients and adjust the weights before saving. Photo portions and nutrition values are estimates.',
+  mealSave:'Save to today’s log', mealSaved:'Meal saved to today’s log.', mealTotal:'Estimated total', mealRemove:'Remove ingredient',
+  mealOpeningPhoto:'Opening the camera or photo library…', mealCameraDenied:'Allow camera access in iPhone Settings, or choose an existing photo.',
+  mealCameraUnavailable:'The camera is unavailable. Choose an existing photo.',
+  mealReadingPhoto:'Analyzing the plate photo…', mealReadingText:'Analyzing ingredients…', mealWaitingVoice:'One moment…',
+  mealRecording:'Listening… Arabic or English.', mealTranscribing:'Understanding…',
+  mealCancelled:'Input ended. You can try again.',
+  mealVoiceDenied:'Allow I42FIT to use your microphone and speech recognition in iPhone Settings.',
+  mealVoiceUnavailable:'Couldn’t catch that. Try again or type it.',
+  mealAIUnavailable:'Photo analysis needs iOS 27 or later and Apple Intelligence on a supported iPhone.',
+  mealNothingFound:'No clear ingredients were found. Try a clearer photo or enter the ingredients.',
+  mealFailed:'Could not complete the analysis. Try again or enter the ingredients and amounts.',
+  mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
+  mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
+  kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
+  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, restaurant or barcode.',
+  foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
+  searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
+  kcalLeft:'{n} kcal left of your {g} goal', kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
+  calories:'Calories', loggedFoods:'Foods logged today', todayLog:'Today\'s summary', clearToday:'Clear today', clearConfirm:'Clear today\'s log?', noFood:'Nothing logged today',
+  thFood:'Food', thBrand:'Brand', thQty:'Amount',
+  scanTitle:'Scan barcode', scanPhoto:'Choose a barcode photo', scanAim:'Point the camera at the product barcode',
+  scanLoadErr:'Couldn\'t load the scanner — check your connection', scanCamErr:'Can\'t start the camera here (needs camera permission and an https link). Use the photo option below.',
+  scanReading:'Reading photo…', scanNone:'No barcode found in the photo. Try again with better light.',
+  yourData:'Your data', yourDataSub:'All your workouts and food are stored on this device only. Make a backup to move them to another device.',
+  backup:'Save backup', restore:'Restore backup', badFile:'That file isn\'t a valid backup',
+  chest:'Chest', back:'Back', legs:'Legs', shoulders:'Shoulders', arms:'Arms', abs:'Abs', cardio:'Cardio',
+  barbell:'Barbell', dumbbell:'Dumbbell', cable:'Cable', smith:'Smith machine', legpress:'Leg press machine', bodyweight:'Bodyweight', kettlebell:'Kettlebell', treadmill:'Treadmill', machine:'Machine',
+  push:'Push', pull:'Pull', legsDay:'Legs',
+  pushDesc:'Chest, shoulders and triceps.',
+  pullDesc:'Back, biceps and rear delts.', legsDesc:'Quads, hamstrings, glutes and calves.',
+}};
+Object.assign(T.ar, {
+  home:'الرئيسية', goodMorning:'صباح الخير', goodEvening:'مساء الخير', todayWorkout:'تمرينك القادم', startWorkout:'ابدأ التمرين',
+  minShort:'د', exercisesWord:'تمارين', todayActivity:'نشاطك اليوم', ringFood:'السعرات', ringTrain:'المجموعات', ringWater:'الماء',
+  steps:'الخطوات', stepsHealth:'من Apple Health', qaExercise:'تمرين', qaMeal:'وجبة', qaWater:'ماء', qaActivity:'نشاط',
+  weekActivity:'آخر ٧ أيام', daysWord:'أيام', strengthTitle:'قوتك التقديرية', strengthHint:'أقصى وزن لتكرار واحد، محسوب من مجموعاتك.',
+  strengthEmpty:'سجّل تمارين بأوزان لتظهر قوتك هنا.', sinceStart:'منذ البداية', firstRecord:'أول تسجيل', musclesTitle:'عضلات هذا الأسبوع',
+  workSets:'مجموعات', musclesEmpty:'لا توجد تمارين في آخر ٧ أيام.',
+  todaySummary:'يومك', eatenLabel:'أكلت', burnedLabel:'حرقت', leftLabel:'المتبقي', overLabel:'زيادة', goalLabel:'الهدف',
+  burnHealth:'من Apple Health', burnEstimate:'تقديري', actMeal:'سجّل وجبة', actExercise:'أضف تمرين', actWater:'كوب ماء',
+  actActivity:'ابدأ نشاط', progressTitle:'تقدّمك', burnedLine:'🔥 حرقت اليوم {n} سعرة ({s})'
+});
+Object.assign(T.en, {
+  home:'Home', goodMorning:'Good morning', goodEvening:'Good evening', todayWorkout:'Up next', startWorkout:'Start workout',
+  minShort:'min', exercisesWord:'exercises', todayActivity:'Today’s activity', ringFood:'Calories', ringTrain:'Sets', ringWater:'Water',
+  steps:'Steps', stepsHealth:'From Apple Health', qaExercise:'Exercise', qaMeal:'Meal', qaWater:'Water', qaActivity:'Activity',
+  weekActivity:'Last 7 days', daysWord:'days', strengthTitle:'Estimated strength', strengthHint:'One-rep max estimated from your sets.',
+  strengthEmpty:'Log exercises with weights to see your strength here.', sinceStart:'since start', firstRecord:'First record', musclesTitle:'Muscles this week',
+  workSets:'work sets', musclesEmpty:'No workouts in the last 7 days.',
+  todaySummary:'Today', eatenLabel:'Eaten', burnedLabel:'Burned', leftLabel:'Left', overLabel:'Over', goalLabel:'Goal',
+  burnHealth:'From Apple Health', burnEstimate:'Estimated', actMeal:'Log a meal', actExercise:'Add exercise', actWater:'Glass of water',
+  actActivity:'Start activity', progressTitle:'Your progress', burnedLine:'🔥 Burned {n} kcal today ({s})'
+});
+let lang = store.get('lang', 'ar');
+const t = k => (T[lang] && T[lang][k]) ?? T.ar[k] ?? k;
+// القيم القديمة المحفوظة بالعربي تُعرض كما هي، والجديدة مفاتيح تُترجم
+const tv = v => (T.ar[v] !== undefined ? t(v) : v);
+const loc = () => lang === 'ar' ? 'ar' : 'en';
+const fmt = n => Math.round(n).toLocaleString(loc());
+
+const MUSCLES = ['chest','back','legs','shoulders','arms','abs','cardio'];
+const EQUIP = ['barbell','dumbbell','cable','smith','legpress','bodyweight','kettlebell','treadmill'];
+
+function applyStatic(){
+  const r = document.documentElement;
+  r.lang = lang; r.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); });
+  const keep = (sel, list) => { const s = $(sel), v = s.value; s.innerHTML = list.map(k => `<option value="${k}">${t(k)}</option>`).join(''); if (v) s.value = v; };
+  keep('#muscleSel', MUSCLES); keep('#equipSel', EQUIP);
+}
+
+// tabs
+const panelTabs = [...document.querySelectorAll('.tab[data-t]')];
+function selectPanel(tab) {
+  panelTabs.forEach(button => {
+    const selected = button.dataset.t === tab;
+    button.classList.toggle('on', selected);
+    if (selected) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('on', panel.id === tab));
+  if (tab === 'home' && window.__homeReady) renderHome();
+}
+panelTabs.forEach(tab => tab.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  selectPanel(tab.dataset.t);
+  scrollTo(0, 0);
+});
+const requestedPanel = new URLSearchParams(location.search).get('tab');
+selectPanel(['workout', 'nutrition'].includes(requestedPanel) ? requestedPanel : 'home');
+
+// ===== بيانات التمارين =====
+// [عربي، إنجليزي (مفتاح الفيديو)]
+const libGroups = {
+  chest: [['بنش برس','bench press'],['بنش مائل','incline press'],['بنش بالدمبل','dumbbell press'],['تفتيح صدر كيبل','cable fly'],['ديبس','dips'],['ضغط (بوش أب)','push up'],['تفتيح بالجهاز','pec deck']],
+  back: [['ديدلفت','deadlift'],['عقلة','pull up'],['سحب أمامي','lat pulldown'],['تجديف بالبار','barbell row'],['تجديف كيبل جالس','seated cable row'],['تجديف بالدمبل','dumbbell row'],['تي بار رو','t-bar row'],['بول أوفر','pullover']],
+  legs: [['سكوات','squat'],['رومانيان ديدلفت','romanian deadlift'],['ضغط أرجل','leg press'],['هاك سكوات','hack squat'],['بلغاري سبليت سكوات','bulgarian split squat'],['لانجز','lunge'],['ليق إكستنشن','leg extension'],['ليق كيرل','leg curl'],['هيب ثرست','hip thrust'],['سمانة','calf raise']],
+  shoulders: [['ضغط أكتاف','overhead press'],['بوش برس بالبار','push press'],['رفرفة جانبية','lateral raise'],['فيس بول','face pull'],['كتف خلفي','rear delt fly'],['شرغ (ترابيس)','shrug']],
+  arms: [['بايسبس كيرل','bicep curl'],['هامر كيرل','hammer curl'],['بريتشر كيرل','preacher curl'],['ترايسبس بوش داون','tricep pushdown'],['ترايسبس فوق الرأس','overhead tricep extension'],['سكل كراشر','skull crusher']],
+  abs: [['بلانك','plank'],['كرنش كيبل','cable crunch'],['رفع أرجل معلق','hanging leg raise'],['آب رولر','ab wheel']],
+};
+const title = s => s.replace(/\b\w/g, c => c.toUpperCase());
+const exName = (ar, en) => lang === 'ar' ? ar : title(en);
+
+// البرامج: [عربي، مفتاح إنجليزي، عضلة، معدة، مجموعات، تكرارات، اسم إنجليزي اختياري]
+const programs = {
+  push: [['بنش برس','bench press','chest','barbell',4,8], ['بنش مائل بالدمبل','incline press','chest','dumbbell',3,10,'Incline Dumbbell Press'], ['ضغط أكتاف','overhead press','shoulders','dumbbell',3,10],
+    ['رفرفة جانبية','lateral raise','shoulders','dumbbell',3,15], ['تفتيح صدر كيبل','cable fly','chest','cable',3,12], ['ترايسبس بوش داون','tricep pushdown','arms','cable',3,12],
+    ['ترايسبس فوق الرأس','overhead tricep extension','arms','dumbbell',3,12]],
+  pull: [['ديدلفت','deadlift','back','barbell',3,5], ['عقلة / سحب أمامي','pull up','back','bodyweight',4,8,'Pull Up / Lat Pulldown'], ['تجديف بالبار','barbell row','back','barbell',3,10],
+    ['تجديف كيبل جالس','seated cable row','back','cable',3,12], ['فيس بول','face pull','shoulders','cable',3,15], ['بايسبس كيرل بالبار','bicep curl','arms','barbell',3,10,'Barbell Bicep Curl'],
+    ['هامر كيرل','hammer curl','arms','dumbbell',3,12]],
+  legsDay: [['سكوات بالبار','squat','legs','barbell',4,8,'Barbell Squat'], ['رومانيان ديدلفت','romanian deadlift','legs','barbell',3,10], ['ضغط أرجل','leg press','legs','legpress',3,12],
+    ['لانجز بالدمبل','lunge','legs','dumbbell',3,10,'Dumbbell Lunge'], ['ليق إكستنشن','leg extension','legs','machine',3,15], ['ليق كيرل','leg curl','legs','machine',3,12],
+    ['سمانة واقف','calf raise','legs','smith',4,15,'Standing Calf Raise']],
+};
+// Machine variations use distinct keys so saved exercises keep the correct tutorial.
+const planExercises = {
+  legPress: ['ضغط أرجل بالجهاز', 'leg press machine', 'legs', 'legpress'],
+  chest: ['ضغط صدر بالجهاز', 'machine chest press', 'chest', 'machine'],
+  row: ['تجديف جالس بالجهاز', 'seated row machine', 'back', 'machine'],
+  shoulder: ['ضغط أكتاف بالجهاز', 'machine shoulder press', 'shoulders', 'machine'],
+  seatedCurl: ['ثني الرجلين جالسًا بالجهاز', 'seated leg curl', 'legs', 'machine'],
+  preacher: ['بايسبس بريتشر بالجهاز', 'machine preacher curl', 'arms', 'machine'],
+  pushdown: ['دفع ترايسبس بالكيبل', 'cable triceps pushdown', 'arms', 'cable'],
+  calf: ['رفع السمانة واقفًا بالجهاز', 'standing machine calf raise', 'legs', 'machine'],
+  hack: ['هاك سكوات بالجهاز', 'hack squat machine', 'legs', 'machine'],
+  incline: ['ضغط صدر مائل بالجهاز', 'incline chest press machine', 'chest', 'machine'],
+  pulldown: ['سحب أمامي بالجهاز', 'lat pulldown machine', 'back', 'machine'],
+  lateral: ['رفرفة جانبية بالجهاز', 'machine lateral raise', 'shoulders', 'machine'],
+  lyingCurl: ['ثني الرجلين مستلقيًا بالجهاز', 'lying leg curl', 'legs', 'machine'],
+  cableCurl: ['بايسبس بالكيبل', 'cable curl', 'arms', 'cable'],
+  extension: ['تمديد ترايسبس بالجهاز', 'machine triceps extension', 'arms', 'machine'],
+  crunch: ['كرنش بالكيبل', 'cable abdominal crunch', 'abs', 'cable'],
+  legExtension: ['مدّ الرجلين بالجهاز', 'machine leg extension', 'legs', 'machine'],
+  tbar: ['تجديف تي بار بالجهاز', 'machine t-bar row', 'back', 'machine'],
+  hipThrust: ['دفع الورك بالجهاز', 'machine hip thrust', 'legs', 'machine'],
+  reverseCurl: ['بايسبس عكسي بالكيبل', 'cable reverse curl', 'arms', 'cable'],
+};
+const planDays = [
+  [['legPress',6,10],['chest',6,10],['row',6,10],['shoulder',6,10],['seatedCurl',8,12],['preacher',8,12],['pushdown',8,12],['calf',8,12]],
+  [['hack',6,10],['incline',6,10],['pulldown',6,10],['lateral',8,12],['lyingCurl',8,12],['cableCurl',8,12],['extension',8,12],['crunch',8,12]],
+  [['legExtension',8,12],['chest',6,10],['tbar',8,12],['hipThrust',8,12],['reverseCurl',10,15],['calf',8,12],['crunch',8,12]],
+  [['legPress',6,10],['incline',6,10],['row',6,10],['shoulder',6,10],['seatedCurl',8,12],['cableCurl',8,12],['extension',8,12]],
+];
+const jeffClips = {
+  legPress: ['nDh_BlnLCGc'],
+  chest: ['fGm-ef-4PVk', 276],
+  seatedCurl: ['jf9PBwwNAMs'],
+  calf: ['8Qpl_zdEo8k', 170],
+  crunch: ['8Qpl_zdEo8k', 531],
+  legExtension: ['8Qpl_zdEo8k', 1411],
+};
+// Use a technique video for the same variation when Jeff has no matching clip.
+const alternateClips = {
+  row: 'TeFo51Q_Nsc',
+  shoulder: '3R14MnZbcpw',
+  preacher: 'F33L5PuiCH8',
+  pushdown: '-zLyUAo1gMw',
+  hack: 'hrciyIRwFzs',
+  incline: 'LiDArz1R2NU',
+  pulldown: 'U3Y_NsyDq60',
+  lateral: 'zet_tot8CrE',
+  lyingCurl: 'SbSNUXPRkc8',
+  cableCurl: 'OsQupgowb00',
+  extension: '1AFJTda1btg',
+  tbar: '8QD9fJtRsVo',
+  hipThrust: '01rcKtWWvwE',
+  reverseCurl: 'fZJTIydOIxg',
+};
+const planVideoLinks = new Map(Object.entries(planExercises).map(([key, [,name]]) => {
+  const [id, start] = jeffClips[key] ?? [alternateClips[key]];
+  return [name, ytWatch(id, start)];
+}));
+const progDesc = { fullFour:'planSource', push:'pushDesc', pull:'pullDesc', legsDay:'legsDesc' };
+const progName = e => lang === 'ar' ? e[0] : (e[6] || title(e[1]));
+
+// فيديوهات الشرح المباشرة لمكتبة التمارين
+const VID = {"bench press":"hWbUlkb5Ms4","incline press":"xGMqmmn5Z7Q","dumbbell press":"B_2meD6SSNA","cable fly":"qg3B1Uu6dto","dips":"yN6Q1UI_xkE","push up":"7RFG9k99AOU","pec deck":"3TN4otAxzZk","deadlift":"ZaTM37cfiDs","pull up":"Hdc7Mw6BIEE","lat pulldown":"hnSqbBk15tw","barbell row":"axoeDmW0oAY","seated cable row":"PAXkl-AdJFg","dumbbell row":"djKXLt7kv7Q","t-bar row":"1mGXae-LCiM","pullover":"jLvqKgW-_G8","squat":"PPmvh7gBTi0","romanian deadlift":"_oyxCn2iSjU","leg press":"nDh_BlnLCGc","hack squat":"FmNpOsEWms4","bulgarian split squat":"A9OxBT-6Mw0","lunge":"rGpIVqAQc-Y","leg extension":"ztNBgrGy6FQ","leg curl":"Lh3iMIcbkBQ","hip thrust":"xDmFkJxPzeM","calf raise":"baEXLy09Ncc","overhead press":"_RlRDWO2jfg","push press":"X6-DMh-t4nQ","lateral raise":"f_OGBg2KxgY","face pull":"zEuseRjS7vg","rear delt fly":"zEuseRjS7vg","shrug":"r74q9EF_ni4","bicep curl":"_GziHDdJY10","hammer curl":"_GziHDdJY10","preacher curl":"_GziHDdJY10","tricep pushdown":"5YaWrGPtIIE","overhead tricep extension":"5YaWrGPtIIE","skull crusher":"5YaWrGPtIIE","cable crunch":"2RrGnjxSsiA","hanging leg raise":"eLCBC6fjtQU","ab wheel":"1G0y8D5rFDc","plank":"1G0y8D5rFDc"};
+// الاسم (عربي أو إنجليزي) → مفتاح الفيديو
+const KEY = {};
+Object.values(libGroups).flat().forEach(([ar,en]) => { KEY[ar] = en; KEY[en] = en; });
+Object.values(programs).flat().forEach(e => { KEY[e[0]] = e[1]; if (e[6]) KEY[e[6].toLowerCase()] = e[1]; });
+Object.assign(KEY, { 'بنش برس بالبار':'bench press', 'ضغط أكتاف بالدمبل':'overhead press', 'سحب أمامي (لات بول داون)':'lat pulldown',
+  'رفرفة أمامية (ليق إكستنشن)':'leg extension', 'ثني خلفي (ليق كيرل)':'leg curl' });
+const keyOf = name => { const normalized = String(name).toLowerCase().trim(); const k = Object.prototype.hasOwnProperty.call(KEY,name) ? KEY[name] : Object.prototype.hasOwnProperty.call(KEY,normalized) ? KEY[normalized] : ''; return typeof k === 'string' ? k : ''; };
+const vidId = (name, key) => { const id = VID[key || keyOf(name)]; return typeof id === 'string' && /^[\w-]{11}$/.test(id) ? id : ''; };
+function vidFor(name, key, savedURL) {
+  const savedID = ytId(savedURL);
+  if (savedID) return ytWatch(savedID, ytStart(savedURL));
+  const lesson = planVideoLinks.get(key);
+  if (lesson) return lesson;
+  const id = vidId(name, key);
+  if (id) return ytWatch(id);
+  const exercise = key || keyOf(name);
+  if (exercise || /[a-z]/i.test(name)) return ytSearch((exercise || name) + ' exercise technique');
+  return ytSearch((lang === 'ar' ? 'طريقة أداء تمرين ' : 'how to ') + name);
+}
+
+function videoButton(href) {
+  const label = esc(t('howTo'));
+  return `<a class="ghost play-video" data-video-preview href="${esc(href)}" target="_blank" rel="noopener"
+    aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8Z"/></svg></a>`;
+}
+
+const preview = $('#videoPreview');
+const previewFrame = $('#previewFrame');
+document.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[data-video-preview]');
+  const id = link && ytId(link.href);
+  if (!id) return;
+  const start = ytStart(link.href);
+  const nativePreview = window.webkit?.messageHandlers?.i42VideoPreview;
+  if (nativePreview) {
+    event.preventDefault();
+    nativePreview.postMessage({
+      id, lang, start: String(start),
+      scheme: getComputedStyle(document.documentElement).colorScheme
+    });
+    return;
+  }
+  if (typeof preview.showModal !== 'function') return;
+  event.preventDefault();
+  $('#previewExternal').href = ytWatch(id, start);
+  previewFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0' + (start ? '&start=' + start : '');
+  if (!preview.open) preview.showModal();
+});
+preview.addEventListener('close', () => previewFrame.removeAttribute('src'));
+
+// ===== سجل التمارين =====
+let ex = store.get('exercises', []);
+let justAddedExercise = -1;
+function renderEx(){
+  $('#exBody').innerHTML = ex.length ? ex.map((e,i) => {
+    const href = vidFor(e.name, e.key, e.video);
+    const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
+    const when = e.date === today() ? t('todayLabel') : (e.date ? new Date(e.date + 'T12:00').toLocaleDateString(loc(), { day:'numeric', month:'short' }) : '');
+    return `<tr class="${i === justAddedExercise ? 'ex-new' : ''}"><td class="exercise-name" data-swipe-exercise="${i}"><b>${esc(name)}</b>${when ? `<small class="ex-date">${esc(when)}</small>` : ''}</td><td class="ex-muscle" data-label="${esc(t('muscle'))}"><span class="tag">${esc(tv(e.muscle))}</span></td><td class="ex-equip" data-label="${esc(t('thEquip'))}">${esc(tv(e.equip))}</td>
+    <td class="ex-chip${e.weight ? '' : ' is-blank'}" data-label="${esc(t('thWeight'))}">${e.weight ? `<b>${esc(e.weight)}</b> <small>${t('kg')}</small>` : '—'}</td><td class="ex-chip" data-label="${esc(t('thSetsReps'))}"><b>${esc(e.sets)}</b> <small>${t('setsShort')}</small> × <b>${esc(e.reps)}</b> <small>${t('repsShort')}</small></td>
+    <td class="ex-video" data-label="${esc(t('thVideo'))}">${videoButton(href)}</td>
+    <td class="ex-actions"><div class="exercise-actions">
+      <button class="ghost" data-edit-exercise="${i}" aria-label="${t('editExercise')}" title="${t('editExercise')}">✎ <span>${t('edit')}</span></button>
+      <button class="ghost ex-del" data-del="${i}">${t('del')}</button>
+    </div></td></tr>`; }).join('')
+    : `<tr><td colspan="7" class="empty">${t('noExFriendly')}<button type="button" class="btn" data-empty-add-exercise>${t('addExercise')}</button></td></tr>`;
+  $('#exTable').classList.toggle('is-empty', !ex.length);
+  $('#exerciseSwipeHint').hidden = !ex.length;
+  for (const cell of $('#exBody').querySelectorAll('[data-swipe-exercise]')) {
+    enableLeftSwipe(cell, () => requestExerciseRemoval(Number(cell.dataset.swipeExercise)));
+  }
+  $('#sCount').textContent = ex.length.toLocaleString(loc());
+  $('#sSets').textContent = ex.reduce((a,e) => a + +e.sets, 0).toLocaleString(loc());
+  const vids = ex.filter(e => ytId(e.video));
+  $('#myVideos').innerHTML = vids.length ? `<h3 style="margin:8px 0 12px">${t('myVideos')}</h3><div class="grid">${vids.map(e =>
+    `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3>${videoButton(vidFor(e.name, e.key, e.video))}</div>`).join('')}</div>` : '';
+}
+const exerciseForm = $('#exForm');
+const addExerciseButton = $('#addExerciseButton');
+function setExerciseFormOpen(open) {
+  exerciseForm.hidden = !open;
+  addExerciseButton.setAttribute('aria-expanded', String(open));
+  if (open) { renderPastExercises(); updateLastHint(); }
+  if (open) exerciseForm.elements.namedItem('name').focus();
+}
+addExerciseButton.onclick = () => setExerciseFormOpen(exerciseForm.hidden);
+
+// "Last time" hint: find the most recent entry for the typed exercise and offer to reuse its numbers.
+const normalizeExercise = value => String(value ?? '').trim().toLocaleLowerCase();
+function exerciseNames(e) { return [e.name, e.ar, e.en].filter(Boolean); }
+function lastExercise(name) {
+  const wanted = normalizeExercise(name);
+  if (!wanted) return null;
+  return store.get('exercises', []).find(e => exerciseNames(e).some(n => normalizeExercise(n) === wanted)) ?? null;
+}
+function lastDateLabel(date) {
+  if (!date) return '';
+  if (date === today()) return lang === 'ar' ? 'اليوم' : 'today';
+  const d = new Date(date + 'T00:00:00');
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(loc(), {month: 'short', day: 'numeric'});
+}
+function renderPastExercises() {
+  const seen = new Set();
+  const names = [];
+  for (const e of store.get('exercises', [])) {
+    const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
+    const key = normalizeExercise(name);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    names.push(name);
+    if (names.length >= 50) break;
+  }
+  $('#pastExercises').innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
+}
+function updateLastHint() {
+  const last = lastExercise(exerciseForm.elements.namedItem('name').value);
+  $('#lastHint').hidden = !last;
+  if (!last) return;
+  const when = lastDateLabel(last.date);
+  const parts = [last.weight !== '' && last.weight != null ? `${last.weight} ${t('kg')}` : null, tv(last.equip), `${last.sets} × ${last.reps}`].filter(Boolean);
+  $('#lastHintText').textContent = `${t('lastTime')}${when ? ` (${when})` : ''}: ${parts.join(' · ')}`;
+}
+exerciseForm.elements.namedItem('name').addEventListener('input', updateLastHint);
+$('#useLast').onclick = () => {
+  const last = lastExercise(exerciseForm.elements.namedItem('name').value);
+  if (!last) return;
+  const field = name => exerciseForm.elements.namedItem(name);
+  field('weight').value = last.weight ?? '';
+  field('sets').value = last.sets;
+  field('reps').value = last.reps;
+  for (const key of ['muscle', 'equip']) {
+    const select = field(key);
+    if ([...select.options].some(o => o.value === last[key])) select.value = last[key];
+  }
+  if (last.video && !field('video').value) field('video').value = last.video;
+  $('#lastHint').hidden = true;
+  field('weight').focus();
+};
+$('#exBody').addEventListener('click', ev => {
+  if (!ev.target.closest('[data-empty-add-exercise]')) return;
+  setExerciseFormOpen(true);
+  exerciseForm.scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+exerciseForm.onsubmit = ev => {
+  ev.preventDefault();
+  const entry = Object.fromEntries(new FormData(ev.target));
+  entry.name = entry.name.trim();
+  if(!entry.name || !Number.isInteger(+entry.sets) || +entry.sets < 1 || +entry.sets > 100 || !Number.isInteger(+entry.reps) || +entry.reps < 1 || +entry.reps > 3600 || (entry.weight !== '' && (!Number.isFinite(+entry.weight) || +entry.weight < 0 || +entry.weight > 2000))) { alert(lang === 'ar' ? 'تحقق من بيانات التمرين.' : 'Check the exercise details.'); return; }
+  entry.date = today();
+  entry.equipLabel = { ar: T.ar[entry.equip] ?? entry.equip, en: T.en[entry.equip] ?? entry.equip };
+  const next = [entry, ...store.get('exercises', [])];
+  if (!store.set('exercises', next)) { alert(t('quickSaveFailed')); return; }
+  ex = next;
+  ev.target.reset();
+  $('#lastHint').hidden = true;
+  justAddedExercise = 0;
+  renderEx();
+  justAddedExercise = -1;
+  refreshPlanHistory();
+  startRest();
+  setExerciseFormOpen(false);
+  addExerciseButton.focus({ preventScroll: true });
+};
+const exerciseEdit = $('#exerciseEdit');
+const exerciseEditForm = $('#exerciseEditForm');
+const exerciseRemove = $('#exerciseRemove');
+let exerciseToRemove = null;
+let removedExercise = null;
+let editedExercise = null;
+
+function showExerciseRemoval(message) {
+  $('#exerciseRemovalStatus').textContent = t(message);
+  $('#exerciseRemovalFeedback').hidden = false;
+  $('#undoExerciseRemove').hidden = !removedExercise;
+}
+
+function requestExerciseRemoval(index) {
+  const exercise = ex[index];
+  if (!exercise || exerciseRemove.open) return;
+  exerciseToRemove = { index, snapshot: JSON.stringify(ex) };
+  exerciseRemove.returnValue = '';
+  $('#exerciseRemoveName').textContent = (lang === 'ar' ? exercise.ar : exercise.en) || exercise.name;
+  exerciseRemove.showModal();
+}
+
+exerciseRemove.addEventListener('close', () => {
+  const request = exerciseToRemove;
+  exerciseToRemove = null;
+  if (!request || exerciseRemove.returnValue !== 'remove') return;
+  const next = store.get('exercises', []);
+  if (JSON.stringify(next) !== request.snapshot) {
+    ex = next;
+    renderEx();
+    refreshPlanHistory();
+    showExerciseRemoval('workoutLogChanged');
+    return;
+  }
+  const [entry] = next.splice(request.index, 1);
+  if (!store.set('exercises', next)) { showExerciseRemoval('quickSaveFailed'); return; }
+  removedExercise = { index: request.index, entry };
+  ex = next;
+  renderEx();
+  refreshPlanHistory();
+  showExerciseRemoval('workoutRemoved');
+  $('#undoExerciseRemove').focus({preventScroll: true});
+});
+
+$('#undoExerciseRemove').onclick = () => {
+  if (!removedExercise) return;
+  const next = store.get('exercises', []);
+  next.splice(removedExercise.index, 0, removedExercise.entry);
+  if (!store.set('exercises', next)) { showExerciseRemoval('quickSaveFailed'); return; }
+  removedExercise = null;
+  ex = next;
+  renderEx();
+  refreshPlanHistory();
+  showExerciseRemoval('workoutRestored');
+  $('#exerciseLogTitle').focus({preventScroll: true});
+};
+
+$('#exBody').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.del !== undefined) {
+    requestExerciseRemoval(Number(button.dataset.del));
+  } else if (button.dataset.editExercise !== undefined) {
+    editedExercise = ex[Number(button.dataset.editExercise)];
+    $('#exerciseEditName').textContent = (lang === 'ar' ? editedExercise.ar : editedExercise.en) || editedExercise.name;
+    for (const field of ['weight', 'sets', 'reps']) exerciseEditForm.elements.namedItem(field).value = editedExercise[field];
+    exerciseEdit.showModal();
+  }
+};
+exerciseEditForm.onsubmit = event => {
+  event.preventDefault();
+  if (!editedExercise || !ex.includes(editedExercise)) return;
+  Object.assign(editedExercise, Object.fromEntries(new FormData(exerciseEditForm)));
+  store.set('exercises', ex);
+  exerciseEdit.close();
+  renderEx();
+  refreshPlanHistory();
+};
+$('#cancelExerciseEdit').onclick = () => exerciseEdit.close();
+exerciseEdit.addEventListener('close', () => { editedExercise = null; });
+
+// ===== البرامج الجاهزة =====
+const OLD_PROG = { full:'fullFour', 'شامل':'fullFour', 'دفع':'push', 'سحب':'pull', 'أرجل':'legsDay' };
+const isProgram = key => Object.hasOwn(progDesc, key);
+const logPrograms = $('#logPrograms');
+const programLogStatus = $('#programLogStatus');
+const planDayLabels = ['A', 'B', 'C', 'D'];
+let prog = store.get('prog', 'fullFour');
+prog = Object.hasOwn(OLD_PROG, prog) ? OLD_PROG[prog] : isProgram(prog) ? prog : 'fullFour';
+let planDay = 0;
+const planDrafts = new Map();
+let restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
+let restTick;
+
+function workoutDayLabel(index) {
+  const day = (index + 1).toLocaleString(loc());
+  return (lang === 'ar' ? 'اليوم ' : 'Day ') + day + ' · ' + planDayLabels[index];
+}
+
+function renderRest() {
+  const ms = restDeadline - Date.now();
+  const visible = restDeadline > 0 && ms > -15_000;
+  const remaining = Math.max(0, Math.ceil(ms / 1000));
+  $('#workoutRest').hidden = !visible;
+  $('#restCountdown').hidden = remaining === 0;
+  $('#restCountdown').textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
+  const status = visible && !remaining ? t('restDone') : '';
+  if ($('#restStatus').textContent !== status) $('#restStatus').textContent = status;
+  $('#restDurationLabel').hidden = !remaining;
+  $('#stopRest').textContent = t(remaining ? 'stopRest' : 'close');
+  if (!visible && restTick !== undefined) {
+    clearInterval(restTick);
+    restTick = undefined;
+  }
+  return visible;
+}
+
+function resumeRest() {
+  if (renderRest() && restTick === undefined) restTick = setInterval(renderRest, 250);
+}
+
+function startRest() {
+  restDeadline = Date.now() + Number($('#restDuration').value) * 1000;
+  store.set('workoutRestUntil', restDeadline);
+  resumeRest();
+}
+
+$('#stopRest').onclick = () => {
+  restDeadline = 0;
+  store.set('workoutRestUntil', 0);
+  renderRest();
+};
+$('#beginSet').onclick = startRest;
+$('#restDuration').onchange = startRest;
+document.addEventListener('visibilitychange', resumeRest);
+addEventListener('pageshow', () => {
+  restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
+  resumeRest();
+});
+const toEx = e => ({ name: progName(e), ar: e[0], en: e[6] || title(e[1]), key: e[1], muscle: e[2], equip: e[3], weight:'', sets: e[4], reps: e[5], video:'' });
+
+function planEntry(index) {
+  const [key, minReps] = planDays[planDay][index];
+  return toEx([...planExercises[key], 2, minReps]);
+}
+
+function lastWorkoutText(entry) {
+  const last = ex.find(saved => saved.key === entry.key ||
+    saved.name.toLowerCase().trim() === entry.en.toLowerCase() || saved.name === entry.ar);
+  if (!last) return t('noWorkoutHistory');
+  const weight = String(last.weight ?? '').trim();
+  const load = weight ? Number(weight).toLocaleString(loc()) + ' ' + t('kg') + ' · ' : '';
+  return t('lastWorkout') + ' · ' + load + Number(last.sets).toLocaleString(loc())
+    + ' × ' + Number(last.reps).toLocaleString(loc());
+}
+
+function refreshPlanHistory() {
+  if (prog !== 'fullFour') return;
+  for (const row of $('#progList').querySelectorAll('[data-plan-index]')) {
+    const label = row.querySelector('.plan-last');
+    label.textContent = lastWorkoutText(planEntry(Number(row.dataset.planIndex)));
+  }
+}
+
+function planRow(prescription, index) {
+  const [, minReps, maxReps] = prescription;
+  const entry = planEntry(index);
+  const values = planDrafts.get(planDay + ':' + index) ?? entry;
+  return `<div class="plan-exercise" data-plan-index="${index}">
+    <div class="prog">
+      <span class="n">${(index+1).toLocaleString(loc())}</span>
+      <div class="info"><b>${esc(entry.name)}</b><div class="meta">${t(entry.equip)} · <bdi>2–3 × ${minReps}–${maxReps}</bdi></div></div>
+      ${videoButton(planVideoLinks.get(entry.key))}
+    </div>
+    <p class="meta plan-last">${esc(lastWorkoutText(entry))}</p>
+    <div class="plan-fields">
+      <label>${t('weightKg')}<input name="weight" type="number" min="0" max="2000" step="any" value="${esc(values.weight)}" placeholder="—"></label>
+      <label>${t('sets')}<input name="sets" type="number" min="1" max="100" step="1" value="${esc(values.sets)}" required></label>
+      <label>${t('reps')}<input name="reps" type="number" min="1" max="3600" step="1" value="${esc(values.reps)}" required></label>
+    </div>
+    <div class="set-actions">
+      <button class="btn" type="button" data-pi="${index}" data-log-set>${t('logSet')}</button>
+      <button class="ghost" type="button" data-pi="${index}">${t('addOne')}</button>
+    </div>
+  </div>`;
+}
+
+function renderProg(){
+  const selector = $('#progSelect');
+  selector.innerHTML = Object.keys(progDesc).map(key => `<option value="${key}">${t(key)}</option>`).join('');
+  selector.value = prog;
+  $('#progDesc').textContent = t(progDesc[prog]);
+  $('#planDayField').hidden = prog !== 'fullFour';
+  resumeRest();
+  $('#progAll').textContent = t(prog === 'fullFour' ? 'addDay' : 'addProgram');
+  if (prog === 'fullFour') {
+    $('#planDay').innerHTML = planDays.map((_, i) =>
+      `<option value="${i}">${workoutDayLabel(i)}</option>`).join('');
+    $('#planDay').value = planDay;
+    $('#progList').innerHTML = planDays[planDay].map(planRow).join('');
+    return;
+  }
+  $('#progList').innerHTML = programs[prog].map((e,i) => `<div class="prog"><span class="n">${(i+1).toLocaleString(loc())}</span>
+    <div class="info"><b>${progName(e)}</b><div class="meta">${t(e[3])} · ${e[4]} × ${e[5]}</div></div>
+    ${videoButton(vidFor(e[0], e[1]))}
+    <button class="ghost" data-pi="${i}">${t('addOne')}</button></div>`).join('');
+}
+
+$('#progSelect').onchange = event => {
+  prog = event.target.value;
+  store.set('prog', prog);
+  renderProg();
+};
+logPrograms.addEventListener('toggle', () => {
+  if (logPrograms.open) programLogStatus.textContent = '';
+});
+$('#planDay').onchange = event => {
+  planDay = Number(event.target.value);
+  renderProg();
+};
+function planValues(row) {
+  return Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.name, input.value]));
+}
+$('#progList').oninput = event => {
+  const row = event.target.closest('[data-plan-index]');
+  if (row) planDrafts.set(planDay + ':' + row.dataset.planIndex, planValues(row));
+};
+function readPlanRow(row, oneSet = false) {
+  const invalid = [...row.querySelectorAll('input')].find(input =>
+    (!oneSet || input.name !== 'sets') && !input.validity.valid);
+  if (invalid) { invalid.reportValidity(); return null; }
+  const values = planValues(row);
+  if (oneSet) values.sets = 1;
+  return {...planEntry(Number(row.dataset.planIndex)), ...values};
+}
+function addProgramEntries(entries) {
+  const date = today();
+  const source = prog === 'fullFour' ? {program: prog, programDay: planDay} : {program: prog};
+  const added = entries.map(entry => ({
+    ...entry, ...source, date, equipLabel: {ar: T.ar[entry.equip], en: T.en[entry.equip]},
+  }));
+  const next = added.concat(store.get('exercises', []));
+  if (!store.set('exercises', next)) {
+    programLogStatus.textContent = t('programSaveFailed');
+    return false;
+  }
+  ex = next;
+  programLogStatus.textContent = '';
+  renderEx();
+  refreshPlanHistory();
+  startRest();
+  return true;
+}
+$('#progList').onclick = ev => {
+  const button = ev.target.closest('button[data-pi]');
+  if (!button) return;
+  const oneSet = button.hasAttribute('data-log-set');
+  const entry = prog === 'fullFour' ? readPlanRow(button.closest('[data-plan-index]'), oneSet) : toEx(programs[prog][button.dataset.pi]);
+  if (!entry || !addProgramEntries([entry])) return;
+  button.textContent = oneSet ? t('setLogged') : '✓';
+  setTimeout(() => button.textContent = t(oneSet ? 'logSet' : 'addOne'), 900);
+};
+$('#progAll').onclick = () => {
+  const entries = [];
+  if (prog === 'fullFour') {
+    for (const row of $('#progList').querySelectorAll('[data-plan-index]')) {
+      const entry = readPlanRow(row);
+      if (!entry) return;
+      entries.push(entry);
+    }
+  } else entries.push(...programs[prog].map(toEx));
+  if (!addProgramEntries(entries)) return;
+  logPrograms.open = false;
+  programLogStatus.textContent = t('added');
+  $('#exerciseLogTitle').focus();
+};
+
+// ===== مكتبة التمارين =====
+let libTab = 'all';
+function renderLib(){
+  $('#libChips').innerHTML = ['all', ...Object.keys(libGroups)].map(k => `<button class="chip ${k===libTab?'on':''}" data-l="${k}">${t(k)}</button>`).join('');
+  const q = $('#libSearch').value.trim().toLowerCase();
+  const rows = Object.entries(libGroups).filter(([g]) => libTab === 'all' || g === libTab)
+    .flatMap(([g, list]) => list.map(([ar, en]) => ({g, ar, en})))
+    .filter(e => !q || e.ar.includes(q) || e.en.includes(q));
+  $('#libList').innerHTML = rows.length ? rows.map(e => `<a class="prog" data-video-preview href="${vidFor(e.ar, e.en)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <span class="n">▶</span><div class="info"><b>${exName(e.ar, e.en)}</b><div class="meta">${lang === 'ar' ? e.en + ' · ' : ''}${t(e.g)}</div></div></a>`).join('')
+    : `<p class="empty">${t('noMatch')}</p>`;
+}
+$('#libChips').onclick = ev => { if (ev.target.dataset.l){ libTab = ev.target.dataset.l; renderLib(); } };
+$('#libSearch').oninput = renderLib;
+
+// ===== أيقونات متحركة للماكروز =====
+const ICONS = {
+  kcal: `<svg viewBox="0 0 24 24"><path class="flame" d="M12 2c1 3.5 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3 0-6 1-9z" fill="var(--metric, var(--accent))"/><path class="flame2" d="M12 11c.6 1.6 2.5 2.4 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.3.8-2.2 1.5-2.6 0-.9.4-1.5 1-2z" fill="#9CDCFB"/></svg>`,
+  pro: `<svg viewBox="0 0 24 24" class="lift"><rect x="2" y="9" width="3" height="6" rx="1" fill="var(--metric, var(--accent))"/><rect x="5" y="7.5" width="2.5" height="9" rx="1" fill="var(--metric, var(--accent))"/><rect x="7.5" y="11" width="9" height="2" rx="1" fill="#B8A99A"/><rect x="16.5" y="7.5" width="2.5" height="9" rx="1" fill="var(--metric, var(--accent))"/><rect x="19" y="9" width="3" height="6" rx="1" fill="var(--metric, var(--accent))"/></svg>`,
+  carb: `<svg viewBox="0 0 24 24"><g class="sway"><path d="M12 22V6" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse class="g1" cx="9.6" cy="8" rx="1.6" ry="2.6" transform="rotate(-30 9.6 8)" fill="#E2B85C"/><ellipse class="g1" cx="14.4" cy="8" rx="1.6" ry="2.6" transform="rotate(30 14.4 8)" fill="#E2B85C"/>
+    <ellipse class="g2" cx="9.6" cy="12.5" rx="1.6" ry="2.6" transform="rotate(-30 9.6 12.5)" fill="#D9A646"/><ellipse class="g2" cx="14.4" cy="12.5" rx="1.6" ry="2.6" transform="rotate(30 14.4 12.5)" fill="#D9A646"/>
+    <ellipse class="g3" cx="9.6" cy="17" rx="1.6" ry="2.6" transform="rotate(-30 9.6 17)" fill="#C9963A"/><ellipse class="g3" cx="14.4" cy="17" rx="1.6" ry="2.6" transform="rotate(30 14.4 17)" fill="#C9963A"/>
+    <ellipse cx="12" cy="4.2" rx="1.4" ry="2.4" fill="#E2B85C"/></g></svg>`,
+  fat: `<svg viewBox="0 0 24 24"><g class="drip"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="#E9B949"/><path d="M9.2 14.2a3 3 0 0 0 2.3 3" stroke="#FFF4D1" stroke-width="1.5" stroke-linecap="round" fill="none"/></g><ellipse class="puddle" cx="12" cy="22" rx="4" ry=".9" fill="#E9B949" opacity=".35"/></svg>`,
+};
+document.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = ICONS[el.dataset.ico]);
+
+const nutrients = { Kcal:'kcal', Pro:'pro', Carb:'carb', Fat:'fat' };
+
+// ===== البحث عن الأطعمة (Open Food Facts) =====
+const OFF = 'https://world.openfoodfacts.org';
+// Approximate generic nutrition per 100 g, not branded label values.
+const stapleRows=[
+['بيض مسلوق','Boiled egg','بيض بيضه بيضة egg eggs',155,12.6,1.1,10.6,50],
+['بيض نيء','Raw whole egg','بيض بيضة egg eggs',143,12.6,0.7,9.5,50],
+['بيض مقلي','Fried egg','بيض بيضه بيضة مقلي قلي egg eggs fried',196,13.61,0.83,14.84,46],
+['بياض البيض','Egg white','بيض بياض egg whites',52,10.9,0.7,0.2,33],
+['توست أبيض','White bread','توست خبز ابيض شريحة toast bread',266,8.9,49.4,3.3,28],
+['توست قمح كامل','Whole wheat bread','توست اسمر بر خبز toast whole wheat bread',247,12.5,41.2,3.4,28],
+['أرز أبيض مطبوخ','Cooked white rice','رز ارز بسمتي rice basmati',130,2.7,28.2,0.3,150],
+['صدر دجاج مطبوخ','Cooked chicken breast','دجاج صدور chicken',165,31,0,3.6,150],
+['موز','Banana','موز banana',89,1.1,22.8,0.3,118],
+['تفاح','Apple','تفاح apple',52,0.3,13.8,0.2,182],
+['شوفان جاف','Dry oats','شوفان oats oatmeal',389,16.9,66.3,6.9,40],
+['تمر','Dates','تمر تمور dates date',282,2.5,75,0.4,24],
+['حليب كامل الدسم','Whole milk','حليب milk',61,3.2,4.8,3.3,100],
+['بطاطس مسلوقة','Boiled potato','بطاطس بطاطا potato',87,1.9,20.1,0.1,150],
+['بطاطس مقلية','French fries','بطاطس بطاطا مقلية مقلي fries fried potato',312,3.4,41.4,14.7,100],
+['تونة بالماء مصفاة','Tuna in water drained','تونة تونه tuna',116,25.5,0,0.8,100],
+['عدس مطبوخ','Cooked lentils','عدس lentils',116,9,20.1,0.4,100]];
+const saudiBreads = [
+  ['خبز توست بر','Sliced brown bread','بر اسمر brown whole wheat','sliced-brown-bread','6281007050159',77,3,13,1],
+  ['خبز توست بالحبوب','Multigrain sliced bread','حبوب multigrain','sliced-bread-multigrain','6281007050166',78,3,13,2],
+  ['خبز توست بالنخالة','Bran sliced bread','نخالة bran','sliced-bread-bran','6281007047654',77,3,13,1],
+];
+const normalizeFood = q => String(q).toLowerCase().normalize('NFKD')
+  .replace(/[\u064B-\u065F\u0670]/g,'').replace(/ة/g,'ه').replace(/['’]/g,'').trim();
+function foodWordsMatch(q, names){
+  const words = normalizeFood(q).split(/\s+/).filter(Boolean);
+  const tokens = normalizeFood(names).split(/\s+/).map(word => word.replace(/^ال/, ''));
+  return words.length && words.every(word => tokens.includes(word.replace(/^ال/, '')));
+}
+// Official published restaurant nutrition (per serving). Filled from each chain's own nutrition page.
+// Fields: [chainEn, chainAr, itemEn, itemAr, kcal, protein, carbs, fat, servingGrams|null, region, sourceUrl]
+const restaurantRows = [ // [chainEn, chainAr, itemEn, itemAr, kcal, protein, carbs, fat, servingGrams|null, region, sourceUrl] — official published values
+  ["McDonald's","ماكدونالدز","Big Mac","بيج ماك",603,22.6,52.7,31.1,225,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Big Tasty","بيج تايستي",870,45,61,50,343,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","McChicken","ماك تشيكن",453,17.1,49.1,21.3,181,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Spicy McChicken","سبايسي ماك تشيكن",494,19.8,50.2,24.3,195,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","McArabia Chicken","ماك عربي دجاج",551,27.2,55,25.2,242,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Grand Chicken Special","جراند تشيكن سبيشال",858,36.7,75,47.6,333,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Quarter Pounder","كوارتر باوندر",523,31.8,41.8,25.4,195,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Cheeseburger","تشيز برجر",338,14.2,38.3,13,120,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","McCrispy Chicken","ماك كرسبي دجاج",551,25.2,53.3,27.6,239,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Chicken McNuggets 6 pieces","تشيكن ماك ناجت 6 قطع",237,15.9,15.5,12.6,99,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Regular Fries","بطاطس عادي",382,6.5,47,18.6,126,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Egg McMuffin","ماك مافن بالبيض",257,18.2,21,10.7,136,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Hash Browns","هاش براونز",173,2.2,17,10.7,57,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Chicken Caesar Salad","سلطة سيزر بالدجاج",196,29.1,9.2,5.3,285,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["McDonald's","ماكدونالدز","Coca-Cola 12oz cup","كوكاكولا 12 أونصة",113,0,28.6,0,270,"SA","https://www.mcdonalds.com/sa/en-sa/riyadh/about-our-food/nutrition-calculator.html"],
+  ["Herfy","هرفي","Double Herfy","دبل هرفي",878,43.4,36.1,61.1,347,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Big Herfy With Cheese","هرفي كبير بالجبن",521,24.8,36.4,30,254,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Regular Double Max","دبل ماكس عادي",671,23.7,58.9,37.2,234.8,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Big Chicken","بيج تشكن برجر",491,19.2,51.5,22.1,206,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Chili Chicken","تشيلي الدجاج",474,17.2,50,21.8,192,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Super Chicken","سوبر تشكن",698,27.2,70.8,33.4,342,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Grilled Chicken","الدجاج المشوي",433,23,35.7,20.9,206,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Chicken Tortilla","تورتيلا الدجاج",906,28.5,59.9,59.8,308,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Chicken Wrap","راب الدجاج",462,21.5,36.9,24.1,177,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Jumbo Musahab","جامبو مسحب",804,33.9,86.9,33.7,348,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","6pcs Chicken Nuggets","6 قطع نقت الدجاج",264,16.1,17.1,14.6,108,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","3 pcs Chicken Strips Regular","3 ستريبس الدجاج",312,24,20.4,14.4,120,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Regular Fries","بطاطس حجم عادي",139,2.1,22,4.2,84.5,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Vanilla Shake","ميلك شيك فانيليا",781,26.3,122.6,20.7,454,"SA","https://herfy.com/calculator"],
+  ["Herfy","هرفي","Pepsi Regular","بيبسي عادي",191,0,49.9,0,454,"SA","https://herfy.com/calculator"],
+  ["Domino's","دومينوز","Margherita pizza Medium · 1 slice","بيتزا مارجريتا وسط · شريحة",170,4,27,5.2,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Margherita pizza Large · 1 slice","بيتزا مارجريتا كبيرة · شريحة",177,4.1,28.4,5.4,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Veggie pizza Medium · 1 slice","بيتزا خضروات وسط · شريحة",176,4.2,27.3,5.7,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Pepperoni pizza Medium · 1 slice","بيتزا بيبروني وسط · شريحة",187,5.8,27.7,6,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Pepperoni pizza Large · 1 slice","بيتزا بيبروني كبيرة · شريحة",196,6.1,29.3,6.3,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Deluxe pizza Medium · 1 slice","بيتزا ديلوكس وسط · شريحة",197,5.7,27.2,7.5,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Extravaganzza pizza Medium · 1 slice","بيتزا إكسترافاجنزا وسط · شريحة",199,5.5,28.3,7.2,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","BBQ Chicken pizza Medium · 1 slice","بيتزا دجاج الباربكيو وسط · شريحة",227,6.3,29,10.2,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Dynamite Chicken pizza Medium · 1 slice","بيتزا دجاج الداينمايت وسط · شريحة",229,7.5,26.8,10.8,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Philly Cheese Steak pizza Medium · 1 slice","بيتزا فيلي تشيز ستيك وسط · شريحة",205,5.8,27.8,8.3,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Chicken Wings (8 pcs)","أجنحة الدجاج (8 قطع)",709,59,16,44,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Chicken Kickers (8 pcs)","كيكرز الدجاج (8 قطع)",478,43,54,12,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Garlic Twists (8 pcs)","تويست الثوم (8 قطع)",749,19,113,25,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Potato Wedges","بطاطس ودجز",302,4,38,14,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Domino's","دومينوز","Chocolate Lava Souffle (2 pcs)","شوكليت لافا سوفليه (2 قطع)",731,8,95,39,null,"SA","http://dp.dominos.sa/nutritional_facts.pdf"],
+  ["Starbucks","ستاربكس","Caffè Latte (Grande)","كافيه لاتيه (جراندي)",190,13,19,7,null,"US","https://www.starbucks.com/menu/product/407/hot"],
+  ["Starbucks","ستاربكس","Cappuccino (Grande)","كابتشينو (جراندي)",140,9,14,5,null,"US","https://www.starbucks.com/menu/product/409/hot"],
+  ["Starbucks","ستاربكس","Caffè Mocha (Grande)","كافيه موكا (جراندي)",370,14,43,15,null,"US","https://www.starbucks.com/menu/product/408/hot"],
+  ["Starbucks","ستاربكس","Caramel Macchiato (Grande)","كراميل ماكياتو (جراندي)",250,10,35,7,null,"US","https://www.starbucks.com/menu/product/413/hot"],
+  ["Starbucks","ستاربكس","Iced Caramel Macchiato (Grande)","آيس كراميل ماكياتو (جراندي)",250,10,37,7,null,"US","https://www.starbucks.com/menu/product/413/iced"],
+  ["Starbucks","ستاربكس","Iced White Chocolate Mocha (Grande)","آيس وايت موكا (جراندي)",390,11,44,20,null,"US","https://www.starbucks.com/menu/product/420/iced"],
+  ["Starbucks","ستاربكس","Flat White (Grande)","فلات وايت (جراندي)",220,12,18,11,null,"US","https://www.starbucks.com/menu/product/565/hot"],
+  ["Starbucks","ستاربكس","Chai Latte (Grande)","شاي لاتيه (جراندي)",200,7,33,4.5,null,"US","https://www.starbucks.com/menu/product/466/hot"],
+  ["Starbucks","ستاربكس","Caffè Americano (Grande)","كافيه أمريكانو (جراندي)",15,1,2,0,null,"US","https://www.starbucks.com/menu/product/406/hot"],
+  ["Starbucks","ستاربكس","Caramel Frappuccino (Grande)","كراميل فرابتشينو (جراندي)",380,4,55,16,null,"US","https://www.starbucks.com/menu/product/424/iced"],
+  ["Starbucks","ستاربكس","Mocha Frappuccino (Grande)","موكا فرابتشينو (جراندي)",370,5,54,15,null,"US","https://www.starbucks.com/menu/product/426/iced"],
+  ["Starbucks","ستاربكس","Butter Croissant","كرواسون بالزبدة",250,5,26,14,62,"US","https://www.starbucks.com/menu/product/1033/single"],
+  ["Starbucks","ستاربكس","Chocolate Croissant","كرواسون بالشوكولاتة",300,5,34,18,80,"US","https://www.starbucks.com/menu/product/1028/single"],
+  ["Starbucks","ستاربكس","Bacon, Gouda & Egg Sandwich","ساندويتش بيكون وجودا وبيض",360,18,35,18,120,"US","https://www.starbucks.com/menu/product/369/single"],
+  ["Starbucks","ستاربكس","Spinach, Feta & Egg White Wrap","راب سبانخ وفيتا وبياض بيض",290,20,34,8,159,"US","https://www.starbucks.com/menu/product/371/single"]
+];
+const restaurantChains = [...new Map(restaurantRows.map(r => [r[0], {en: r[0], ar: r[1]}])).values()];
+function restaurantFoods(q){
+  return restaurantRows.filter(r => foodWordsMatch(q, [r[0], r[1], r[2], r[3] || ''].join(' ')))
+    .map(([chainEn, chainAr, itemEn, itemAr, kcal, pro, carb, fat, servingG, region, sourceUrl]) => ({
+      names: {ar: itemAr || itemEn, en: itemEn}, brand: lang === 'ar' ? chainAr : chainEn,
+      source: 'restaurant', unit: 'serving', servingG, region, sourceUrl,
+      perServing: {kcal, pro, carb, fat}
+    }));
+}
+
+// USDA FoodData Central: lab-measured generic foods (per 100 g). Key from api.data.gov (3,600 requests/hour per key).
+const FDC_KEY = 'gjcJmBdDmMg9jNprcDDBrc9Qwpz76jtwQKDhJtPd';
+const FDC = 'https://api.nal.usda.gov/fdc/v1/foods/search';
+const arToEn = {
+  'دجاج':'chicken','صدر':'breast','لحم':'beef','لحم بقر':'beef','غنم':'lamb','لحم غنم':'lamb','سمك':'fish','سلمون':'salmon','تونه':'tuna','روبيان':'shrimp','جمبري':'shrimp',
+  'رز':'rice','ارز':'rice','بسمتي':'basmati rice','مكرونه':'pasta','معكرونه':'pasta','خبز':'bread','شوفان':'oats','برغل':'bulgur','كينوا':'quinoa',
+  'بيض':'egg','حليب':'milk','لبن':'yogurt','زبادي':'yogurt','جبن':'cheese','لبنه':'labneh','زبده':'butter',
+  'تفاح':'apple','موز':'banana','برتقال':'orange','عنب':'grapes','فراوله':'strawberries','مانجو':'mango','بطيخ':'watermelon','تمر':'dates','افوكادو':'avocado',
+  'خيار':'cucumber','طماطم':'tomato','بندوره':'tomato','خس':'lettuce','جزر':'carrot','بروكلي':'broccoli','سبانخ':'spinach','بصل':'onion','بطاطس':'potato','بطاطا':'potato','بطاطا حلوه':'sweet potato',
+  'عدس':'lentils','حمص':'chickpeas','فول':'fava beans','فاصوليا':'beans','لوز':'almonds','جوز':'walnuts','فول سوداني':'peanuts','زبده فول سوداني':'peanut butter',
+  'زيت زيتون':'olive oil','زيت':'oil','عسل':'honey','سكر':'sugar','مطبوخ':'cooked','مسلوق':'boiled','مشوي':'grilled','مقلي':'fried','نيء':'raw'
+};
+function fdcTerm(q){
+  if (/[a-z]/i.test(q)) return q;
+  const norm = normalizeFood(q).replace(/(^|\s)ال/g, '$1');
+  if (arToEn[norm]) return arToEn[norm];
+  const words = norm.split(/\s+/).filter(Boolean);
+  const mapped = words.map(w => arToEn[w]);
+  return mapped.every(Boolean) ? mapped.join(' ') : '';
+}
+function fdcToFood(f){
+  const byId = id => f.foodNutrients?.find(n => n.nutrientId === id)?.value;
+  const kcal = byId(1008) ?? byId(2047) ?? byId(2048);
+  const pro = byId(1003), carb = byId(1005), fat = byId(1004);
+  if ([kcal, pro, carb, fat].some(v => !Number.isFinite(v) || v < 0)) return null;
+  const name = f.description.charAt(0) + f.description.slice(1).toLowerCase();
+  return { code: 'fdc-' + f.fdcId, names: {ar: name, en: name}, brand: '', source: 'usda', serving: 100, per100: {kcal, pro, carb, fat} };
+}
+async function searchUsda(q){
+  const term = fdcTerm(q);
+  if (!term) return [];
+  const params = new URLSearchParams({api_key: FDC_KEY, query: term, pageSize: 25, dataType: 'Foundation,SR Legacy'});
+  const data = await foodJSON(`${FDC}?${params}`);
+  // USDA's own ranking favours snacks and mixed dishes; put plain foods named after the search first.
+  const words = term.toLowerCase().split(/\s+/);
+  const score = f => {
+    const d = f.description.toLowerCase();
+    const head = d.split(',')[0];
+    return (head === words.join(' ') ? -1 : 0) + (/cooked|boiled|roasted|grilled/.test(d) ? -0.5 : 0) + (words.every(w => head.includes(w)) ? 0 : 2) + (d.startsWith(words[0]) ? 0 : 1) + /snack|cracker|puffed|bran|flour|cake|candy|dessert|babyfood|fast foods/.test(d) * 3 + (/\boil\b/.test(d) && !words.includes('oil') ? 3 : 0) + d.length / 200;
+  };
+  return (data.foods || []).sort((a, b) => score(a) - score(b)).slice(0, 10).map(fdcToFood).filter(Boolean);
+}
+
+function localFoods(q){
+  const staples = stapleRows.filter(r => foodWordsMatch(q, r.slice(0,3).join(' ')))
+    .map(([ar,en,,kcal,pro,carb,fat,serving]) => ({
+      names:{ar,en}, brand:'', serving, source:'localFood', per100:{kcal,pro,carb,fat}
+    }));
+  const breads = saudiBreads.filter(([ar,en,aliases,,code]) =>
+    q === code || foodWordsMatch(q, ar + ' ' + en + ' ' + aliases + " لوزين المراعي توست toast lusine almarai"))
+    .map(([ar,en,,page,code,kcal,pro,carb,fat]) => ({
+      code, names:{ar,en}, brand:'L’usine', serving:30,
+      sourceUrl:'https://www.almarai.com/ar/brands/lusine/bakery/bread/' + page,
+      per100:{kcal:kcal/0.3, pro:pro/0.3, carb:carb/0.3, fat:fat/0.3}
+    }));
+  return [...restaurantFoods(q), ...breads, ...staples];
+}
+const brandAliases = {
+  'المراعي':'Almarai','نادك':'Nadec','الصافي':'Al Safi','لوزين':"L'usine",'لوسين':"L'usine",
+  'هرفي':'Herfy','الوطنية':'Al Watania','فقيه':'Fakieh','الرحيمة':'Rahima','الكادي':'Al Kadi',
+  'السنبلة':'Sunbulah','حلواني':'Halwani','سيرا':'Seara','الربيع':'Al Rabie','ديمه':'Deemah',
+  'بيض':'eggs','بيضه':'eggs','توست':'toast','خبز':'bread','حليب':'milk','اسمر':'brown'
+};
+const foodCategories = new Map([
+  ['بيض','eggs'],['بيضه','eggs'],['egg','eggs'],['eggs','eggs'],
+  ['توست','sliced-breads'],['toast','sliced-breads'],['خبز','breads'],['bread','breads']
+]);
+const FIELDS = 'code,product_name,product_name_ar,product_name_en,brands,serving_size,serving_quantity,image_front_small_url,nutriments';
+let results = [], lastStatus = '', searchSequence = 0;
+const foodJSON = async (url, allowMissing=false) => { const response = await fetch(url); if(allowMissing && response.status===404) return {}; if (!response.ok) throw Error('HTTP '+response.status); return response.json(); };
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+function toFood(p){
+  const n = p.nutriments || {};
+  const nutrient = v => v === null || v === undefined || String(v).trim()==='' || !Number.isFinite(Number(v)) || Number(v)<0 ? null : Number(v);
+  const kj = nutrient(n['energy_100g']);
+  const kcal = nutrient(n['energy-kcal_100g']) ?? (kj===null ? null : kj/4.184);
+  const pro = nutrient(n.proteins_100g), carb = nutrient(n.carbohydrates_100g), fat = nutrient(n.fat_100g);
+  if (kcal===null || [pro,carb,fat].some(v=>v===null)) return null;
+  return {
+    code: p.code, names: { ar: p.product_name_ar || p.product_name || p.product_name_en, en: p.product_name_en || p.product_name || p.product_name_ar },
+    brand: (p.brands || '').split(',')[0].trim(), img: p.image_front_small_url || '', source:'Open Food Facts',
+    serving: num(p.serving_quantity) || 100,
+    per100: { kcal, pro, carb, fat }
+  };
+}
+const foodName = f => f.names[lang] || t('noName');
+function status(key){ lastStatus = key || ''; const s = $('#foodStatus'); s.style.display = key ? 'block' : 'none'; s.textContent = key ? t(key) : ''; }
+$('#foodForm').onsubmit = async ev => {
+  ev.preventDefault();
+  const q = new FormData(ev.target).get('q').trim();
+  if (!q) return;
+  const sequence = ++searchSequence; const local = localFoods(q); results = local; renderResults(); status('searching');
+  try {
+    let products, usdaFoods = [], offFailed = false;
+    if (/^\d{8,14}$/.test(q)) {
+      const r = await foodJSON(`${OFF}/api/v2/product/${q}.json?fields=${FIELDS}`, true);
+      products = r.product ? [r.product] : [];
+    } else {
+      const normalized = normalizeFood(q);
+      const term = q.split(/\s+/).map(word => {
+        const key = normalizeFood(word);
+        return Object.hasOwn(brandAliases,key) ? brandAliases[key] : word;
+      }).join(' ');
+      const saudi = $('#foodRegion').value === 'sa';
+      const url = `${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(term)}&search_simple=1&action=process&json=1&page_size=24&fields=${FIELDS}` +
+        (saudi ? '&tagtype_0=countries&tag_contains_0=contains&tag_0=saudi-arabia' : '');
+      const requests = [foodJSON(url)];
+      const category = foodCategories.get(normalized.replace(/^ال/, ''));
+      if (category) {
+        const params = new URLSearchParams({categories_tags:'en:' + category, page_size:12, fields:FIELDS});
+        if (saudi) params.set('countries_tags', 'en:saudi-arabia');
+        requests.push(foodJSON(`${OFF}/api/v2/search?${params}`));
+      }
+      const usdaRequest = searchUsda(q).catch(() => []);
+      const responses = await Promise.allSettled(requests);
+      const successful = responses.filter(response => response.status === 'fulfilled');
+      products = successful.flatMap(response => response.value.products || []);
+      usdaFoods = await usdaRequest;
+      // Only report a network error when nothing at all came back (restaurant/local results still count).
+      offFailed = successful.length < responses.length && !products.length && !usdaFoods.length;
+    }
+    if(sequence !== searchSequence) return;
+    const seen = new Set(local.map(food => food.code).filter(Boolean));
+    const remote = products.map(toFood).filter(food => {
+      if (!food || (food.code && seen.has(food.code))) return false;
+      if (food.code) seen.add(food.code);
+      return true;
+    });
+    results = local.concat(usdaFoods, remote);
+    status(results.length ? '' : (offFailed ? 'netErr' : 'noResults'));
+    renderResults();
+  } catch(e){ if(sequence === searchSequence) {status('netErr'); renderResults();} }
+};
+function foodSourceBadge(f){
+  if (f.source === 'restaurant') return `<span class="src rest">${esc(t('srcRestaurant'))}${f.region && f.region !== 'SA' ? ' · ' + esc(f.region) : ''}</span>`;
+  if (f.source === 'usda') return '';
+  if (f.source === 'localFood') return `<span class="src">${esc(t('localFood'))}</span>`;
+  return `<span class="src">${esc(t('srcOff'))}</span>`;
+}
+function renderResults(){
+  $('#foodResults').innerHTML = results.map((f,i) => {
+    const m = f.perServing ?? f.per100;
+    const basis = f.perServing ? t('perServing') + (f.servingG ? ` (${fmt(f.servingG)}${t('g')})` : '') : t('per100');
+    const brand = f.brand ? esc(f.sourceUrl && f.source !== 'restaurant' && lang === 'ar' ? 'لوزين' : f.brand) + ' · ' : '';
+    const link = f.sourceUrl ? ` · <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">${t(f.source === 'restaurant' ? 'officialSource' : 'labelSource')}</a>` : '';
+    const qty = f.unit === 'serving'
+      ? `<input type="number" min="0.5" step="0.5" value="1" id="g${i}" aria-label="${t('servingsCount')}"><span class="meta">${t('serving')}</span>`
+      : `<input type="number" min="1" value="${f.serving}" id="g${i}" aria-label="${t('grams')}"><span class="meta">${t('g')}</span>`;
+    return `<div class="food">
+    ${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
+    <div class="info"><b>${esc(foodName(f))}</b>
+      <div class="meta">${brand}${foodSourceBadge(f)}${link}</div>
+      <div class="macro-pills" aria-label="${esc(basis)}"><span>${fmt(m.kcal)} ${t('kcal')}</span><span>${t('P')} ${fmt(m.pro)}</span><span>${t('C')} ${fmt(m.carb)}</span><span>${t('F')} ${fmt(m.fat)}</span><span class="meta">${esc(basis)}</span></div></div>
+    <div class="add">${qty}<button class="btn" data-add="${i}">${t('add')}</button></div></div>`;
+  }).join('');
+}
+const quickFoodPicks = [['دجاج','Chicken breast'],['رز','Rice'],['بيض','Egg'],['شوفان','Oats'],['تونة','Tuna'],['موز','Banana'],['تمر','Dates'],['لبن','Yogurt']];
+function renderFoodPicks(){
+  $('#foodChips').innerHTML = quickFoodPicks.map(([ar, en]) => `<button type="button" class="chip" data-food-pick="${esc(lang === 'ar' ? ar : en)}">${esc(lang === 'ar' ? ar : en)}</button>`).join('');
+  $('#restaurantPicks').hidden = !restaurantChains.length;
+  $('#restaurantChips').innerHTML = restaurantChains.map(c => `<button type="button" class="chip" data-food-pick="${esc(lang === 'ar' ? c.ar : c.en)}">${esc(lang === 'ar' ? c.ar : c.en)}</button>`).join('');
+}
+for (const id of ['#foodChips', '#restaurantChips']) $(id).onclick = ev => {
+  const pick = ev.target.closest('[data-food-pick]');
+  if (!pick) return;
+  $('#foodForm').elements.namedItem('q').value = pick.dataset.foodPick;
+  $('#foodForm').requestSubmit();
+};
+renderFoodPicks();
+$('#foodResults').onclick = ev => {
+  const i = ev.target.dataset.add; if (i === undefined) return;
+  const f = results[i], g = num($('#g'+i).value); if (!f || !Number.isFinite(g) || g <= 0 || g > 100000) return;
+  syncDay();
+  if (f.unit === 'serving') {
+    const p = f.perServing;
+    log.unshift({ name: foodName(f), brand: f.brand, g: f.servingG ? f.servingG * g : g, unit: 'serving', count: g,
+      kcal: p.kcal*g, pro: p.pro*g, carb: p.carb*g, fat: p.fat*g });
+  } else {
+    const k = g / 100;
+    log.unshift({ name: foodName(f), brand: f.brand, g, kcal: f.per100.kcal*k, pro: f.per100.pro*k, carb: f.per100.carb*k, fat: f.per100.fat*k });
+  }
+  saveLog(); ev.target.textContent = '✓'; setTimeout(() => ev.target.textContent = t('add'), 900);
+};
+
+// ===== حساب الوجبة من وصف أو صورة =====
+const mealBridge = window.webkit?.messageHandlers?.i42Meal;
+const mealText = $('#mealText');
+let mealItems = [];
+let mealPending = null;
+let mealStatus = '';
+let mealTimeout;
+let mealAuto = false, mealBusy = false, mealNote = '', mealUndoId = null, mealLookup = 0;
+
+// Approximate generic values per 100 g (USDA-style), used by the meal calculator and food search.
+stapleRows.push(
+['صدر دجاج مشوي','Grilled chicken breast','دجاج صدر صدور مشوي فراخ grilled chicken breast',165,31,0,3.6,150],
+['فخذ دجاج مطبوخ','Cooked chicken thigh','دجاج فخذ افخاذ وراك chicken thigh thighs',209,26,0,10.9,120],
+['لحم بقر مطبوخ','Cooked lean beef','لحم بقر عجل ستيك beef steak meat',217,26.1,0,11.8,150],
+['لحم غنم مطبوخ','Cooked lamb','لحم غنم ضان خروف لحم lamb mutton',258,25.6,0,16.5,150],
+['سمك مشوي','Grilled white fish','سمك هامور فيليه fish',105,22.8,0,0.9,150],
+['سلمون مطبوخ','Cooked salmon','سلمون salmon',206,22.1,0,12.4,150],
+['روبيان مطبوخ','Cooked shrimp','روبيان جمبري ربيان shrimp prawns',99,24,0.2,0.3,100],
+['أرز بني مطبوخ','Cooked brown rice','رز ارز بني اسمر brown rice',123,2.7,25.6,1,150],
+['مكرونة مطبوخة','Cooked pasta','مكرونه معكرونه باستا اسباجيتي pasta spaghetti macaroni',158,5.8,30.9,0.9,150],
+['خبز عربي','Arabic bread','خبز عربي رغيف تميس صامولي pita bread',275,9.1,55.7,1.2,60],
+['حمص','Hummus','حمص متبل hummus',166,7.9,14.3,9.6,60],
+['فول مدمس','Fava beans (ful)','فول مدمس ful fava beans',110,7.6,19.6,0.4,150],
+['زبادي','Plain yogurt','زبادي روب yogurt',61,3.5,4.7,3.3,170],
+['زبادي يوناني','Greek yogurt','زبادي يوناني greek yogurt',59,10.2,3.6,0.4,170],
+['لبن','Laban (buttermilk)','لبن laban buttermilk',40,3.3,4.8,0.9,250],
+['حليب قليل الدسم','Low-fat milk','حليب قليل الدسم خالي low fat skim milk',42,3.4,5,1,250],
+['جبن أبيض','White cheese','جبن جبنه بيضاء فيتا cheese feta',264,14.2,4.1,21.3,30],
+['لبنة','Labneh','لبنه labneh',175,6.5,4,15,30],
+['زيت زيتون','Olive oil','زيت زيتون olive oil',884,0,0,100,14],
+['عسل','Honey','عسل honey',304,0.3,82.4,0,21],
+['سكر','Sugar','سكر sugar',387,0,100,0,4],
+['برتقال','Orange','برتقال برتقاله orange oranges',47,0.9,11.8,0.1,130],
+['عنب','Grapes','عنب grapes grape',69,0.7,18.1,0.2,100],
+['فراولة','Strawberries','فراوله فراولة strawberry strawberries',32,0.7,7.7,0.3,150],
+['بطيخ','Watermelon','بطيخ حبحب watermelon',30,0.6,7.6,0.2,280],
+['مانجو','Mango','مانجو منجا mango',60,0.8,15,0.4,200],
+['أفوكادو','Avocado','افوكادو avocado',160,2,8.5,14.7,150],
+['خيار','Cucumber','خيار cucumber',15,0.7,3.6,0.1,100],
+['طماطم','Tomato','طماطم طماطه بندوره tomato tomatoes',18,0.9,3.9,0.2,120],
+['سلطة خضراء','Green salad','سلطه خضار خس salad lettuce greens',15,1.4,2.9,0.2,100],
+['بروكلي مطبوخ','Cooked broccoli','بروكلي broccoli',35,2.4,7.2,0.4,100],
+['بطاطا حلوة','Sweet potato','بطاطا حلوه sweet potato',90,2,20.7,0.2,150],
+['برغل مطبوخ','Cooked bulgur','برغل bulgur',83,3.1,18.6,0.2,150],
+['كينوا مطبوخة','Cooked quinoa','كينوا quinoa',120,4.4,21.3,1.9,150],
+['لوز','Almonds','لوز almonds almond',579,21.2,21.6,49.9,28],
+['زبدة فول سوداني','Peanut butter','زبده فول سوداني peanut butter',588,25,20,50,32],
+['بروتين واي','Whey protein powder','بروتين واي whey protein',400,80,8,6,30],
+['كبسة دجاج','Chicken kabsa','كبسه كبسة دجاج kabsa kabsah',150,9,18,4.5,350],
+['مندي دجاج','Chicken mandi','مندي مندى mandi',160,10,17,5.5,350],
+['شاورما دجاج','Chicken shawarma sandwich','شاورما شاورمه shawarma sandwich',200,11,20,8,250],
+['فلافل','Falafel','فلافل طعميه falafel',333,13.3,31.8,17.8,17],
+);
+const mealKeys = {
+  'دجاج':'Cooked chicken breast','chicken':'Cooked chicken breast','صدر':'Cooked chicken breast',
+  'رز':'Cooked white rice','ارز':'Cooked white rice','rice':'Cooked white rice',
+  'بطاطس':'Boiled potato','بطاطا':'Boiled potato','potatoes':'Boiled potato','potato':'Boiled potato',
+  'بطاطس مقليه':'French fries','بطاطا مقليه':'French fries','fries':'French fries',
+  'بيض':'Boiled egg','بيضه':'Boiled egg','eggs':'Boiled egg','egg':'Boiled egg',
+  'خبز':'Arabic bread','bread':'White bread','توست':'White bread','toast':'White bread',
+  'حليب':'Whole milk','milk':'Whole milk','لحم':'Cooked lean beef','meat':'Cooked lean beef','beef':'Cooked lean beef',
+  'سمك':'Grilled white fish','fish':'Grilled white fish','زبادي':'Plain yogurt','yogurt':'Plain yogurt',
+  'جبن':'White cheese','جبنه':'White cheese','cheese':'White cheese','بروتين':'Whey protein powder','protein':'Whey protein powder',
+};
+// Foods counted by the piece ("two eggs", "بيضتين"), and per-spoon weights.
+const MEAL_COUNTABLE = new Set(['Falafel','Chicken shawarma sandwich','Boiled egg','Raw whole egg','Fried egg','Egg white','White bread','Whole wheat bread','Banana','Apple','Dates','Orange','Arabic bread','Avocado','Mango','Boiled potato','Sweet potato']);
+const MEAL_LIQUIDS = new Set(['Whole milk','Low-fat milk','Laban (buttermilk)','Plain yogurt','Greek yogurt']);
+const MEAL_SPOON = {'Olive oil':14,'Honey':21,'Peanut butter':16,'Sugar':12,'Hummus':15,'Labneh':15};
+const normalizeMealText = text => String(text).normalize('NFKC')
+  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
+  .replace(/(\d)٫(?=\d)/g, '$1.').replace(/[!؟?"«»“”]+/gu, ' ').replace(/\.(?!\d)|(?<!\d)\./g, ' ');
+const MEAL_NUMBERS = (() => {
+  const m = Object.create(null);
+  const add = (n, ...words) => words.forEach(w => { m[w] = n; });
+  add(1,'واحد','واحده','وحده','one'); add(2,'اثنين','اثنان','ثنتين','اتنين','two'); add(3,'ثلاث','ثلاثه','تلات','تلاته','three');
+  add(4,'اربع','اربعه','four'); add(5,'خمس','خمسه','five'); add(6,'ست','سته','six'); add(7,'سبع','سبعه','seven');
+  add(8,'ثمان','ثماني','ثمانيه','ثمنيه','تمنيه','eight'); add(9,'تسع','تسعه','nine'); add(10,'عشر','عشره','ten');
+  add(11,'احدعش','eleven'); add(12,'اثنعش','اطنعش','twelve'); add(13,'ثلطعش','thirteen'); add(14,'اربعطعش','fourteen');
+  add(15,'خمسطعش','fifteen'); add(16,'ستطعش','sixteen'); add(17,'سبعطعش','seventeen'); add(18,'ثمنطعش','eighteen'); add(19,'تسعطعش','nineteen');
+  add(20,'عشرين','twenty'); add(30,'ثلاثين','تلاتين','thirty'); add(40,'اربعين','forty'); add(50,'خمسين','fifty');
+  add(60,'ستين','sixty'); add(70,'سبعين','seventy'); add(80,'ثمانين','تمانين','eighty'); add(90,'تسعين','ninety');
+  add('h','ميه','مايه','hundred'); add(200,'ميتين','مايتين','ميتان');
+  [['ثلاث',3],['تلت',3],['ثلث',3],['اربع',4],['خمس',5],['ست',6],['سبع',7],['ثمان',8],['ثمن',8],['تسع',9]]
+    .forEach(([w, n]) => add(n * 100, w + 'ميه', w + 'مايه'));
+  add('k','الف','thousand'); add(0.5,'نص','نصف','half'); add(0.25,'ربع','quarter');
+  return m;
+})();
+const MEAL_UNITS = (() => {
+  const m = Object.create(null);
+  const add = (kind, count, ...words) => words.forEach(w => { m[w] = {kind, count}; });
+  add('g',1,'g','gr','gm','gram','grams','جرام','جرامات','غرام','غرامات','جم','غ','غم');
+  add('kg',1,'kg','kilo','kilos','kilogram','kilograms','كيلو','كيلوجرام','كيلوغرام','كجم');
+  add('piece',1,'حبه','حبات','قطعه','قطع','شريحه','شرائح','رغيف','ارغفه','piece','pieces','slice','slices','pcs');
+  add('piece',2,'حبتين','قطعتين','شريحتين','رغيفين');
+  add('spoon',1,'ملعقه','ملاعق','spoon','spoons','tablespoon','tablespoons','tbsp');
+  add('spoon',2,'ملعقتين');
+  add('cup',1,'كوب','اكواب','كاس','cup','cups','glass','glasses'); add('cup',2,'كوبين','كاسين');
+  add('scoop',1,'سكوب','scoop','scoops'); add('scoop',2,'سكوبين');
+  add('serving',1,'صحن','صحون','حصه','plate','plates','bowl','bowls','serving','servings'); add('serving',2,'صحنين');
+  return m;
+})();
+const MEAL_FILLER = new Set(['من','of','the','a','an','some','about','around','approximately','roughly','حوالي','تقريبا','i','ate','had','have','اكلت','تناولت','اضف','ضيف','add','please','بس','also','كمان','وكمان','عندي']);
+const MEAL_MODIFIERS = new Set(['مطبوخ','مطبوخه','مشوي','مشويه','مسلوق','مسلوقه','فرن','بالفرن','ابيض','بيضاء','عادي','طازج','cooked','grilled','boiled','baked','roasted','steamed','plain','white','fresh','regular']);
+const mealWord = w => w.replace(/ة/g, 'ه').replace(/^(ال|لل)(?=..)/, '');
+function mealWordForms(word) {
+  const w = mealWord(word), forms = [{w, dual: false}];
+  if (w.length > 4 && w.endsWith('تين')) forms.push({w: w.slice(0, -3), dual: true}, {w: w.slice(0, -3) + 'ه', dual: true});
+  if (w.length > 4 && w.endsWith('ين')) forms.push({w: w.slice(0, -2), dual: true});
+  if (w.length > 4 && w.endsWith('ات')) forms.push({w: w.slice(0, -2), dual: false});
+  if (w.length > 2 && w.endsWith('ه')) forms.push({w: w.slice(0, -1), dual: false});
+  if (/[a-z]es$/.test(w)) forms.push({w: w.slice(0, -2), dual: false});
+  if (/[a-z]s$/.test(w)) forms.push({w: w.slice(0, -1), dual: false});
+  return forms;
+}
+let mealFoodIndex = null;
+function mealFoods() {
+  if (mealFoodIndex) return mealFoodIndex;
+  const rows = stapleRows.map(row => ({row, tokens: new Set(normalizeFood(row.slice(0, 3).join(' ')).split(/\s+/).map(mealWord))}));
+  const all = new Set(rows.flatMap(r => [...r.tokens]));
+  return mealFoodIndex = {rows, all};
+}
+const mealIsNumber = w => /^\d+(?:\.\d+)?$/.test(w);
+const mealKnownWord = w => mealIsNumber(w) || MEAL_UNITS[w] || w in MEAL_NUMBERS
+  || mealWordForms(w).some(f => mealFoods().all.has(f.w));
+function mealSpokenNumbers(tokens) {
+  const out = [];
+  for (let i = 0; i < tokens.length;) {
+    let j = i, total = 0, current = 0, seen = false;
+    while (j < tokens.length) {
+      let w = tokens[j];
+      if (seen && (w === 'و' || w === 'and') && tokens[j + 1] in MEAL_NUMBERS) { j++; continue; }
+      if (seen && w.length > 1 && w[0] === 'و' && w.slice(1) in MEAL_NUMBERS) w = w.slice(1);
+      if (!(w in MEAL_NUMBERS)) break;
+      const v = MEAL_NUMBERS[w];
+      if (v === 'h') current = (current || 1) * 100;
+      else if (v === 'k') { total += (current || 1) * 1000; current = 0; }
+      else current += v;
+      seen = true; j++;
+    }
+    if (seen) { out.push(String(Math.round((total + current) * 100) / 100)); i = j; continue; }
+    const w = tokens[i];
+    if (w.length > 1 && w[0] === 'و' && w.slice(1) in MEAL_NUMBERS) { out.push('و'); tokens[i] = w.slice(1); continue; }
+    out.push(w); i++;
+  }
+  // "كيلو ونص" / "kilo and a half"
+  for (let k = 0; k < out.length; k++) {
+    if (MEAL_UNITS[out[k]]?.kind !== 'kg' || out[k + 1] !== 'و' || !['0.5', '0.25'].includes(out[k + 2])) continue;
+    const extra = Number(out[k + 2]);
+    if (mealIsNumber(out[k - 1] ?? '')) { out[k - 1] = String(Number(out[k - 1]) + extra); out.splice(k + 1, 2); }
+    else { out.splice(k + 1, 2); out.splice(k, 0, String(1 + extra)); k++; }
+  }
+  return out;
+}
+function mealParts(text) {
+  const clean = normalizeFood(normalizeMealText(text)).replace(/[،,;؛+\n]+/g, ' ، ');
+  const tokens = mealSpokenNumbers(clean.split(/\s+/).filter(Boolean));
+  const parts = [[]];
+  for (const tok of tokens) {
+    const current = parts[parts.length - 1];
+    if (['،', 'و', 'and', 'with', 'مع', 'plus', 'then', 'وبعدين', 'بعدين'].includes(tok)) { if (current.length) parts.push([]); continue; }
+    if (tok.length > 1 && tok[0] === 'و' && current.length && !mealKnownWord(tok) && mealKnownWord(tok.slice(1))) {
+      parts.push([tok.slice(1)]); continue;
+    }
+    // "150 دجاج 150 رز" without a separator
+    if (mealIsNumber(tok) && current.some(mealIsNumber) && current.some(w => !mealIsNumber(w) && !MEAL_UNITS[w] && !MEAL_FILLER.has(w))) {
+      parts.push([tok]); continue;
+    }
+    current.push(tok);
+  }
+  return parts.filter(part => part.length).map(part => part.join(' '));
+}
+function mealNear(a, b) {
+  if (Math.max(a.length, b.length) < 4 || Math.min(a.length, b.length) < 3 || Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+// Exact names first; then allow one wrong, missing or extra letter, which speech recognition often produces.
+const matchMealFood = words => findMealFood(words) ?? findMealFood(words, true);
+function findMealFood(words, fuzzy = false) {
+  const phrase = words.map(mealWord).join(' ');
+  const heads = mealWordForms(words[0]);
+  const preferred = mealKeys[phrase] ?? heads.map(f => mealKeys[f.w]).find(Boolean)
+    ?? (fuzzy ? mealKeys[Object.keys(mealKeys).find(key => heads.some(f => mealNear(f.w, key)))] : undefined);
+  let best = null;
+  for (const {row, tokens} of mealFoods().rows) {
+    let matched = 0, dual = false;
+    const missing = [];
+    for (const word of words) {
+      const forms = mealWordForms(word);
+      const form = forms.find(f => tokens.has(f.w))
+        ?? (fuzzy ? forms.find(f => [...tokens].some(t => mealNear(f.w, t))) : null);
+      if (form) { matched++; dual ||= form.dual; } else missing.push(mealWord(word));
+    }
+    if (!matched || missing.some(w => !MEAL_MODIFIERS.has(w))) continue;
+    const score = missing.length * 10 - (row[1] === preferred ? 5 : 0) + tokens.size / 100 + (fuzzy ? 1 : 0);
+    if (!best || score < best.score) best = {row, dual, score};
+  }
+  return best;
+}
+function mealGrams(amount, unit, row, dual) {
+  const [, en, , , , , , serving] = row;
+  const kind = unit?.kind;
+  const count = amount ?? (unit?.count > 1 ? unit.count : dual ? 2 : 1);
+  if (kind === 'g') return amount ?? serving;
+  if (kind === 'kg') return (amount ?? 1) * 1000;
+  if (kind === 'piece' || kind === 'serving') return count * serving;
+  if (kind === 'spoon') return count * (MEAL_SPOON[en] ?? 15);
+  if (kind === 'cup') return count * (MEAL_LIQUIDS.has(en) ? 240 : 160);
+  if (kind === 'scoop') return count * 30;
+  if (amount === null) return count * serving;
+  if (MEAL_COUNTABLE.has(en) && amount <= 12) return amount * serving;
+  if (amount <= 5) return amount * serving;
+  return amount;
+}
+function parseMealPart(part) {
+  let amount = null, unit = null;
+  const food = [];
+  for (const tok of part.split(/\s+/)) {
+    if (mealIsNumber(tok)) { amount ??= Number(tok); continue; }
+    const glued = tok.match(/^(\d+(?:\.\d+)?)(\D+)$/u);
+    if (glued && MEAL_UNITS[glued[2]]) { amount ??= Number(glued[1]); unit ??= MEAL_UNITS[glued[2]]; continue; }
+    if (MEAL_UNITS[tok]) { unit ??= MEAL_UNITS[tok]; continue; }
+    if (MEAL_FILLER.has(tok)) continue;
+    food.push(tok);
+  }
+  if (!food.length) return null;
+  const match = matchMealFood(food);
+  if (!match) return {unknown: food.join(' '), amount, unit};
+  const grams = Math.round(mealGrams(amount, unit, match.row, match.dual) * 10) / 10;
+  if (!(grams >= 1 && grams <= 5000)) return {unknown: food.join(' '), amount, unit};
+  return {item: ingredientFromReference(match.row, grams)};
+}
+const ingredientFromReference = ([ar,en,,kcal,protein,carbs,fat], grams) =>
+  ({ar,en,grams,kcal,protein,carbs,fat});
+// Returns one entry per spoken item, in order: {item} when recognised, {unknown, amount, unit} otherwise.
+function parseMeal(text) {
+  return mealParts(text).map(parseMealPart).filter(Boolean);
+}
+// Items the local list does not know are looked up in USDA FoodData Central (needs a connection).
+async function lookupMealFood(entry) {
+  const foods = await searchUsda(entry.unknown).catch(() => []);
+  const f = foods.find(food => food.per100);
+  if (!f) return null;
+  const {amount, unit} = entry, kind = unit?.kind;
+  const count = amount ?? unit?.count ?? 1;
+  const grams = kind === 'kg' ? (amount ?? 1) * 1000 : kind === 'g' ? (amount ?? 100)
+    : kind === 'spoon' ? count * 15 : kind === 'cup' ? count * 240 : kind === 'scoop' ? count * 30
+    : kind ? count * 100 : amount !== null && amount > 5 ? amount : (amount ?? 1) * 100;
+  if (!(grams >= 1 && grams <= 5000)) return null;
+  const {kcal, pro, carb, fat} = f.per100;
+  return {ar: entry.unknown, en: f.names.en, grams, kcal, protein: pro, carbs: carb, fat};
+}
+function mealLogItem(item) {
+  const scale = item.grams / 100;
+  return {
+    name: item[lang], brand: '', g: item.grams, kcal: item.kcal * scale,
+    pro: item.protein * scale, carb: item.carbs * scale, fat: item.fat * scale,
+  };
+}
+function updateMealTotal() {
+  const valid = mealItems.length && mealItems.every(item => item.grams >= 1 && item.grams <= 5000);
+  $('#mealSave').disabled = !valid || Boolean(mealPending) || mealBusy;
+  $('#mealTotal').textContent = valid
+    ? t('mealTotal') + ' · ' + fmt(mealItems.reduce((total,item) => total + mealLogItem(item).kcal, 0)) + ' ' + t('kcal')
+    : '—';
+  $('#mealItems').querySelectorAll('[data-meal-kcal]').forEach((label, index) => {
+    const item = mealItems[index];
+    label.textContent = item.grams >= 1 && item.grams <= 5000
+      ? fmt(mealLogItem(item).kcal) + ' ' + t('kcal') : '—';
+  });
+}
+function renderMeal() {
+  $('#mealReview').hidden = !mealItems.length;
+  $('#mealCaptureStatus').textContent = ['mealAutoAdded','mealPartial'].includes(mealStatus) ? mealNote : mealStatus ? t(mealStatus) : '';
+  $('#mealUndo').hidden = !(mealStatus === 'mealAutoAdded' && mealUndoId);
+  const recording = mealStatus === 'mealRecording';
+  const mic = $('#mealMic');
+  mic.classList.toggle('is-recording', recording);
+  mic.querySelector('span').textContent = t(recording ? 'mealMicStop' : mealPending?.action === 'voice' ? 'mealWaitingVoiceShort' : 'mealMic');
+  mic.disabled = (Boolean(mealPending) && !recording) || mealBusy;
+  $('#mealVoice').textContent = t(mealBridge ? 'mealSpeak' : 'quickDictate');
+  $('#mealVoice').disabled = Boolean(mealPending);
+  for (const id of ['mealCamera','mealLibrary']) $('#'+id).disabled = !mealBridge || Boolean(mealPending);
+  $('#mealAnalyze').disabled = Boolean(mealPending) || mealBusy;
+  $('#quick-web-hint').hidden = Boolean(mealBridge);
+  $('#mealItems').innerHTML = mealItems.map((item, index) =>
+    '<div class="meal-item"><div><b>' + esc(item[lang]) + '</b><div class="meta" data-meal-kcal></div></div>'
+    + '<label><span>' + t('grams') + '</span><input type="number" min="1" max="5000" step="any" data-meal-grams="'
+    + index + '" value="' + (Number.isFinite(item.grams) ? item.grams : '') + '"></label>'
+    + '<button class="ghost" type="button" data-meal-remove="' + index + '" aria-label="' + t('mealRemove')
+    + '">×</button></div>').join('');
+  updateMealTotal();
+}
+function acceptMeal(items, clearText = true) {
+  if (!items.length) mealStatus = 'mealNothingFound';
+  else if (mealItems.length + items.length > 12) mealStatus = 'mealTooMany';
+  else {
+    mealItems.push(...items);
+    mealStatus = '';
+    if (clearText) mealText.value = '';
+  }
+  renderMeal();
+}
+function startMealTimeout(id) {
+  clearTimeout(mealTimeout);
+  mealTimeout = setTimeout(() => {
+    if (mealPending?.id !== id) return;
+    mealBridge.postMessage({action:'cancel', id});
+    mealPending = null;
+    mealStatus = 'mealFailed';
+    renderMeal();
+  }, 55_000);
+}
+function beginMeal(action, status) {
+  mealPending = { id: crypto.randomUUID(), action };
+  mealStatus = status;
+  renderMeal();
+  if (action !== 'photo') startMealTimeout(mealPending.id);
+  return mealPending.id;
+}
+const mealCatalog = stapleRows.map(row => row[1]).join(', ');
+// The phone transcribes the recording in Arabic and in English; keep the one the meal parser understands best.
+function transcriptScore({text = '', confidence = 0}) {
+  const entries = parseMeal(text);
+  const known = entries.filter(e => e.item).length;
+  return known * 10 - (entries.length - known) * 3 + (/\d/.test(normalizeMealText(text)) ? 1 : 0) + confidence;
+}
+function bestTranscript(update) {
+  const options = (update.texts?.length ? update.texts : [{text: update.text}]).filter(o => o.text);
+  return options.reduce((best, o) => !best || transcriptScore(o) > transcriptScore(best) ? o : best, null)?.text ?? '';
+}
+function mealSummary(items) {
+  const total = items.reduce((sum, item) => sum + mealLogItem(item).kcal, 0);
+  return items.map(item => item[lang] + ' ' + fmt(item.grams) + ' ' + t('g')).join('، ') + ' · ' + fmt(total) + ' ' + t('kcal');
+}
+// Voice input goes straight to today's log (with Undo); typed input opens the review list first.
+function finishMeal(items, unknown, auto) {
+  const missing = unknown.length ? t('mealUnknown') + ': ' + unknown.join('، ') : '';
+  if (!items.length) {
+    mealStatus = unknown.length ? 'mealPartial' : 'mealNothingFound';
+    mealNote = missing + (unknown.length ? ' — ' + t('mealTryGrams') : '');
+    renderMeal();
+    return;
+  }
+  if (auto) {
+    syncDay();
+    const entries = groupMealItems(items.map(mealLogItem));
+    log.unshift(...entries);
+    saveLog();
+    mealUndoId = entries[0].mealId;
+    mealText.value = '';
+    mealStatus = 'mealAutoAdded';
+    mealNote = '✓ ' + t('mealAdded') + ': ' + mealSummary(items) + (missing ? ' — ' + missing : '');
+    renderMeal();
+    return;
+  }
+  acceptMeal(items);
+  if (missing && mealStatus === '') { mealStatus = 'mealPartial'; mealNote = missing; renderMeal(); }
+}
+async function analyzeMealText(auto = false) {
+  const text = mealText.value.trim();
+  if (!text || mealPending || mealBusy) return;
+  mealUndoId = null;
+  const entries = parseMeal(text);
+  if (entries.length > 12) { mealStatus = 'mealTooMany'; renderMeal(); return; }
+  if (entries.some(e => e.unknown)) {
+    const sequence = ++mealLookup;
+    mealBusy = true; mealStatus = 'mealReadingText'; renderMeal();
+    const found = await Promise.all(entries.map(e => e.unknown ? lookupMealFood(e) : null));
+    mealBusy = false;
+    if (sequence !== mealLookup) return;
+    found.forEach((item, index) => { if (item) entries[index] = {item}; });
+  }
+  const items = entries.filter(e => e.item).map(e => e.item);
+  const unknown = entries.filter(e => e.unknown).map(e => e.unknown);
+  if (!items.length && mealBridge) {
+    // Nothing matched locally: let the on-device model try, when the iPhone supports it.
+    mealAuto = auto;
+    const id = beginMeal('text', 'mealReadingText');
+    mealBridge.postMessage({action:'text', id, text:text.slice(0,600), catalog:mealCatalog});
+    return;
+  }
+  finishMeal(items, unknown, auto);
+}
+function openMealPhoto(action) {
+  if (mealPending) return;
+  const id = beginMeal('photo', 'mealOpeningPhoto');
+  mealBridge.postMessage({action, id, catalog:mealCatalog, lang});
+}
+window.i42MealUpdate = update => {
+  if (update.id !== mealPending?.id) return;
+  if (['mealRecording','mealTranscribing','mealReadingPhoto'].includes(update.status)) {
+    if (update.status === 'mealReadingPhoto') startMealTimeout(update.id);
+    mealStatus = update.status;
+    renderMeal();
+    return;
+  }
+  const action = mealPending.action;
+  clearTimeout(mealTimeout);
+  mealPending = null;
+  mealStatus = update.status === 'mealPhotoCancelled' ? '' : update.status;
+  if (update.status === 'mealVoiceReady') {
+    mealText.value = bestTranscript(update).slice(0,600);
+    analyzeMealText(true);
+    return;
+  } else if (update.status === 'mealReady') {
+    const items = update.items.map(item => {
+      const reference = stapleRows.find(row => normalizeFood(row[1]) === normalizeFood(item.en));
+      return reference ? ingredientFromReference(reference, item.grams) : item;
+    });
+    if (action === 'text' && mealAuto) finishMeal(items, [], true);
+    else acceptMeal(items, action !== 'photo');
+    return;
+  } else if (action === 'text' && ['mealAIUnavailable','mealNothingFound','mealFailed'].includes(update.status)) {
+    mealStatus = 'mealPartial';
+    mealNote = t('mealUnknown') + ': ' + mealText.value.trim() + ' — ' + t('mealTryGrams');
+  }
+  renderMeal();
+};
+$('#mealTextForm').onsubmit = event => { event.preventDefault(); analyzeMealText(); };
+$('#mealItems').oninput = event => {
+  const item = mealItems[event.target.dataset.mealGrams];
+  if (!item) return;
+  item.grams = event.target.valueAsNumber;
+  updateMealTotal();
+};
+$('#mealItems').onclick = event => {
+  const index = event.target.closest('button[data-meal-remove]')?.dataset.mealRemove;
+  if (index === undefined) return;
+  mealItems.splice(Number(index), 1);
+  renderMeal();
+};
+$('#mealSave').onclick = () => {
+  if ($('#mealSave').disabled) return;
+  syncDay();
+  log.unshift(...groupMealItems(mealItems.map(mealLogItem)));
+  saveLog();
+  mealItems = [];
+  mealStatus = 'mealSaved';
+  renderMeal();
+};
+function showMealComposer(focus = false) {
+  quickAdd.close();
+  selectPanel('nutrition');
+  if (focus) mealText.focus({preventScroll: true});
+  $('#meal-capture').scrollIntoView({block:'start'});
+}
+
+$('#mealCamera').onclick = () => {
+  showMealComposer();
+  openMealPhoto('capturePhoto');
+};
+$('#mealLibrary').onclick = () => {
+  showMealComposer();
+  openMealPhoto('pickPhoto');
+};
+$('#quick-write').onclick = () => showMealComposer(true);
+function startMealVoice() {
+  showMealComposer(!mealBridge);
+  if (!mealBridge) {
+    if (!mealStatus) $('#mealCaptureStatus').textContent = t('quickDictationHint');
+    return;
+  }
+  if (!mealPending && !mealBusy) {
+    const id = beginMeal('voice', 'mealWaitingVoice');
+    mealBridge.postMessage({action:'startVoice', id, lang});
+  }
+}
+$('#mealVoice').onclick = startMealVoice;
+$('#mealMic').onclick = () => {
+  if (mealPending && mealStatus === 'mealRecording') {
+    mealBridge.postMessage({action:'stopVoice', id: mealPending.id});
+    return;
+  }
+  startMealVoice();
+};
+$('#mealUndo').onclick = () => {
+  if (!mealUndoId) return;
+  syncDay();
+  log = log.filter(entry => entry.mealId !== mealUndoId);
+  saveLog();
+  mealUndoId = null;
+  mealStatus = 'mealUndone';
+  renderMeal();
+};
+if (mealBridge) {
+  $('#app-navigation [data-t="workout"]').addEventListener('click', () => {
+    if (!mealPending) return;
+    mealBridge.postMessage({action:'cancel',id:mealPending.id});
+    window.i42MealUpdate({id:mealPending.id,status:'mealCancelled'});
+  });
+}
+
+// ===== ماسح الباركود =====
+let scanner = null, scanKey = 'scanAim', cameraStart, cameraStop, readingPhoto = false;
+const scanMsg = k => { scanKey = k; $('#scanMsg').textContent = t(k); };
+function makeScanner(){
+  const F = Html5QrcodeSupportedFormats;
+  return new Html5Qrcode('reader', { verbose:false,
+    formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128],
+    experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
+}
+function onCode(code){
+  closeScan();
+  if (navigator.vibrate) navigator.vibrate(80);
+  $('#foodForm input[name=q]').value = code.trim();
+  $('#foodForm').requestSubmit();
+}
+function scanIsOpen(){ return $('#scanModal').classList.contains('on'); }
+async function openScan(){
+  if (scanIsOpen() || readingPhoto || cameraStop) return;
+  $('#scanModal').classList.add('on');
+  if (typeof Html5Qrcode === 'undefined'){ scanMsg('scanLoadErr'); return; }
+  if (!navigator.mediaDevices?.getUserMedia){ scanMsg('scanCamErr'); return; }
+  scanMsg('scanAim');
+  scanner = scanner || makeScanner();
+  try {
+    cameraStart = scanner.start({ facingMode: 'environment' },
+      { fps: 10, qrbox: (w,h) => ({ width: Math.min(300, w*0.85), height: Math.min(150, h*0.5) }) },
+      code => { if (scanIsOpen() && !readingPhoto) onCode(code); }, () => {});
+    await cameraStart;
+  } catch(e){ if (scanIsOpen() && !readingPhoto) scanMsg('scanCamErr'); }
+  finally { cameraStart = null; }
+}
+async function stopScanCamera(){
+  if (!cameraStart && !scanner?.isScanning) return;
+  if (!cameraStop) {
+    cameraStop = (async () => {
+      try { await cameraStart; } catch(e){}
+      try { if (scanner?.isScanning) await scanner.stop(); } catch(e){}
+    })().finally(() => { cameraStop = null; });
+  }
+  await cameraStop;
+}
+function closeScan(){
+  $('#scanModal').classList.remove('on');
+  return stopScanCamera();
+}
+$('#scanBtn').onclick = openScan;
+$('#scanClose').onclick = closeScan;
+$('#scanModal').onclick = ev => { if (ev.target.id === 'scanModal') closeScan(); };
+addEventListener('pagehide', closeScan);
+$('#scanPhotoBtn').onclick = () => $('#scanFile').click();
+$('#scanFile').onchange = async ev => {
+  const file = ev.target.files[0]; ev.target.value = '';
+  if (!file || typeof Html5Qrcode === 'undefined' || readingPhoto) return;
+  readingPhoto = true;
+  $('#scanPhotoBtn').disabled = true;
+  scanMsg('scanReading');
+  try {
+    await stopScanCamera();
+    if (!scanIsOpen()) return;
+    scanner = scanner || makeScanner();
+    const code = await scanner.scanFile(file, false);
+    if (scanIsOpen()) onCode(code);
+  } catch(e){ if (scanIsOpen()) scanMsg('scanNone'); }
+  finally { readingPhoto = false; $('#scanPhotoBtn').disabled = false; }
+};
+
+// ===== سجل اليوم =====
+const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); };
+let logDate = today(), log = store.get('log-'+logDate, []);
+function syncDay(){ const d = today(); if(d !== logDate){ logDate = d; log = store.get('log-'+d, []); renderLog(); } }
+function saveLog(){ store.set('log-'+logDate, log); renderLog(); }
+setInterval(syncDay, 15000);
+addEventListener('focus', syncDay);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) syncDay(); });
+function renderLog(){
+  $('#logBody').innerHTML = log.length ? log.map((e,i) => `<tr><td><b>${esc(e.name)}</b></td><td data-label="${esc(t('thBrand'))}">${esc(e.brand)||'—'}</td><td data-label="${esc(t('thQty'))}">${e.unit === 'serving' ? `${fmt(e.count)} × ${t('serving')}` : fmt(e.g) + t('g')}</td>
+    <td data-label="${esc(t('kcal'))}">${fmt(e.kcal)}</td><td data-label="${esc(t('P'))}">${fmt(e.pro)}</td><td data-label="${esc(t('C'))}">${fmt(e.carb)}</td><td data-label="${esc(t('F'))}">${fmt(e.fat)}</td><td><button class="ghost" data-rm="${i}">${t('del')}</button></td></tr>`).join('')
+    : `<tr><td colspan="8" class="empty">${t('noFood')}</td></tr>`;
+  $('#logTable').classList.toggle('is-empty', !log.length);
+  const sum = log.reduce((a,e) => ({kcal:a.kcal+e.kcal, pro:a.pro+e.pro, carb:a.carb+e.carb, fat:a.fat+e.fat}), {kcal:0,pro:0,carb:0,fat:0});
+  const goal = store.get('target', null);
+  for (const [id, key] of Object.entries(nutrients)) {
+    const target = goal?.[key];
+    const targetLabel = $('#g'+id);
+    $('#t'+id).textContent = fmt(sum[key]);
+    targetLabel.hidden = !Number.isFinite(target);
+    targetLabel.textContent = targetLabel.hidden ? '' : '/ ' + fmt(target);
+    $('#p'+id).style.width = target > 0 ? Math.min(100, sum[key] / target * 100) + '%' : '0';
+  }
+  const left = $('#kcalLeft');
+  const kcalGoal = goal?.kcal;
+  left.classList.remove('over');
+  if (Number.isFinite(kcalGoal) && kcalGoal > 0) {
+    const diff = Math.round(kcalGoal - sum.kcal);
+    left.classList.toggle('over', diff < 0);
+    left.textContent = (diff >= 0 ? t('kcalLeft') : t('kcalOver')).replace('{n}', fmt(Math.abs(diff))).replace('{g}', fmt(kcalGoal));
+  } else {
+    left.innerHTML = `<a href="activity.html#settings">${esc(t('setGoal'))}</a>`;
+  }
+  const burned = burnedToday();
+  $('#kcalBurned').textContent = burned.kcal >= 1
+    ? t('burnedLine').replace('{n}', fmt(burned.kcal)).replace('{s}', t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate')) : '';
+}
+$('#logBody').onclick = ev => { const i = ev.target.dataset.rm; if (i !== undefined){ const oldDate = logDate; syncDay(); if(oldDate !== logDate || !/^\d+$/.test(i) || +i >= log.length) return; log.splice(i,1); saveLog(); } };
+$('#clearLog').onclick = () => { syncDay(); const confirmedDate = logDate; if (confirm(t('clearConfirm'))) { syncDay(); if(logDate !== confirmedDate) return; log = []; saveLog(); } };
+
+// Quick entry uses the same daily logs and workout records as the main forms.
+const quickAdd = $('#quickAdd');
+const quickTrigger = $('#quick-add-trigger');
+const quickFavoritesKey = 'i42-quick-favorites';
+let quickKind = 'food';
+let quickToastTimer;
+
+function groupMealItems(items) {
+  const mealId = crypto.randomUUID();
+  return items.map(item => ({...item, mealId}));
+}
+
+function validQuickFood(item) {
+  return item && typeof item.name === 'string' && typeof item.brand === 'string' &&
+    item.g > 0 && ['g','kcal','pro','carb','fat'].every(key => Number.isFinite(item[key]) && item[key] >= 0);
+}
+
+function validQuickWorkout(item) {
+  return item && typeof item.name === 'string' && typeof item.muscle === 'string' && typeof item.equip === 'string' &&
+    [item.sets,item.reps].every(value => Number.isInteger(Number(value)) && Number(value) > 0) &&
+    (typeof item.weight === 'string' || typeof item.weight === 'number') && Number.isFinite(Number(item.weight)) && Number(item.weight) >= 0;
+}
+
+function quickEntryKey(kind, entry) {
+  return kind === 'food'
+    ? JSON.stringify(entry.map(item => JSON.stringify([normalizeFood(item.name), normalizeFood(item.brand)])).sort())
+    : JSON.stringify([entry.key || normalizeFood(entry.name), entry.muscle, entry.equip]);
+}
+
+function validQuickFavorites(value) {
+  return value && Array.isArray(value.food) && Array.isArray(value.workout) &&
+    value.food.every(items => Array.isArray(items) && items.length > 0 && items.every(validQuickFood)) &&
+    value.workout.every(validQuickWorkout);
+}
+
+function quickFavorites() {
+  const value = store.get(quickFavoritesKey, null);
+  return validQuickFavorites(value) ? value : {food:[],workout:[]};
+}
+
+function recentQuickEntries(kind, excluded) {
+  const recent = [];
+  const seen = new Set(excluded);
+  function take(entry) {
+    const key = quickEntryKey(kind, entry);
+    if (seen.has(key)) return;
+    seen.add(key);
+    recent.push(entry);
+  }
+  if (kind === 'workout') {
+    const workouts = store.get('exercises', []);
+    if (!Array.isArray(workouts)) return recent;
+    for (const item of workouts) {
+      if (validQuickWorkout(item)) take(item);
+      if (recent.length === 6) break;
+    }
+  } else {
+    try {
+      const days = Object.keys(localStorage).filter(key => /^log-\d{4}-\d{2}-\d{2}$/.test(key)).sort().reverse();
+      for (const day of days) {
+        const groups = new Map();
+        const entries = store.get(day, []);
+        if (!Array.isArray(entries)) continue;
+        for (const [index, item] of entries.entries()) {
+          if (!validQuickFood(item)) continue;
+          const group = typeof item.mealId === 'string' ? item.mealId : index;
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push(item);
+        }
+        for (const meal of groups.values()) {
+          take(meal);
+          if (recent.length === 6) return recent;
+        }
+      }
+    } catch {}
+  }
+  return recent;
+}
+
+function quickEntryName(kind, entry) {
+  return kind === 'food' ? entry.map(item => item.name).join(lang === 'ar' ? '، ' : ', ')
+    : (entry.ar && entry.en ? entry[lang] : entry.name);
+}
+
+function saveQuickEntry(kind, entry) {
+  const date = today();
+  if (kind === 'food') {
+    const next = [...groupMealItems(entry), ...store.get('log-'+date, [])];
+    if (!store.set('log-'+date, next)) return false;
+    logDate = date;
+    log = next;
+    renderLog();
+  } else {
+    const next = [{...entry, date}, ...store.get('exercises', [])];
+    if (!store.set('exercises', next)) return false;
+    ex = next;
+    renderEx();
+    refreshPlanHistory();
+  }
+  return true;
+}
+
+function renderQuickAdd() {
+  const favorites = quickFavorites();
+  const starred = new Set(favorites[quickKind].map(entry => quickEntryKey(quickKind, entry)));
+  document.querySelectorAll('[data-quick-kind]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.quickKind === quickKind)));
+  const render = (section, entries, favorite) => {
+    $('#quick-'+section+'-empty').hidden = entries.length > 0;
+    $('#quick-'+section).replaceChildren(...entries.map(entry => {
+      const kind = quickKind;
+      const name = quickEntryName(kind, entry);
+      const detail = kind === 'food'
+        ? fmt(entry.reduce((total, item) => total + item.kcal, 0)) + ' ' + t('kcal')
+        : fmt(entry.sets) + ' × ' + fmt(entry.reps) + (Number(entry.weight) ? ' · ' + Number(entry.weight).toLocaleString(loc()) + ' ' + t('kg') : '');
+      const row = document.createElement('li');
+      row.className = 'quick-row';
+      row.innerHTML = '<div class="quick-row-name"><b>'+esc(name)+'</b><div class="meta">'+esc(detail)+'</div></div>'+
+        '<div class="quick-row-actions"><button type="button" class="ghost quick-star">'+(favorite ? '★' : '☆')+'</button>'+
+        '<button type="button" class="btn">'+esc(t('quickLog'))+'</button></div>';
+      const [star, add] = row.querySelectorAll('button');
+      star.setAttribute('aria-label', t(favorite ? 'quickFavoriteOff' : 'quickFavoriteOn')+' · '+name);
+      star.setAttribute('aria-pressed', String(favorite));
+      add.setAttribute('aria-label', t('quickLog')+' · '+name);
+      star.onclick = () => {
+        const key = quickEntryKey(kind, entry);
+        const next = quickFavorites();
+        next[kind] = favorite ? next[kind].filter(item => quickEntryKey(kind, item) !== key) : [entry, ...next[kind]];
+        if (!store.set(quickFavoritesKey, next)) {
+          $('#quick-error').textContent = t('quickSaveFailed');
+          return;
+        }
+        $('#quick-error').textContent = '';
+        renderQuickAdd();
+        const control = [...quickAdd.querySelectorAll('.quick-star')].find(button =>
+          button.getAttribute('aria-label') === t(favorite ? 'quickFavoriteOn' : 'quickFavoriteOff')+' · '+name);
+        (control ?? quickAdd.querySelector('[aria-pressed="true"][data-quick-kind]')).focus({preventScroll:true});
+      };
+      add.onclick = () => {
+        if (!saveQuickEntry(kind, entry)) {
+          $('#quick-error').textContent = t('quickSaveFailed');
+          return;
+        }
+        quickAdd.close();
+        selectPanel(kind === 'food' ? 'nutrition' : 'workout');
+        scrollTo(0, 0);
+        if (kind === 'workout') startRest();
+        const toast = $('#quick-toast');
+        toast.textContent = t('quickSaved')+' '+name;
+        toast.hidden = false;
+        clearTimeout(quickToastTimer);
+        quickToastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+      };
+      return row;
+    }));
+  };
+  render('favorites', favorites[quickKind], true);
+  render('recent', recentQuickEntries(quickKind, starred), false);
+}
+
+function openQuickAdd() {
+  quickKind = $('#workout.on') ? 'workout' : 'food';
+  $('#quick-error').textContent = '';
+  renderQuickAdd();
+  if (!quickAdd.open) quickAdd.showModal();
+}
+
+quickTrigger.onclick = openQuickAdd;
+document.querySelectorAll('[data-quick-kind]').forEach(button => {
+  button.onclick = () => { quickKind = button.dataset.quickKind; renderQuickAdd(); };
+});
+$('#quick-workout').onclick = () => {
+  quickAdd.close();
+  selectPanel('workout');
+  setExerciseFormOpen(true);
+  exerciseForm.scrollIntoView({block:'center'});
+};
+
+// ===== الماء =====
+// Daily water glasses, stored per day like the food log.
+const WATER_GOAL = 8, WATER_MAX = 30;
+const waterKey = () => 'water-' + today();
+function renderWater(){
+  const n = store.get(waterKey(), 0);
+  $('#waterCount').innerHTML = `${n.toLocaleString(loc())} <small>/ ${WATER_GOAL.toLocaleString(loc())} ${t('glassesOf')}</small>`;
+  $('#waterMinus').disabled = n <= 0;
+}
+function changeWater(delta){
+  const n = Math.min(WATER_MAX, Math.max(0, store.get(waterKey(), 0) + delta));
+  store.set(waterKey(), n);
+  renderWater();
+}
+$('#waterPlus').onclick = () => changeWater(1);
+$('#waterMinus').onclick = () => changeWater(-1);
+
+// ===== العمل بدون إنترنت =====
+const net = () => { $('#netPill').hidden = navigator.onLine; };
+addEventListener('online', net); addEventListener('offline', net); net();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ===== نسخة احتياطية =====
+const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
+const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+function validBackupValue(k,v){
+  if(k===quickFavoritesKey) return validQuickFavorites(v);
+  if(k==='lang') return ['ar','en'].includes(v);
+  if(k.startsWith('water-')) return Number.isInteger(v) && v>=0 && v<=WATER_MAX;
+  if(k==='theme') return v===null || ['light','dark'].includes(v);
+  if(k==='prog') return typeof v==='string' && (isProgram(v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
+  if(k==='profile') return v && ['w','h','a'].every(x=>['string','number'].includes(typeof v[x]) && String(v[x]).trim()!=='' && Number.isFinite(+v[x])) && +v.w>=25 && +v.w<=350 && +v.h>=100 && +v.h<=250 && +v.a>=18 && +v.a<=100 && ['m','f'].includes(v.g) && ['-400','0','300'].includes(String(v.goal)) && (v.act===undefined || ['1.2','1.375','1.55','1.725','1.9'].includes(String(v.act)));
+  if(k==='target') return v && ['kcal','pro','carb','fat'].every(x=>finiteNonnegative(v[x]));
+  if(k==='exercises') return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.muscle==='string' && typeof e.equip==='string' && (e.video===undefined || typeof e.video==='string') && (e.key===undefined || typeof e.key==='string') && (e.ar===undefined || typeof e.ar==='string') && (e.en===undefined || typeof e.en==='string') && [e.sets,e.reps].every(x=>['number','string'].includes(typeof x)&&Number.isInteger(+x)&&+x>0) && ['string','number'].includes(typeof e.weight) && Number.isFinite(+e.weight)&&+e.weight>=0);
+  return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.brand==='string' && ['g','kcal','pro','carb','fat'].every(x=>finiteNonnegative(e[x])) && e.g>0);
+}
+$('#exportBtn').onclick = () => {
+  const data = {}; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (backupKey(k)) data[k] = localStorage.getItem(k); } } catch(e){}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'I42FIT',version:1,data})], {type:'application/json'}));
+  a.download = `I42FIT-backup-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
+};
+$('#importFile').onchange = async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  try {
+    if(f.size > 10*1024*1024) throw Error('size');
+    const parsed = JSON.parse(await f.text());
+    if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw Error('format');
+    if(Object.hasOwn(parsed,'app') && (parsed.app!=='I42FIT' || parsed.version!==1)) throw Error('version');
+    const data = parsed.app==='I42FIT' ? parsed.data : parsed;
+    if(!data || typeof data!=='object' || Array.isArray(data)) throw Error('data');
+    const entries = Object.entries(data).filter(([k])=>backupKey(k));
+    if(!entries.length || !entries.every(([k,v])=>typeof v==='string' && validBackupValue(k,JSON.parse(v)))) throw Error('invalid');
+    const before = entries.map(([k])=>[k,localStorage.getItem(k)]);
+    try { entries.forEach(([k,v])=>localStorage.setItem(k,v)); }
+    catch(e){ before.forEach(([k,v])=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(_){} }); throw e; }
+    location.reload();
+  }
+  catch(e){ alert(t('badFile')); }
+};
+
+// ===== الرئيسية =====
+// Home screen: today's numbers, big actions, the next workout and progress, all read from saved data.
+const dayKeyOf = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+const daysAgo = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() - n); return d; };
+const exerciseLabel = e => e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
+const exerciseId = e => String(e.key || e.en || e.name || '').toLowerCase().trim();
+const estimatedMax = e => { const w = +e.weight, r = Math.min(12, +e.reps); return w > 0 && r > 0 ? w * (1 + r / 30) : 0; };
+
+// Calories burned today. Apple Health's active energy wins when it is connected; otherwise an
+// estimate from logged sets (about 2.5 minutes each at 3.5 MET) and recorded activities.
+function burnedToday() {
+  const key = today();
+  const health = store.get('healthToday', null);
+  if (health?.date === key && Number.isFinite(health.kcal)) return {kcal: health.kcal, source: 'health'};
+  const weight = Number(store.get('profile', null)?.w) || 75;
+  const perHour = met => (met - 1) * weight;
+  const sets = store.get('exercises', []).filter(e => e.date === key).reduce((a, e) => a + (+e.sets || 0), 0);
+  let kcal = perHour(3.5) * sets * 2.5 / 60;
+  const mets = {walk: 3.8, run: 7.5, hike: 6, bike: 6.8, padel: 4.5, strength: 3.5};
+  for (const s of store.get('i42-activity-sessions', [])) {
+    if (!s || dayKeyOf(new Date(s.started)) !== key) continue;
+    kcal += Number.isFinite(s.importedCalories) ? s.importedCalories : mets[s.kind] ? perHour(mets[s.kind]) * (s.seconds || 0) / 3600 : 0;
+  }
+  return {kcal, source: 'estimate'};
+}
+
+function nextPlan() {
+  const workoutDays = new Set(store.get('exercises', []).map(e => e.date).filter(Boolean));
+  if (prog === 'fullFour') {
+    const index = workoutDays.size % planDays.length;
+    const count = planDays[index].length;
+    return {index, title: (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index], count, minutes: Math.round(count * 5.5 / 5) * 5};
+  }
+  const list = programs[prog] ?? [];
+  const sets = list.reduce((a, e) => a + e[4], 0);
+  return {index: 0, title: t(prog), count: list.length, minutes: Math.max(15, Math.round(sets * 2.4 / 5) * 5)};
+}
+
+function sparkline(values) {
+  if (values.length < 2) return '';
+  const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
+  const points = values.map((v, i) => `${(i / (values.length - 1) * 76 + 2).toFixed(1)},${(22 - (v - min) / span * 18).toFixed(1)}`);
+  return `<svg viewBox="0 0 80 26" aria-hidden="true"><polyline points="${points.join(' ')}"/></svg>`;
+}
+
+function renderHome() {
+  const now = new Date();
+  const all = store.get('exercises', []);
+  const todayKey = today();
+
+  $('#homeGreeting').textContent = t(now.getHours() < 12 ? 'goodMorning' : 'goodEvening');
+  $('#homeDate').textContent = now.toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long'});
+
+  // Today: eaten, burned, left to the goal.
+  const eaten = store.get('log-' + todayKey, []).reduce((a, e) => a + (+e.kcal || 0), 0);
+  const goal = store.get('target', null)?.kcal;
+  const burned = burnedToday();
+  $('#tileEaten').textContent = fmt(eaten);
+  $('#tileBurned').textContent = fmt(burned.kcal);
+  $('#burnSource').textContent = t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate');
+  const leftTile = $('#tileLeft').closest('.today-tile');
+  if (Number.isFinite(goal) && goal > 0) {
+    const left = Math.round(goal - eaten);
+    $('#tileLeftLabel').textContent = t(left >= 0 ? 'leftLabel' : 'overLabel');
+    $('#tileLeft').textContent = fmt(Math.abs(left));
+    leftTile.classList.toggle('over', left < 0);
+    $('#todayBar').style.width = Math.min(100, eaten / goal * 100) + '%';
+    $('#todayBar').classList.toggle('over', left < 0);
+  } else {
+    $('#tileLeftLabel').textContent = t('goalLabel');
+    $('#tileLeft').textContent = '—';
+    $('#todayBar').style.width = '0';
+  }
+
+  const setsByDay = new Map();
+  for (const e of all) if (e.date) setsByDay.set(e.date, (setsByDay.get(e.date) ?? 0) + (+e.sets || 0));
+  const water = store.get(waterKey(), 0);
+  const health = store.get('healthToday', null);
+  const mini = [
+    [t('ringTrain'), fmt(setsByDay.get(todayKey) ?? 0)],
+    [t('ringWater'), `${fmt(water)}/${fmt(WATER_GOAL)}`],
+  ];
+  if (health?.date === todayKey && Number.isFinite(health.steps)) mini.push([t('steps'), fmt(health.steps)]);
+  $('#todayMini').innerHTML = mini.map(([label, value]) => `<li><span>${esc(label)}</span>${esc(value)}</li>`).join('');
+  $('#actWaterCount').textContent = `${fmt(water)} / ${fmt(WATER_GOAL)}`;
+
+  const plan = nextPlan();
+  $('#heroTitle').textContent = plan.title;
+  $('#heroMeta').textContent = `${plan.minutes.toLocaleString(loc())} ${t('minShort')} · ${plan.count.toLocaleString(loc())} ${t('exercisesWord')}`;
+
+  // Last 7 days of sets.
+  const week = [6,5,4,3,2,1,0].map(n => { const d = daysAgo(n); return {d, sets: setsByDay.get(dayKeyOf(d)) ?? 0, today: n === 0}; });
+  const peak = Math.max(1, ...week.map(w => w.sets));
+  $('#weekDays').textContent = `${week.filter(w => w.sets).length.toLocaleString(loc())}/${(7).toLocaleString(loc())} ${t('daysWord')}`;
+  $('#weekBars').innerHTML = week.map(w => `<div class="${w.today ? 'is-today' : ''}"><i class="${w.sets ? 'on' : ''}" style="height:${Math.max(6, Math.round(w.sets / peak * 100))}%"></i><span>${esc(w.today ? t('todayLabel') : w.d.toLocaleDateString(loc(), {weekday: 'short'}))}</span></div>`).join('');
+
+  // Estimated one-rep max per exercise, best per day, oldest to newest.
+  const groups = new Map();
+  for (const e of all) {
+    const max = estimatedMax(e);
+    if (!max || !e.date) continue;
+    const id = exerciseId(e);
+    const g = groups.get(id) ?? {label: exerciseLabel(e), muscle: e.muscle, days: new Map(), last: e.date};
+    g.days.set(e.date, Math.max(g.days.get(e.date) ?? 0, max));
+    if (e.date > g.last) g.last = e.date;
+    groups.set(id, g);
+  }
+  const top = [...groups.values()].sort((a, b) => b.days.size - a.days.size || b.last.localeCompare(a.last)).slice(0, 4);
+  $('#strengthList').innerHTML = top.length ? top.map(g => {
+    const values = [...g.days.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v);
+    const current = values.at(-1), change = Math.round(current - values[0]);
+    const changeText = values.length > 1 ? `${change >= 0 ? '+' : '−'}${fmt(Math.abs(change))} ${t('kg')} ${t('sinceStart')}` : t('firstRecord');
+    return `<li><span class="strength-ico">${esc(tv(g.muscle || ''))}</span>
+      <span class="strength-name"><b>${esc(g.label)}</b><small class="${change < 0 ? 'down' : ''}">${esc(changeText)}</small></span>
+      <span class="strength-val"><b>${fmt(current)} <small>${t('kg')}</small></b>${sparkline(values)}</span></li>`;
+  }).join('') : `<li class="home-empty">${t('strengthEmpty')}</li>`;
+
+  // Sets per muscle group in the last 7 days.
+  const since = dayKeyOf(daysAgo(6));
+  const perMuscle = new Map(MUSCLES.filter(m => m !== 'cardio').map(m => [m, 0]));
+  for (const e of all) if (e.date >= since && perMuscle.has(e.muscle)) perMuscle.set(e.muscle, perMuscle.get(e.muscle) + (+e.sets || 0));
+  const muscles = [...perMuscle.entries()].sort((a, b) => b[1] - a[1]);
+  const most = Math.max(10, muscles[0][1]);
+  $('#muscleList').innerHTML = muscles[0][1] ? muscles.map(([m, n], i) => `<li><span>${esc(t(m))}</span><span class="track"><i class="${i === 0 ? 'top' : ''}" style="width:${n / most * 100}%"></i></span><b>${fmt(n)}</b></li>`).join('')
+    : `<li class="home-empty">${t('musclesEmpty')}</li>`;
+}
+
+$('#heroGo').onclick = () => {
+  const plan = nextPlan();
+  selectPanel('workout');
+  if (prog === 'fullFour') { planDay = plan.index; renderProg(); }
+  const programsBox = $('#logPrograms');
+  programsBox.open = true;
+  requestAnimationFrame(() => programsBox.scrollIntoView({behavior: 'smooth', block: 'start'}));
+};
+document.querySelectorAll('[data-home-action]').forEach(button => button.onclick = () => {
+  const action = button.dataset.homeAction;
+  if (action === 'water') {
+    changeWater(1);
+    renderHome();
+    button.classList.remove('bump'); void button.offsetWidth; button.classList.add('bump');
+    return;
+  }
+  if (action === 'exercise') {
+    selectPanel('workout'); scrollTo(0, 0);
+    setExerciseFormOpen(true);
+    return;
+  }
+  // Meal: open Nutrition and start listening right away.
+  selectPanel('nutrition');
+  requestAnimationFrame(() => {
+    $('#mealMic')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    $('#mealMic')?.click();
+  });
+});
+window.i42NativeHealth = state => {
+  const key = today(), day = state?.days?.find(d => d.date === key);
+  store.set('healthToday', state?.enabled && day ? {date: key, steps: day.steps ?? null, kcal: day.kcal ?? null} : null);
+  renderLog();
+  if ($('#home').classList.contains('on')) renderHome();
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#home').classList.contains('on')) renderHome(); });
+window.__homeReady = true;
+
+// ===== رسم كل شيء (عند التشغيل وعند تغيير اللغة) =====
+function renderAll(){
+  applyStatic();
+  renderProg(); renderEx(); renderLib(); renderLog(); renderWater(); renderResults(); renderMeal(); renderFoodPicks(); renderHome();
+  if (lastStatus) status(lastStatus);
+  $('#scanMsg').textContent = t(scanKey);
+}
+renderAll();
+const initialURL = new URL(location.href);
+if (initialURL.searchParams.has('add')) {
+  initialURL.searchParams.delete('add');
+  try { history.replaceState(null, '', initialURL); } catch {}
+  openQuickAdd();
+}
+addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  const theme = store.get('theme', null);
+  if (theme) document.documentElement.dataset.theme = theme;
+  else delete document.documentElement.dataset.theme;
+  ex = store.get('exercises', []);
+  logDate = today();
+  log = store.get('log-'+logDate, []);
+  const savedLanguage = store.get('lang', 'ar');
+  if (savedLanguage !== lang) {
+    lang = savedLanguage;
+    renderAll();
+  } else {
+    renderEx();
+    refreshPlanHistory();
+    renderLog();
+  }
+});
+addEventListener('storage', event => {
+  if (event.key === 'exercises') {
+    ex = store.get('exercises', []);
+    renderEx();
+    refreshPlanHistory();
+  }
+  if (event.key === 'log-'+logDate) {
+    log = store.get('log-'+logDate, []);
+    renderLog();
+  }
+  if (event.key === 'target') renderLog();
+  if (quickAdd.open && (event.key === quickFavoritesKey || event.key === 'exercises' || /^log-\d/.test(event.key))) renderQuickAdd();
+});
+</script>
+</body>
+</html>

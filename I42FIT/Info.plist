@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+  <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+  <key>CFBundleName</key><string>I42FIT</string>
+  <key>CFBundleDisplayName</key><string>I42FIT</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+  <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+  <key>CFBundleDevelopmentRegion</key><string>ar</string>
+  <key>UILaunchScreen</key><dict/>
+  <key>UIBackgroundModes</key><array><string>location</string><string>bluetooth-central</string></array>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>يسجل I42FIT مسار النشاط الذي تبدأه، ويواصل تسجيل الموقع عند قفل الشاشة حتى تنهي الجلسة.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>يتصل I42FIT بساعتك أو حساسك الذي تختاره لقراءة النبض أو وتيرة الخطوات أثناء النشاط.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>يستخدم I42FIT الكاميرا لتصوير طبق وتحليل مكوناته أو لمسح باركود الأغذية عند اختيارك.</string>
+  <key>NSHealthShareUsageDescription</key>
+  <string>يعرض I42FIT الخطوات والسعرات النشطة من تطبيق صحتي، بما فيها البيانات التي تزامنها Apple Watch. يمكنه قراءة التمارين والمسارات التي يحفظها لربط المسار بالتمرين.</string>
+  <key>NSHealthUpdateUsageDescription</key>
+  <string>يحفظ I42FIT التمارين التي تنهيها في التطبيق مع مدتها ومسافتها ومسار GPS عند توفره، بعد تفعيل الربط.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>يسجّل I42FIT وصف الوجبة عند الضغط على زر التسجيل.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>يحوّل I42FIT وصف الوجبة إلى نص. قد تستخدم ميزة التعرّف على الكلام خدمة Apple حسب اللغة والجهاز.</string>
+  <key>NSMotionUsageDescription</key>
+  <string>يستخدم I42FIT عدّاد الخطوات في iPhone لحساب خطوات جلسة النشاط.</string>
+  <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>يحفظ I42FIT بطاقة المسار أو الصورة المركّبة في تطبيق الصور عند اختيارك حفظها.</string>
+</dict>
+</plist>
