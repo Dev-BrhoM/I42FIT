@@ -7,6 +7,9 @@ document.getElementById('app-header').innerHTML = `<header class="app-header">
     </div>
     <div class="tools">
       <span class="pill" id="netPill" hidden data-i18n="offline"></span>
+      <a class="header-icon" id="settingsLink" href="activity.html#settings" aria-label="الإعدادات" data-i18n-aria="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </a>
     </div>
   </header>`;
 
@@ -14,6 +17,9 @@ const navigationIcon = path => `<svg viewBox="0 0 24 24" aria-hidden="true" focu
 document.getElementById('app-bottom-navigation').innerHTML = `
   <nav class="bottom-nav" id="app-navigation" aria-label="التنقل الرئيسي" data-i18n-aria="navigation">
     <div class="bottom-nav-links">
+      <a class="tab" href="gym-app.html?tab=home" data-t="home">
+        ${navigationIcon('M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1Z')}<span data-i18n="home">الرئيسية</span>
+      </a>
       <a class="tab" href="gym-app.html?tab=workout" data-t="workout">
         ${navigationIcon('M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10')}<span data-i18n="workouts">التمارين</span>
       </a>
@@ -26,9 +32,6 @@ document.getElementById('app-bottom-navigation').innerHTML = `
       <a class="tab" href="activity.html#log" data-view="log">
         ${navigationIcon('M7 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm1 5h8m-8 4h8m-8 4h5')}<span data-i18n="log">السجل</span>
       </a>
-      <a class="tab" href="activity.html#settings" data-view="settings">
-        ${navigationIcon('M4 7h16M4 17h16M9 4v6m6 4v6')}<span data-i18n="settings">الإعدادات</span>
-      </a>
     </div>
   </nav>`;
 
@@ -38,6 +41,7 @@ if (document.body.dataset.page === 'activity') {
     const hash = location.hash.slice(1);
     const view = ['log', 'settings'].includes(hash) ? hash : 'activity';
     document.body.dataset.view = view;
+    document.getElementById('settingsLink')?.classList.toggle('on', view === 'settings');
     for (const tab of views) {
       const selected = tab.dataset.view === view;
       tab.classList.toggle('on', selected);

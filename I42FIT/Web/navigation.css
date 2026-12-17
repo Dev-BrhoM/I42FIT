@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
   --bg: #edf3f9;
-  --surface: #fff;
+  --surface: #ffffff;
   --surface2: #e5edf6;
   --text: #14243a;
   --muted: #526680;
   --line: #ccd9e8;
   --accent: #09699c;
-  --accent-ink: #fff;
+  --accent-ink: #ffffff;
   --accent-soft: #d9eefb;
   --action: #0b6fc4;
   --action-2: #3d55d6;
   --action-pressed: #095194;
-  --action-ink: #fff;
+  --action-ink: #ffffff;
   --energy: #a13e12;
   --energy-soft: #fff0e6;
   --protein: #9c3158;
@@ -21,9 +21,12 @@
   --carbs-soft: #e9f1ff;
   --fat: #056e61;
   --fat-soft: #e1f5ef;
+  --ring-move: #e0457a;
+  --ring-train: #0b6fc4;
+  --ring-water: #0a9e8a;
   --sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --card-radius: 20px;
-  --control-radius: 12px;
+  --card-radius: 26px;
+  --control-radius: 14px;
   --bottom-nav-height: 72px;
   --nav-offset: 10px;
   --nav-shadow: 0 8px 28px rgb(16 39 64 / 16%);
@@ -55,6 +58,9 @@
     --carbs-soft: #223555;
     --fat: #6be5bf;
     --fat-soft: #173d40;
+    --ring-move: #ff7aa2;
+    --ring-train: #5cc8ff;
+    --ring-water: #6be5bf;
     --nav-shadow: 0 10px 30px rgb(0 0 0 / 32%);
     --card-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 22%);
     --glow: rgb(92 200 255 / 12%);
@@ -83,6 +89,9 @@
   --carbs-soft: #223555;
   --fat: #6be5bf;
   --fat-soft: #173d40;
+  --ring-move: #ff7aa2;
+  --ring-train: #5cc8ff;
+  --ring-water: #6be5bf;
   --nav-shadow: 0 10px 30px rgb(0 0 0 / 32%);
   --card-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 8px 24px rgb(0 0 0 / 22%);
   --glow: rgb(92 200 255 / 12%);
@@ -127,8 +136,9 @@ body.has-bg .card {
   background: var(--glass-surface); -webkit-backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); backdrop-filter: blur(var(--panel-blur, 16px)) saturate(1.2); }
 body.has-bg .bottom-nav { background: color-mix(in srgb, var(--surface) max(var(--panel-alpha, 80%), 45%), transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 body.has-bg :is(.sub, .page-heading, .app-header) { text-shadow: 0 1px 8px color-mix(in srgb, var(--bg) 80%, transparent); }
-:is(.btn, button.primary):not(.ghost, .secondary) { background: linear-gradient(135deg, var(--action), var(--action-2)); box-shadow: 0 4px 14px color-mix(in srgb, var(--action) 30%, transparent); }
-.btn.secondary { background: transparent; color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: none; }
+:is(.btn, button.primary):not(.ghost, .secondary) { background: linear-gradient(135deg, var(--action), var(--action-2)); color: var(--action-ink); border-radius: 99px; font-weight: 700; box-shadow: 0 6px 18px color-mix(in srgb, var(--action) 30%, transparent); }
+.btn.secondary { background: transparent; color: var(--accent); border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 99px; box-shadow: none; }
+.card { border-color: var(--line) !important; }
 body::before {
   content: "";
   position: fixed;
@@ -146,7 +156,7 @@ body::before {
     max(16px, env(safe-area-inset-left));
 }
 h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.3; }
-h2 { font-size: clamp(1.4rem, 4.5vw, 1.75rem); margin-bottom: 4px; }
+h2 { font-size: clamp(1.6rem, 6vw, 2rem); margin-bottom: 4px; letter-spacing: -.01em; font-weight: 800; }
 h3 { font-size: 1.12rem; }
 .page-heading { display: flex; align-items: center; gap: 6px; }
 .page-heading > svg {
@@ -172,8 +182,10 @@ h3 { font-size: 1.12rem; }
   margin-inline: auto;
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 25px;
-  background: var(--surface);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   box-shadow: var(--nav-shadow);
 }
 .bottom-nav-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
@@ -184,7 +196,7 @@ h3 { font-size: 1.12rem; }
   gap: 3px;
   min-height: calc(var(--bottom-nav-height) - 14px);
   padding: 3px 1px;
-  border-radius: 17px;
+  border-radius: 99px;
   color: var(--muted);
   font: 600 .77rem/1.3 var(--sans);
   text-align: center;
@@ -200,7 +212,8 @@ h3 { font-size: 1.12rem; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.bottom-nav .tab.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.bottom-nav .tab.on { background: var(--accent-soft); color: var(--accent); }
+.bottom-nav .tab.on svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
 .bottom-nav .tab.on svg { stroke-width: 2.2; }
 .bottom-nav .tab:focus-visible { outline-offset: -3px; }
 
@@ -209,9 +222,9 @@ h3 { font-size: 1.12rem; }
 .logo { display: block; width: 30px; height: 30px; border-radius: 9px; flex: none; }
 .word { direction: ltr; font-size: 1.25rem; letter-spacing: -.04em; line-height: 1; }
 .word span { color: var(--accent); }
-.seg { display: flex; background: var(--surface2); border-radius: var(--control-radius); padding: 3px; gap: 2px; }
-.seg button { min-height: 44px; border: 0; background: transparent; color: var(--muted); font: 600 .9rem var(--sans); min-width: 44px; padding: 0 10px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
-.seg button.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+.seg { display: flex; background: var(--surface2); border-radius: 99px; padding: 4px; gap: 2px; }
+.seg button { min-height: 44px; border: 0; background: transparent; color: var(--muted); font: 600 .9rem var(--sans); min-width: 44px; padding: 0 14px; border-radius: 99px; cursor: pointer; display: grid; place-items: center; }
+.seg button.on { background: linear-gradient(135deg, var(--action), var(--action-2)); color: var(--action-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
 
 .app-header .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
 :is(.btn, button.primary):active { filter: brightness(1.08); }
@@ -223,3 +236,8 @@ h3 { font-size: 1.12rem; }
 
 /* Keep the tab bar out of the way while typing, so it never covers the field above the keyboard. */
 body:has(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"]):focus, textarea:focus) :is(.bottom-nav, .rest-timer, .quick-toast) { display: none !important; }
+
+/* Header round icon button (settings). */
+.header-icon { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.header-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.header-icon.on { background: linear-gradient(135deg, var(--action), var(--action-2)); color: var(--action-ink); border-color: transparent; }

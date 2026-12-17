@@ -120,10 +120,16 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         UIApplication.shared.applicationState != .background && isActivity(displayedURL) && isActivity(webView.url)
     }
 
+    /// Health totals also feed the Home screen, which lives on the gym page.
+    private var canPublishHealth: Bool {
+        let onAppPage = { (url: URL?) in self.isActivity(url) || self.isGym(url) }
+        return UIApplication.shared.applicationState != .background && onAppPage(displayedURL) && onAppPage(webView.url)
+    }
+
     @objc private func publish() {
         publishWorkout()
         publishSensors()
-        let shouldMonitor = canPublish
+        let shouldMonitor = canPublishHealth
         health.setMonitoring(shouldMonitor)
         if shouldMonitor {
             publishHealth()
@@ -137,7 +143,7 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
     }
 
     private func publishHealth() {
-        guard canPublish else { return }
+        guard canPublishHealth else { return }
         send(health.state, to: "i42NativeHealth")
     }
 

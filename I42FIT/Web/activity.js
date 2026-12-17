@@ -35,7 +35,7 @@ const labels = {
     useGPS: 'تسجيل المسار والمسافة بالـGPS', trackingNoGPS: 'الجلسة جارية. تسجيل المسافة والمسار متوقف.',
     distanceChart: 'المسافة مع الوقت', distanceEmpty: 'يظهر المخطط بعد تسجيل مسافة بالـGPS.', distanceHelp: 'حرّك المؤشر لعرض نقطة المسافة على الخريطة.',
 
-    workouts: 'التمارين', nutrition: 'التغذية', navigation: 'التنقل الرئيسي',
+    workouts: 'التمارين', nutrition: 'التغذية', home: 'الرئيسية', navigation: 'التنقل الرئيسي',
     googleEndpoint: 'افتح نقطة نهاية المسار في خرائط Google',
     pace: 'دقيقة / كم', speed: 'كم / ساعة', heartLive: 'النبض (نبضة/د)', heartAverage: 'متوسط النبض',
     heartMax: 'أقصى نبض', cadence: 'خطوة / دقيقة', splits: 'تقسيمات الكيلومتر', splitTime: 'زمن كل كم',
@@ -125,7 +125,7 @@ const labels = {
     useGPS: 'Record route and distance with GPS', trackingNoGPS: 'Session in progress. Distance and route recording are off.',
     distanceChart: 'Distance over time', distanceEmpty: 'The chart appears after recording GPS distance.', distanceHelp: 'Move the slider to show that point on the map.',
 
-    workouts: 'Workouts', nutrition: 'Nutrition', navigation: 'Main navigation',
+    workouts: 'Workouts', nutrition: 'Nutrition', home: 'Home', navigation: 'Main navigation',
     googleEndpoint: 'Open route endpoint in Google Maps',
     pace: 'Min / km', speed: 'Km / h', heartLive: 'Heart rate (bpm)', heartAverage: 'Avg. heart rate',
     heartMax: 'Peak heart rate', cadence: 'Steps / min', splits: 'Kilometer splits', splitTime: 'Time per km',
@@ -247,6 +247,7 @@ function applyLanguage() {
     element.placeholder = t(element.dataset.placeholder);
   });
   $('app-navigation').setAttribute('aria-label', t('navigation'));
+  $('settingsLink')?.setAttribute('aria-label', t('settings'));
   $('route-preview').setAttribute('aria-label', t('mapAlt'));
   $('distance-scrubber').setAttribute('aria-label', t('distanceChart'));
   document.querySelectorAll('#themeSeg button').forEach(button => {
@@ -1882,6 +1883,8 @@ if (nativeTracker) {
     $('health-disconnect').hidden = !state.enabled;
     const today = dayKey(Date.now());
     const totals = state.days?.find(day => day.date === today);
+    // Shared with the Home screen (gym-app.html), which shows today's steps.
+    try { localStorage.setItem('healthToday', JSON.stringify(state.enabled && totals ? {date: today, steps: totals.steps ?? null, kcal: totals.kcal ?? null} : null)); } catch {}
     const hasSteps = state.enabled && Number.isFinite(totals?.steps);
     const hasCalories = state.enabled && Number.isFinite(totals?.kcal);
     $('activity-health').hidden = !(hasSteps || hasCalories);
