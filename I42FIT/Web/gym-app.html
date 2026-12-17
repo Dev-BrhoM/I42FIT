@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=35">
+<link rel="stylesheet" href="navigation.css?v=36">
 <script src="app-theme.js?v=1" defer></script>
 <script src="app-background.js?v=4" defer></script>
 <title>I42FIT</title>
@@ -266,92 +266,82 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 [data-nutrient="calories"] .nutrient-value small{display:inline}
 @media (max-width:520px){ .food{flex-wrap:wrap} .food .add{width:100%} .food .add input{flex:1;width:auto} }
 /* ===== Home ===== */
-.home-hello{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
-.home-avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);border:2px solid color-mix(in srgb,var(--accent) 45%,transparent)}
-.home-avatar svg{width:28px;height:28px;fill:var(--accent)}
-.home-hello h2{margin:0;font-size:clamp(1.7rem,7vw,2.1rem)}
-.home-date{margin:0;color:var(--muted);font-size:.95rem}
-.week-strip{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.week-strip li{display:grid;gap:2px;justify-items:center;padding:10px 0 8px;border-radius:99px;color:var(--muted);font-size:.78rem;font-weight:600}
-.week-strip li b{font-size:1.25rem;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2}
-.week-strip li i{height:8px;font-style:normal;font-size:.75rem;line-height:8px;color:var(--accent)}
-.week-strip li i.dot::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);vertical-align:middle}
-.week-strip li i.done::before{content:"✓";font-weight:800}
-.week-strip li.today{background:linear-gradient(160deg,var(--action),var(--action-2));color:var(--action-ink);box-shadow:0 8px 22px color-mix(in srgb,var(--action) 30%,transparent)}
-.week-strip li.today b,.week-strip li.today i{color:var(--action-ink)}
-.week-strip li.today i.dot::before{background:var(--action-ink)}
-.hero-card{position:relative;overflow:hidden;margin-bottom:14px;padding:22px 20px 20px;border-radius:var(--card-radius);color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgb(92 200 255 / 38%),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgb(111 141 255 / 30%),transparent 60%),linear-gradient(150deg,#16294a,#0a1220 75%);border:1px solid rgb(99 206 255 / 25%);box-shadow:var(--card-shadow)}
-.hero-art{position:absolute;inset-block-start:-18px;inset-inline-end:-30px;width:210px;height:210px;fill:none;stroke:rgb(99 206 255 / 55%);stroke-width:2;opacity:.55;pointer-events:none}
-[dir=rtl] .hero-art{transform:scaleX(-1)}
-.hero-art path{stroke-width:5;stroke-linecap:round;stroke:color-mix(in srgb,#fff 22%,transparent)}
-.hero-kicker{position:relative;display:inline-block;color:#9bd9ff;font-weight:700;font-size:.92rem}
-.hero-card h3{position:relative;margin:4px 0 2px;font-size:clamp(1.7rem,7.5vw,2.2rem);font-weight:800;letter-spacing:-.01em;color:#fff}
-.hero-meta{position:relative;margin:0 0 16px;color:rgb(255 255 255 / 78%)}
-.hero-go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;font-size:1.05rem}
-.hero-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-[dir=rtl] .hero-go svg{transform:scaleX(-1)}
+.home-hello{margin:2px 0 14px}
+.home-hello h2{margin:0;font-size:clamp(1.6rem,7vw,2rem)}
+.home-date{margin:0;color:var(--muted)}
 .home-card{padding:18px}
 .home-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.home-card-head h3{font-size:1.2rem;font-weight:800}
-.home-hint{color:var(--muted);font-size:.85rem;margin:-6px 0 12px}
-.home-card-head .home-hint{margin:0}
-.home-pill{padding:3px 12px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}
-.rings-row{display:flex;align-items:center;gap:18px}
-.rings{position:relative;width:132px;height:132px;flex:none}
-.rings svg{width:100%;height:100%;transform:rotate(-90deg)}
-.rings circle{fill:none;stroke-width:11;stroke-linecap:round}
-.rings .track{opacity:.18}
-.rings .bar{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
-.rings-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:ltr;font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums}
-.rings-center small{font-size:.75rem;color:var(--muted)}
-.ring-legend{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;min-width:0}
-.ring-legend li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:.92rem}
-.ring-legend .swatch{width:10px;height:10px;border-radius:50%}
-.ring-legend span{color:var(--muted)}
-.ring-legend b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ring-legend b small{color:var(--muted);font-weight:500;font-size:.78rem}
-.steps-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.steps-row>div:first-child{display:grid}
-.steps-label{color:var(--muted);font-size:.9rem}
-.steps-row b{font-size:1.9rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
-.steps-row small{color:var(--muted);font-size:.8rem}
-.steps-bars{display:flex;align-items:flex-end;gap:6px;height:56px}
-.steps-bars span{width:9px;border-radius:99px;background:var(--ring-train)}
-.steps-bars span:last-child{background:var(--ring-move)}
-.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
-.qa{display:grid;justify-items:center;gap:8px;padding:6px 0;border:0;background:none;color:var(--text);font:600 .9rem var(--sans);text-decoration:none;cursor:pointer}
-.qa-ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center}
-.qa-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.qa-train{background:color-mix(in srgb,var(--ring-train) 20%,var(--surface));color:var(--ring-train)}
-.qa-meal{background:color-mix(in srgb,var(--ring-move) 22%,var(--surface));color:var(--ring-move)}
-.qa-water{background:color-mix(in srgb,var(--ring-water) 22%,var(--surface));color:var(--ring-water)}
-.qa-run{background:color-mix(in srgb,var(--energy) 22%,var(--surface));color:var(--energy)}
-.qa.bump .qa-ico{animation:qa-bump .45s ease}
+.home-card-head h3{font-size:1.15rem;font-weight:800}
+.home-hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.home-pill{padding:3px 12px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.today-tile{display:grid;gap:2px;padding:12px 10px;border-radius:18px;background:var(--surface2);min-width:0}
+.today-tile span{font-size:.88rem;font-weight:600;color:var(--muted)}
+.today-tile b{font-size:clamp(1.35rem,6vw,1.7rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.today-tile small{font-size:.78rem;color:var(--muted)}
+.tile-eat b{color:var(--carbs)}
+.tile-burn{background:var(--energy-soft)}
+.tile-burn b,.tile-burn span{color:var(--energy)}
+.tile-left b{color:var(--fat)}
+.tile-left.over b{color:var(--protein)}
+.today-bar{height:8px;margin:14px 0 4px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.today-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--action),var(--action-2));transition:width .6s ease}
+.today-bar i.over{background:var(--protein)}
+.today-mini{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.today-mini li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface2);font-size:.9rem;font-weight:600}
+.today-mini li span{color:var(--muted);font-weight:500}
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.home-action{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);font:700 1rem var(--sans);text-align:start;text-decoration:none;cursor:pointer;box-shadow:var(--card-shadow)}
+.ha-text{display:grid;line-height:1.25}
+.ha-text small{color:var(--muted);font-weight:600;font-size:.82rem}
+.ha-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center}
+.ha-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ha-meal{background:var(--protein-soft);color:var(--protein)}
+.ha-train{background:var(--accent-soft);color:var(--accent)}
+.ha-water{background:var(--carbs-soft);color:var(--carbs)}
+.ha-run{background:var(--energy-soft);color:var(--energy)}
+.home-action.bump .ha-ico{animation:qa-bump .45s ease}
 @keyframes qa-bump{40%{transform:scale(1.15)}}
-.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:120px}
+.hero-card{position:relative;overflow:hidden;margin-bottom:14px;padding:20px;border-radius:var(--card-radius);color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgb(92 200 255 / 38%),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgb(111 141 255 / 30%),transparent 60%),linear-gradient(150deg,#16294a,#0a1220 75%);border:1px solid rgb(99 206 255 / 25%);box-shadow:var(--card-shadow)}
+.hero-art{position:absolute;inset-block-start:-30px;inset-inline-end:-40px;width:190px;height:190px;fill:none;stroke:rgb(99 206 255 / 45%);stroke-width:2;pointer-events:none}
+[dir=rtl] .hero-art{transform:scaleX(-1)}
+.hero-kicker{position:relative;color:#9bd9ff;font-weight:700;font-size:.92rem}
+.hero-card h3{position:relative;margin:2px 0;font-size:clamp(1.5rem,6.5vw,1.9rem);font-weight:800;color:#fff}
+.hero-meta{position:relative;margin:0 0 14px;color:rgb(255 255 255 / 82%)}
+.hero-go{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;font-size:1.05rem}
+.hero-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .hero-go svg{transform:scaleX(-1)}
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px}
 .week-bars div{display:grid;grid-template-rows:1fr auto;gap:6px;height:100%;justify-items:center}
 .week-bars i{align-self:end;width:100%;max-width:26px;min-height:6px;border-radius:99px;background:var(--surface2)}
-.week-bars i.on{background:var(--ring-train)}
-.week-bars .is-today i{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
-.week-bars span{font-size:.75rem;color:var(--muted);font-weight:600}
+.week-bars i.on{background:linear-gradient(180deg,var(--action),var(--action-2))}
+.week-bars .is-today span{color:var(--accent);font-weight:800}
+.week-bars span{font-size:.8rem;color:var(--muted);font-weight:600}
+.home-more summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:1.15rem;font-weight:800;cursor:pointer;list-style:none}
+.home-more summary::-webkit-details-marker{display:none}
+.home-more summary::after{content:"";width:10px;height:10px;border-inline-end:2.5px solid var(--accent);border-block-end:2.5px solid var(--accent);transform:rotate(45deg);margin-inline-end:6px;transition:transform .2s}
+.home-more[open] summary::after{transform:rotate(-135deg)}
+.home-sub{margin:16px 0 4px;font-size:1.02rem}
 .strength-list,.muscle-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .strength-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-.strength-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--surface2);color:var(--accent);font-size:.72rem;font-weight:700;text-align:center;line-height:1.15;padding:4px}
-.strength-name b{display:block;font-size:1rem;line-height:1.3}
-.strength-name small{color:var(--fat);font-weight:600;font-size:.82rem}
-.strength-name small.down{color:var(--ring-move)}
+.strength-ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700;text-align:center;line-height:1.15;padding:4px}
+.strength-name b{display:block;line-height:1.3}
+.strength-name small{color:var(--fat);font-weight:600;font-size:.85rem}
+.strength-name small.down{color:var(--protein)}
 .strength-val{display:grid;justify-items:end;gap:2px}
-.strength-val b{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
-.strength-val b small{font-size:.75rem;color:var(--muted);font-weight:500}
-.strength-val svg{width:84px;height:26px;fill:none;stroke:var(--ring-train);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.strength-val b{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.strength-val b small{font-size:.78rem;color:var(--muted);font-weight:500}
+.strength-val svg{width:80px;height:26px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] .strength-val svg{transform:scaleX(-1)}
+.muscle-list{margin-top:10px}
 .muscle-list li{display:grid;grid-template-columns:6.5em 1fr 2em;align-items:center;gap:10px;font-weight:600}
 .muscle-list .track{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
-.muscle-list .track i{display:block;height:100%;border-radius:99px;background:var(--energy)}
-.muscle-list .track i.top{background:var(--ring-train)}
+.muscle-list .track i{display:block;height:100%;border-radius:99px;background:var(--carbs)}
+.muscle-list .track i.top{background:linear-gradient(90deg,var(--action),var(--action-2))}
 .muscle-list b{text-align:end;font-variant-numeric:tabular-nums}
 .home-empty{color:var(--muted);font-size:.92rem;margin:0}
-@media (prefers-reduced-motion:reduce){.rings .bar{transition:none}.qa.bump .qa-ico{animation:none}}
+.kcal-burned{margin:4px 0 0;color:var(--energy);font-weight:600;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.today-bar i{transition:none}.home-action.bump .ha-ico{animation:none}}
 </style>
 </head>
 <body>
@@ -362,21 +352,35 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
   <!-- الرئيسية -->
   <section class="panel" id="home" aria-labelledby="homeGreeting">
     <div class="home-hello">
-      <div class="home-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12Z"/></svg></div>
       <div class="home-hello-text">
         <h2 id="homeGreeting"></h2>
         <p class="home-date" id="homeDate"></p>
       </div>
     </div>
 
-    <ol class="week-strip" id="weekStrip" aria-label=""></ol>
+    <section class="card home-card today-card" aria-labelledby="todayTitle">
+      <div class="home-card-head"><h3 id="todayTitle" data-i18n="todaySummary"></h3><span class="home-pill" id="burnSource"></span></div>
+      <div class="today-grid">
+        <div class="today-tile tile-eat"><span data-i18n="eatenLabel"></span><b id="tileEaten"></b><small data-i18n="kcal"></small></div>
+        <div class="today-tile tile-burn"><span data-i18n="burnedLabel"></span><b id="tileBurned"></b><small data-i18n="kcal"></small></div>
+        <div class="today-tile tile-left"><span id="tileLeftLabel" data-i18n="leftLabel"></span><b id="tileLeft"></b><small data-i18n="kcal"></small></div>
+      </div>
+      <div class="today-bar" aria-hidden="true"><i id="todayBar"></i></div>
+      <ul class="today-mini" id="todayMini"></ul>
+    </section>
+
+    <div class="home-actions">
+      <button type="button" class="home-action" data-home-action="meal"><span class="ha-ico ha-meal"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0M12 18v3"/></svg></span><span data-i18n="actMeal"></span></button>
+      <button type="button" class="home-action" data-home-action="exercise"><span class="ha-ico ha-train"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span data-i18n="actExercise"></span></button>
+      <button type="button" class="home-action" data-home-action="water"><span class="ha-ico ha-water"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg></span><span class="ha-text"><span data-i18n="actWater"></span><small id="actWaterCount"></small></span></button>
+      <a class="home-action" href="activity.html#activity"><span class="ha-ico ha-run"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span data-i18n="actActivity"></span></a>
+    </div>
 
     <section class="hero-card" aria-labelledby="heroTitle">
       <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="140" cy="70" r="70" />
         <circle cx="140" cy="70" r="46" />
         <circle cx="140" cy="70" r="22" />
-        <path d="M40 160h120M52 140v40M66 146v28M134 146v28M148 140v40" />
       </svg>
       <span class="hero-kicker" data-i18n="todayWorkout"></span>
       <h3 id="heroTitle"></h3>
@@ -384,40 +388,19 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
       <button class="btn hero-go" type="button" id="heroGo"><span data-i18n="startWorkout"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
     </section>
 
-    <section class="card home-card" aria-labelledby="ringsTitle">
-      <div class="home-card-head"><h3 id="ringsTitle" data-i18n="todayActivity"></h3></div>
-      <div class="rings-row">
-        <div class="rings" id="homeRings" role="img"></div>
-        <ul class="ring-legend" id="ringLegend"></ul>
-      </div>
-      <div class="steps-row" id="stepsRow" hidden>
-        <div><span class="steps-label" data-i18n="steps"></span><b id="stepsValue"></b><small data-i18n="stepsHealth"></small></div>
-        <div class="steps-bars" id="stepsBars" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <div class="quick-actions">
-      <button type="button" class="qa" data-home-action="exercise"><span class="qa-ico qa-train"><svg viewBox="0 0 24 24"><path d="M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10"/></svg></span><span data-i18n="qaExercise"></span></button>
-      <button type="button" class="qa" data-home-action="meal"><span class="qa-ico qa-meal"><svg viewBox="0 0 24 24"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11-9h-4V8a5 5 0 0 1 4-5v18"/></svg></span><span data-i18n="qaMeal"></span></button>
-      <button type="button" class="qa" data-home-action="water"><span class="qa-ico qa-water"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg></span><span id="qaWaterLabel"></span></button>
-      <a class="qa" href="activity.html#activity"><span class="qa-ico qa-run"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span data-i18n="qaActivity"></span></a>
-    </div>
-
     <section class="card home-card" aria-labelledby="weekTitle">
       <div class="home-card-head"><h3 id="weekTitle" data-i18n="weekActivity"></h3><span class="home-pill" id="weekDays"></span></div>
       <div class="week-bars" id="weekBars"></div>
     </section>
 
-    <section class="card home-card" aria-labelledby="strengthTitle">
-      <div class="home-card-head"><h3 id="strengthTitle" data-i18n="strengthTitle"></h3></div>
+    <details class="card home-card home-more">
+      <summary><span data-i18n="progressTitle"></span></summary>
+      <h3 class="home-sub" data-i18n="strengthTitle"></h3>
       <p class="home-hint" data-i18n="strengthHint"></p>
       <ul class="strength-list" id="strengthList"></ul>
-    </section>
-
-    <section class="card home-card" aria-labelledby="musclesTitle">
-      <div class="home-card-head"><h3 id="musclesTitle" data-i18n="musclesTitle"></h3><span class="home-hint" data-i18n="workSets"></span></div>
+      <h3 class="home-sub" data-i18n="musclesTitle"></h3>
       <ul class="muscle-list" id="muscleList"></ul>
-    </section>
+    </details>
   </section>
 
   <!-- التمارين -->
@@ -543,6 +526,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         </div>
       </div>
       <p class="kcal-left" id="kcalLeft" role="status"></p>
+      <p class="kcal-burned" id="kcalBurned"></p>
       <div class="water" id="water">
         <span class="water-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"/></svg><span data-i18n="water"></span></span>
         <span class="water-count" id="waterCount" aria-live="polite"></span>
@@ -869,7 +853,10 @@ Object.assign(T.ar, {
   steps:'الخطوات', stepsHealth:'من Apple Health', qaExercise:'تمرين', qaMeal:'وجبة', qaWater:'ماء', qaActivity:'نشاط',
   weekActivity:'آخر ٧ أيام', daysWord:'أيام', strengthTitle:'قوتك التقديرية', strengthHint:'أقصى وزن لتكرار واحد، محسوب من مجموعاتك.',
   strengthEmpty:'سجّل تمارين بأوزان لتظهر قوتك هنا.', sinceStart:'منذ البداية', firstRecord:'أول تسجيل', musclesTitle:'عضلات هذا الأسبوع',
-  workSets:'مجموعات', musclesEmpty:'لا توجد تمارين في آخر ٧ أيام.'
+  workSets:'مجموعات', musclesEmpty:'لا توجد تمارين في آخر ٧ أيام.',
+  todaySummary:'يومك', eatenLabel:'أكلت', burnedLabel:'حرقت', leftLabel:'المتبقي', overLabel:'زيادة', goalLabel:'الهدف',
+  burnHealth:'من Apple Health', burnEstimate:'تقديري', actMeal:'سجّل وجبة', actExercise:'أضف تمرين', actWater:'كوب ماء',
+  actActivity:'ابدأ نشاط', progressTitle:'تقدّمك', burnedLine:'🔥 حرقت اليوم {n} سعرة ({s})'
 });
 Object.assign(T.en, {
   home:'Home', goodMorning:'Good morning', goodEvening:'Good evening', todayWorkout:'Up next', startWorkout:'Start workout',
@@ -877,7 +864,10 @@ Object.assign(T.en, {
   steps:'Steps', stepsHealth:'From Apple Health', qaExercise:'Exercise', qaMeal:'Meal', qaWater:'Water', qaActivity:'Activity',
   weekActivity:'Last 7 days', daysWord:'days', strengthTitle:'Estimated strength', strengthHint:'One-rep max estimated from your sets.',
   strengthEmpty:'Log exercises with weights to see your strength here.', sinceStart:'since start', firstRecord:'First record', musclesTitle:'Muscles this week',
-  workSets:'work sets', musclesEmpty:'No workouts in the last 7 days.'
+  workSets:'work sets', musclesEmpty:'No workouts in the last 7 days.',
+  todaySummary:'Today', eatenLabel:'Eaten', burnedLabel:'Burned', leftLabel:'Left', overLabel:'Over', goalLabel:'Goal',
+  burnHealth:'From Apple Health', burnEstimate:'Estimated', actMeal:'Log a meal', actExercise:'Add exercise', actWater:'Glass of water',
+  actActivity:'Start activity', progressTitle:'Your progress', burnedLine:'🔥 Burned {n} kcal today ({s})'
 });
 let lang = store.get('lang', 'ar');
 const t = k => (T[lang] && T[lang][k]) ?? T.ar[k] ?? k;
@@ -2368,6 +2358,9 @@ function renderLog(){
   } else {
     left.innerHTML = `<a href="activity.html#settings">${esc(t('setGoal'))}</a>`;
   }
+  const burned = burnedToday();
+  $('#kcalBurned').textContent = burned.kcal >= 1
+    ? t('burnedLine').replace('{n}', fmt(burned.kcal)).replace('{s}', t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate')) : '';
 }
 $('#logBody').onclick = ev => { const i = ev.target.dataset.rm; if (i !== undefined){ const oldDate = logDate; syncDay(); if(oldDate !== logDate || !/^\d+$/.test(i) || +i >= log.length) return; log.splice(i,1); saveLog(); } };
 $('#clearLog').onclick = () => { syncDay(); const confirmedDate = logDate; if (confirm(t('clearConfirm'))) { syncDay(); if(logDate !== confirmedDate) return; log = []; saveLog(); } };
@@ -2613,101 +2606,100 @@ $('#importFile').onchange = async ev => {
 };
 
 // ===== الرئيسية =====
-// Home screen: today's plan, activity rings, quick actions and progress, all read from saved data.
+// Home screen: today's numbers, big actions, the next workout and progress, all read from saved data.
 const dayKeyOf = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
 const daysAgo = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() - n); return d; };
 const exerciseLabel = e => e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
 const exerciseId = e => String(e.key || e.en || e.name || '').toLowerCase().trim();
 const estimatedMax = e => { const w = +e.weight, r = Math.min(12, +e.reps); return w > 0 && r > 0 ? w * (1 + r / 30) : 0; };
 
+// Calories burned today. Apple Health's active energy wins when it is connected; otherwise an
+// estimate from logged sets (about 2.5 minutes each at 3.5 MET) and recorded activities.
+function burnedToday() {
+  const key = today();
+  const health = store.get('healthToday', null);
+  if (health?.date === key && Number.isFinite(health.kcal)) return {kcal: health.kcal, source: 'health'};
+  const weight = Number(store.get('profile', null)?.w) || 75;
+  const perHour = met => (met - 1) * weight;
+  const sets = store.get('exercises', []).filter(e => e.date === key).reduce((a, e) => a + (+e.sets || 0), 0);
+  let kcal = perHour(3.5) * sets * 2.5 / 60;
+  const mets = {walk: 3.8, run: 7.5, hike: 6, bike: 6.8, padel: 4.5, strength: 3.5};
+  for (const s of store.get('i42-activity-sessions', [])) {
+    if (!s || dayKeyOf(new Date(s.started)) !== key) continue;
+    kcal += Number.isFinite(s.importedCalories) ? s.importedCalories : mets[s.kind] ? perHour(mets[s.kind]) * (s.seconds || 0) / 3600 : 0;
+  }
+  return {kcal, source: 'estimate'};
+}
+
 function nextPlan() {
   const workoutDays = new Set(store.get('exercises', []).map(e => e.date).filter(Boolean));
   if (prog === 'fullFour') {
     const index = workoutDays.size % planDays.length;
     const count = planDays[index].length;
-    const title = (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index];
-    return {index, title, count, minutes: Math.round(count * 5.5 / 5) * 5};
+    return {index, title: (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index], count, minutes: Math.round(count * 5.5 / 5) * 5};
   }
   const list = programs[prog] ?? [];
   const sets = list.reduce((a, e) => a + e[4], 0);
   return {index: 0, title: t(prog), count: list.length, minutes: Math.max(15, Math.round(sets * 2.4 / 5) * 5)};
 }
 
-function ringsSvg(rings) {
-  const size = 132, stroke = 11, gap = 3;
-  const circles = rings.map((ring, i) => {
-    const r = size / 2 - stroke / 2 - i * (stroke + gap);
-    const length = 2 * Math.PI * r;
-    const offset = length * (1 - Math.min(1, ring.value));
-    return `<circle class="track" cx="66" cy="66" r="${r}" stroke="${ring.color}"/>
-      <circle class="bar" cx="66" cy="66" r="${r}" stroke="${ring.color}" stroke-dasharray="${length}" stroke-dashoffset="${ring.value > 0 ? offset : length}"/>`;
-  }).join('');
-  return `<svg viewBox="0 0 132 132" aria-hidden="true">${circles}</svg>`;
-}
-
 function sparkline(values) {
   if (values.length < 2) return '';
   const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
-  const points = values.map((v, i) => `${(i / (values.length - 1) * 80 + 2).toFixed(1)},${(22 - (v - min) / span * 18).toFixed(1)}`);
-  return `<svg viewBox="0 0 84 26" aria-hidden="true"><polyline points="${points.join(' ')}"/></svg>`;
+  const points = values.map((v, i) => `${(i / (values.length - 1) * 76 + 2).toFixed(1)},${(22 - (v - min) / span * 18).toFixed(1)}`);
+  return `<svg viewBox="0 0 80 26" aria-hidden="true"><polyline points="${points.join(' ')}"/></svg>`;
 }
 
 function renderHome() {
   const now = new Date();
   const all = store.get('exercises', []);
-  const css = getComputedStyle(document.documentElement);
-  const color = name => css.getPropertyValue(name).trim();
+  const todayKey = today();
 
   $('#homeGreeting').textContent = t(now.getHours() < 12 ? 'goodMorning' : 'goodEvening');
   $('#homeDate').textContent = now.toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long'});
 
-  // Week strip: three days back, today, three days ahead.
+  // Today: eaten, burned, left to the goal.
+  const eaten = store.get('log-' + todayKey, []).reduce((a, e) => a + (+e.kcal || 0), 0);
+  const goal = store.get('target', null)?.kcal;
+  const burned = burnedToday();
+  $('#tileEaten').textContent = fmt(eaten);
+  $('#tileBurned').textContent = fmt(burned.kcal);
+  $('#burnSource').textContent = t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate');
+  const leftTile = $('#tileLeft').closest('.today-tile');
+  if (Number.isFinite(goal) && goal > 0) {
+    const left = Math.round(goal - eaten);
+    $('#tileLeftLabel').textContent = t(left >= 0 ? 'leftLabel' : 'overLabel');
+    $('#tileLeft').textContent = fmt(Math.abs(left));
+    leftTile.classList.toggle('over', left < 0);
+    $('#todayBar').style.width = Math.min(100, eaten / goal * 100) + '%';
+    $('#todayBar').classList.toggle('over', left < 0);
+  } else {
+    $('#tileLeftLabel').textContent = t('goalLabel');
+    $('#tileLeft').textContent = '—';
+    $('#todayBar').style.width = '0';
+  }
+
   const setsByDay = new Map();
   for (const e of all) if (e.date) setsByDay.set(e.date, (setsByDay.get(e.date) ?? 0) + (+e.sets || 0));
-  $('#weekStrip').innerHTML = [-3,-2,-1,0,1,2,3].map(offset => {
-    const d = daysAgo(-offset), key = dayKeyOf(d);
-    const trained = setsByDay.has(key), ate = store.get('log-' + key, []).length > 0;
-    const mark = trained ? 'done' : ate ? 'dot' : '';
-    const name = offset === 0 ? t('todayLabel') : d.toLocaleDateString(loc(), {weekday: 'short'});
-    return `<li class="${offset === 0 ? 'today' : ''}"${offset === 0 ? ' aria-current="date"' : ''}><span>${esc(name)}</span><b>${d.getDate().toLocaleString(loc())}</b><i class="${mark}"></i></li>`;
-  }).join('');
+  const water = store.get(waterKey(), 0);
+  const health = store.get('healthToday', null);
+  const mini = [
+    [t('ringTrain'), fmt(setsByDay.get(todayKey) ?? 0)],
+    [t('ringWater'), `${fmt(water)}/${fmt(WATER_GOAL)}`],
+  ];
+  if (health?.date === todayKey && Number.isFinite(health.steps)) mini.push([t('steps'), fmt(health.steps)]);
+  $('#todayMini').innerHTML = mini.map(([label, value]) => `<li><span>${esc(label)}</span>${esc(value)}</li>`).join('');
+  $('#actWaterCount').textContent = `${fmt(water)} / ${fmt(WATER_GOAL)}`;
 
   const plan = nextPlan();
   $('#heroTitle').textContent = plan.title;
   $('#heroMeta').textContent = `${plan.minutes.toLocaleString(loc())} ${t('minShort')} · ${plan.count.toLocaleString(loc())} ${t('exercisesWord')}`;
 
-  // Rings: calories eaten, sets done, water.
-  const todayKey = today();
-  const eaten = store.get('log-' + todayKey, []).reduce((a, e) => a + (+e.kcal || 0), 0);
-  const kcalGoal = store.get('target', null)?.kcal || 2000;
-  const setsToday = setsByDay.get(todayKey) ?? 0;
-  const setsGoal = Math.max(10, prog === 'fullFour' ? plan.count * 2 : (programs[prog] ?? []).reduce((a, e) => a + e[4], 0));
-  const water = store.get(waterKey(), 0);
-  const rings = [
-    {value: eaten / kcalGoal, color: color('--ring-move'), label: t('ringFood'), text: `${fmt(eaten)}<small>/${fmt(kcalGoal)} ${t('kcal')}</small>`},
-    {value: setsToday / setsGoal, color: color('--ring-train'), label: t('ringTrain'), text: `${fmt(setsToday)}<small>/${fmt(setsGoal)}</small>`},
-    {value: water / WATER_GOAL, color: color('--ring-water'), label: t('ringWater'), text: `${fmt(water)}<small>/${fmt(WATER_GOAL)}</small>`},
-  ];
-  const percent = Math.round(rings.reduce((a, r) => a + Math.min(1, r.value), 0) / rings.length * 100);
-  $('#homeRings').innerHTML = ringsSvg(rings) + `<div class="rings-center"><span>${percent.toLocaleString(loc())}<small>%</small></span></div>`;
-  $('#homeRings').setAttribute('aria-label', rings.map(r => r.label + ' ' + r.text.replace(/<[^>]+>/g, ' ')).join('، '));
-  $('#ringLegend').innerHTML = rings.map(r => `<li><i class="swatch" style="background:${r.color}"></i><span>${esc(r.label)}</span><b>${r.text}</b></li>`).join('');
-
-  const health = store.get('healthToday', null);
-  const hasSteps = health?.date === todayKey && Number.isFinite(health.steps);
-  $('#stepsRow').hidden = !hasSteps;
-  if (hasSteps) {
-    $('#stepsValue').textContent = fmt(health.steps);
-    const filled = Math.min(1, health.steps / 10000);
-    $('#stepsBars').innerHTML = Array.from({length: 7}, (_, i) => `<span style="height:${Math.round(14 + 42 * Math.min(1, filled * (0.55 + i * .08)))}px"></span>`).join('');
-  }
-  $('#qaWaterLabel').textContent = `${t('qaWater')} ${fmt(water)}/${fmt(WATER_GOAL)}`;
-
   // Last 7 days of sets.
   const week = [6,5,4,3,2,1,0].map(n => { const d = daysAgo(n); return {d, sets: setsByDay.get(dayKeyOf(d)) ?? 0, today: n === 0}; });
   const peak = Math.max(1, ...week.map(w => w.sets));
   $('#weekDays').textContent = `${week.filter(w => w.sets).length.toLocaleString(loc())}/${(7).toLocaleString(loc())} ${t('daysWord')}`;
-  $('#weekBars').innerHTML = week.map(w => `<div class="${w.today ? 'is-today' : ''}"><i class="${w.sets ? 'on' : ''}" style="height:${Math.max(6, Math.round(w.sets / peak * 100))}%"></i><span>${esc(w.d.toLocaleDateString(loc(), {weekday: 'narrow'}))}</span></div>`).join('');
+  $('#weekBars').innerHTML = week.map(w => `<div class="${w.today ? 'is-today' : ''}"><i class="${w.sets ? 'on' : ''}" style="height:${Math.max(6, Math.round(w.sets / peak * 100))}%"></i><span>${esc(w.today ? t('todayLabel') : w.d.toLocaleDateString(loc(), {weekday: 'short'}))}</span></div>`).join('');
 
   // Estimated one-rep max per exercise, best per day, oldest to newest.
   const groups = new Map();
@@ -2761,12 +2753,17 @@ document.querySelectorAll('[data-home-action]').forEach(button => button.onclick
     setExerciseFormOpen(true);
     return;
   }
+  // Meal: open Nutrition and start listening right away.
   selectPanel('nutrition');
-  requestAnimationFrame(() => $('#mealMic')?.scrollIntoView({behavior: 'smooth', block: 'center'}));
+  requestAnimationFrame(() => {
+    $('#mealMic')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    $('#mealMic')?.click();
+  });
 });
 window.i42NativeHealth = state => {
   const key = today(), day = state?.days?.find(d => d.date === key);
   store.set('healthToday', state?.enabled && day ? {date: key, steps: day.steps ?? null, kcal: day.kcal ?? null} : null);
+  renderLog();
   if ($('#home').classList.contains('on')) renderHome();
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#home').classList.contains('on')) renderHome(); });
