@@ -16,7 +16,7 @@
 <script src="app-background.js?v=4" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>
   // يطبّق اللغة والوضع المحفوظين قبل رسم الصفحة لتفادي الوميض
   try {
@@ -48,7 +48,7 @@
 .log-programs{margin-block:12px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--bg)}
 .log-programs > summary{font-weight:700;color:var(--accent)}
 .log-programs[open]{padding-block-end:12px}
-#progAll{width:100%;margin-block:4px 12px}
+#progAll{width:100%;margin-block:12px 0}
 .program-log-status{margin:8px 0;color:var(--accent)}
 .program-log-status:empty{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
@@ -67,16 +67,6 @@ th{color:var(--muted);font-weight:500;font-size:.85rem}
 .empty{color:var(--muted);text-align:center;padding:20px}
 .empty .btn{display:block;margin:12px auto 0}
 table.is-empty thead{display:none}
-@media (max-width:640px){
-  .cards-mobile thead{display:none}
-  .cards-mobile tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .cards-mobile td{border:0;padding:0;min-width:0}
-  .cards-mobile td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem;font-weight:500;margin-bottom:2px}
-  .cards-mobile td:first-child,.cards-mobile td:last-child{grid-column:1/-1}
-  .cards-mobile td:first-child{font-size:1.05rem}
-  .cards-mobile td:last-child .exercise-actions{justify-content:flex-end}
-  .cards-mobile td:last-child:not(:first-child){text-align:end}
-}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .stat{min-width:0;background:var(--surface2);border-radius:var(--control-radius);padding:10px;text-align:center}
 .stat b{display:block;font-size:1.32rem;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -199,37 +189,40 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 .water button.add{background:currentColor}
 .water button.add span{color:var(--surface)}
 .water button:disabled{opacity:.4}
-@media (max-width:640px){
-  #exTable tbody{display:grid;gap:10px;margin-top:12px}
-  #exTable tr{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name video" "muscle equip equip equip" "w sets . ." "act act act act";align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface2)}
-  #exTable td[data-label]::before{display:none}
-  #exTable td.exercise-name{grid-area:name;display:flex;flex-direction:column;font-size:1.1rem}
-  #exTable .ex-date{color:var(--muted);font-size:.75rem;font-weight:500}
-  #exTable .ex-video{grid-area:video}
-  #exTable .ex-muscle{grid-area:muscle}
-  #exTable .ex-equip{grid-area:equip;color:var(--muted);font-size:.88rem}
-  #exTable .ex-chip{padding:6px 12px;border-radius:99px;background:var(--surface);font-size:.95rem;white-space:nowrap}
-  #exTable .ex-chip b{color:var(--accent);font-variant-numeric:tabular-nums}
-  #exTable .ex-chip small{color:var(--muted)}
-  #exTable .ex-chip:nth-of-type(4){grid-area:w}
-  #exTable .ex-chip.is-blank{display:none}
-  #exTable .ex-chip.is-blank + .ex-chip{grid-area:w}
-  #exTable .ex-chip b + small{margin-inline:2px 4px}
-  #exTable .ex-chip:nth-of-type(5){grid-area:sets}
-  #exTable td.ex-actions{grid-area:act;padding-top:8px;border-top:1px solid var(--line)}
-  #exTable .exercise-actions{justify-content:flex-end}
-  #exTable .exercise-actions .ghost{min-height:36px;padding:4px 12px}
-  #exTable .ex-del{color:var(--energy)}
-  #exTable td.empty{grid-column:1/-1}
-  #exTable.is-empty tr{display:block;border:0;background:none}
-}
-@keyframes exNew{from{box-shadow:0 0 0 3px var(--accent);transform:scale(.98)}to{box-shadow:0 0 0 0 transparent;transform:none}}
-#exTable tr.ex-new{animation:exNew 1.2s ease-out}
-#exBody .exercise-name{touch-action:pan-y}
-#exBody .exercise-name.is-swiping{background:var(--energy-soft);user-select:none}
-#exBody .exercise-name.is-swiping b{display:inline-block;transform:translateX(max(-16px,var(--swipe-x,0px)))}
-.exercise-swipe-hint{display:none}
-@media (pointer:coarse){.exercise-swipe-hint:not([hidden]){display:block}}
+/* Workout log: one card per exercise, one chip per logged set, earlier days folded. */
+.log-ex{padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface2)}
+.log-ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.log-ex-head b{display:block;font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+.log-ex-head small{color:var(--muted);font-size:.85rem}
+.log-ex-head .play-video{border-radius:50%}
+.set-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.set-chip,.set-add{min-height:44px;padding:4px 14px;border-radius:99px;font:600 .95rem var(--sans);cursor:pointer}
+.set-chip{border:1px solid var(--line);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums}
+.set-chip b{color:var(--accent)}
+.set-chip small{color:var(--muted)}
+.set-add{border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);background:transparent;color:var(--accent)}
+@keyframes exNew{from{box-shadow:0 0 0 4px var(--accent)}to{box-shadow:0 0 0 0 transparent}}
+.set-chip.ex-new{animation:exNew 1.2s ease-out}
+@media (prefers-reduced-motion:reduce){.set-chip.ex-new{animation:none}}
+.log-earlier{margin:20px 0 2px;color:var(--muted);font-size:.95rem}
+.log-day{border-bottom:1px solid var(--line)}
+.log-day:last-of-type{border-bottom:0}
+.log-day > summary{min-height:52px}
+.log-day > summary span{flex:1;font-weight:700}
+.log-day > summary small{color:var(--muted);font-size:.85rem}
+.log-day[open]{padding-bottom:12px}
+#exMore{width:100%;margin-top:10px}
+#exerciseEdit .exercise-actions{flex-wrap:wrap}
+#exerciseEditDelete{margin-inline-start:auto;color:var(--energy)}
+.plan-done{padding:2px 10px;border-radius:99px;background:var(--fat-soft);color:var(--fat);font-size:.8rem;font-weight:700;white-space:nowrap}
+.food-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.food-row:last-child{border-bottom:0;padding-bottom:0}
+.food-row-info{flex:1;min-width:0}
+.food-row-info b{display:block;line-height:1.35;overflow-wrap:anywhere}
+.food-row-info small{color:var(--muted);font-size:.82rem}
+.food-row-kcal{text-align:end;color:var(--energy);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.food-row-kcal small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+.food-row-del{width:44px;height:44px;flex:none;padding:0;border:0;font-size:1.3rem}
 #exerciseRemove{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
 #exerciseRemove::backdrop{background:rgb(0 0 0 / 62%)}
 #exerciseRemove form{display:flex;justify-content:flex-end;flex-wrap:wrap}
@@ -290,10 +283,10 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 .today-mini{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .today-mini li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface2);font-size:.9rem;font-weight:600}
 .today-mini li span{color:var(--muted);font-weight:500}
-.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
-.home-action{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);font:700 1rem var(--sans);text-align:start;text-decoration:none;cursor:pointer;box-shadow:var(--card-shadow)}
+.home-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.home-action{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;padding:10px 4px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);font:600 .82rem/1.3 var(--sans);text-align:center;text-decoration:none;cursor:pointer;box-shadow:var(--card-shadow)}
 .ha-text{display:grid;line-height:1.25}
-.ha-text small{color:var(--muted);font-weight:600;font-size:.82rem}
+.ha-text small{color:var(--muted);font-weight:600;font-size:.75rem}
 .ha-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center}
 .ha-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ha-meal{background:var(--protein-soft);color:var(--protein)}
@@ -382,10 +375,10 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         <circle cx="140" cy="70" r="46" />
         <circle cx="140" cy="70" r="22" />
       </svg>
-      <span class="hero-kicker" data-i18n="todayWorkout"></span>
+      <span class="hero-kicker" id="heroKicker"></span>
       <h3 id="heroTitle"></h3>
       <p class="hero-meta" id="heroMeta"></p>
-      <button class="btn hero-go" type="button" id="heroGo"><span data-i18n="startWorkout"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      <button class="btn hero-go" type="button" id="heroGo"><span id="heroGoLabel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
     </section>
 
     <section class="card home-card" aria-labelledby="weekTitle">
@@ -401,6 +394,15 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
       <h3 class="home-sub" data-i18n="musclesTitle"></h3>
       <ul class="muscle-list" id="muscleList"></ul>
     </details>
+
+    <div class="card">
+      <h3 data-i18n="yourData"></h3>
+      <p class="meta" style="margin:4px 0 12px" data-i18n="yourDataSub"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="exportBtn" data-i18n="backup"></button>
+        <label class="ghost" style="display:grid;place-items:center;padding:8px 16px;cursor:pointer"><span data-i18n="restore"></span><input type="file" accept="application/json,.json" id="importFile" hidden></label>
+      </div>
+    </div>
   </section>
 
   <!-- التمارين -->
@@ -441,23 +443,20 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
           <label for="planDay" data-i18n="planDay"></label>
           <select id="planDay"></select>
         </div>
-        <button class="btn" id="progAll" type="button"></button>
         <div id="progList"></div>
+        <button class="btn secondary" id="progAll" type="button"></button>
       </details>
       <p id="programLogStatus" class="meta program-log-status" role="status"></p>
       <div class="stats">
         <div class="stat"><b id="sCount">0</b><span data-i18n="exercisesN"></span></div>
         <div class="stat"><b id="sSets">0</b><span data-i18n="setsN"></span></div>
       </div>
-      <p id="exerciseSwipeHint" class="meta exercise-swipe-hint" data-i18n="exerciseSwipeHint" hidden></p>
       <div id="exerciseRemovalFeedback" hidden>
         <span class="meta" id="exerciseRemovalStatus" role="status"></span>
         <button class="ghost" type="button" id="undoExerciseRemove" data-i18n="undoExerciseRemove" hidden></button>
       </div>
-      <div class="tablewrap"><table id="exTable" class="cards-mobile">
-        <thead><tr><th data-i18n="thEx"></th><th data-i18n="muscle"></th><th data-i18n="thEquip"></th><th data-i18n="thWeight"></th><th data-i18n="thSetsReps"></th><th data-i18n="thVideo"></th><th></th></tr></thead>
-        <tbody id="exBody"></tbody>
-      </table></div>
+      <div id="exBody"></div>
+      <button class="ghost" type="button" id="exMore" data-i18n="showOlder" hidden></button>
     </section>
 
     <aside id="workoutRest" class="rest-timer" aria-labelledby="restTitle" hidden>
@@ -561,6 +560,14 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
       </div>
     </section>
 
+    <section class="card" aria-labelledby="loggedFoodsTitle">
+      <div class="exercise-log-header">
+        <h3 id="loggedFoodsTitle" data-i18n="loggedFoods"></h3>
+        <button class="ghost" id="clearLog" data-i18n="clearToday"></button>
+      </div>
+      <div id="logBody"></div>
+    </section>
+
     <div class="card">
       <h3 style="margin-bottom:4px" data-i18n="foodSearch"></h3>
       <p class="sub" style="margin-bottom:12px;font-size:.9rem" data-i18n="foodSearchSub"></p>
@@ -577,27 +584,8 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
       <div id="foodResults"></div>
     </div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <h3 data-i18n="loggedFoods"></h3>
-        <button class="ghost" id="clearLog" data-i18n="clearToday"></button>
-      </div>
-      <div class="tablewrap" style="margin-top:12px"><table id="logTable" class="cards-mobile">
-        <thead><tr><th data-i18n="thFood"></th><th data-i18n="thBrand"></th><th data-i18n="thQty"></th><th data-i18n="kcal"></th><th data-i18n="P"></th><th data-i18n="C"></th><th data-i18n="F"></th><th></th></tr></thead>
-        <tbody id="logBody"></tbody>
-      </table></div>
-    </div>
-
   </section>
 
-  <div class="card">
-    <h3 data-i18n="yourData"></h3>
-    <p class="meta" style="margin:4px 0 12px" data-i18n="yourDataSub"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="exportBtn" data-i18n="backup"></button>
-      <label class="ghost" style="display:grid;place-items:center;padding:8px 16px;cursor:pointer"><span data-i18n="restore"></span><input type="file" accept="application/json,.json" id="importFile" hidden></label>
-    </div>
-  </div>
 </main>
 
 <dialog id="exerciseEdit" aria-labelledby="exerciseEditTitle">
@@ -612,6 +600,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
     <div class="exercise-actions">
       <button class="btn" type="submit" data-i18n="saveExercise"></button>
       <button class="ghost" id="cancelExerciseEdit" type="button" data-i18n="close"></button>
+      <button class="ghost" id="exerciseEditDelete" type="button" data-i18n="del"></button>
     </div>
   </form>
 </dialog>
@@ -677,7 +666,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 
 <div id="app-bottom-navigation"></div>
 <script src="app-header.js?v=28"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script async src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const store = {
@@ -720,11 +709,11 @@ ar: {
   workoutsSub:'سجّل تمارينك وتابع تقدّمك.',
   programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج للسجل', added:'أُضيفت التمارين إلى سجل اليوم.', programSaveFailed:'تعذّر حفظ التمارين. حاول مرة أخرى.', addOne:'+ أضف',
   fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
-  beginSet:'ابدأ المجموعة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
+  beginSet:'ابدأ الراحة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
   lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف كل تمارين اليوم للسجل',
   planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
   editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
-  exerciseSwipeHint:'اسحب لليسار للحذف.', removeWorkoutTitle:'حذف هذا التمرين من السجل؟',
+  removeWorkoutTitle:'حذف هذا التمرين من السجل؟',
   workoutRemoved:'تم حذف التمرين.', workoutRestored:'تم استرجاع التمرين.', undoExerciseRemove:'تراجع',
   workoutLogChanged:'تغيّر السجل. اختر التمرين مرة أخرى.',
   lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
@@ -787,11 +776,11 @@ en: {
   workoutsSub:'Log your workouts and track your progress.',
   programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add program to log', added:'Exercises added to today’s log.', programSaveFailed:'Could not save the exercises. Try again.', addOne:'+ Add',
   fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
-  beginSet:'Begin set', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
+  beginSet:'Start rest', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
   lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add all exercises for this day',
   planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
   editExercise:'Edit exercise', saveExercise:'Save changes',
-  exerciseSwipeHint:'Swipe left to delete.', removeWorkoutTitle:'Delete this exercise from the log?',
+  removeWorkoutTitle:'Delete this exercise from the log?',
   workoutRemoved:'Exercise deleted.', workoutRestored:'Exercise restored.', undoExerciseRemove:'Undo',
   workoutLogChanged:'The log changed. Select the exercise again.',
   lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
@@ -856,7 +845,7 @@ Object.assign(T.ar, {
   workSets:'مجموعات', musclesEmpty:'لا توجد تمارين في آخر ٧ أيام.',
   todaySummary:'يومك', eatenLabel:'أكلت', burnedLabel:'حرقت', leftLabel:'المتبقي', overLabel:'زيادة', goalLabel:'الهدف',
   burnHealth:'من Apple Health', burnEstimate:'تقديري', actMeal:'سجّل وجبة', actExercise:'أضف تمرين', actWater:'كوب ماء',
-  actActivity:'ابدأ نشاط', progressTitle:'تقدّمك', burnedLine:'🔥 حرقت اليوم {n} سعرة ({s})'
+  actActivity:'ابدأ نشاط', repeatSet:'+ مجموعة', editSetHint:'اضغط أي مجموعة لتعديلها أو حذفها.', earlierDays:'الأيام السابقة', showOlder:'عرض أيام أقدم', undated:'بدون تاريخ', setsDone:'{n} مجموعات اليوم', workoutNow:'تمرين اليوم', continueWorkout:'تابع التمرين', progressTitle:'تقدّمك', burnedLine:'🔥 حرقت اليوم {n} سعرة ({s})'
 });
 Object.assign(T.en, {
   home:'Home', goodMorning:'Good morning', goodEvening:'Good evening', todayWorkout:'Up next', startWorkout:'Start workout',
@@ -867,7 +856,7 @@ Object.assign(T.en, {
   workSets:'work sets', musclesEmpty:'No workouts in the last 7 days.',
   todaySummary:'Today', eatenLabel:'Eaten', burnedLabel:'Burned', leftLabel:'Left', overLabel:'Over', goalLabel:'Goal',
   burnHealth:'From Apple Health', burnEstimate:'Estimated', actMeal:'Log a meal', actExercise:'Add exercise', actWater:'Glass of water',
-  actActivity:'Start activity', progressTitle:'Your progress', burnedLine:'🔥 Burned {n} kcal today ({s})'
+  actActivity:'Start activity', repeatSet:'+ Set', editSetHint:'Tap a set to edit or delete it.', earlierDays:'Earlier days', showOlder:'Show older days', undated:'No date', setsDone:'Sets today: {n}', workoutNow:'Today’s workout', continueWorkout:'Continue workout', progressTitle:'Your progress', burnedLine:'🔥 Burned {n} kcal today ({s})'
 });
 let lang = store.get('lang', 'ar');
 const t = k => (T[lang] && T[lang][k]) ?? T.ar[k] ?? k;
@@ -1053,30 +1042,51 @@ preview.addEventListener('close', () => previewFrame.removeAttribute('src'));
 // ===== سجل التمارين =====
 let ex = store.get('exercises', []);
 let justAddedExercise = -1;
+let logDaysShown = 7;
+const setCount = items => items.reduce((a, {e}) => a + (+e.sets || 0), 0);
+function setChip({e, i}) {
+  const load = String(e.weight ?? '').trim() ? `<b>${esc(e.weight)}</b> <small>${t('kg')}</small> × ` : '';
+  const many = +e.sets > 1 ? `${esc(e.sets)} <small>${t('setsShort')}</small> · ` : '';
+  return `<button type="button" class="set-chip${i === justAddedExercise ? ' ex-new' : ''}" data-edit-exercise="${i}">${many}${load}<b>${esc(e.reps)}</b>${load ? '' : ` <small>${t('repsShort')}</small>`}</button>`;
+}
+function exerciseCard(items, isToday) {
+  const {e} = items[0];
+  return `<article class="log-ex">
+    <div class="log-ex-head"><div><b>${esc(exerciseLabel(e))}</b><small>${esc(tv(e.muscle))} · ${esc(tv(e.equip))}</small></div>${videoButton(vidFor(e.name, e.key, e.video))}</div>
+    <div class="set-chips">${[...items].reverse().map(setChip).join('')}${isToday ? `<button type="button" class="set-add" data-repeat-set="${items[0].i}">${t('repeatSet')}</button>` : ''}</div>
+  </article>`;
+}
 function renderEx(){
-  $('#exBody').innerHTML = ex.length ? ex.map((e,i) => {
-    const href = vidFor(e.name, e.key, e.video);
-    const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : e.name;
-    const when = e.date === today() ? t('todayLabel') : (e.date ? new Date(e.date + 'T12:00').toLocaleDateString(loc(), { day:'numeric', month:'short' }) : '');
-    return `<tr class="${i === justAddedExercise ? 'ex-new' : ''}"><td class="exercise-name" data-swipe-exercise="${i}"><b>${esc(name)}</b>${when ? `<small class="ex-date">${esc(when)}</small>` : ''}</td><td class="ex-muscle" data-label="${esc(t('muscle'))}"><span class="tag">${esc(tv(e.muscle))}</span></td><td class="ex-equip" data-label="${esc(t('thEquip'))}">${esc(tv(e.equip))}</td>
-    <td class="ex-chip${e.weight ? '' : ' is-blank'}" data-label="${esc(t('thWeight'))}">${e.weight ? `<b>${esc(e.weight)}</b> <small>${t('kg')}</small>` : '—'}</td><td class="ex-chip" data-label="${esc(t('thSetsReps'))}"><b>${esc(e.sets)}</b> <small>${t('setsShort')}</small> × <b>${esc(e.reps)}</b> <small>${t('repsShort')}</small></td>
-    <td class="ex-video" data-label="${esc(t('thVideo'))}">${videoButton(href)}</td>
-    <td class="ex-actions"><div class="exercise-actions">
-      <button class="ghost" data-edit-exercise="${i}" aria-label="${t('editExercise')}" title="${t('editExercise')}">✎ <span>${t('edit')}</span></button>
-      <button class="ghost ex-del" data-del="${i}">${t('del')}</button>
-    </div></td></tr>`; }).join('')
-    : `<tr><td colspan="7" class="empty">${t('noExFriendly')}<button type="button" class="btn" data-empty-add-exercise>${t('addExercise')}</button></td></tr>`;
-  $('#exTable').classList.toggle('is-empty', !ex.length);
-  $('#exerciseSwipeHint').hidden = !ex.length;
-  for (const cell of $('#exBody').querySelectorAll('[data-swipe-exercise]')) {
-    enableLeftSwipe(cell, () => requestExerciseRemoval(Number(cell.dataset.swipeExercise)));
-  }
-  $('#sCount').textContent = ex.length.toLocaleString(loc());
-  $('#sSets').textContent = ex.reduce((a,e) => a + +e.sets, 0).toLocaleString(loc());
+  // Entries stay stored one by one; only the display is grouped by day, then by exercise.
+  const days = new Map();
+  ex.forEach((e, i) => {
+    const day = e.date || '';
+    if (!days.has(day)) days.set(day, new Map());
+    const groups = days.get(day), id = exerciseId(e);
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push({e, i});
+  });
+  const todayGroups = [...(days.get(today()) ?? new Map()).values()];
+  days.delete(today());
+  const earlier = [...days.entries()].sort(([a], [b]) => b.localeCompare(a));
+  const open = new Set([...$('#exBody').querySelectorAll('.log-day[open]')].map(day => day.dataset.day));
+  $('#exBody').innerHTML = (todayGroups.length
+    ? `<p class="meta" style="margin:12px 0 0">${t('editSetHint')}</p>` + todayGroups.map(items => exerciseCard(items, true)).join('')
+    : `<div class="empty">${t('noExFriendly')}<button type="button" class="btn" data-empty-add-exercise>${t('addExercise')}</button></div>`)
+    + (earlier.length ? `<h3 class="log-earlier">${t('earlierDays')}</h3>` : '')
+    + earlier.slice(0, logDaysShown).map(([day, groups]) => {
+      const items = [...groups.values()];
+      const label = day ? new Date(day + 'T12:00').toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'short'}) : t('undated');
+      return `<details class="workout-disclosure log-day" data-day="${esc(day)}"${open.has(day) ? ' open' : ''}><summary><span>${esc(label)}</span><small>${items.length.toLocaleString(loc())} ${t('exercisesN')} · ${setCount(items.flat()).toLocaleString(loc())} ${t('setsN')}</small></summary>${items.map(group => exerciseCard(group, false)).join('')}</details>`;
+    }).join('');
+  $('#exMore').hidden = earlier.length <= logDaysShown;
+  $('#sCount').textContent = todayGroups.length.toLocaleString(loc());
+  $('#sSets').textContent = setCount(todayGroups.flat()).toLocaleString(loc());
   const vids = ex.filter(e => ytId(e.video));
   $('#myVideos').innerHTML = vids.length ? `<h3 style="margin:8px 0 12px">${t('myVideos')}</h3><div class="grid">${vids.map(e =>
     `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3>${videoButton(vidFor(e.name, e.key, e.video))}</div>`).join('')}</div>` : '';
 }
+$('#exMore').onclick = () => { logDaysShown += 14; renderEx(); };
 const exerciseForm = $('#exForm');
 const addExerciseButton = $('#addExerciseButton');
 function setExerciseFormOpen(open) {
@@ -1223,8 +1233,17 @@ $('#undoExerciseRemove').onclick = () => {
 $('#exBody').onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.del !== undefined) {
-    requestExerciseRemoval(Number(button.dataset.del));
+  if (button.dataset.repeatSet !== undefined) {
+    const source = ex[Number(button.dataset.repeatSet)];
+    if (!source) return;
+    const next = [{...source, sets: 1, date: today()}, ...store.get('exercises', [])];
+    if (!store.set('exercises', next)) { alert(t('quickSaveFailed')); return; }
+    ex = next;
+    justAddedExercise = 0;
+    renderEx();
+    justAddedExercise = -1;
+    refreshPlanHistory();
+    startRest();
   } else if (button.dataset.editExercise !== undefined) {
     editedExercise = ex[Number(button.dataset.editExercise)];
     $('#exerciseEditName').textContent = (lang === 'ar' ? editedExercise.ar : editedExercise.en) || editedExercise.name;
@@ -1242,6 +1261,11 @@ exerciseEditForm.onsubmit = event => {
   refreshPlanHistory();
 };
 $('#cancelExerciseEdit').onclick = () => exerciseEdit.close();
+$('#exerciseEditDelete').onclick = () => {
+  const index = ex.indexOf(editedExercise);
+  exerciseEdit.close();
+  requestExerciseRemoval(index);
+};
 exerciseEdit.addEventListener('close', () => { editedExercise = null; });
 
 // ===== البرامج الجاهزة =====
@@ -1309,9 +1333,16 @@ function planEntry(index) {
   return toEx([...planExercises[key], 2, minReps]);
 }
 
-function lastWorkoutText(entry) {
-  const last = ex.find(saved => saved.key === entry.key ||
+function lastPlanEntry(entry) {
+  return ex.find(saved => saved.key === entry.key ||
     saved.name.toLowerCase().trim() === entry.en.toLowerCase() || saved.name === entry.ar);
+}
+function planDoneText(entry) {
+  const done = ex.filter(e => e.date === today() && e.key === entry.key).reduce((a, e) => a + (+e.sets || 0), 0);
+  return done ? '✓ ' + t('setsDone').replace('{n}', done.toLocaleString(loc())) : '';
+}
+function lastWorkoutText(entry) {
+  const last = lastPlanEntry(entry);
   if (!last) return t('noWorkoutHistory');
   const weight = String(last.weight ?? '').trim();
   const load = weight ? Number(weight).toLocaleString(loc()) + ' ' + t('kg') + ' · ' : '';
@@ -1323,14 +1354,19 @@ function refreshPlanHistory() {
   if (prog !== 'fullFour') return;
   for (const row of $('#progList').querySelectorAll('[data-plan-index]')) {
     const label = row.querySelector('.plan-last');
-    label.textContent = lastWorkoutText(planEntry(Number(row.dataset.planIndex)));
+    const entry = planEntry(Number(row.dataset.planIndex));
+    label.textContent = lastWorkoutText(entry);
+    const done = row.querySelector('.plan-done');
+    done.textContent = planDoneText(entry);
+    done.hidden = !done.textContent;
   }
 }
 
 function planRow(prescription, index) {
   const [, minReps, maxReps] = prescription;
   const entry = planEntry(index);
-  const values = planDrafts.get(planDay + ':' + index) ?? entry;
+  const values = planDrafts.get(planDay + ':' + index) ?? {...entry, weight: lastPlanEntry(entry)?.weight ?? ''};
+  const done = planDoneText(entry);
   return `<div class="plan-exercise" data-plan-index="${index}">
     <div class="prog">
       <span class="n">${(index+1).toLocaleString(loc())}</span>
@@ -1338,6 +1374,7 @@ function planRow(prescription, index) {
       ${videoButton(planVideoLinks.get(entry.key))}
     </div>
     <p class="meta plan-last">${esc(lastWorkoutText(entry))}</p>
+    <p style="margin:0 0 8px"><span class="plan-done"${done ? '' : ' hidden'}>${esc(done)}</span></p>
     <div class="plan-fields">
       <label>${t('weightKg')}<input name="weight" type="number" min="0" max="2000" step="any" value="${esc(values.weight)}" placeholder="—"></label>
       <label>${t('sets')}<input name="sets" type="number" min="1" max="100" step="1" value="${esc(values.sets)}" required></label>
@@ -2334,10 +2371,14 @@ setInterval(syncDay, 15000);
 addEventListener('focus', syncDay);
 document.addEventListener('visibilitychange', () => { if(!document.hidden) syncDay(); });
 function renderLog(){
-  $('#logBody').innerHTML = log.length ? log.map((e,i) => `<tr><td><b>${esc(e.name)}</b></td><td data-label="${esc(t('thBrand'))}">${esc(e.brand)||'—'}</td><td data-label="${esc(t('thQty'))}">${e.unit === 'serving' ? `${fmt(e.count)} × ${t('serving')}` : fmt(e.g) + t('g')}</td>
-    <td data-label="${esc(t('kcal'))}">${fmt(e.kcal)}</td><td data-label="${esc(t('P'))}">${fmt(e.pro)}</td><td data-label="${esc(t('C'))}">${fmt(e.carb)}</td><td data-label="${esc(t('F'))}">${fmt(e.fat)}</td><td><button class="ghost" data-rm="${i}">${t('del')}</button></td></tr>`).join('')
-    : `<tr><td colspan="8" class="empty">${t('noFood')}</td></tr>`;
-  $('#logTable').classList.toggle('is-empty', !log.length);
+  $('#logBody').innerHTML = log.length ? log.map((e,i) => {
+    const amount = e.unit === 'serving' ? `${fmt(e.count)} × ${t('serving')}` : fmt(e.g) + ' ' + t('g');
+    const macros = [['proteinG', e.pro], ['carbsG', e.carb], ['fatG', e.fat]].map(([k, v]) => `${t(k).replace(/\s*\(.*\)/, '')} ${fmt(v)}`);
+    return `<div class="food-row"><div class="food-row-info"><b>${esc(e.name)}</b><small>${[e.brand && esc(e.brand), amount, ...macros].filter(Boolean).join(' · ')}</small></div>
+      <span class="food-row-kcal">${fmt(e.kcal)}<small>${t('kcal')}</small></span>
+      <button class="ghost food-row-del" data-rm="${i}" aria-label="${esc(t('del') + ' ' + e.name)}">×</button></div>`; }).join('')
+    : `<p class="empty">${t('noFood')}</p>`;
+  $('#clearLog').hidden = !log.length;
   const sum = log.reduce((a,e) => ({kcal:a.kcal+e.kcal, pro:a.pro+e.pro, carb:a.carb+e.carb, fat:a.fat+e.fat}), {kcal:0,pro:0,carb:0,fat:0});
   const goal = store.get('target', null);
   for (const [id, key] of Object.entries(nutrients)) {
@@ -2458,7 +2499,9 @@ function saveQuickEntry(kind, entry) {
     log = next;
     renderLog();
   } else {
-    const next = [{...entry, date}, ...store.get('exercises', [])];
+    // A repeated entry is not a step in the program, so it must not move the next workout.
+    const {program, programDay, ...repeated} = entry;
+    const next = [{...repeated, date}, ...store.get('exercises', [])];
     if (!store.set('exercises', next)) return false;
     ex = next;
     renderEx();
@@ -2567,10 +2610,12 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 // ===== نسخة احتياطية =====
-const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
+const activitySessionsKey = 'i42-activity-sessions';
+const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey,activitySessionsKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
 const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 function validBackupValue(k,v){
   if(k===quickFavoritesKey) return validQuickFavorites(v);
+  if(k===activitySessionsKey) return Array.isArray(v) && v.every(s=>s && typeof s==='object' && ['string','number'].includes(typeof s.id) && Number.isFinite(s.started) && typeof s.kind==='string');
   if(k==='lang') return ['ar','en'].includes(v);
   if(k.startsWith('water-')) return Number.isInteger(v) && v>=0 && v<=WATER_MAX;
   if(k==='theme') return v===null || ['light','dark'].includes(v);
@@ -2582,8 +2627,12 @@ function validBackupValue(k,v){
 }
 $('#exportBtn').onclick = () => {
   const data = {}; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (backupKey(k)) data[k] = localStorage.getItem(k); } } catch(e){}
+  const json = JSON.stringify({app:'I42FIT',version:1,data});
+  // The iPhone app has no downloads, so it opens the share sheet to save or send the file.
+  const nativeBackup = window.webkit?.messageHandlers?.i42Backup;
+  if (nativeBackup) { nativeBackup.postMessage({date: today(), json}); return; }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'I42FIT',version:1,data})], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob([json], {type:'application/json'}));
   a.download = `I42FIT-backup-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
 };
 $('#importFile').onchange = async ev => {
@@ -2632,15 +2681,20 @@ function burnedToday() {
 }
 
 function nextPlan() {
-  const workoutDays = new Set(store.get('exercises', []).map(e => e.date).filter(Boolean));
+  const all = store.get('exercises', []), key = today();
+  const setsToday = all.filter(e => e.date === key && e.program === prog).reduce((a, e) => a + (+e.sets || 0), 0);
   if (prog === 'fullFour') {
-    const index = workoutDays.size % planDays.length;
+    // Stay on today's workout until tomorrow, then move to the one after the last logged.
+    let last = null;
+    for (const e of all) if (e.program === 'fullFour' && planDays[e.programDay] && e.date && (!last || e.date > last.date)) last = e;
+    const index = last ? (last.date === key ? last.programDay : (last.programDay + 1) % planDays.length)
+      : new Set(all.map(e => e.date).filter(d => d && d !== key)).size % planDays.length;
     const count = planDays[index].length;
-    return {index, title: (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index], count, minutes: Math.round(count * 5.5 / 5) * 5};
+    return {index, setsToday, title: (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index], count, minutes: Math.round(count * 5.5 / 5) * 5};
   }
   const list = programs[prog] ?? [];
   const sets = list.reduce((a, e) => a + e[4], 0);
-  return {index: 0, title: t(prog), count: list.length, minutes: Math.max(15, Math.round(sets * 2.4 / 5) * 5)};
+  return {index: 0, setsToday, title: t(prog), count: list.length, minutes: Math.max(15, Math.round(sets * 2.4 / 5) * 5)};
 }
 
 function sparkline(values) {
@@ -2683,17 +2737,20 @@ function renderHome() {
   for (const e of all) if (e.date) setsByDay.set(e.date, (setsByDay.get(e.date) ?? 0) + (+e.sets || 0));
   const water = store.get(waterKey(), 0);
   const health = store.get('healthToday', null);
-  const mini = [
-    [t('ringTrain'), fmt(setsByDay.get(todayKey) ?? 0)],
-    [t('ringWater'), `${fmt(water)}/${fmt(WATER_GOAL)}`],
-  ];
+  const plan = nextPlan();
+  const setsToday = setsByDay.get(todayKey) ?? 0;
+  // The workout card below already counts program sets, so only show other sets here.
+  const mini = setsToday && !plan.setsToday ? [[t('ringTrain'), fmt(setsToday)]] : [];
   if (health?.date === todayKey && Number.isFinite(health.steps)) mini.push([t('steps'), fmt(health.steps)]);
   $('#todayMini').innerHTML = mini.map(([label, value]) => `<li><span>${esc(label)}</span>${esc(value)}</li>`).join('');
+  $('#todayMini').hidden = !mini.length;
   $('#actWaterCount').textContent = `${fmt(water)} / ${fmt(WATER_GOAL)}`;
 
-  const plan = nextPlan();
+  $('#heroKicker').textContent = t(plan.setsToday ? 'workoutNow' : 'todayWorkout');
+  $('#heroGoLabel').textContent = t(plan.setsToday ? 'continueWorkout' : 'startWorkout');
   $('#heroTitle').textContent = plan.title;
-  $('#heroMeta').textContent = `${plan.minutes.toLocaleString(loc())} ${t('minShort')} · ${plan.count.toLocaleString(loc())} ${t('exercisesWord')}`;
+  $('#heroMeta').textContent = `${plan.minutes.toLocaleString(loc())} ${t('minShort')} · ${plan.count.toLocaleString(loc())} ${t('exercisesWord')}`
+    + (plan.setsToday ? ` · ${t('setsDone').replace('{n}', plan.setsToday.toLocaleString(loc()))}` : '');
 
   // Last 7 days of sets.
   const week = [6,5,4,3,2,1,0].map(n => { const d = daysAgo(n); return {d, sets: setsByDay.get(dayKeyOf(d)) ?? 0, today: n === 0}; });

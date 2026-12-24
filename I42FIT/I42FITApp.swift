@@ -70,9 +70,13 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         configuration.userContentController.add(relay, name: "i42VideoPreview")
         configuration.userContentController.add(relay, name: "i42Meal")
         configuration.userContentController.add(relay, name: "i42Theme")
+        configuration.userContentController.add(relay, name: "i42Backup")
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.uiDelegate = self
+        // Match the app background while the page loads, instead of flashing black.
+        webView.isOpaque = false
+        webView.backgroundColor = UIColor { appBackground(dark: $0.userInterfaceStyle == .dark) }
         view = webView
     }
 
@@ -172,6 +176,11 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
             }
             return
         }
+        if message.name == "i42Backup" {
+            guard isGym(message.frameInfo.request.url), isGym(webView.url) else { return }
+            shareBackup(body)
+            return
+        }
         if message.name == "i42Meal" {
             guard isGym(message.frameInfo.request.url), isGym(webView.url),
                   let id = body["id"], UUID(uuidString: id) != nil else { return }
@@ -232,6 +241,47 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         case "ack": if let id = body["id"] { tracker.acknowledge(id) }
         default: break
         }
+    }
+
+    /// Opens the share sheet with the backup file, so it can be saved to Files or sent.
+    private func shareBackup(_ body: [String: String]) {
+        guard presentedViewController == nil, let json = body["json"], let date = body["date"],
+              date.range(of: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", options: .regularExpression) != nil else { return }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("I42FIT-backup-\(date).json")
+        do {
+            try Data(json.utf8).write(to: file, options: .atomic)
+        } catch {
+            showDialog(error.localizedDescription, cancellable: false) { _ in }
+            return
+        }
+        let share = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        share.completionWithItemsHandler = { _, _, _, _ in try? FileManager.default.removeItem(at: file) }
+        share.popoverPresentationController?.sourceView = webView
+        share.popoverPresentationController?.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.midY, width: 1, height: 1)
+        present(share, animated: true)
+    }
+
+    // WKWebView ignores alert() and confirm() unless the app shows them itself.
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor () -> Void) {
+        showDialog(message, cancellable: false) { _ in completionHandler() }
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor (Bool) -> Void) {
+        showDialog(message, cancellable: true, completion: completionHandler)
+    }
+
+    private func showDialog(_ message: String, cancellable: Bool, completion: @escaping @MainActor (Bool) -> Void) {
+        guard presentedViewController == nil, view.window != nil else { completion(false); return }
+        // The page picks the language, so match the buttons to the message.
+        let arabic = message.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) }
+        let dialog = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        if cancellable {
+            dialog.addAction(UIAlertAction(title: arabic ? "إلغاء" : "Cancel", style: .cancel) { _ in completion(false) })
+        }
+        dialog.addAction(UIAlertAction(title: arabic ? "موافق" : "OK", style: .default) { _ in completion(true) })
+        present(dialog, animated: true)
     }
 
     private func routeImageData(_ body: [String: String]) -> Data? {
