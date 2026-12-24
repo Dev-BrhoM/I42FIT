@@ -475,6 +475,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         </label>
         <button type="button" class="ghost" id="stopRest" data-i18n="stopRest"></button>
       </div>
+      <p class="meta" id="restAlertsOff" data-i18n="restAlertsOff" style="margin:8px 0 0" hidden></p>
     </aside>
 
     <div id="myVideos"></div>
@@ -709,7 +710,7 @@ ar: {
   workoutsSub:'سجّل تمارينك وتابع تقدّمك.',
   programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج للسجل', added:'أُضيفت التمارين إلى سجل اليوم.', programSaveFailed:'تعذّر حفظ التمارين. حاول مرة أخرى.', addOne:'+ أضف',
   fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
-  beginSet:'ابدأ الراحة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', setLogged:'✓ حُفظت المجموعة',
+  beginSet:'ابدأ الراحة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', restNext:'ابدأ مجموعتك التالية.', restAlertsOff:'التنبيه والشاشة مقفلة متوقف. فعّل إشعارات I42FIT من إعدادات الآيفون.', setLogged:'✓ حُفظت المجموعة',
   lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف كل تمارين اليوم للسجل',
   planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
   editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
@@ -776,7 +777,7 @@ en: {
   workoutsSub:'Log your workouts and track your progress.',
   programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add program to log', added:'Exercises added to today’s log.', programSaveFailed:'Could not save the exercises. Try again.', addOne:'+ Add',
   fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
-  beginSet:'Start rest', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', setLogged:'✓ Set logged',
+  beginSet:'Start rest', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', restNext:'Time for your next set.', restAlertsOff:'Lock screen alerts are off. Turn on I42FIT notifications in iPhone Settings.', setLogged:'✓ Set logged',
   lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add all exercises for this day',
   planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
   editExercise:'Edit exercise', saveExercise:'Save changes',
@@ -1286,6 +1287,11 @@ function workoutDayLabel(index) {
   return (lang === 'ar' ? 'اليوم ' : 'Day ') + day + ' · ' + planDayLabels[index];
 }
 
+// The iPhone app alerts when rest ends: a notification if the phone is locked, a vibration if it is open.
+const nativeRest = message => window.webkit?.messageHandlers?.i42Rest?.postMessage(message);
+let restBuzzedFor = 0;
+window.i42RestAlerts = state => { $('#restAlertsOff').hidden = state?.allowed !== false; };
+
 function renderRest() {
   const ms = restDeadline - Date.now();
   const visible = restDeadline > 0 && ms > -15_000;
@@ -1294,6 +1300,10 @@ function renderRest() {
   $('#restCountdown').hidden = remaining === 0;
   $('#restCountdown').textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
   const status = visible && !remaining ? t('restDone') : '';
+  if (status && ms > -1500 && !document.hidden && restBuzzedFor !== restDeadline) {
+    restBuzzedFor = restDeadline;
+    nativeRest({action: 'finished'});
+  }
   if ($('#restStatus').textContent !== status) $('#restStatus').textContent = status;
   $('#restDurationLabel').hidden = !remaining;
   $('#stopRest').textContent = t(remaining ? 'stopRest' : 'close');
@@ -1311,12 +1321,14 @@ function resumeRest() {
 function startRest() {
   restDeadline = Date.now() + Number($('#restDuration').value) * 1000;
   store.set('workoutRestUntil', restDeadline);
+  nativeRest({action: 'start', until: String(restDeadline), title: t('restDone'), body: t('restNext')});
   resumeRest();
 }
 
 $('#stopRest').onclick = () => {
   restDeadline = 0;
   store.set('workoutRestUntil', 0);
+  nativeRest({action: 'stop'});
   renderRest();
 };
 $('#beginSet').onclick = startRest;

@@ -4,6 +4,7 @@ import PhotosUI
 import SafariServices
 import SwiftUI
 import UIKit
+import UserNotifications
 import WebKit
 
 @main
@@ -58,6 +59,7 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
     private var activityURL: URL { webDirectory.appending(path: "activity.html") }
     private var webView: WKWebView!
     private var displayedURL: URL?
+    private var restUntil: Date?
     private var mealPhotoRequest: (id: String, catalog: String)?
 
     override func loadView() {
@@ -71,6 +73,7 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         configuration.userContentController.add(relay, name: "i42Meal")
         configuration.userContentController.add(relay, name: "i42Theme")
         configuration.userContentController.add(relay, name: "i42Backup")
+        configuration.userContentController.add(relay, name: "i42Rest")
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -82,6 +85,7 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        UNUserNotificationCenter.current().delegate = self
         tracker.onChange = { [weak self] in self?.publishWorkout() }
         health.onChange = { [weak self] in self?.publishHealth() }
         meal.onUpdate = { [weak self] update in
@@ -176,6 +180,11 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
             }
             return
         }
+        if message.name == "i42Rest" {
+            guard isGym(message.frameInfo.request.url), isGym(webView.url) else { return }
+            handleRest(body)
+            return
+        }
         if message.name == "i42Backup" {
             guard isGym(message.frameInfo.request.url), isGym(webView.url) else { return }
             shareBackup(body)
@@ -240,6 +249,47 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         case "sensorDisconnect": sensors.disconnect()
         case "ack": if let id = body["id"] { tracker.acknowledge(id) }
         default: break
+        }
+    }
+
+    private static let restNotification = "i42-rest"
+
+    private func handleRest(_ body: [String: String]) {
+        let center = UNUserNotificationCenter.current()
+        switch body["action"] {
+        case "start":
+            guard let milliseconds = Double(body["until"] ?? "") else { return }
+            let until = Date(timeIntervalSince1970: milliseconds / 1000)
+            guard (1...3600).contains(until.timeIntervalSinceNow) else { return }
+            restUntil = until
+            center.removePendingNotificationRequests(withIdentifiers: [Self.restNotification])
+            center.removeDeliveredNotifications(withIdentifiers: [Self.restNotification])
+            let content = UNMutableNotificationContent()
+            content.title = String((body["title"] ?? "I42FIT").prefix(80))
+            content.body = String((body["body"] ?? "").prefix(160))
+            content.sound = .default
+            Task { await scheduleRest(content, until: until) }
+        case "stop":
+            restUntil = nil
+            center.removePendingNotificationRequests(withIdentifiers: [Self.restNotification])
+        case "finished":
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        default: break
+        }
+    }
+
+    private func scheduleRest(_ content: UNMutableNotificationContent, until: Date) async {
+        let center = UNUserNotificationCenter.current()
+        // iOS only asks the first time; later calls return the saved choice.
+        let allowed = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        if isGym(webView.url) { send(["allowed": allowed], to: "i42RestAlerts") }
+        // Rest may have been stopped, restarted or finished while the question was on screen.
+        let seconds = until.timeIntervalSinceNow
+        guard allowed, restUntil == until, seconds > 0 else { return }
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: Self.restNotification, content: content, trigger: trigger))
+        if restUntil == nil {
+            center.removePendingNotificationRequests(withIdentifiers: [Self.restNotification])
         }
     }
 
@@ -357,6 +407,14 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         } else {
             UIApplication.shared.open(url)
         }
+    }
+}
+
+extension WorkoutPageController: UNUserNotificationCenterDelegate {
+    // While the app is open the timer is already on screen, so only play the sound.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                            withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.sound])
     }
 }
 
