@@ -7,22 +7,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="I42FIT">
-<meta name="theme-color" content="#edf3f9">
+<meta name="theme-color" content="#100e20">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
 <link rel="icon" href="icon.png?v=23">
-<link rel="manifest" href="manifest.json?v=24">
-<link rel="stylesheet" href="navigation.css?v=36">
-<script src="app-theme.js?v=1" defer></script>
+<link rel="manifest" href="manifest.json?v=28">
+<link rel="stylesheet" href="navigation.css?v=52">
+<link rel="stylesheet" href="screens.css?v=21">
+<link rel="stylesheet" href="motion.css?v=7">
+<link rel="stylesheet" href="workout-mode.css?v=14">
+<script src="app-theme.js?v=7" defer></script>
 <script src="app-background.js?v=4" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>
   // يطبّق اللغة والوضع المحفوظين قبل رسم الصفحة لتفادي الوميض
   try {
     const l = JSON.parse(localStorage.getItem('lang')) || 'ar', th = JSON.parse(localStorage.getItem('theme'));
     document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-    if (th) document.documentElement.dataset.theme = th;
+    document.documentElement.dataset.theme = th === 'light' ? 'light' : 'dark';
   } catch(e){}
 </script>
 <style>
@@ -30,36 +33,29 @@
 @media (max-width:520px){ .stats{grid-template-columns:repeat(2,1fr)} .stat b{font-size:1.15rem} th,td{padding:8px 6px;font-size:.88rem} }
 .sub{color:var(--muted);margin:0 0 14px}
 .panel{display:none}.panel.on{display:block}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:16px;margin-bottom:14px}
+.card{background:var(--card-fill,var(--surface));border:1px solid var(--line);border-radius:var(--card-radius);padding:16px;margin-bottom:14px}
 .workout-disclosure > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
 .workout-disclosure > summary::-webkit-details-marker{display:none}
 .workout-disclosure > summary::after{content:"";width:8px;height:8px;margin-inline-end:4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .workout-disclosure[open] > summary::after{transform:rotate(225deg)}
 .workout-disclosure > summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .exercise-log-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-#addExerciseButton{display:flex;align-items:center;gap:6px;flex:none;align-self:center;min-height:44px;padding:0 14px;font-weight:700}
-#addExerciseButton svg{width:22px;height:22px}
-#addExerciseButton[aria-expanded="true"] svg{transform:rotate(45deg)}
-#addExerciseButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #exForm{margin-block:12px}
-.last-hint{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:var(--control-radius);background:var(--accent-soft);color:var(--accent);font-size:.9rem;font-weight:600}
+.last-hint{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:var(--control-radius);background:var(--accent-soft);color:var(--accent);font-size:.9rem;font-weight:500}
 .last-hint[hidden]{display:none}
 .last-hint .ghost{color:var(--accent);border-color:currentColor;background:var(--surface)}
-.log-programs{margin-block:12px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--bg)}
-.log-programs > summary{font-weight:700;color:var(--accent)}
-.log-programs[open]{padding-block-end:12px}
 #progAll{width:100%;margin-block:12px 0}
 .program-log-status{margin:8px 0;color:var(--accent)}
 .program-log-status:empty{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
-.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.8rem;padding:2px 10px;border-radius:99px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.8rem;padding:2px 10px;border-radius:99px;font-weight:500}
 form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-input,select{font:inherit;font-size:16px;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--control-radius);padding:9px 10px;width:100%}
+input,select{font:inherit;font-size:16px;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--control-radius);padding:9px 10px;width:100%;min-height:44px}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.btn{background:var(--action);color:var(--action-ink);border:0;border-radius:var(--control-radius);padding:10px 18px;font:600 1rem var(--sans);cursor:pointer;align-self:end}
+.btn{background:var(--action);color:var(--action-ink);border:0;border-radius:var(--control-radius);padding:10px 18px;font:500 1rem var(--sans);cursor:pointer;align-self:end}
 .btn:hover{filter:brightness(.95)}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:var(--control-radius);padding:4px 10px;cursor:pointer;font:inherit}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:4px 16px;cursor:pointer;font:inherit}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:500;font-size:.85rem}
@@ -75,16 +71,13 @@ a{color:var(--accent)}
 .food img,.food .ph{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--surface2);flex:none}
 .food .info{flex:1;min-width:0}
 .food{flex-wrap:wrap}
-.food .src{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);margin-inline-end:4px}
-.food .src.usda{background:#e3f1e6;color:#1d6b35}.food .src.rest{background:#fdeee2;color:#9a4b12}
+.food .src{display:inline-block;font-size:.72rem;font-weight:500;padding:1px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);margin-inline-end:4px}
+.food .src.usda{background:var(--accent-soft);color:var(--accent)}.food .src.rest{background:var(--energy-soft);color:var(--energy)}
 .macro-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .macro-pills span{font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--surface2);font-variant-numeric:tabular-nums}
-.macro-pills span:first-child{font-weight:700;color:var(--accent)}
+.macro-pills span:first-child{font-weight:500;color:var(--accent)}
 .food-picks{margin-top:12px;display:grid;gap:6px}
-.food-picks .chip{padding:6px 12px;min-height:36px;font-size:.88rem}
-.kcal-left{margin:12px 0 0;font-weight:600;color:var(--accent)}
-.kcal-left.over{color:#b42318}
-.kcal-left a{font-weight:600}
+.food-picks .chip{padding:6px 12px;min-height:44px;min-width:44px;font-size:.88rem}
 @media (max-width:640px){
   .food .ph{display:none}
   .food .add{flex:1 1 100%;justify-content:flex-end}
@@ -95,8 +88,8 @@ a{color:var(--accent)}
 .food .add input{width:76px;padding:7px}
 .food .add .btn{padding:8px 12px;min-height:40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:99px;padding:8px 16px;font:600 .95rem var(--sans);cursor:pointer;min-height:40px}
-.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip{border:0;background:var(--surface2);color:var(--muted);border-radius:14px;padding:8px 16px;font:500 .95rem var(--sans);cursor:pointer;min-height:44px}
+.chip.on{background:var(--fill);border-color:transparent;color:#fff}
 .prog{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .prog .info{flex:1;min-width:0}
 .play-video{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:none;padding:0;text-decoration:none;color:var(--accent)}
@@ -110,9 +103,9 @@ a{color:var(--accent)}
 .rest-timer{position:fixed;z-index:26;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom),8px) + 10px);max-width:360px;margin-inline:auto;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--control-radius);box-shadow:var(--nav-shadow)}
 .rest-timer-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .rest-timer label{flex:1;min-width:5rem}
-.rest-timer output{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.rest-timer output{font-size:1.35rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--accent)}
 .plan-exercise button{margin-block-start:8px}
-.prog .n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none}
+.prog .n{width:30px;height:30px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:500;font-size:.85rem;flex:none}
 .ico{display:block;width:30px;height:30px;margin:0 auto 2px}
 .ico svg{width:100%;height:100%;overflow:visible}
 .flame{transform-origin:12px 20px;animation:flick 1.4s ease-in-out infinite}
@@ -135,12 +128,11 @@ a{color:var(--accent)}
 .meal-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,92px) auto;align-items:center;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
 .meal-item b{overflow-wrap:anywhere}
 .meal-mic-row{display:flex;gap:8px;align-items:stretch;margin:12px 0 4px}
-#mealMic{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:1.05rem;font-weight:700}
+#mealMic{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:1.05rem;font-weight:500}
 #mealMic svg{width:22px;height:22px;flex:none}
-#mealMic.is-recording{background:linear-gradient(135deg,#ff6b7a,#e0314b);color:#fff;animation:mic-pulse 1.2s ease-in-out infinite}
-@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,95,109,.55)}50%{box-shadow:0 0 0 12px rgba(255,95,109,0)}}
+#mealMic.is-recording{background:#c81e3a;color:#fff;animation:mic-pulse 1.2s ease-in-out infinite}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,30,58,.55)}50%{box-shadow:0 0 0 12px rgba(200,30,58,0)}}
 @media (prefers-reduced-motion:reduce){#mealMic.is-recording{animation:none}}
-.meal-mic-hint{margin:4px 0 10px}
 #mealCaptureStatus:not(:empty){margin-top:10px}
 .meal-undo{margin-top:6px;color:var(--action);border-color:currentColor}
 .meal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -156,7 +148,7 @@ a{color:var(--accent)}
 .sheet{background:var(--surface);width:100%;max-width:480px;border-radius:18px 18px 0 0;max-height:calc(100% - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:18px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 @media (min-width:600px){ .modal{align-items:center} .sheet{border-radius:18px} }
 #quickAdd{width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100% - env(safe-area-inset-top) - 24px);padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text);overscroll-behavior:contain}
-#quickAdd::backdrop{background:rgb(0 0 0 / 55%)}
+#quickAdd::backdrop{background:var(--veil)}
 .quick-heading,.quick-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .quick-heading form{display:flex}
 .quick-options button:disabled{opacity:.55;cursor:default}
@@ -167,36 +159,27 @@ a{color:var(--accent)}
 .quick-row{padding:6px 0;border-bottom:1px solid var(--line)}
 .quick-row-name{min-width:0;overflow-wrap:anywhere}
 .quick-row-actions{display:flex;flex:none;gap:4px}
-.quick-star{min-width:44px;font-size:1.15rem}
+.quick-star{display:grid;place-items:center;min-width:44px;padding:0}
+.quick-star svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.quick-star[aria-pressed="true"] svg{fill:currentColor}
 .quick-star[aria-pressed="true"]{color:var(--energy)}
 .quick-toast{position:fixed;z-index:25;inset-inline:12px;bottom:calc(var(--bottom-nav-height) + var(--nav-offset) + max(env(safe-area-inset-bottom), 8px) + 10px);max-width:460px;margin:0 auto;padding:10px 14px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface);color:var(--text);box-shadow:var(--nav-shadow)}
 body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-area-inset-top) + 12px);bottom:auto}
 #videoPreview{width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
-#exerciseEdit{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
-#exerciseEditForm{display:block}
+#exerciseEdit,#foodEdit{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
+#exerciseEditForm,#foodEditForm{display:block}
+#foodEditKcal{display:block;min-height:1.6em;margin-block:8px;color:var(--accent);font-weight:500}
 #exerciseEdit .plan-fields{margin-block:12px}
 .exercise-actions{display:flex;gap:6px}
-#beginSet{display:inline-flex;align-items:center;gap:8px}
 .btn-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#workout .stats .stat{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:8px 10px}
-#workout .stats .stat b{display:inline;font-size:1.25rem}
-.water{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--control-radius);background:var(--carbs-soft);color:var(--carbs)}
-.water-label{display:flex;align-items:center;gap:6px;font-weight:700;flex:1;min-width:0}
-.water-label svg{width:20px;height:20px;flex:none;fill:currentColor}
-.water-count{font-variant-numeric:tabular-nums;font-weight:700}
-.water-count small{color:var(--muted);font-weight:500}
-.water button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 1.2rem var(--sans);cursor:pointer;flex:none}
-.water button.add{background:currentColor}
-.water button.add span{color:var(--surface)}
-.water button:disabled{opacity:.4}
 /* Workout log: one card per exercise, one chip per logged set, earlier days folded. */
-.log-ex{padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface2)}
+.log-ex{padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .log-ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .log-ex-head b{display:block;font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
 .log-ex-head small{color:var(--muted);font-size:.85rem}
-.log-ex-head .play-video{border-radius:50%}
+.log-ex-head .play-video{border-radius:14px}
 .set-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.set-chip,.set-add{min-height:44px;padding:4px 14px;border-radius:99px;font:600 .95rem var(--sans);cursor:pointer}
+.set-chip,.set-add{min-height:44px;padding:4px 14px;border-radius:14px;font:500 .95rem var(--sans);cursor:pointer}
 .set-chip{border:1px solid var(--line);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums}
 .set-chip b{color:var(--accent)}
 .set-chip small{color:var(--muted)}
@@ -204,30 +187,29 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 @keyframes exNew{from{box-shadow:0 0 0 4px var(--accent)}to{box-shadow:0 0 0 0 transparent}}
 .set-chip.ex-new{animation:exNew 1.2s ease-out}
 @media (prefers-reduced-motion:reduce){.set-chip.ex-new{animation:none}}
-.log-earlier{margin:20px 0 2px;color:var(--muted);font-size:.95rem}
 .log-day{border-bottom:1px solid var(--line)}
 .log-day:last-of-type{border-bottom:0}
 .log-day > summary{min-height:52px}
-.log-day > summary span{flex:1;font-weight:700}
+.log-day > summary span{flex:1;font-weight:500}
 .log-day > summary small{color:var(--muted);font-size:.85rem}
 .log-day[open]{padding-bottom:12px}
 #exMore{width:100%;margin-top:10px}
 #exerciseEdit .exercise-actions{flex-wrap:wrap}
-#exerciseEditDelete{margin-inline-start:auto;color:var(--energy)}
-.plan-done{padding:2px 10px;border-radius:99px;background:var(--fat-soft);color:var(--fat);font-size:.8rem;font-weight:700;white-space:nowrap}
+#exerciseEditDelete,#foodEditDelete{margin-inline-start:auto;color:var(--energy)}
+.plan-done{padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:500;white-space:nowrap}
 .food-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .food-row:last-child{border-bottom:0;padding-bottom:0}
-.food-row-info{flex:1;min-width:0}
+.food-row-info{flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .food-row-info b{display:block;line-height:1.35;overflow-wrap:anywhere}
 .food-row-info small{color:var(--muted);font-size:.82rem}
-.food-row-kcal{text-align:end;color:var(--energy);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.food-row-kcal{text-align:end;color:var(--text);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2}
 .food-row-kcal small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
 .food-row-del{width:44px;height:44px;flex:none;padding:0;border:0;font-size:1.3rem}
 #exerciseRemove{width:min(440px,calc(100% - 24px));padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);color:var(--text)}
-#exerciseRemove::backdrop{background:rgb(0 0 0 / 62%)}
+#exerciseRemove::backdrop{background:var(--veil)}
 #exerciseRemove form{display:flex;justify-content:flex-end;flex-wrap:wrap}
 #exerciseRemove button[value="remove"]{color:var(--energy)}
-#exerciseEdit::backdrop{background:rgb(0 0 0 / 62%)}
+#exerciseEdit::backdrop,#foodEdit::backdrop{background:var(--veil)}
 #videoPreview::backdrop{background:var(--bg)}
 .preview-header,.preview-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .preview-actions{justify-content:flex-end;margin-top:10px}
@@ -238,103 +220,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 .meta{color:var(--muted);font-size:.85rem}
 .bar{height:5px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--metric,var(--accent));transition:width .3s}
-.nutrition-metrics .stat{background:var(--metric-bg);color:var(--metric);text-align:start}
-.stats.nutrition-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
-.nutrition-metrics .stat:not([data-nutrient="calories"]){padding:10px 8px}
-.nutrition-metrics .stat:not([data-nutrient="calories"]) .nutrient-label{font-size:.8rem}
-.nutrition-metrics .stat[data-nutrient="calories"]{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:14px}
-.nutrition-metrics .stat b{color:var(--metric);line-height:1.3;margin-block:4px;overflow-wrap:anywhere}
-.nutrition-metrics .stat[data-nutrient="calories"] b{font-size:clamp(1.32rem,5vw,1.85rem)}
-.nutrient-label{display:flex;align-items:center;gap:4px;color:var(--text);font-size:.82rem;font-weight:600;line-height:1.3}
-.nutrient-label .ico{width:20px;height:20px;margin:0;flex:none}
-.nutrition-metrics [data-nutrient="calories"] .nutrient-label{font-size:.95rem}
-.nutrition-metrics [data-nutrient="calories"] .bar{grid-column:1/-1}
-.nutrition-metrics .bar{height:6px;background:var(--line);background:color-mix(in srgb,currentColor 22%,transparent)}
-.nutrition-metrics [data-nutrient="calories"]{--metric:var(--energy);--metric-bg:var(--energy-soft)}
-.nutrition-metrics [data-nutrient="protein"]{--metric:var(--protein);--metric-bg:var(--protein-soft)}
-.nutrition-metrics [data-nutrient="carbs"]{--metric:var(--carbs);--metric-bg:var(--carbs-soft)}
-.nutrition-metrics [data-nutrient="fat"]{--metric:var(--fat);--metric-bg:var(--fat-soft)}
-[dir="rtl"] .nutrient-value{text-align:right}
-.nutrient-value small{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
-[data-nutrient="calories"] .nutrient-value small{display:inline}
 @media (max-width:520px){ .food{flex-wrap:wrap} .food .add{width:100%} .food .add input{flex:1;width:auto} }
-/* ===== Home ===== */
-.home-hello{margin:2px 0 14px}
-.home-hello h2{margin:0;font-size:clamp(1.6rem,7vw,2rem)}
-.home-date{margin:0;color:var(--muted)}
-.home-card{padding:18px}
-.home-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.home-card-head h3{font-size:1.15rem;font-weight:800}
-.home-hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
-.home-pill{padding:3px 12px;border-radius:99px;background:var(--surface2);color:var(--muted);font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.today-tile{display:grid;gap:2px;padding:12px 10px;border-radius:18px;background:var(--surface2);min-width:0}
-.today-tile span{font-size:.88rem;font-weight:600;color:var(--muted)}
-.today-tile b{font-size:clamp(1.35rem,6vw,1.7rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.today-tile small{font-size:.78rem;color:var(--muted)}
-.tile-eat b{color:var(--carbs)}
-.tile-burn{background:var(--energy-soft)}
-.tile-burn b,.tile-burn span{color:var(--energy)}
-.tile-left b{color:var(--fat)}
-.tile-left.over b{color:var(--protein)}
-.today-bar{height:8px;margin:14px 0 4px;border-radius:99px;background:var(--surface2);overflow:hidden}
-.today-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--action),var(--action-2));transition:width .6s ease}
-.today-bar i.over{background:var(--protein)}
-.today-mini{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.today-mini li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface2);font-size:.9rem;font-weight:600}
-.today-mini li span{color:var(--muted);font-weight:500}
-.home-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.home-action{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;padding:10px 4px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);font:600 .82rem/1.3 var(--sans);text-align:center;text-decoration:none;cursor:pointer;box-shadow:var(--card-shadow)}
-.ha-text{display:grid;line-height:1.25}
-.ha-text small{color:var(--muted);font-weight:600;font-size:.75rem}
-.ha-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center}
-.ha-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ha-meal{background:var(--protein-soft);color:var(--protein)}
-.ha-train{background:var(--accent-soft);color:var(--accent)}
-.ha-water{background:var(--carbs-soft);color:var(--carbs)}
-.ha-run{background:var(--energy-soft);color:var(--energy)}
-.home-action.bump .ha-ico{animation:qa-bump .45s ease}
-@keyframes qa-bump{40%{transform:scale(1.15)}}
-.hero-card{position:relative;overflow:hidden;margin-bottom:14px;padding:20px;border-radius:var(--card-radius);color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgb(92 200 255 / 38%),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgb(111 141 255 / 30%),transparent 60%),linear-gradient(150deg,#16294a,#0a1220 75%);border:1px solid rgb(99 206 255 / 25%);box-shadow:var(--card-shadow)}
-.hero-art{position:absolute;inset-block-start:-30px;inset-inline-end:-40px;width:190px;height:190px;fill:none;stroke:rgb(99 206 255 / 45%);stroke-width:2;pointer-events:none}
-[dir=rtl] .hero-art{transform:scaleX(-1)}
-.hero-kicker{position:relative;color:#9bd9ff;font-weight:700;font-size:.92rem}
-.hero-card h3{position:relative;margin:2px 0;font-size:clamp(1.5rem,6.5vw,1.9rem);font-weight:800;color:#fff}
-.hero-meta{position:relative;margin:0 0 14px;color:rgb(255 255 255 / 82%)}
-.hero-go{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;font-size:1.05rem}
-.hero-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-[dir=rtl] .hero-go svg{transform:scaleX(-1)}
-.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px}
-.week-bars div{display:grid;grid-template-rows:1fr auto;gap:6px;height:100%;justify-items:center}
-.week-bars i{align-self:end;width:100%;max-width:26px;min-height:6px;border-radius:99px;background:var(--surface2)}
-.week-bars i.on{background:linear-gradient(180deg,var(--action),var(--action-2))}
-.week-bars .is-today span{color:var(--accent);font-weight:800}
-.week-bars span{font-size:.8rem;color:var(--muted);font-weight:600}
-.home-more summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:1.15rem;font-weight:800;cursor:pointer;list-style:none}
-.home-more summary::-webkit-details-marker{display:none}
-.home-more summary::after{content:"";width:10px;height:10px;border-inline-end:2.5px solid var(--accent);border-block-end:2.5px solid var(--accent);transform:rotate(45deg);margin-inline-end:6px;transition:transform .2s}
-.home-more[open] summary::after{transform:rotate(-135deg)}
-.home-sub{margin:16px 0 4px;font-size:1.02rem}
-.strength-list,.muscle-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.strength-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-.strength-ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700;text-align:center;line-height:1.15;padding:4px}
-.strength-name b{display:block;line-height:1.3}
-.strength-name small{color:var(--fat);font-weight:600;font-size:.85rem}
-.strength-name small.down{color:var(--protein)}
-.strength-val{display:grid;justify-items:end;gap:2px}
-.strength-val b{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
-.strength-val b small{font-size:.78rem;color:var(--muted);font-weight:500}
-.strength-val svg{width:80px;height:26px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-[dir=rtl] .strength-val svg{transform:scaleX(-1)}
-.muscle-list{margin-top:10px}
-.muscle-list li{display:grid;grid-template-columns:6.5em 1fr 2em;align-items:center;gap:10px;font-weight:600}
-.muscle-list .track{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
-.muscle-list .track i{display:block;height:100%;border-radius:99px;background:var(--carbs)}
-.muscle-list .track i.top{background:linear-gradient(90deg,var(--action),var(--action-2))}
-.muscle-list b{text-align:end;font-variant-numeric:tabular-nums}
-.home-empty{color:var(--muted);font-size:.92rem;margin:0}
-.kcal-burned{margin:4px 0 0;color:var(--energy);font-weight:600;font-size:.95rem}
-@media (prefers-reduced-motion:reduce){.today-bar i{transition:none}.home-action.bump .ha-ico{animation:none}}
 </style>
 </head>
 <body>
@@ -344,84 +230,63 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 
   <!-- الرئيسية -->
   <section class="panel" id="home" aria-labelledby="homeGreeting">
-    <div class="home-hello">
-      <div class="home-hello-text">
-        <h2 id="homeGreeting"></h2>
-        <p class="home-date" id="homeDate"></p>
-      </div>
-    </div>
+    <div class="home-hello"><h2 id="homeGreeting"></h2><p id="homeDate"></p></div>
 
-    <section class="card home-card today-card" aria-labelledby="todayTitle">
-      <div class="home-card-head"><h3 id="todayTitle" data-i18n="todaySummary"></h3><span class="home-pill" id="burnSource"></span></div>
-      <div class="today-grid">
-        <div class="today-tile tile-eat"><span data-i18n="eatenLabel"></span><b id="tileEaten"></b><small data-i18n="kcal"></small></div>
-        <div class="today-tile tile-burn"><span data-i18n="burnedLabel"></span><b id="tileBurned"></b><small data-i18n="kcal"></small></div>
-        <div class="today-tile tile-left"><span id="tileLeftLabel" data-i18n="leftLabel"></span><b id="tileLeft"></b><small data-i18n="kcal"></small></div>
-      </div>
-      <div class="today-bar" aria-hidden="true"><i id="todayBar"></i></div>
-      <ul class="today-mini" id="todayMini"></ul>
-    </section>
+    <h2 data-i18n="todayWorkout"></h2>
+    <div id="homeHero"></div>
+    <div id="homeFuel"></div>
+    <div class="trio" id="homeTrio"></div>
 
-    <div class="home-actions">
-      <button type="button" class="home-action" data-home-action="meal"><span class="ha-ico ha-meal"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0M12 18v3"/></svg></span><span data-i18n="actMeal"></span></button>
-      <button type="button" class="home-action" data-home-action="exercise"><span class="ha-ico ha-train"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span data-i18n="actExercise"></span></button>
-      <button type="button" class="home-action" data-home-action="water"><span class="ha-ico ha-water"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg></span><span class="ha-text"><span data-i18n="actWater"></span><small id="actWaterCount"></small></span></button>
-      <a class="home-action" href="activity.html#activity"><span class="ha-ico ha-run"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span data-i18n="actActivity"></span></a>
-    </div>
-
-    <section class="hero-card" aria-labelledby="heroTitle">
-      <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="140" cy="70" r="70" />
-        <circle cx="140" cy="70" r="46" />
-        <circle cx="140" cy="70" r="22" />
-      </svg>
-      <span class="hero-kicker" id="heroKicker"></span>
-      <h3 id="heroTitle"></h3>
-      <p class="hero-meta" id="heroMeta"></p>
-      <button class="btn hero-go" type="button" id="heroGo"><span id="heroGoLabel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
-    </section>
-
-    <section class="card home-card" aria-labelledby="weekTitle">
-      <div class="home-card-head"><h3 id="weekTitle" data-i18n="weekActivity"></h3><span class="home-pill" id="weekDays"></span></div>
-      <div class="week-bars" id="weekBars"></div>
-    </section>
-
-    <details class="card home-card home-more">
-      <summary><span data-i18n="progressTitle"></span></summary>
-      <h3 class="home-sub" data-i18n="strengthTitle"></h3>
-      <p class="home-hint" data-i18n="strengthHint"></p>
-      <ul class="strength-list" id="strengthList"></ul>
-      <h3 class="home-sub" data-i18n="musclesTitle"></h3>
-      <ul class="muscle-list" id="muscleList"></ul>
-    </details>
-
-    <div class="card">
-      <h3 data-i18n="yourData"></h3>
+    <details class="card workout-disclosure backup-card">
+      <summary><h3 data-i18n="yourData"></h3></summary>
       <p class="meta" style="margin:4px 0 12px" data-i18n="yourDataSub"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="exportBtn" data-i18n="backup"></button>
-        <label class="ghost" style="display:grid;place-items:center;padding:8px 16px;cursor:pointer"><span data-i18n="restore"></span><input type="file" accept="application/json,.json" id="importFile" hidden></label>
+      <div class="backup-actions">
+        <button class="btn quiet" id="exportBtn" data-i18n="backup"></button>
+        <label class="btn secondary"><span data-i18n="restore"></span><input type="file" accept="application/json,.json" id="importFile" hidden></label>
       </div>
-    </div>
+    </details>
+  </section>
+
+  <!-- تقدّمي -->
+  <section class="panel" id="progress" aria-labelledby="progressHeading">
+    <section class="field">
+      <h2 class="page-heading" id="progressHeading" tabindex="-1" data-i18n="progressTitle"></h2>
+      <div class="range-seg" id="progressRange" role="group" data-i18n-aria="progressTitle"></div>
+      <div class="solid lift-card" id="progressLift"></div>
+    </section>
+    <div id="progressBody"></div>
   </section>
 
   <!-- التمارين -->
-  <section class="panel" id="workout">
-    <h2 class="page-heading">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10"/></svg>
-      <span data-i18n="workouts">التمارين</span>
-    </h2>
-    <p class="sub" data-i18n="workoutsSub"></p>
-
-    <section class="card" aria-labelledby="exerciseLogTitle">
-      <div class="exercise-log-header">
-        <h3 id="exerciseLogTitle" tabindex="-1" data-i18n="exLog"></h3>
-        <button class="btn" type="button" id="addExerciseButton" aria-controls="exForm" aria-expanded="false" data-i18n-title="addExercise">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-          <span data-i18n="addExercise"></span>
-        </button>
+  <section class="panel" id="workout" aria-labelledby="workoutHeading">
+    <section class="field">
+      <h2 class="page-heading" id="workoutHeading" data-i18n="workouts"></h2>
+    </section>
+    <div id="planNow">
+      <h2 data-i18n="todayWorkout"></h2>
+      <div id="planBar" class="hero"></div>
+      <div class="trio" id="splitTrio"></div>
+    </div>
+    <section class="log-section" id="logSection" aria-labelledby="exerciseLogTitle" hidden>
+      <h2 id="exerciseLogTitle" tabindex="-1" data-i18n="exLog"></h2>
+      <p class="meta" id="exSummary"></p>
+      <div id="exBody"></div>
+    </section>
+    <p id="programLogStatus" class="meta program-log-status" role="status"></p>
+      <div id="exerciseRemovalFeedback" hidden>
+        <span class="meta" id="exerciseRemovalStatus" role="status"></span>
+        <button class="ghost" type="button" id="undoExerciseRemove" data-i18n="undoExerciseRemove" hidden></button>
       </div>
-      <form id="exForm" hidden>
+
+    <div class="folds">
+      <details class="workout-disclosure fold" id="allWorkouts">
+        <summary><span data-i18n="allWorkouts"></span></summary>
+        <div class="kinds" id="workoutKinds" role="group" data-i18n-aria="workoutKind"></div>
+        <ul class="rows" id="workoutList" data-i18n-aria="allWorkouts"></ul>
+      </details>
+      <details class="workout-disclosure fold" id="addExerciseFold">
+        <summary id="addExerciseButton"><span data-i18n="addExercise"></span></summary>
+      <form id="exForm">
         <label><span data-i18n="exName"></span><input name="name" required data-i18n-ph="exNamePh" list="pastExercises" autocomplete="off"></label>
         <datalist id="pastExercises"></datalist>
         <div id="lastHint" class="last-hint" role="status" hidden><span id="lastHintText"></span><button type="button" class="ghost" id="useLast" data-i18n="useLast"></button></div>
@@ -433,8 +298,13 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         <label><span data-i18n="videoLink"></span><input name="video" type="url" data-i18n-ph="videoPh"></label>
         <button class="btn" type="submit" data-i18n="add"></button>
       </form>
-      <button class="btn secondary" id="beginSet" type="button" aria-controls="workoutRest"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10v4l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/></svg><span data-i18n="beginSet"></span></button>
-      <details id="logPrograms" class="workout-disclosure log-programs">
+      </details>
+      <details class="workout-disclosure fold log-history" id="logHistory" hidden>
+        <summary><span data-i18n="earlierDays"></span></summary>
+        <div id="exHistory"></div>
+      <button class="ghost" type="button" id="exMore" data-i18n="showOlder" hidden></button>
+      </details>
+    <details id="logPrograms" class="workout-disclosure fold log-programs">
         <summary><span data-i18n="programs"></span></summary>
         <label for="progSelect" data-i18n="chooseProgram"></label>
         <select id="progSelect"></select>
@@ -443,22 +313,11 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
           <label for="planDay" data-i18n="planDay"></label>
           <select id="planDay"></select>
         </div>
+        <button class="btn quiet wm-start" id="wmStart" type="button" data-i18n="startWorkout"></button>
         <div id="progList"></div>
         <button class="btn secondary" id="progAll" type="button"></button>
       </details>
-      <p id="programLogStatus" class="meta program-log-status" role="status"></p>
-      <div class="stats">
-        <div class="stat"><b id="sCount">0</b><span data-i18n="exercisesN"></span></div>
-        <div class="stat"><b id="sSets">0</b><span data-i18n="setsN"></span></div>
-      </div>
-      <div id="exerciseRemovalFeedback" hidden>
-        <span class="meta" id="exerciseRemovalStatus" role="status"></span>
-        <button class="ghost" type="button" id="undoExerciseRemove" data-i18n="undoExerciseRemove" hidden></button>
-      </div>
-      <div id="exBody"></div>
-      <button class="ghost" type="button" id="exMore" data-i18n="showOlder" hidden></button>
-    </section>
-
+    </div>
     <aside id="workoutRest" class="rest-timer" aria-labelledby="restTitle" hidden>
       <h3 id="restTitle" data-i18n="workoutRest"></h3>
       <div class="rest-timer-controls">
@@ -480,74 +339,44 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 
     <div id="myVideos"></div>
 
-    <details class="card workout-disclosure">
-      <summary><h3 data-i18n="library"></h3></summary>
-      <p class="meta" style="margin:4px 0 12px" data-i18n="librarySub"></p>
-      <div class="chips" id="libChips"></div>
-      <input id="libSearch" type="search" data-i18n-ph="searchEx" data-i18n-aria="searchEx" style="margin:12px 0 4px">
-      <div id="libList"></div>
-      <a class="btn" href="https://www.youtube.com/@JeffNippard/videos" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px" data-i18n="allVideos"></a>
-    </details>
   </section>
 
   <!-- التغذية -->
-  <section class="panel" id="nutrition">
-    <h2 class="page-heading">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11-9h-4V8a5 5 0 0 1 4-5v18"/></svg>
-      <span data-i18n="nutrition">التغذية</span>
-    </h2>
-    <p class="sub" data-i18n="nutritionSub"></p>
-
-    <section class="card" aria-labelledby="nutrition-summary-title">
-      <div class="exercise-log-header">
-        <h3 id="nutrition-summary-title" data-i18n="todayLog"></h3>
-        <button class="btn" type="button" id="quick-add-trigger" aria-haspopup="dialog" aria-controls="quickAdd" data-i18n="quickAddMeal"></button>
-      </div>
-      <div class="stats nutrition-metrics">
-        <div class="stat" data-nutrient="calories">
-          <span class="nutrient-label"><span class="ico" data-ico="kcal" aria-hidden="true"></span><span data-i18n="calories"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="tKcal">0</span><small id="gKcal" hidden></small></b>
-          <div class="bar" aria-hidden="true"><i id="pKcal"></i></div>
-        </div>
-        <div class="stat" data-nutrient="protein">
-          <span class="nutrient-label"><span class="ico" data-ico="pro" aria-hidden="true"></span><span data-i18n="proteinG"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="tPro">0</span><small id="gPro" hidden></small></b>
-          <div class="bar" aria-hidden="true"><i id="pPro"></i></div>
-        </div>
-        <div class="stat" data-nutrient="carbs">
-          <span class="nutrient-label"><span class="ico" data-ico="carb" aria-hidden="true"></span><span data-i18n="carbsG"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="tCarb">0</span><small id="gCarb" hidden></small></b>
-          <div class="bar" aria-hidden="true"><i id="pCarb"></i></div>
-        </div>
-        <div class="stat" data-nutrient="fat">
-          <span class="nutrient-label"><span class="ico" data-ico="fat" aria-hidden="true"></span><span data-i18n="fatG"></span></span>
-          <b class="nutrient-value" dir="ltr"><span id="tFat">0</span><small id="gFat" hidden></small></b>
-          <div class="bar" aria-hidden="true"><i id="pFat"></i></div>
-        </div>
-      </div>
-      <p class="kcal-left" id="kcalLeft" role="status"></p>
-      <p class="kcal-burned" id="kcalBurned"></p>
-      <div class="water" id="water">
-        <span class="water-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"/></svg><span data-i18n="water"></span></span>
-        <span class="water-count" id="waterCount" aria-live="polite"></span>
-        <button type="button" id="waterMinus" data-i18n-aria="waterLess">−</button>
-        <button type="button" class="add" id="waterPlus" data-i18n-aria="waterMore"><span>+</span></button>
-      </div>
+  <section class="panel" id="nutrition" aria-labelledby="nutritionHeading">
+    <section class="field" aria-labelledby="nutrition-summary-title">
+      <h2 class="page-heading" id="nutritionHeading" data-i18n="nutrition"></h2>
+      <div class="week-nav" id="weekNav"><button type="button" id="weekBack" data-i18n-aria="weekBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="weekLabel" aria-live="polite"></span><button type="button" id="weekNext" data-i18n-aria="weekNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      <div class="day-strip" id="foodDays" role="group" data-i18n-aria="chooseDay"></div>
+      <h3 class="nav-hidden" id="nutrition-summary-title"></h3>
+      <div id="foodFuel"></div>
+      <button type="button" class="btn add-meal-main" id="addMeal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="quickAddMeal"></span></button>
     </section>
 
-    <section class="card" id="meal-capture" aria-labelledby="meal-capture-title">
-      <h3 id="meal-capture-title" data-i18n="mealCapture"></h3>
-      <p class="meta" data-i18n="mealCaptureHelp"></p>
+    <section aria-labelledby="loggedFoodsTitle">
+      <div class="meals-top"><h2 id="loggedFoodsTitle"></h2></div>
+      <ul class="rows" id="logBody"></ul>
+    </section>
+
+    <button class="see-all" type="button" id="clearLog" data-i18n="clearToday"></button>
+  </section>
+
+</main>
+
+<dialog id="mealSheet" class="sheet-up" aria-labelledby="meal-capture-title">
+  <div class="sheet-head"><div><h2 id="meal-capture-title" tabindex="-1" autofocus data-i18n="mealCapture"></h2></div>
+    <button type="button" class="act" id="mealSheetClose" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <section id="meal-capture" aria-labelledby="meal-capture-title">
+      <div id="mealSlots" role="group" data-i18n-aria="mealTo"></div>
       <div class="meal-mic-row">
         <button class="btn" type="button" id="mealMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="mealMic"></span></button>
+        <button type="button" class="btn quiet photo-btn" id="mealPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm8 2.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg><span data-i18n="photoMeal"></span></button>
       </div>
-      <p class="meta meal-mic-hint" data-i18n="mealMicHint"></p>
       <form id="mealTextForm">
         <label>
           <span data-i18n="mealIngredients"></span>
           <input id="mealText" maxlength="600" required data-i18n-ph="mealExample">
         </label>
-        <button class="btn" type="submit" id="mealAnalyze" data-i18n="mealCalculate"></button>
+        <button class="btn quiet" type="submit" id="mealAnalyze" data-i18n="mealCalculate"></button>
       </form>
       <p class="meta" id="mealCaptureStatus" role="status"></p>
       <button class="ghost meal-undo" type="button" id="mealUndo" data-i18n="mealUndo" hidden></button>
@@ -560,22 +389,14 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
         </div>
       </div>
     </section>
-
-    <section class="card" aria-labelledby="loggedFoodsTitle">
-      <div class="exercise-log-header">
-        <h3 id="loggedFoodsTitle" data-i18n="loggedFoods"></h3>
-        <button class="ghost" id="clearLog" data-i18n="clearToday"></button>
-      </div>
-      <div id="logBody"></div>
-    </section>
-
-    <div class="card">
-      <h3 style="margin-bottom:4px" data-i18n="foodSearch"></h3>
-      <p class="sub" style="margin-bottom:12px;font-size:.9rem" data-i18n="foodSearchSub"></p>
+    <div class="row-head"><h3 data-i18n="recentMeals"></h3><button class="see-all" type="button" id="quick-add-trigger" aria-haspopup="dialog" aria-controls="quickAdd" data-i18n="seeAll"></button></div>
+    <div class="meal-row" id="recentMeals"></div>
+    <details class="card workout-disclosure food-search" id="foodSearchFold">
+      <summary><h3 data-i18n="foodSearch"></h3></summary>
       <form id="foodForm">
         <label><span data-i18n="foodQ"></span><input name="q" required data-i18n-ph="foodPh"></label>
-        <button class="btn" type="submit" data-i18n="search"></button>
-        <button class="btn scanbtn" type="button" id="scanBtn" data-i18n-aria="scanTitle">
+        <button class="btn quiet" type="submit" data-i18n="search"></button>
+        <button class="btn quiet scanbtn" type="button" id="scanBtn" data-i18n-aria="scanTitle">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
         </button>
       </form>
@@ -583,11 +404,34 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
       <div class="food-picks" id="restaurantPicks" hidden><span class="meta" data-i18n="restaurants"></span><div class="chips" id="restaurantChips"></div></div>
       <label style="margin-top:8px"><select id="foodRegion" data-i18n-aria="saFood"><option value="sa" data-i18n="saFood"></option><option value="all" data-i18n="allFood"></option></select></label><div id="foodStatus" role="status" aria-live="polite" class="empty" style="display:none"></div>
       <div id="foodResults"></div>
+    </details>
+<div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitleHeading">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 id="scanTitleHeading" data-i18n="scanTitle"></h3><button class="ghost" id="scanClose" data-i18n="close"></button>
     </div>
+    <div id="reader"></div>
+    <p class="meta" id="scanMsg" role="status" aria-live="polite" style="text-align:center;margin:10px 0"></p>
+    <button class="ghost" type="button" id="scanPhotoBtn" data-i18n="scanPhoto"></button>
+    <input type="file" accept="image/*" id="scanFile" hidden>
+  </div>
+</div>
+</dialog>
 
-  </section>
-
-</main>
+<dialog id="foodEdit" aria-labelledby="foodEditTitle">
+  <h3 id="foodEditTitle" data-i18n="editFood"></h3>
+  <p class="meta" id="foodEditName"></p>
+  <form id="foodEditForm">
+    <label><span data-i18n="amountG"></span><input name="grams" type="number" min="1" max="5000" step="any" inputmode="decimal" required></label>
+    <label style="margin-top:10px"><span data-i18n="mealType"></span><select name="meal"></select></label>
+    <output id="foodEditKcal"></output>
+    <div class="exercise-actions">
+      <button class="btn" type="submit" data-i18n="saveExercise"></button>
+      <button class="ghost" id="foodEditCancel" type="button" data-i18n="close"></button>
+      <button class="ghost" id="foodEditDelete" type="button" data-i18n="del"></button>
+    </div>
+  </form>
+</dialog>
 
 <dialog id="exerciseEdit" aria-labelledby="exerciseEditTitle">
   <h3 id="exerciseEditTitle" data-i18n="editExercise"></h3>
@@ -613,6 +457,34 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
     <button class="ghost" value="cancel" data-i18n="close" autofocus></button>
     <button class="ghost" value="remove" data-i18n="del"></button>
   </form>
+</dialog>
+
+<dialog id="workoutMode" aria-labelledby="wmName">
+  <header class="wm-head">
+    <div><b id="wmName"></b><span class="meta" id="wmPlace"></span></div>
+    <button class="ghost" type="button" id="wmClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="wm-progress" aria-hidden="true"><i id="wmBar"></i></div>
+  <div id="wmBody"></div>
+</dialog>
+
+<dialog id="workoutSheet" class="sheet-up" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><div><h2 id="sheetTitle" tabindex="-1" autofocus></h2><p id="sheetMeta"></p></div>
+    <button type="button" class="act" id="sheetSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16.5L12 16l-5.5 4.5z"/></svg></button>
+    <button type="button" class="act" id="sheetClose" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sets-all" role="group" aria-labelledby="setsAllLabel"><span id="setsAllLabel" data-i18n="setsEach"></span>
+    <div class="stepper"><button type="button" class="step" data-sheet-sets="-1" data-i18n-aria="setsLess"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="setsAll" aria-live="polite"></b><button type="button" class="step" data-sheet-sets="1" data-i18n-aria="setsMore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+  <ol class="trail" id="planList" aria-labelledby="sheetTitle"></ol>
+  <div class="sheet-foot"><button type="button" class="btn" id="sheetStart"></button><button type="button" class="btn quiet" id="sheetFollow"></button></div>
+</dialog>
+
+<dialog id="libraryDialog" class="sheet-up tall" aria-labelledby="libraryTitle">
+  <div class="sheet-head"><div><h2 id="libraryTitle" data-i18n="library" tabindex="-1" autofocus></h2><p data-i18n="librarySub"></p></div>
+    <button type="button" class="act" id="libraryClose" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <input id="libSearch" type="search" data-i18n-ph="searchEx" data-i18n-aria="searchEx" autocomplete="off" style="margin:4px 0 12px;background:var(--surface)">
+  <div class="chips" id="libChips"></div>
+  <div id="libList" aria-live="polite" style="margin-top:8px"></div>
+  <a class="btn quiet" href="https://www.youtube.com/@JeffNippard/videos" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;margin-top:14px" data-i18n="allVideos"></a>
 </dialog>
 
 <dialog id="quickAdd" aria-labelledby="quick-add-title">
@@ -653,20 +525,19 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
   </div>
 </dialog>
 
-<div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitleHeading">
-  <div class="sheet">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h3 id="scanTitleHeading" data-i18n="scanTitle"></h3><button class="ghost" id="scanClose" data-i18n="close"></button>
-    </div>
-    <div id="reader"></div>
-    <p class="meta" id="scanMsg" role="status" aria-live="polite" style="text-align:center;margin:10px 0"></p>
-    <button class="ghost" type="button" id="scanPhotoBtn" data-i18n="scanPhoto"></button>
-    <input type="file" accept="image/*" id="scanFile" hidden>
-  </div>
-</div>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="eqSteel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#b9b8c9"/><stop offset="1" stop-color="#5d5b73"/></linearGradient>
+<linearGradient id="eqRubber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#64617f"/><stop offset=".28" stop-color="#2c2a3e"/><stop offset="1" stop-color="#0d0c16"/></linearGradient>
+<linearGradient id="eqIndigo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#958fff"/><stop offset="1" stop-color="#3a32b8"/></linearGradient>
+<symbol id="gear-dumb" viewBox="0 0 190 90" width="190" height="90"><rect x="56" y="37" width="78" height="16" rx="7" fill="url(#eqSteel)"/><path d="M66 38v14M74 38v14M82 38v14M90 38v14M98 38v14M106 38v14M114 38v14M122 38v14" stroke="#6b6982" stroke-width="1.500"/><g id="eqHead"><path d="M14 14 24 4h26l10 10v62L50 86H24L14 76z" fill="url(#eqRubber)"/><path d="M24 4h26l10 10H14z" fill="#8a87a5" opacity=".55"/><path d="M4 26l10-12v62L4 64z" fill="#1a1928"/><path d="M27 34h20v22H27z" fill="url(#eqIndigo)" opacity=".95"/></g><use href="#eqHead" transform="matrix(-1 0 0 1 190 0)"/></symbol>
+<symbol id="gear-bar" viewBox="0 0 110 100"><rect x="2" y="47" width="106" height="7" rx="3" fill="url(#eqSteel)"/><rect x="58" y="6" width="17" height="88" rx="8" fill="url(#eqRubber)"/><rect x="77" y="16" width="13" height="68" rx="6" fill="url(#eqIndigo)"/><rect x="92" y="28" width="8" height="44" rx="4" fill="url(#eqRubber)"/><rect x="49" y="40" width="8" height="21" rx="3" fill="url(#eqSteel)"/></symbol>
+<symbol id="gear-pull" viewBox="0 0 110 100"><path d="M55 0v34" stroke="#8583a0" stroke-width="4"/><path d="M47 30h16l3 14H44z" fill="url(#eqIndigo)"/><path d="M8 70 24 48h62l16 22" fill="none" stroke="url(#eqSteel)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 80 17 59M105 80 93 59" stroke="#201e30" stroke-width="13" stroke-linecap="round"/></symbol>
+<symbol id="gear-bell" viewBox="0 0 110 100"><path d="M35 47C24 8 40 7 55 7s31 1 20 40" fill="none" stroke="url(#eqRubber)" stroke-width="11" stroke-linecap="round"/><path d="M55 34c25 0 34 17 34 33 0 13-7 22-14 27H35c-7-5-14-14-14-27 0-16 9-33 34-33z" fill="url(#eqRubber)"/><path d="M33 53c4-8 12-11 20-11" stroke="#a5a2c0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="55" cy="69" r="14" fill="url(#eqIndigo)"/></symbol>
+<symbol id="gear-shoe" viewBox="0 0 110 100"><path d="M10 74c0-15 3-27 5-38 9 5 18 4 24-3 11 14 24 26 46 29 13 2 18 7 18 17z" fill="url(#eqIndigo)"/><path d="M8 73h96c1 10-3 14-11 14H18C10 87 8 82 8 73z" fill="#fff"/><path d="M8 80h95c-2 5-5 7-10 7H18c-6 0-9-3-10-7z" fill="#a9a7bd"/><path d="M46 44l-9 8M54 51l-9 8M63 57l-8 8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
 <div id="app-bottom-navigation"></div>
-<script src="app-header.js?v=28"></script>
+<script src="app-header.js?v=36"></script>
+<script src="motion.js?v=6"></script>
 <script async src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -706,11 +577,11 @@ const ytSearch = q => 'https://www.youtube.com/results?search_query=' + encodeUR
 const T = {
 ar: {
   offline:'بدون إنترنت', theme:'الوضع', light:'نهاري', dark:'ليلي',
-  workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', log:'السجل', settings:'الإعدادات', navigation:'التنقل الرئيسي',
-  workoutsSub:'سجّل تمارينك وتابع تقدّمك.',
+  workouts:'التمارين', nutrition:'التغذية', activity:'النشاط', settings:'الإعدادات', navigation:'التنقل الرئيسي',
+  
   programs:'البرامج الجاهزة', chooseProgram:'اختر البرنامج', addProgram:'أضف البرنامج للسجل', added:'أُضيفت التمارين إلى سجل اليوم.', programSaveFailed:'تعذّر حفظ التمارين. حاول مرة أخرى.', addOne:'+ أضف',
-  fullFour:'كامل الجسم · ٤ أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
-  beginSet:'ابدأ الراحة', restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', restNext:'ابدأ مجموعتك التالية.', restAlertsOff:'التنبيه والشاشة مقفلة متوقف. فعّل إشعارات I42FIT من إعدادات الآيفون.', setLogged:'✓ حُفظت المجموعة',
+  fullFour:'كامل الجسم · 4 أيام', logSet:'سجّل مجموعة وابدأ الراحة', workoutRest:'مؤقت الراحة',
+  restDuration:'مدة الراحة', stopRest:'إيقاف', restDone:'انتهت الراحة', restNext:'ابدأ مجموعتك التالية.', restAlertsOff:'التنبيه والشاشة مقفلة متوقف. فعّل إشعارات I42FIT من إعدادات الآيفون.', setLogged:'✓ حُفظت المجموعة',
   lastWorkout:'آخر تسجيل', noWorkoutHistory:'لا يوجد تسجيل سابق', planDay:'يوم التمرين', addDay:'أضف كل تمارين اليوم للسجل',
   planSource:'الجدول من محمد آل مسعود. عدّل الوزن والمجموعات والتكرارات قبل الحفظ.',
   editExercise:'تعديل التمرين', saveExercise:'حفظ التعديل',
@@ -719,14 +590,14 @@ ar: {
   workoutLogChanged:'تغيّر السجل. اختر التمرين مرة أخرى.',
   lastTime:'آخر مرة', useLast:'استخدمها', addExercise:'إضافة تمرين', exName:'اسم التمرين', exNamePh:'مثال: بنش برس', muscle:'العضلة', equip:'المعدة / الجهاز',
   weightKg:'الوزن (كجم)', sets:'المجموعات', reps:'التكرارات', videoLink:'رابط فيديو (اختياري)', videoPh:'رابط يوتيوب', add:'إضافة',
-  exercisesN:'تمارين', setsN:'مجموعات', exLog:'سجل تمارينك',
-  water:'الماء', waterLess:'كوب أقل', waterMore:'كوب ماء', glassesOf:'أكواب', todayLabel:'اليوم', edit:'تعديل', setsShort:'مج', repsShort:'تكرار', thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
-  noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', noExFriendly:'سجلّك فارغ اليوم. أضف أول تمرين أو اختر برنامجًا جاهزًا 💪', myVideos:'فيديوهاتي',
+  exercisesN:'تمارين', setsN:'مجموعات', exLog:'مجموعات اليوم',
+  todayLabel:'اليوم', edit:'تعديل', setsShort:'مج', repsShort:'تكرار', thEx:'التمرين', thEquip:'المعدة', thWeight:'الوزن', thSetsReps:'مج × تكرار', thVideo:'فيديو', del:'حذف', kg:'كجم',
+  noEx:'لا توجد تمارين بعد — أضف أول تمرين من الأعلى', myVideos:'فيديوهاتي',
   library:'مكتبة التمارين', librarySub:'اضغط على أي تمرين لفتح معاينة شرح الأداء.', searchEx:'ابحث عن تمرين…',
   all:'الكل', noMatch:'لا يوجد تمرين بهذا الاسم', allVideos:'كل فيديوهات القناة',
   howTo:'شرح التمرين', videoPreview:'معاينة الفيديو', watchVideo:'شاهد على YouTube', close:'إغلاق',
-  nutritionSub:'سجّل وجباتك وتابع سعراتك.',
-  mealCapture:'حساب الوجبة', mealCaptureHelp:'تكلّم، اكتب أو صوّر طبقك.',
+  
+  mealCapture:'أضف وجبة', 
   quickAdd:'إضافة', quickAddMeal:'إضافة وجبة', quickWrite:'اكتب الوجبة', quickNewWorkout:'تمرين جديد', quickFilter:'نوع السجل السريع', quickMeals:'الوجبات',
   quickFavorites:'المفضلة', quickRecent:'الأخيرة', quickNoFavorites:'اضغط ☆ بجانب عنصر لإضافته إلى المفضلة.',
   quickNoRecent:'ستظهر هنا العناصر الأخيرة التي لم تضفها إلى المفضلة.', quickLog:'سجّل', quickSaved:'أُضيف إلى سجل اليوم.',
@@ -734,10 +605,10 @@ ar: {
   quickWebHint:'تحليل الصور متاح في تطبيق الآيفون. للصوت في Safari، استخدم ميكروفون لوحة المفاتيح.',
   quickDictate:'إملاء الوجبة', quickDictationHint:'اضغط ميكروفون لوحة المفاتيح لإملاء المكونات والكميات.',
   mealMic:'قل وجبتك', mealMicStop:'إنهاء وإضافة', mealWaitingVoiceShort:'لحظة…',
-  mealMicHint:'مثال: «١٥٠ دجاج و١٥٠ رز»',
+ 
   mealAdded:'أُضيف', mealUnknown:'لم أتعرّف على', mealTryGrams:'جرّب اسمًا أوضح.', mealUndo:'تراجع', mealUndone:'أُلغيت الإضافة.',
   mealCamera:'صوّر طبقًا', mealLibrary:'اختر صورة', mealSpeak:'قل وجبتك بصوتك', mealStop:'إنهاء التسجيل',
-  mealIngredients:'المكونات والكميات', mealExample:'١٠٠ جرام دجاج و١٥٠ جرام رز', mealCalculate:'احسب',
+  mealIngredients:'أو اكتب ما أكلته', mealExample:'100 جرام دجاج و150 جرام رز', mealCalculate:'احسب',
   mealEstimate:'راجع المكونات وعدّل الأوزان قبل الحفظ. الأوزان من الصورة والقيم الغذائية تقديرية.',
   mealSave:'حفظ في سجل اليوم', mealSaved:'حُفظت الوجبة في سجل اليوم.', mealTotal:'المجموع التقريبي', mealRemove:'حذف المكوّن',
   mealOpeningPhoto:'جارٍ فتح الكاميرا أو الصور…', mealCameraDenied:'اسمح لـ I42FIT باستخدام الكاميرا من إعدادات الآيفون، أو اختر صورة.',
@@ -751,18 +622,18 @@ ar: {
   mealNothingFound:'لم تظهر مكونات واضحة. جرّب صورة أوضح أو اكتب المكونات.',
   mealFailed:'تعذّر إكمال التحليل. جرّب مجددًا أو اكتب المكونات وكمياتها.',
   mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
-  mealTooMany:'يمكن مراجعة ١٢ مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
+  mealTooMany:'يمكن مراجعة 12 مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
   kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
-  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'البحث عن الأطعمة', foodSearchSub:'ابحث بالاسم أو المطعم أو الباركود.',
+  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'ابحث بالاسم أو الباركود',
   foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
   searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
-  kcalLeft:'متبقٍّ {n} سعرة من هدفك ({g})', kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل ١٠٠غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
-  calories:'السعرات الحرارية', loggedFoods:'الأطعمة المسجّلة اليوم', todayLog:'ملخص اليوم', clearToday:'مسح اليوم', clearConfirm:'مسح سجل اليوم؟', noFood:'لم تسجّل أي طعام اليوم',
+  kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل 100غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
+  calories:'السعرات الحرارية', loggedFoods:'الأطعمة المسجّلة اليوم', todayLog:'ملخص اليوم', clearToday:'مسح اليوم', clearConfirm:'مسح سجل اليوم؟', noFood:'لم تسجّل وجبة اليوم بعد.',
   thFood:'الطعام', thBrand:'الشركة', thQty:'الكمية',
   scanTitle:'امسح الباركود', scanPhoto:'اختر صورة الباركود', scanAim:'وجّه الكاميرا نحو باركود المنتج',
   scanLoadErr:'تعذّر تحميل الماسح — تحقق من الإنترنت', scanCamErr:'لا يمكن تشغيل الكاميرا هنا (تحتاج إذن الكاميرا ورابط https). استخدم خيار التقاط صورة بالأسفل.',
   scanReading:'جارٍ قراءة الصورة…', scanNone:'لم يُعثر على باركود في الصورة، حاول مرة أخرى بإضاءة أفضل',
-  yourData:'بياناتك', yourDataSub:'كل تمارينك وأكلك محفوظة على جهازك فقط. خذ نسخة احتياطية لنقلها لجهاز آخر.',
+  yourData:'بياناتك والنسخة الاحتياطية', yourDataSub:'كل تمارينك وأكلك محفوظة على جهازك فقط. خذ نسخة احتياطية لنقلها لجهاز آخر.',
   backup:'حفظ نسخة احتياطية', restore:'استرجاع نسخة', badFile:'الملف غير صالح',
   // العضلات والمعدات والبرامج
   chest:'الصدر', back:'الظهر', legs:'الأرجل', shoulders:'الأكتاف', arms:'الذراعين', abs:'البطن', cardio:'كارديو',
@@ -773,11 +644,11 @@ ar: {
 },
 en: {
   offline:'Offline', theme:'Theme', light:'Light', dark:'Dark',
-  workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', log:'History', settings:'Settings', navigation:'Main navigation',
-  workoutsSub:'Log your workouts and track your progress.',
+  workouts:'Workouts', nutrition:'Nutrition', activity:'Activity', settings:'Settings', navigation:'Main navigation',
+  
   programs:'Ready-made programs', chooseProgram:'Choose a program', addProgram:'Add program to log', added:'Exercises added to today’s log.', programSaveFailed:'Could not save the exercises. Try again.', addOne:'+ Add',
   fullFour:'Full body · 4 days', logSet:'Log set and start rest', workoutRest:'Rest timer',
-  beginSet:'Start rest', restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', restNext:'Time for your next set.', restAlertsOff:'Lock screen alerts are off. Turn on I42FIT notifications in iPhone Settings.', setLogged:'✓ Set logged',
+  restDuration:'Rest duration', stopRest:'Stop', restDone:'Rest complete', restNext:'Time for your next set.', restAlertsOff:'Lock screen alerts are off. Turn on I42FIT notifications in iPhone Settings.', setLogged:'✓ Set logged',
   lastWorkout:'Last logged', noWorkoutHistory:'No previous entry', planDay:'Training day', addDay:'Add all exercises for this day',
   planSource:'Program by Mohammed Al Masoud. Adjust weight, sets, and reps before saving.',
   editExercise:'Edit exercise', saveExercise:'Save changes',
@@ -786,14 +657,14 @@ en: {
   workoutLogChanged:'The log changed. Select the exercise again.',
   lastTime:'Last time', useLast:'Use these', addExercise:'Add exercise', exName:'Exercise name', exNamePh:'e.g. Bench press', muscle:'Muscle', equip:'Equipment',
   weightKg:'Weight (kg)', sets:'Sets', reps:'Reps', videoLink:'Video link (optional)', videoPh:'YouTube link', add:'Add',
-  exercisesN:'Exercises', setsN:'Sets', exLog:'Your workout log',
-  water:'Water', waterLess:'One glass less', waterMore:'Add a glass', glassesOf:'glasses', todayLabel:'Today', edit:'Edit', setsShort:'sets', repsShort:'reps', thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
-  noEx:'No exercises yet — add your first one above', noExFriendly:'Your log is empty today. Add your first exercise or pick a ready-made program 💪', myVideos:'My videos',
+  exercisesN:'Exercises', setsN:'Sets', exLog:'Today’s sets',
+  todayLabel:'Today', edit:'Edit', setsShort:'sets', repsShort:'reps', thEx:'Exercise', thEquip:'Equipment', thWeight:'Weight', thSetsReps:'Sets × reps', thVideo:'Video', del:'Delete', kg:'kg',
+  noEx:'No exercises yet — add your first one above', myVideos:'My videos',
   library:'Exercise library', librarySub:'Tap any exercise to preview its technique video.', searchEx:'Search exercises…',
   all:'All', noMatch:'No exercise matches that name', allVideos:'All channel videos',
   howTo:'How to do it', videoPreview:'Video preview', watchVideo:'Watch on YouTube', close:'Close',
-  nutritionSub:'Log meals and track your calories.',
-  mealCapture:'Meal calculator', mealCaptureHelp:'Speak, type or snap your plate.',
+  
+  mealCapture:'Add a meal', 
   quickAdd:'Add', quickAddMeal:'Add meal', quickWrite:'Type meal', quickNewWorkout:'New workout', quickFilter:'Quick log type', quickMeals:'Meals',
   quickFavorites:'Favorites', quickRecent:'Recent', quickNoFavorites:'Tap ☆ beside an item to save it to Favorites.',
   quickNoRecent:'Recent items outside your favorites appear here.', quickLog:'Log', quickSaved:'Added to today’s log.',
@@ -801,10 +672,10 @@ en: {
   quickWebHint:'Photo analysis is available in the iPhone app. In Safari, use the keyboard microphone for voice input.',
   quickDictate:'Dictate meal', quickDictationHint:'Tap the keyboard microphone to dictate ingredients and amounts.',
   mealMic:'Say your meal', mealMicStop:'Stop and add', mealWaitingVoiceShort:'One moment…',
-  mealMicHint:'e.g. “150 g chicken and 150 g rice”',
+ 
   mealAdded:'Added', mealUnknown:'Not recognized', mealTryGrams:'Try a clearer name.', mealUndo:'Undo', mealUndone:'Removed.',
   mealCamera:'Take a photo', mealLibrary:'Choose photo', mealSpeak:'Say your meal', mealStop:'Stop recording',
-  mealIngredients:'Ingredients and amounts', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
+  mealIngredients:'Or write what you ate', mealExample:'100 g chicken and 150 g rice', mealCalculate:'Calculate',
   mealEstimate:'Review the ingredients and adjust the weights before saving. Photo portions and nutrition values are estimates.',
   mealSave:'Save to today’s log', mealSaved:'Meal saved to today’s log.', mealTotal:'Estimated total', mealRemove:'Remove ingredient',
   mealOpeningPhoto:'Opening the camera or photo library…', mealCameraDenied:'Allow camera access in iPhone Settings, or choose an existing photo.',
@@ -820,16 +691,16 @@ en: {
   mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
   mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
   kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
-  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Food search', foodSearchSub:'Search by name, restaurant or barcode.',
+  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Search by name or barcode',
   foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
   searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
-  kcalLeft:'{n} kcal left of your {g} goal', kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
-  calories:'Calories', loggedFoods:'Foods logged today', todayLog:'Today\'s summary', clearToday:'Clear today', clearConfirm:'Clear today\'s log?', noFood:'Nothing logged today',
+  kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
+  calories:'Calories', loggedFoods:'Foods logged today', todayLog:'Today\'s summary', clearToday:'Clear today', clearConfirm:'Clear today\'s log?', noFood:'No meals logged today yet.',
   thFood:'Food', thBrand:'Brand', thQty:'Amount',
   scanTitle:'Scan barcode', scanPhoto:'Choose a barcode photo', scanAim:'Point the camera at the product barcode',
   scanLoadErr:'Couldn\'t load the scanner — check your connection', scanCamErr:'Can\'t start the camera here (needs camera permission and an https link). Use the photo option below.',
   scanReading:'Reading photo…', scanNone:'No barcode found in the photo. Try again with better light.',
-  yourData:'Your data', yourDataSub:'All your workouts and food are stored on this device only. Make a backup to move them to another device.',
+  yourData:'Your data and backup', yourDataSub:'All your workouts and food are stored on this device only. Make a backup to move them to another device.',
   backup:'Save backup', restore:'Restore backup', badFile:'That file isn\'t a valid backup',
   chest:'Chest', back:'Back', legs:'Legs', shoulders:'Shoulders', arms:'Arms', abs:'Abs', cardio:'Cardio',
   barbell:'Barbell', dumbbell:'Dumbbell', cable:'Cable', smith:'Smith machine', legpress:'Leg press machine', bodyweight:'Bodyweight', kettlebell:'Kettlebell', treadmill:'Treadmill', machine:'Machine',
@@ -838,26 +709,64 @@ en: {
   pullDesc:'Back, biceps and rear delts.', legsDesc:'Quads, hamstrings, glutes and calves.',
 }};
 Object.assign(T.ar, {
+  setGoalShort:'حدّد هدفك من التغذية',
+ 
+  weekBack:'الأسبوع السابق', weekNext:'الأسبوع التالي', editFood:'تعديل الطعام', amountG:'الكمية (غ)',
+  progress:'التقدّم', planDone:'مكتمل', photoMeal:'صوّرها', kcalLeftShort:'متبقٍ {n} سعرة',
   home:'الرئيسية', goodMorning:'صباح الخير', goodEvening:'مساء الخير', todayWorkout:'تمرينك القادم', startWorkout:'ابدأ التمرين',
-  minShort:'د', exercisesWord:'تمارين', todayActivity:'نشاطك اليوم', ringFood:'السعرات', ringTrain:'المجموعات', ringWater:'الماء',
-  steps:'الخطوات', stepsHealth:'من Apple Health', qaExercise:'تمرين', qaMeal:'وجبة', qaWater:'ماء', qaActivity:'نشاط',
-  weekActivity:'آخر ٧ أيام', daysWord:'أيام', strengthTitle:'قوتك التقديرية', strengthHint:'أقصى وزن لتكرار واحد، محسوب من مجموعاتك.',
+  minShort:'د', exercisesWord:'تمارين', todayActivity:'نشاطك اليوم', ringFood:'السعرات', ringTrain:'المجموعات',
+  steps:'الخطوات', stepsHealth:'من Apple Health', qaExercise:'تمرين', qaMeal:'وجبة', qaActivity:'نشاط',
+  weekActivity:'آخر 7 أيام', daysWord:'أيام', strengthTitle:'قوتك التقديرية', strengthHint:'أقصى وزن لتكرار واحد، محسوب من مجموعاتك.',
   strengthEmpty:'سجّل تمارين بأوزان لتظهر قوتك هنا.', sinceStart:'منذ البداية', firstRecord:'أول تسجيل', musclesTitle:'عضلات هذا الأسبوع',
-  workSets:'مجموعات', musclesEmpty:'لا توجد تمارين في آخر ٧ أيام.',
+  workSets:'مجموعات', musclesEmpty:'لا توجد تمارين في آخر 7 أيام.',
   todaySummary:'يومك', eatenLabel:'أكلت', burnedLabel:'حرقت', leftLabel:'المتبقي', overLabel:'زيادة', goalLabel:'الهدف',
-  burnHealth:'من Apple Health', burnEstimate:'تقديري', actMeal:'سجّل وجبة', actExercise:'أضف تمرين', actWater:'كوب ماء',
-  actActivity:'ابدأ نشاط', repeatSet:'+ مجموعة', editSetHint:'اضغط أي مجموعة لتعديلها أو حذفها.', earlierDays:'الأيام السابقة', showOlder:'عرض أيام أقدم', undated:'بدون تاريخ', setsDone:'{n} مجموعات اليوم', workoutNow:'تمرين اليوم', continueWorkout:'تابع التمرين', progressTitle:'تقدّمك', burnedLine:'🔥 حرقت اليوم {n} سعرة ({s})'
+  burnHealth:'من Apple Health', burnEstimate:'تقديري', actMeal:'سجّل وجبة', actExercise:'أضف تمرين',
+  actActivity:'ابدأ نشاط', repeatSet:'+ مجموعة', earlierDays:'الأيام السابقة', showOlder:'عرض أيام أقدم', undated:'بدون تاريخ', setsDone:'{n} مجموعات اليوم', workoutNow:'تمرين اليوم', continueWorkout:'تابع التمرين', progressTitle:'تقدّمك',
 });
 Object.assign(T.en, {
+  setGoalShort:'Set your goal in Nutrition',
+ 
+  weekBack:'Previous week', weekNext:'Next week', editFood:'Edit food', amountG:'Amount (g)',
+  progress:'Progress', planDone:'Done', photoMeal:'Photo', kcalLeftShort:'{n} kcal left',
   home:'Home', goodMorning:'Good morning', goodEvening:'Good evening', todayWorkout:'Up next', startWorkout:'Start workout',
-  minShort:'min', exercisesWord:'exercises', todayActivity:'Today’s activity', ringFood:'Calories', ringTrain:'Sets', ringWater:'Water',
-  steps:'Steps', stepsHealth:'From Apple Health', qaExercise:'Exercise', qaMeal:'Meal', qaWater:'Water', qaActivity:'Activity',
+  minShort:'min', exercisesWord:'exercises', todayActivity:'Today’s activity', ringFood:'Calories', ringTrain:'Sets',
+  steps:'Steps', stepsHealth:'From Apple Health', qaExercise:'Exercise', qaMeal:'Meal', qaActivity:'Activity',
   weekActivity:'Last 7 days', daysWord:'days', strengthTitle:'Estimated strength', strengthHint:'One-rep max estimated from your sets.',
   strengthEmpty:'Log exercises with weights to see your strength here.', sinceStart:'since start', firstRecord:'First record', musclesTitle:'Muscles this week',
   workSets:'work sets', musclesEmpty:'No workouts in the last 7 days.',
   todaySummary:'Today', eatenLabel:'Eaten', burnedLabel:'Burned', leftLabel:'Left', overLabel:'Over', goalLabel:'Goal',
-  burnHealth:'From Apple Health', burnEstimate:'Estimated', actMeal:'Log a meal', actExercise:'Add exercise', actWater:'Glass of water',
-  actActivity:'Start activity', repeatSet:'+ Set', editSetHint:'Tap a set to edit or delete it.', earlierDays:'Earlier days', showOlder:'Show older days', undated:'No date', setsDone:'Sets today: {n}', workoutNow:'Today’s workout', continueWorkout:'Continue workout', progressTitle:'Your progress', burnedLine:'🔥 Burned {n} kcal today ({s})'
+  burnHealth:'From Apple Health', burnEstimate:'Estimated', actMeal:'Log a meal', actExercise:'Add exercise',
+  actActivity:'Start activity', repeatSet:'+ Set', earlierDays:'Earlier days', showOlder:'Show older days', undated:'No date', setsDone:'Sets today: {n}', workoutNow:'Today’s workout', continueWorkout:'Continue workout', progressTitle:'Your progress',
+});
+Object.assign(T.ar, {
+   activeMinutes:'دقائق نشاط', ofSteps:'من {n}', connectHealth:'اربط صحتي', burnTitle:'السعرات المحروقة', workoutAllDone:'أنهيت كل تمارين اليوم. أحسنت!',
+   seeAll:'عرض الكل', eatenKcal:'سعرة مأكولة',
+  chooseDay:'اختر اليوم', dailyGoal:'هدفك اليومي', editGoal:'تعديل الهدف', carbsShort:'كارب', foodChicken:'دجاج', foodBread:'خبز', foodAvocado:'أفوكادو', macroLeft:'باقي لك {n} غ', macroLike:'، مثل {g} غ {food}', macroDone:'أكملت هدفك اليوم', macroOver:'زيادة {n} غ عن هدفك', proteinShort:'بروتين', fatShort:'دهون',
+  dayTrained:'تمرين', dayFed:'أكل مسجّل', goOn:'تابع', goStart:'ابدأ', qaMeal:'وجبة', qaSet:'مجموعة تمرين', qaActivity:'نشاط', ofKcal:'من {n} سعرة', ofGrams:'من {n} غ', grams:'غ', foodToday:'تغذية اليوم', homeBurned:'محروق', homeNextUp:'التالي', doneOf:'أنجزت {a} من {b}', lastTime:'آخر مرة {x}',
+ 
+  recentMeals:'وجباتك الأخيرة', noRecentMeals:'ستظهر هنا وجباتك لتعيد تسجيلها بضغطة.',
+  loggedOn:'أطعمة {d}', noFoodDay:'لم تسجّل وجبات في هذا اليوم.',
+});
+Object.assign(T.en, {
+   activeMinutes:'Active minutes', ofSteps:'of {n}', connectHealth:'Connect Health', burnTitle:'Calories burned', workoutAllDone:'You finished every exercise today. Well done!',
+   seeAll:'See all', eatenKcal:'kcal eaten',
+  chooseDay:'Choose a day', dailyGoal:'Daily nutrition goal', editGoal:'Edit goal', carbsShort:'Carbs', foodChicken:'chicken', foodBread:'bread', foodAvocado:'avocado', macroLeft:'{n} g left', macroLike:', like {g} g of {food}', macroDone:'You reached today’s goal', macroOver:'{n} g over your goal', proteinShort:'Protein', fatShort:'Fat',
+  dayTrained:'Workout', dayFed:'Food logged', goOn:'Continue', goStart:'Start', qaMeal:'Meal', qaSet:'Workout set', qaActivity:'Activity', ofKcal:'of {n} kcal', ofGrams:'of {n} g', grams:'g', foodToday:'Today’s food', homeBurned:'Burned', homeNextUp:'Next', doneOf:'{a} of {b} done', lastTime:'Last time {x}',
+ 
+  recentMeals:'Recent meals', noRecentMeals:'Your meals appear here, ready to log again in one tap.',
+  loggedOn:'Foods on {d}', noFoodDay:'No meals were logged on this day.',
+});
+Object.assign(T.ar, {
+  account:'حسابي', workoutKind:'نوع التمرين', kindAll:'الكل', kindFull:'كامل الجسم', kindSplit:'دفع وسحب', kindLegs:'أرجل', kindCardio:'كارديو', kindSaved:'المحفوظة',
+  allWorkouts:'كل التمارين', setsEach:'المجموعات لكل تمرين', setsLess:'مجموعة أقل', setsMore:'مجموعة أكثر', pushTitle:'يوم الدفع', pullTitle:'يوم السحب', legsTitle:'يوم الأرجل', walkTitle:'مشي أو جري', walkNote:'مسار ومسافة بالـ GPS', walkCount:'بلا مدة محددة',
+  searchLibrary:'ابحث في مكتبة التمارين', details:'التفاصيل', saveWorkout:'احفظ {x}', unsaveWorkout:'أزل {x} من المحفوظة', followProgram:'اجعله برنامجي', wholeBody:'كامل الجسم',
+  calorieSummary:'ملخص السعرات', meals:'الوجبات', mealsToday:'وجبات اليوم', mealType:'الوجبة', mealTo:'أضف إلى', breakfast:'الفطور', lunch:'الغداء', snack:'سناك', dinner:'العشاء', mealOther:'بلا تصنيف', addTo:'أضف إلى {x}', nOf:'{a} من {b} غ',
+});
+Object.assign(T.en, {
+  account:'Account', workoutKind:'Workout type', kindAll:'All', kindFull:'Full body', kindSplit:'Push and pull', kindLegs:'Legs', kindCardio:'Cardio', kindSaved:'Saved',
+  allWorkouts:'All workouts', setsEach:'Sets per exercise', setsLess:'One set fewer', setsMore:'One set more', pushTitle:'Push day', pullTitle:'Pull day', legsTitle:'Leg day', walkTitle:'Walk or run', walkNote:'Route and distance by GPS', walkCount:'No set length',
+  searchLibrary:'Search the exercise library', details:'Details', saveWorkout:'Save {x}', unsaveWorkout:'Remove {x} from saved', followProgram:'Make it my program', wholeBody:'Full body',
+  calorieSummary:'Calorie summary', meals:'Meals', mealsToday:'Today’s meals', mealType:'Meal', mealTo:'Add to', breakfast:'Breakfast', lunch:'Lunch', snack:'Snack', dinner:'Dinner', mealOther:'Not sorted', addTo:'Add to {x}', nOf:'{a} of {b} g',
 });
 let lang = store.get('lang', 'ar');
 const t = k => (T[lang] && T[lang][k]) ?? T.ar[k] ?? k;
@@ -880,9 +789,13 @@ function applyStatic(){
   keep('#muscleSel', MUSCLES); keep('#equipSel', EQUIP);
 }
 
+// The greeting sits beside the logo, where the app name shows on other pages.
+$('.brand').append($('.home-hello'));
+
 // tabs
 const panelTabs = [...document.querySelectorAll('.tab[data-t]')];
 function selectPanel(tab) {
+  document.body.dataset.tab = tab; // the page takes its subject's hue
   panelTabs.forEach(button => {
     const selected = button.dataset.t === tab;
     button.classList.toggle('on', selected);
@@ -891,6 +804,9 @@ function selectPanel(tab) {
   });
   document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('on', panel.id === tab));
   if (tab === 'home' && window.__homeReady) renderHome();
+  if (tab === 'progress' && typeof renderProgress === 'function') renderProgress();
+  if (window.__homeReady) playMotion();
+  window.i42SyncTop?.();
 }
 panelTabs.forEach(tab => tab.onclick = event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -899,7 +815,7 @@ panelTabs.forEach(tab => tab.onclick = event => {
   scrollTo(0, 0);
 });
 const requestedPanel = new URLSearchParams(location.search).get('tab');
-selectPanel(['workout', 'nutrition'].includes(requestedPanel) ? requestedPanel : 'home');
+selectPanel(['workout', 'progress', 'nutrition'].includes(requestedPanel) ? requestedPanel : 'home');
 
 // ===== بيانات التمارين =====
 // [عربي، إنجليزي (مفتاح الفيديو)]
@@ -1070,33 +986,32 @@ function renderEx(){
   const todayGroups = [...(days.get(today()) ?? new Map()).values()];
   days.delete(today());
   const earlier = [...days.entries()].sort(([a], [b]) => b.localeCompare(a));
-  const open = new Set([...$('#exBody').querySelectorAll('.log-day[open]')].map(day => day.dataset.day));
-  $('#exBody').innerHTML = (todayGroups.length
-    ? `<p class="meta" style="margin:12px 0 0">${t('editSetHint')}</p>` + todayGroups.map(items => exerciseCard(items, true)).join('')
-    : `<div class="empty">${t('noExFriendly')}<button type="button" class="btn" data-empty-add-exercise>${t('addExercise')}</button></div>`)
-    + (earlier.length ? `<h3 class="log-earlier">${t('earlierDays')}</h3>` : '')
-    + earlier.slice(0, logDaysShown).map(([day, groups]) => {
+  const open = new Set([...$('#exHistory').querySelectorAll('.log-day[open]')].map(day => day.dataset.day));
+  $('#logSection').hidden = !todayGroups.length;
+  $('#exSummary').textContent = `${fmt(todayGroups.length)} ${t('exercisesN')} · ${fmt(setCount(todayGroups.flat()))} ${t('setsN')}`;
+  $('#exBody').innerHTML = todayGroups.map(items => exerciseCard(items, true)).join('');
+  $('#logHistory').hidden = !earlier.length;
+  $('#exHistory').innerHTML = earlier.slice(0, logDaysShown).map(([day, groups]) => {
       const items = [...groups.values()];
       const label = day ? new Date(day + 'T12:00').toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'short'}) : t('undated');
       return `<details class="workout-disclosure log-day" data-day="${esc(day)}"${open.has(day) ? ' open' : ''}><summary><span>${esc(label)}</span><small>${items.length.toLocaleString(loc())} ${t('exercisesN')} · ${setCount(items.flat()).toLocaleString(loc())} ${t('setsN')}</small></summary>${items.map(group => exerciseCard(group, false)).join('')}</details>`;
     }).join('');
+  if (window.__homeReady) renderPlan();
   $('#exMore').hidden = earlier.length <= logDaysShown;
-  $('#sCount').textContent = todayGroups.length.toLocaleString(loc());
-  $('#sSets').textContent = setCount(todayGroups.flat()).toLocaleString(loc());
   const vids = ex.filter(e => ytId(e.video));
   $('#myVideos').innerHTML = vids.length ? `<h3 style="margin:8px 0 12px">${t('myVideos')}</h3><div class="grid">${vids.map(e =>
     `<div class="card"><h3 style="margin-bottom:8px">${esc(e.name)}</h3>${videoButton(vidFor(e.name, e.key, e.video))}</div>`).join('')}</div>` : '';
 }
 $('#exMore').onclick = () => { logDaysShown += 14; renderEx(); };
 const exerciseForm = $('#exForm');
-const addExerciseButton = $('#addExerciseButton');
-function setExerciseFormOpen(open) {
-  exerciseForm.hidden = !open;
-  addExerciseButton.setAttribute('aria-expanded', String(open));
-  if (open) { renderPastExercises(); updateLastHint(); }
-  if (open) exerciseForm.elements.namedItem('name').focus();
-}
-addExerciseButton.onclick = () => setExerciseFormOpen(exerciseForm.hidden);
+const addExerciseFold = $('#addExerciseFold');
+function setExerciseFormOpen(open) { addExerciseFold.open = open; }
+addExerciseFold.addEventListener('toggle', () => {
+  if (!addExerciseFold.open) return;
+  renderPastExercises();
+  updateLastHint();
+  exerciseForm.elements.namedItem('name').focus();
+});
 
 // "Last time" hint: find the most recent entry for the typed exercise and offer to reuse its numbers.
 const normalizeExercise = value => String(value ?? '').trim().toLocaleLowerCase();
@@ -1149,11 +1064,6 @@ $('#useLast').onclick = () => {
   $('#lastHint').hidden = true;
   field('weight').focus();
 };
-$('#exBody').addEventListener('click', ev => {
-  if (!ev.target.closest('[data-empty-add-exercise]')) return;
-  setExerciseFormOpen(true);
-  exerciseForm.scrollIntoView({behavior: 'smooth', block: 'center'});
-});
 exerciseForm.onsubmit = ev => {
   ev.preventDefault();
   const entry = Object.fromEntries(new FormData(ev.target));
@@ -1172,7 +1082,8 @@ exerciseForm.onsubmit = ev => {
   refreshPlanHistory();
   startRest();
   setExerciseFormOpen(false);
-  addExerciseButton.focus({ preventScroll: true });
+  $('#logSection').scrollIntoView({block: 'nearest'});
+  $('#exerciseLogTitle').focus({ preventScroll: true });
 };
 const exerciseEdit = $('#exerciseEdit');
 const exerciseEditForm = $('#exerciseEditForm');
@@ -1331,14 +1242,28 @@ $('#stopRest').onclick = () => {
   nativeRest({action: 'stop'});
   renderRest();
 };
-$('#beginSet').onclick = startRest;
 $('#restDuration').onchange = startRest;
 document.addEventListener('visibilitychange', resumeRest);
 addEventListener('pageshow', () => {
   restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
   resumeRest();
 });
-const toEx = e => ({ name: progName(e), ar: e[0], en: e[6] || title(e[1]), key: e[1], muscle: e[2], equip: e[3], weight:'', sets: e[4], reps: e[5], video:'' });
+// How many sets the user wants of an exercise, wherever it appears. Without a choice, the program's own number.
+const setGoalsKey = 'i42-set-goals', SET_GOAL_MAX = 10;
+const validSetGoal = n => Number.isInteger(n) && n >= 1 && n <= SET_GOAL_MAX;
+function setGoals() {
+  const goals = store.get(setGoalsKey, {});
+  return goals && typeof goals === 'object' && !Array.isArray(goals) ? goals : {};
+}
+const chosenSets = key => { const goals = setGoals(); return Object.hasOwn(goals, key) && validSetGoal(goals[key]) ? goals[key] : null; };
+function changeSetGoals(entries, by) {
+  const goals = {...setGoals()};
+  for (const {key, sets} of entries) goals[key] = Math.min(SET_GOAL_MAX, Math.max(1, sets + by));
+  if (!store.set(setGoalsKey, goals)) { showToast(t('quickSaveFailed')); return false; }
+  renderProg();
+  return true;
+}
+const toEx = e => ({ name: progName(e), ar: e[0], en: e[6] || title(e[1]), key: e[1], muscle: e[2], equip: e[3], weight:'', sets: chosenSets(e[1]) ?? e[4], reps: e[5], video:'' });
 
 function planEntry(index) {
   const [key, minReps] = planDays[planDay][index];
@@ -1382,7 +1307,7 @@ function planRow(prescription, index) {
   return `<div class="plan-exercise" data-plan-index="${index}">
     <div class="prog">
       <span class="n">${(index+1).toLocaleString(loc())}</span>
-      <div class="info"><b>${esc(entry.name)}</b><div class="meta">${t(entry.equip)} · <bdi>2–3 × ${minReps}–${maxReps}</bdi></div></div>
+      <div class="info"><b>${esc(entry.name)}</b><div class="meta">${t(entry.equip)} · <bdi>${chosenSets(entry.key) ?? '2–3'} × ${minReps}–${maxReps}</bdi></div></div>
       ${videoButton(planVideoLinks.get(entry.key))}
     </div>
     <p class="meta plan-last">${esc(lastWorkoutText(entry))}</p>
@@ -1393,7 +1318,7 @@ function planRow(prescription, index) {
       <label>${t('reps')}<input name="reps" type="number" min="1" max="3600" step="1" value="${esc(values.reps)}" required></label>
     </div>
     <div class="set-actions">
-      <button class="btn" type="button" data-pi="${index}" data-log-set>${t('logSet')}</button>
+      <button class="btn quiet" type="button" data-pi="${index}" data-log-set>${t('logSet')}</button>
       <button class="ghost" type="button" data-pi="${index}">${t('addOne')}</button>
     </div>
   </div>`;
@@ -1415,7 +1340,7 @@ function renderProg(){
     return;
   }
   $('#progList').innerHTML = programs[prog].map((e,i) => `<div class="prog"><span class="n">${(i+1).toLocaleString(loc())}</span>
-    <div class="info"><b>${progName(e)}</b><div class="meta">${t(e[3])} · ${e[4]} × ${e[5]}</div></div>
+    <div class="info"><b>${progName(e)}</b><div class="meta">${t(e[3])} · <bdi>${chosenSets(e[1]) ?? e[4]} × ${e[5]}</bdi></div></div>
     ${videoButton(vidFor(e[0], e[1]))}
     <button class="ghost" data-pi="${i}">${t('addOne')}</button></div>`).join('');
 }
@@ -1424,6 +1349,7 @@ $('#progSelect').onchange = event => {
   prog = event.target.value;
   store.set('prog', prog);
   renderProg();
+  renderPlan();
 };
 logPrograms.addEventListener('toggle', () => {
   if (logPrograms.open) programLogStatus.textContent = '';
@@ -1447,9 +1373,8 @@ function readPlanRow(row, oneSet = false) {
   if (oneSet) values.sets = 1;
   return {...planEntry(Number(row.dataset.planIndex)), ...values};
 }
-function addProgramEntries(entries) {
-  const date = today();
-  const source = prog === 'fullFour' ? {program: prog, programDay: planDay} : {program: prog};
+function addProgramEntries(entries, program = prog, day = planDay) {
+  const date = today(), source = program === 'fullFour' ? {program, programDay: day} : {program};
   const added = entries.map(entry => ({
     ...entry, ...source, date, equipLabel: {ar: T.ar[entry.equip], en: T.en[entry.equip]},
   }));
@@ -1493,16 +1418,27 @@ $('#progAll').onclick = () => {
 let libTab = 'all';
 function renderLib(){
   $('#libChips').innerHTML = ['all', ...Object.keys(libGroups)].map(k => `<button class="chip ${k===libTab?'on':''}" data-l="${k}">${t(k)}</button>`).join('');
-  const q = $('#libSearch').value.trim().toLowerCase();
-  const rows = Object.entries(libGroups).filter(([g]) => libTab === 'all' || g === libTab)
-    .flatMap(([g, list]) => list.map(([ar, en]) => ({g, ar, en})))
-    .filter(e => !q || e.ar.includes(q) || e.en.includes(q));
+  const q = normalizeFood($('#libSearch').value);
+  // The program's machine exercises are searchable too.
+  const machines = Object.values(planExercises).map(([ar, en, g]) => ({g, ar, en}));
+  const rows = Object.entries(libGroups).flatMap(([g, list]) => list.map(([ar, en]) => ({g, ar, en}))).concat(machines)
+    .filter(e => (libTab === 'all' || e.g === libTab) && (!q || normalizeFood(e.ar).includes(q) || e.en.includes(q)));
   $('#libList').innerHTML = rows.length ? rows.map(e => `<a class="prog" data-video-preview href="${vidFor(e.ar, e.en)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
-      <span class="n">▶</span><div class="info"><b>${exName(e.ar, e.en)}</b><div class="meta">${lang === 'ar' ? e.en + ' · ' : ''}${t(e.g)}</div></div></a>`).join('')
+      <span class="media-ico">${icon(DUMBBELL)}</span><div class="info"><b>${exName(e.ar, e.en)}</b><div class="meta">${lang === 'ar' ? e.en + ' · ' : ''}${t(e.g)}</div></div><span class="play">${icon(PLAY)}</span></a>`).join('')
     : `<p class="empty">${t('noMatch')}</p>`;
 }
 $('#libChips').onclick = ev => { if (ev.target.dataset.l){ libTab = ev.target.dataset.l; renderLib(); } };
 $('#libSearch').oninput = renderLib;
+const libraryDialog = $('#libraryDialog');
+function openLibrary() {
+  $('#libSearch').value = '';
+  libTab = 'all';
+  renderLib();
+  libraryDialog.showModal();
+  $('#libSearch').focus({preventScroll: true});
+}
+$('#headSearch').onclick = openLibrary;
+$('#libraryClose').onclick = () => libraryDialog.close();
 
 // ===== أيقونات متحركة للماكروز =====
 const ICONS = {
@@ -1517,7 +1453,7 @@ const ICONS = {
 };
 document.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = ICONS[el.dataset.ico]);
 
-const nutrients = { Kcal:'kcal', Pro:'pro', Carb:'carb', Fat:'fat' };
+
 
 // ===== البحث عن الأطعمة (Open Food Facts) =====
 const OFF = 'https://world.openfoodfacts.org';
@@ -1717,6 +1653,8 @@ $('#foodForm').onsubmit = async ev => {
   ev.preventDefault();
   const q = new FormData(ev.target).get('q').trim();
   if (!q) return;
+  document.activeElement?.blur();
+  ev.target.scrollIntoView({block: 'start'});
   const sequence = ++searchSequence; const local = localFoods(q); results = local; renderResults(); status('searching');
   try {
     let products, usdaFoods = [], offFailed = false;
@@ -1779,7 +1717,7 @@ function renderResults(){
     <div class="info"><b>${esc(foodName(f))}</b>
       <div class="meta">${brand}${foodSourceBadge(f)}${link}</div>
       <div class="macro-pills" aria-label="${esc(basis)}"><span>${fmt(m.kcal)} ${t('kcal')}</span><span>${t('P')} ${fmt(m.pro)}</span><span>${t('C')} ${fmt(m.carb)}</span><span>${t('F')} ${fmt(m.fat)}</span><span class="meta">${esc(basis)}</span></div></div>
-    <div class="add">${qty}<button class="btn" data-add="${i}">${t('add')}</button></div></div>`;
+    <div class="add">${qty}<button class="btn quiet" data-add="${i}">${t('add')}</button></div></div>`;
   }).join('');
 }
 const quickFoodPicks = [['دجاج','Chicken breast'],['رز','Rice'],['بيض','Egg'],['شوفان','Oats'],['تونة','Tuna'],['موز','Banana'],['تمر','Dates'],['لبن','Yogurt']];
@@ -1801,11 +1739,11 @@ $('#foodResults').onclick = ev => {
   syncDay();
   if (f.unit === 'serving') {
     const p = f.perServing;
-    log.unshift({ name: foodName(f), brand: f.brand, g: f.servingG ? f.servingG * g : g, unit: 'serving', count: g,
+    log.unshift({ meal: currentSlot(), name: foodName(f), brand: f.brand, g: f.servingG ? f.servingG * g : g, unit: 'serving', count: g,
       kcal: p.kcal*g, pro: p.pro*g, carb: p.carb*g, fat: p.fat*g });
   } else {
     const k = g / 100;
-    log.unshift({ name: foodName(f), brand: f.brand, g, kcal: f.per100.kcal*k, pro: f.per100.pro*k, carb: f.per100.carb*k, fat: f.per100.fat*k });
+    log.unshift({ meal: currentSlot(), name: foodName(f), brand: f.brand, g, kcal: f.per100.kcal*k, pro: f.per100.pro*k, carb: f.per100.carb*k, fat: f.per100.fat*k });
   }
   saveLog(); ev.target.textContent = '✓'; setTimeout(() => ev.target.textContent = t('add'), 900);
 };
@@ -2234,7 +2172,8 @@ window.i42MealUpdate = update => {
   }
   renderMeal();
 };
-$('#mealTextForm').onsubmit = event => { event.preventDefault(); analyzeMealText(); };
+// The keyboard goes away first: the result appears right where it was.
+$('#mealTextForm').onsubmit = event => { event.preventDefault(); mealText.blur(); analyzeMealText(); };
 $('#mealItems').oninput = event => {
   const item = mealItems[event.target.dataset.mealGrams];
   if (!item) return;
@@ -2255,13 +2194,39 @@ $('#mealSave').onclick = () => {
   mealItems = [];
   mealStatus = 'mealSaved';
   renderMeal();
+  mealSheet.close();
+  showToast(t('mealSaved'));
 };
+// The meal sheet opens over whatever page asked for it, and leaves that page in place.
+const mealSheet = $('#mealSheet');
+let mealSheetTop = 0;
 function showMealComposer(focus = false) {
   quickAdd.close();
-  selectPanel('nutrition');
+  if (!mealSheet.open) {
+    // A finished message from the last meal would read as if it were about this one.
+    if (!mealPending && !mealBusy && !mealItems.length) { mealStatus = ''; mealUndoId = null; renderMeal(); }
+    renderSlots();
+    renderRecentMeals();
+    mealSheetTop = scrollY;
+    mealSheet.showModal();
+    mealSheet.scrollTop = 0;
+    $('#foodSearchFold').open = false;
+  }
   if (focus) mealText.focus({preventScroll: true});
-  $('#meal-capture').scrollIntoView({block:'start'});
 }
+$('#mealSheetClose').onclick = () => mealSheet.close();
+mealSheet.addEventListener('click', event => { if (event.target === mealSheet) mealSheet.close(); });
+mealSheet.addEventListener('close', () => {
+  closeScan();
+  if (mealBridge && mealPending?.action === 'voice') {
+    mealBridge.postMessage({action: 'cancel', id: mealPending.id});
+    window.i42MealUpdate({id: mealPending.id, status: 'mealCancelled'});
+  }
+  if ($('#home').classList.contains('on')) renderHome();
+  // The iPhone keyboard may have pushed the page behind the sheet.
+  scrollTo({top: mealSheetTop, behavior: 'instant'});
+});
+$('#addMeal').onclick = () => showMealComposer();
 
 $('#mealCamera').onclick = () => {
   showMealComposer();
@@ -2377,45 +2342,226 @@ $('#scanFile').onchange = async ev => {
 // ===== سجل اليوم =====
 const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); };
 let logDate = today(), log = store.get('log-'+logDate, []);
+let foodDay = null; // an earlier day being viewed in Nutrition; null means today
+let foodWeek = 0; // how many weeks back the day strip shows
 function syncDay(){ const d = today(); if(d !== logDate){ logDate = d; log = store.get('log-'+d, []); renderLog(); } }
-function saveLog(){ store.set('log-'+logDate, log); renderLog(); }
+function saveLog(){ foodDay = null; foodWeek = 0; store.set('log-'+logDate, log); renderLog(); }
 setInterval(syncDay, 15000);
 addEventListener('focus', syncDay);
 document.addEventListener('visibilitychange', () => { if(!document.hidden) syncDay(); });
-function renderLog(){
-  $('#logBody').innerHTML = log.length ? log.map((e,i) => {
-    const amount = e.unit === 'serving' ? `${fmt(e.count)} × ${t('serving')}` : fmt(e.g) + ' ' + t('g');
-    const macros = [['proteinG', e.pro], ['carbsG', e.carb], ['fatG', e.fat]].map(([k, v]) => `${t(k).replace(/\s*\(.*\)/, '')} ${fmt(v)}`);
-    return `<div class="food-row"><div class="food-row-info"><b>${esc(e.name)}</b><small>${[e.brand && esc(e.brand), amount, ...macros].filter(Boolean).join(' · ')}</small></div>
-      <span class="food-row-kcal">${fmt(e.kcal)}<small>${t('kcal')}</small></span>
-      <button class="ghost food-row-del" data-rm="${i}" aria-label="${esc(t('del') + ' ' + e.name)}">×</button></div>`; }).join('')
-    : `<p class="empty">${t('noFood')}</p>`;
-  $('#clearLog').hidden = !log.length;
-  const sum = log.reduce((a,e) => ({kcal:a.kcal+e.kcal, pro:a.pro+e.pro, carb:a.carb+e.carb, fat:a.fat+e.fat}), {kcal:0,pro:0,carb:0,fat:0});
-  const goal = store.get('target', null);
-  for (const [id, key] of Object.entries(nutrients)) {
-    const target = goal?.[key];
-    const targetLabel = $('#g'+id);
-    $('#t'+id).textContent = fmt(sum[key]);
-    targetLabel.hidden = !Number.isFinite(target);
-    targetLabel.textContent = targetLabel.hidden ? '' : '/ ' + fmt(target);
-    $('#p'+id).style.width = target > 0 ? Math.min(100, sum[key] / target * 100) + '%' : '0';
-  }
-  const left = $('#kcalLeft');
-  const kcalGoal = goal?.kcal;
-  left.classList.remove('over');
-  if (Number.isFinite(kcalGoal) && kcalGoal > 0) {
-    const diff = Math.round(kcalGoal - sum.kcal);
-    left.classList.toggle('over', diff < 0);
-    left.textContent = (diff >= 0 ? t('kcalLeft') : t('kcalOver')).replace('{n}', fmt(Math.abs(diff))).replace('{g}', fmt(kcalGoal));
-  } else {
-    left.innerHTML = `<a href="activity.html#settings">${esc(t('setGoal'))}</a>`;
-  }
-  const burned = burnedToday();
-  $('#kcalBurned').textContent = burned.kcal >= 1
-    ? t('burnedLine').replace('{n}', fmt(burned.kcal)).replace('{s}', t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate')) : '';
+const foodDate = () => foodDay ?? logDate;
+
+// ===== وجبات اليوم =====
+// Each entry may carry a `meal`. Entries saved before this existed have none and stay in their own group.
+const MEALS = {
+  breakfast: {c: '#b45309', icon: 'M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4'},
+  lunch: {c: '#15803d', icon: 'M3 12h18a9 9 0 0 1-4 7H7a9 9 0 0 1-4-7zM9 3c-1 1.5 1 2.5 0 4.5M14 3c-1 1.5 1 2.5 0 4.5'},
+  snack: {c: '#be123c', icon: 'M12 8c-6-3.5-8 1-7 6 1 4.5 4 7.5 7 5.5 3 2 6-1 7-5.5 1-5-1-9.5-7-6zM12 8c0-2 1-4 3-4.5'},
+  dinner: {c: '#4338ca', icon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'},
+};
+const isMeal = key => Object.hasOwn(MEALS, key);
+const mealOf = entry => isMeal(entry.meal) ? entry.meal : '';
+// The meal new food goes to: the one tapped in the last half hour, or the one that fits the time of day.
+let pickedMeal = null;
+function currentSlot() {
+  if (pickedMeal && Date.now() - pickedMeal.at < 30 * 60_000) return pickedMeal.key;
+  const hour = new Date().getHours();
+  return hour >= 4 && hour < 11 ? 'breakfast' : hour >= 11 && hour < 16 ? 'lunch' : hour >= 16 && hour < 18 ? 'snack' : 'dinner';
 }
-$('#logBody').onclick = ev => { const i = ev.target.dataset.rm; if (i !== undefined){ const oldDate = logDate; syncDay(); if(oldDate !== logDate || !/^\d+$/.test(i) || +i >= log.length) return; log.splice(i,1); saveLog(); } };
+function renderSlots() {
+  const now = currentSlot();
+  $('#mealSlots').innerHTML = Object.keys(MEALS).map(key => `<button type="button" data-slot="${key}" aria-pressed="${key === now}">${t(key)}</button>`).join('');
+}
+function pickMeal(key) { pickedMeal = {key, at: Date.now()}; renderSlots(); }
+$('#mealSlots').onclick = event => {
+  const key = event.target.closest('[data-slot]')?.dataset.slot;
+  if (!key) return;
+  pickMeal(key);
+  $(`[data-slot="${key}"]`).focus({preventScroll: true});
+};
+// A drawn plate that fits the food where the name is recognised, and a plain one otherwise.
+const plate = (rim, base, food) => `<svg class="plate-art" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="${rim}"/><circle cx="40" cy="40" r="38" fill="none" stroke="#00000014" stroke-width="2"/><circle cx="40" cy="41" r="31" fill="#0002"/><circle cx="40" cy="40" r="30" fill="${base}"/>${food}</svg>`;
+const dots = (points, r, c) => points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .35}" fill="#fff" opacity=".45"/>`).join('');
+const PLATES_ART = [
+  [/شوفان|موز|كورن|حبوب الافطار|بيض|توست|خبز|oat|banana|cereal|egg|toast|bread/, plate('#f3f1ec','#e8cfa4',`<path d="M16 48q12-8 24 0t24-2" stroke="#d3b27c" stroke-width="3" fill="none"/>${[[28,28],[40,24],[50,31]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fbe9a6" stroke="#e8c95f" stroke-width="1.500"/><circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#cfa63c"/>`).join('')}${dots([[26,50],[35,55],[45,51],[54,47],[37,44]],4.500,'#4a4f9c')}`)],
+  [/دجاج|لحم|ارز|رز|كبسه|برجر|شاورما|سلطه|معكرونه|chicken|beef|meat|rice|burger|salad|pasta/, plate('#ffffff','#fbf7ec',`<path d="M40 10a30 30 0 0 1 26 45L40 40z" fill="#7fb858"/><path d="M48 18q8 4 11 12M50 28q6 3 8 9" stroke="#4f8a34" stroke-width="3" fill="none" stroke-linecap="round"/>${[[20,46],[29,53],[38,59]].map(p=>`<rect x="${p[0]}" y="${p[1]-20}" width="25" height="9" rx="4.500" fill="#d9964e" transform="rotate(24 ${p[0]} ${p[1]})"/><path d="M${p[0]+6} ${p[1]-18}v5M${p[0]+13} ${p[1]-18}v5" stroke="#8f5423" stroke-width="2" transform="rotate(24 ${p[0]} ${p[1]})"/>`).join('')}${dots([[57,50],[51,60]],5,'#e2493f')}`)],
+  [/زبادي|لبن|مكسرات|تمر|حليب|جبن|بروتين|فواكه|تفاح|yogh?urt|nut|date|milk|cheese|whey|protein|fruit|apple/, plate('#dfe3f7','#fffdf8',`<path d="M22 36q9-13 21-8t14 12q-6 16-20 14T22 36z" fill="#fff" stroke="#ece6da" stroke-width="2"/><g fill="#a86b36" stroke="#7f4c20"><ellipse cx="33" cy="33" rx="7" ry="4.500" transform="rotate(-25 33 33)"/><ellipse cx="46" cy="42" rx="7" ry="4.500" transform="rotate(30 46 42)"/><ellipse cx="34" cy="50" rx="7" ry="4.500" transform="rotate(8 34 50)"/></g>${dots([[50,28],[57,36],[25,43]],4.500,'#c9304f')}`)],
+  [/سلمون|سمك|تونه|روبيان|بطاط|salmon|fish|tuna|shrimp|potato/, plate('#ffffff','#f4efe2',`<path d="M12 44a30 30 0 0 0 36 25L42 40z" fill="#eab65a"/><path d="M20 50l8 4M27 58l8 2M34 48l5 8" stroke="#c98d2d" stroke-width="3" stroke-linecap="round"/><path d="M22 24q20-14 38 4 5 14-6 20-22-2-34-12z" fill="#f58a63"/><path d="M29 24q3 8-1 14M39 21q4 11 0 21M49 23q4 11 0 23" stroke="#ffc9b0" stroke-width="2.500" fill="none"/><path d="M55 56q4-9 10-7-1 9-10 7z" fill="#5f9e42"/>`)],
+  [null, plate('#f3f1fb', '#ffffff', `<path d="M40 14a26 26 0 0 1 24 16q-10 14-24 10-12-4-10-20 3-6 10-6z" fill="#7fb858"/><path d="M38 20q10 6 18 12" stroke="#4f8a34" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 42q12-6 22 4t4 20A27 27 0 0 1 16 42z" fill="#eab65a"/>${dots([[52,48],[58,42],[50,57]],5,'#e2493f')}`)],
+];
+const plateFor = foods => {
+  const main = [...foods].sort((a, b) => b.kcal - a.kcal).map(e => normalizeFood(e.name)), all = main.join(' ');
+  return (PLATES_ART.find(([words]) => words && words.test(main[0])) ?? PLATES_ART.find(([words]) => words && words.test(all)) ?? PLATES_ART.at(-1))[1];
+};
+const openMeals = new Set();
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function foodRow(e, i) {
+  const amount = e.unit === 'serving' ? `${fmt(e.count)} × ${t('serving')}` : fmt(e.g) + ' ' + t('g');
+  const macros = [['proteinG', e.pro], ['carbsG', e.carb], ['fatG', e.fat]].map(([k, v]) => `${t(k).replace(/\s*\(.*\)/, '')} ${fmt(v)}`);
+  return `<div class="food-row"><button type="button" class="food-row-info" data-edit-food="${i}"><b>${esc(e.name)}</b><small>${[e.brand && esc(e.brand), amount, ...macros].filter(Boolean).join(' · ')}</small></button>
+    <span class="food-row-kcal">${fmt(e.kcal)}<small>${t('kcal')}</small></span>
+    <button class="ghost food-row-del" data-rm="${i}" aria-label="${esc(t('del') + ' ' + e.name)}">×</button></div>`;
+}
+function renderMeals(foods, past) {
+  const list = foods.map((e, i) => ({e, i}));
+  $('#logBody').innerHTML = [...Object.keys(MEALS), ''].map(key => {
+    const items = list.filter(({e}) => mealOf(e) === key), name = t(key || 'mealOther');
+    if (!items.length) return '';
+    const mark = `<span class="mark">${icon(key ? MEALS[key].icon : FORK_PATH)}</span>`, style = `--c:${key ? MEALS[key].c : '#5d5a78'}`;
+    const open = openMeals.has(key), names = items.map(({e}) => e.name).join(lang === 'ar' ? '، ' : ', ');
+    return `<li class="row meal" style="${style}"><button type="button" class="row-main meal-head" data-meal-open="${key}" aria-expanded="${open}">${mark}<span class="row-text"><b>${name}</b><small dir="auto">${esc(names)}</small><small class="meal-kcal">${fmt(items.reduce((a, {e}) => a + e.kcal, 0))} ${t('kcal')}</small></span>${plateFor(items.map(({e}) => e))}<svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      ${open ? `<div class="meal-foods">${items.map(({e, i}) => foodRow(e, i)).join('')}${past || !key ? '' : `<button type="button" class="btn quiet" data-meal-add="${key}">${esc(t('addTo').replace('{x}', name))}</button>`}</div>` : ''}</li>`;
+  }).join('') || `<li class="home-empty">${t(past ? 'noFoodDay' : 'noFood')}</li>`;
+}
+
+function renderLog(){
+  if (foodDay === logDate) foodDay = null;
+  const past = foodDay !== null, foods = past ? store.get('log-'+foodDay, []) : log;
+  renderMeals(foods, past);
+  renderSlots();
+  $('#clearLog').hidden = past || !log.length;
+  const sum = foods.reduce((a,e) => ({kcal:a.kcal+e.kcal, pro:a.pro+e.pro, carb:a.carb+e.carb, fat:a.fat+e.fat}), {kcal:0,pro:0,carb:0,fat:0});
+  const goal = store.get('target', null);
+  $('#foodFuel').innerHTML = fuel('food', {sum, goal, past});
+  $('#addMeal').hidden = past;
+  const dayName = past ? new Date(foodDay + 'T12:00').toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'short'}) : '';
+  $('#nutrition-summary-title').textContent = dayName || t('todayLog');
+  $('#loggedFoodsTitle').textContent = past ? t('loggedOn').replace('{d}', dayName) : t('mealsToday');
+  window.i42SyncTop?.();
+  if (window.__homeReady) playMotion($('#nutrition'));
+  renderFoodDays();
+  renderRecentMeals();
+}
+
+// Seven days ending today, or a number of weeks earlier. `logged` marks the days with food.
+function dayStrip(selected, logged, week = 0) {
+  return [6,5,4,3,2,1,0].map(n => {
+    const d = daysAgo(n + week * 7), key = dayKeyOf(d), marks = logged(key);
+    const said = [d.toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long'}), marks.includes('trained') && t('dayTrained'), marks.includes('fed') && t('dayFed')].filter(Boolean).join(lang === 'ar' ? '، ' : ', ');
+    return `<button type="button" data-day="${key}" aria-pressed="${key === selected}" aria-label="${esc(said)}"><span>${esc(d.toLocaleDateString(loc(), {weekday: 'narrow'}))}</span><b>${fmt(d.getDate())}</b><span class="marks" aria-hidden="true">${marks.split(' ').filter(Boolean).map(mark => `<i class="${mark}"></i>`).join('')}</span></button>`;
+  }).join('');
+}
+// Any day can be opened here to read, edit or remove its food.
+function renderFoodDays() {
+  const short = d => d.toLocaleDateString(loc(), {day: 'numeric', month: 'short'});
+  $('#weekLabel').textContent = foodWeek ? `${short(daysAgo(foodWeek * 7 + 6))} – ${short(daysAgo(foodWeek * 7))}` : t('weekActivity');
+  $('#weekNext').disabled = !foodWeek;
+  $('#weekNav').hidden = !foodWeek;
+  $('#foodDate').max = logDate;
+  $('#foodDate').value = foodDate();
+  $('#foodDays').innerHTML = dayStrip(foodDate(), day => store.get('log-' + day, []).length ? 'fed' : '', foodWeek);
+}
+const moveWeek = by => {
+  foodWeek = Math.max(0, foodWeek + by);
+  // Open the newest day of that week.
+  foodDay = foodWeek ? dayKeyOf(daysAgo(foodWeek * 7)) : null;
+  renderLog();
+};
+// The calendar in the header opens any earlier day.
+$('#foodDate').onclick = event => { try { event.currentTarget.showPicker(); } catch {} };
+$('#foodDate').onchange = event => {
+  syncDay();
+  const day = event.target.value, ago = Math.round((Date.parse(logDate) - Date.parse(day)) / 864e5);
+  if (!(ago >= 0)) { renderFoodDays(); return; }
+  foodWeek = Math.floor(ago / 7);
+  foodDay = ago ? day : null;
+  renderLog();
+  scrollTo(0, 0);
+};
+$('#weekBack').onclick = () => moveWeek(1);
+$('#weekNext').onclick = () => moveWeek(-1);
+$('#foodDays').onclick = event => {
+  const button = event.target.closest('[data-day]');
+  if (!button) return;
+  syncDay();
+  const {day} = button.dataset;
+  foodDay = day === logDate ? null : day;
+  renderLog();
+  $(`#foodDays [data-day="${day}"]`)?.focus({preventScroll: true});
+};
+
+// One suggestion for today: the macro furthest from its goal.
+$('#mealPhoto').onclick = () => { if ($('#mealCamera').disabled) openQuickAdd(); else $('#mealCamera').click(); };
+
+let recentMealEntries = [];
+function renderRecentMeals() {
+  recentMealEntries = recentQuickEntries('food', []);
+  $('#recentMeals').innerHTML = recentMealEntries.length ? recentMealEntries.map((entry, i) => {
+    const name = quickEntryName('food', entry);
+    return `<article class="meal-card"><b dir="auto">${esc(name)}</b><small>${fmt(entry.reduce((a, item) => a + item.kcal, 0))} ${t('kcal')}</small><button type="button" data-recent-meal="${i}" aria-label="${esc(t('quickLog') + ' · ' + name)}">+</button></article>`;
+  }).join('') : `<p class="home-empty">${t('noRecentMeals')}</p>`;
+}
+function showToast(text) {
+  const toast = $('#quick-toast');
+  toast.textContent = text;
+  toast.hidden = false;
+  clearTimeout(quickToastTimer);
+  quickToastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+}
+$('#recentMeals').onclick = event => {
+  const entry = recentMealEntries[event.target.closest('[data-recent-meal]')?.dataset.recentMeal];
+  if (!entry) return;
+  const saved = saveQuickEntry('food', entry);
+  mealSheet.close();
+  showToast(saved ? t('quickSaved') + ' ' + quickEntryName('food', entry) : t('quickSaveFailed'));
+};
+// Changes one entry of the day on screen; `change` returns the new entry, or null to remove it.
+function changeFood(index, expected, change) {
+  syncDay();
+  const key = 'log-' + foodDate(), foods = store.get(key, []);
+  if (JSON.stringify(foods[index]) !== expected) { renderLog(); return; }
+  const next = change(foods[index]);
+  foods.splice(index, 1, ...(next ? [next] : []));
+  if (!store.set(key, foods)) { alert(t('quickSaveFailed')); return; }
+  if (!foodDay) log = foods;
+  renderLog();
+}
+const foodEdit = $('#foodEdit'), foodEditForm = $('#foodEditForm');
+let editedFood = null;
+const scaleFood = (item, grams) => {
+  const scale = grams / item.g, next = {...item, g: grams};
+  for (const key of ['kcal', 'pro', 'carb', 'fat']) next[key] = item[key] * scale;
+  if (item.count) next.count = item.count * scale;
+  return next;
+};
+const editedGrams = () => foodEditForm.elements.namedItem('grams');
+const previewFood = () => { $('#foodEditKcal').textContent = editedFood && editedGrams().validity.valid ? `${fmt(scaleFood(editedFood.item, editedGrams().valueAsNumber).kcal)} ${t('kcal')}` : ''; };
+$('#logBody').onclick = event => {
+  const opened = event.target.closest('[data-meal-open]')?.dataset.mealOpen, add = event.target.closest('[data-meal-add]')?.dataset.mealAdd;
+  if (add) { pickMeal(add); showMealComposer(); return; }
+  if (opened !== undefined) {
+    if (!openMeals.delete(opened)) openMeals.add(opened);
+    renderLog();
+    $(`[data-meal-open="${opened}"]`)?.focus({preventScroll: true});
+    return;
+  }
+  const remove = event.target.closest('[data-rm]'), edit = event.target.closest('[data-edit-food]');
+  if (!remove && !edit) return;
+  const index = Number((remove ?? edit).dataset[remove ? 'rm' : 'editFood']), item = store.get('log-' + foodDate(), [])[index];
+  if (!item) return;
+  if (remove) { changeFood(index, JSON.stringify(item), () => null); return; }
+  editedFood = {index, item, snapshot: JSON.stringify(item)};
+  $('#foodEditName').textContent = item.name;
+  editedGrams().value = Math.round(item.g * 10) / 10;
+  const meal = foodEditForm.elements.namedItem('meal');
+  meal.innerHTML = [...Object.keys(MEALS), ...(mealOf(item) ? [] : [''])].map(key => `<option value="${key}">${t(key || 'mealOther')}</option>`).join('');
+  meal.value = mealOf(item);
+  previewFood();
+  foodEdit.showModal();
+};
+foodEditForm.addEventListener('input', previewFood);
+foodEditForm.onsubmit = event => {
+  event.preventDefault();
+  const {index, snapshot} = editedFood, grams = editedGrams().valueAsNumber, meal = foodEditForm.elements.namedItem('meal').value;
+  foodEdit.close();
+  changeFood(index, snapshot, item => ({...scaleFood(item, grams), ...(meal && {meal})}));
+};
+$('#foodEditDelete').onclick = () => {
+  const {index, snapshot} = editedFood;
+  foodEdit.close();
+  changeFood(index, snapshot, () => null);
+};
+$('#foodEditCancel').onclick = () => foodEdit.close();
 $('#clearLog').onclick = () => { syncDay(); const confirmedDate = logDate; if (confirm(t('clearConfirm'))) { syncDay(); if(logDate !== confirmedDate) return; log = []; saveLog(); } };
 
 // Quick entry uses the same daily logs and workout records as the main forms.
@@ -2426,8 +2572,8 @@ let quickKind = 'food';
 let quickToastTimer;
 
 function groupMealItems(items) {
-  const mealId = crypto.randomUUID();
-  return items.map(item => ({...item, mealId}));
+  const mealId = crypto.randomUUID(), meal = currentSlot();
+  return items.map(item => ({...item, mealId, meal}));
 }
 
 function validQuickFood(item) {
@@ -2509,6 +2655,8 @@ function saveQuickEntry(kind, entry) {
     if (!store.set('log-'+date, next)) return false;
     logDate = date;
     log = next;
+    foodDay = null;
+    foodWeek = 0;
     renderLog();
   } else {
     // A repeated entry is not a step in the program, so it must not move the next workout.
@@ -2538,7 +2686,7 @@ function renderQuickAdd() {
       const row = document.createElement('li');
       row.className = 'quick-row';
       row.innerHTML = '<div class="quick-row-name"><b>'+esc(name)+'</b><div class="meta">'+esc(detail)+'</div></div>'+
-        '<div class="quick-row-actions"><button type="button" class="ghost quick-star">'+(favorite ? '★' : '☆')+'</button>'+
+        '<div class="quick-row-actions"><button type="button" class="ghost quick-star">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.9-4.200 4.100 1 5.800-5.300-2.800-5.300 2.800 1-5.800-4.200-4.100 5.900-.9Z"/></svg>'+'</button>'+
         '<button type="button" class="btn">'+esc(t('quickLog'))+'</button></div>';
       const [star, add] = row.querySelectorAll('button');
       star.setAttribute('aria-label', t(favorite ? 'quickFavoriteOff' : 'quickFavoriteOn')+' · '+name);
@@ -2567,11 +2715,7 @@ function renderQuickAdd() {
         selectPanel(kind === 'food' ? 'nutrition' : 'workout');
         scrollTo(0, 0);
         if (kind === 'workout') startRest();
-        const toast = $('#quick-toast');
-        toast.textContent = t('quickSaved')+' '+name;
-        toast.hidden = false;
-        clearTimeout(quickToastTimer);
-        quickToastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+        showToast(t('quickSaved')+' '+name);
       };
       return row;
     }));
@@ -2599,22 +2743,6 @@ $('#quick-workout').onclick = () => {
 };
 
 // ===== الماء =====
-// Daily water glasses, stored per day like the food log.
-const WATER_GOAL = 8, WATER_MAX = 30;
-const waterKey = () => 'water-' + today();
-function renderWater(){
-  const n = store.get(waterKey(), 0);
-  $('#waterCount').innerHTML = `${n.toLocaleString(loc())} <small>/ ${WATER_GOAL.toLocaleString(loc())} ${t('glassesOf')}</small>`;
-  $('#waterMinus').disabled = n <= 0;
-}
-function changeWater(delta){
-  const n = Math.min(WATER_MAX, Math.max(0, store.get(waterKey(), 0) + delta));
-  store.set(waterKey(), n);
-  renderWater();
-}
-$('#waterPlus').onclick = () => changeWater(1);
-$('#waterMinus').onclick = () => changeWater(-1);
-
 // ===== العمل بدون إنترنت =====
 const net = () => { $('#netPill').hidden = navigator.onLine; };
 addEventListener('online', net); addEventListener('offline', net); net();
@@ -2622,20 +2750,22 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 // ===== نسخة احتياطية =====
-const activitySessionsKey = 'i42-activity-sessions';
-const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey,activitySessionsKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
+const activitySessionsKey = 'i42-activity-sessions', savedWorkoutsKey = 'i42-saved-workouts';
+const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey,activitySessionsKey,savedWorkoutsKey,setGoalsKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
 const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 function validBackupValue(k,v){
   if(k===quickFavoritesKey) return validQuickFavorites(v);
+  if(k===setGoalsKey) return v && typeof v==='object' && !Array.isArray(v) && Object.values(v).every(validSetGoal);
+  if(k===savedWorkoutsKey) return Array.isArray(v) && v.every(id=>typeof id==='string');
   if(k===activitySessionsKey) return Array.isArray(v) && v.every(s=>s && typeof s==='object' && ['string','number'].includes(typeof s.id) && Number.isFinite(s.started) && typeof s.kind==='string');
   if(k==='lang') return ['ar','en'].includes(v);
-  if(k.startsWith('water-')) return Number.isInteger(v) && v>=0 && v<=WATER_MAX;
+  if(k.startsWith('water-')) return Number.isInteger(v) && v>=0 && v<=30; // from versions that counted water
   if(k==='theme') return v===null || ['light','dark'].includes(v);
   if(k==='prog') return typeof v==='string' && (isProgram(v) || Object.prototype.hasOwnProperty.call(OLD_PROG,v));
   if(k==='profile') return v && ['w','h','a'].every(x=>['string','number'].includes(typeof v[x]) && String(v[x]).trim()!=='' && Number.isFinite(+v[x])) && +v.w>=25 && +v.w<=350 && +v.h>=100 && +v.h<=250 && +v.a>=18 && +v.a<=100 && ['m','f'].includes(v.g) && ['-400','0','300'].includes(String(v.goal)) && (v.act===undefined || ['1.2','1.375','1.55','1.725','1.9'].includes(String(v.act)));
   if(k==='target') return v && ['kcal','pro','carb','fat'].every(x=>finiteNonnegative(v[x]));
   if(k==='exercises') return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.muscle==='string' && typeof e.equip==='string' && (e.video===undefined || typeof e.video==='string') && (e.key===undefined || typeof e.key==='string') && (e.ar===undefined || typeof e.ar==='string') && (e.en===undefined || typeof e.en==='string') && [e.sets,e.reps].every(x=>['number','string'].includes(typeof x)&&Number.isInteger(+x)&&+x>0) && ['string','number'].includes(typeof e.weight) && Number.isFinite(+e.weight)&&+e.weight>=0);
-  return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.brand==='string' && ['g','kcal','pro','carb','fat'].every(x=>finiteNonnegative(e[x])) && e.g>0);
+  return Array.isArray(v) && v.every(e=>e && typeof e.name==='string' && typeof e.brand==='string' && ['g','kcal','pro','carb','fat'].every(x=>finiteNonnegative(e[x])) && e.g>0 && (e.meal===undefined || isMeal(e.meal)));
 }
 $('#exportBtn').onclick = () => {
   const data = {}; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (backupKey(k)) data[k] = localStorage.getItem(k); } } catch(e){}
@@ -2676,10 +2806,11 @@ const estimatedMax = e => { const w = +e.weight, r = Math.min(12, +e.reps); retu
 
 // Calories burned today. Apple Health's active energy wins when it is connected; otherwise an
 // estimate from logged sets (about 2.5 minutes each at 3.5 MET) and recorded activities.
-function burnedToday() {
-  const key = today();
-  const health = store.get('healthToday', null);
-  if (health?.date === key && Number.isFinite(health.kcal)) return {kcal: health.kcal, source: 'health'};
+let healthDays = []; // recent days from Apple Health, sent by the iPhone app
+function burnedOn(key) {
+  const saved = store.get('healthToday', null);
+  const health = healthDays.find(d => d.date === key) ?? (saved?.date === key ? saved : null);
+  if (Number.isFinite(health?.kcal)) return {kcal: health.kcal, source: 'health'};
   const weight = Number(store.get('profile', null)?.w) || 75;
   const perHour = met => (met - 1) * weight;
   const sets = store.get('exercises', []).filter(e => e.date === key).reduce((a, e) => a + (+e.sets || 0), 0);
@@ -2691,149 +2822,294 @@ function burnedToday() {
   }
   return {kcal, source: 'estimate'};
 }
+const burnedToday = () => burnedOn(today());
 
+// Every workout that can be opened: the four full-body days, then push, pull and legs.
+const planTitle = (program, index) => program === 'fullFour' ? (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index] : t({push: 'pushTitle', pull: 'pullTitle', legsDay: 'legsTitle'}[program]);
+function planFor(program, index = 0) {
+  const key = today();
+  const setsToday = store.get('exercises', []).filter(e => e.date === key && e.program === program && (program !== 'fullFour' || (e.programDay ?? index) === index)).reduce((a, e) => a + (+e.sets || 0), 0);
+  const count = program === 'fullFour' ? planDays[index].length : programs[program].length;
+  const total = planEntries({program, index}).reduce((a, {entry}) => a + entry.sets, 0);
+  const minutes = Math.max(15, Math.round(total * (program === 'fullFour' ? 2.75 : 2.4) / 5) * 5);
+  return {program, index, setsToday, title: planTitle(program, index), count, minutes};
+}
 function nextPlan() {
+  if (prog !== 'fullFour') return planFor(prog);
   const all = store.get('exercises', []), key = today();
-  const setsToday = all.filter(e => e.date === key && e.program === prog).reduce((a, e) => a + (+e.sets || 0), 0);
-  if (prog === 'fullFour') {
-    // Stay on today's workout until tomorrow, then move to the one after the last logged.
-    let last = null;
-    for (const e of all) if (e.program === 'fullFour' && planDays[e.programDay] && e.date && (!last || e.date > last.date)) last = e;
-    const index = last ? (last.date === key ? last.programDay : (last.programDay + 1) % planDays.length)
-      : new Set(all.map(e => e.date).filter(d => d && d !== key)).size % planDays.length;
-    const count = planDays[index].length;
-    return {index, setsToday, title: (lang === 'ar' ? 'تمرين ' : 'Workout ') + planDayLabels[index], count, minutes: Math.round(count * 5.5 / 5) * 5};
+  // Stay on today's workout until tomorrow, then move to the one after the last logged.
+  let last = null;
+  for (const e of all) if (e.program === 'fullFour' && planDays[e.programDay] && e.date && (!last || e.date > last.date)) last = e;
+  return planFor(prog, last ? (last.date === key ? last.programDay : (last.programDay + 1) % planDays.length)
+    : new Set(all.map(e => e.date).filter(d => d && d !== key)).size % planDays.length);
+}
+
+const miniBars = values => {
+  const peak = Math.max(...values);
+  return peak > 0 ? `<span class="mini-bars" aria-hidden="true">${values.map(v => `<i style="height:${Math.max(10, Math.round(v / peak * 100))}%"></i>`).join('')}</span>` : '';
+};
+const TILE_ICONS = {
+  eaten: 'M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11-9h-4V8a5 5 0 0 1 4-5v18',
+  burned: 'M12 3c.8 3.4 5 5.3 5 10a5 5 0 0 1-10 0c0-2 1-3.4 2-4.4.3 1.6 1 2.5 2 2.9C11 8.5 11 6 12 3Z',
+  steps: 'M10 13c1 2 .7 5-1 6-1.200.700-2.600 0-3-1.500L5 14c-.5-1.400-.1-3 1-3.500 1.300-.6 3 .5 4 2.500Zm9-7c1 2 1 4-.4 5-1.300.900-2.700-.1-3.200-1.500l-1.100-3.100c-.5-1.400 0-3 1.200-3.400C16.800 2.500 18.200 4 19 6ZM7 22h2m6-8h2',
+  sets: 'M13 2 5 13.5h6L10 22l8-11.5h-6Z',
+};
+const tile = ({tone, icon: name, value, label, note = '', bars = [], count, wide = false}) => `<article class="block hue t-${tone} glow${wide ? ' wide' : ''}"><p class="block-top"><span>${esc(label)}</span>${icon(TILE_ICONS[name])}</p><b${count === undefined ? '' : ` data-count="${count}" data-key="tile-${name}"`}>${value}</b>${note ? `<small>${esc(note)}</small>` : ''}${miniBars(bars)}</article>`;
+
+const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function burnChart(values) {
+  const W = 300, H = 92, top = 30, bottom = 84, max = Math.max(1, ...values);
+  const points = values.map((v, i) => [10 + i * (W - 20) / (values.length - 1), bottom - v / max * (bottom - top)]);
+  // A smooth line: each step eases halfway between two days.
+  const line = points.map(([x, y], i) => { if (!i) return `M${x} ${y.toFixed(1)}`; const [px, py] = points[i - 1], mid = (px + x) / 2; return `C${mid} ${py.toFixed(1)} ${mid} ${y.toFixed(1)} ${x} ${y.toFixed(1)}`; }).join('');
+  const [x, y] = points.at(-1);
+  return `<svg class="burn-chart" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="burnFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--meter)" stop-opacity=".38"/><stop offset="1" stop-color="var(--meter)" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line}L${x} ${H}L10 ${H}Z" fill="url(#burnFill)"/><path class="line" d="${line}" pathLength="1"/><circle cx="${x}" cy="${y}" r="5"/>
+    ${values.at(-1) ? `<g transform="translate(${Math.min(x, W - 24)} ${y - 21})"><rect x="-23" y="-10" width="46" height="21" rx="7"/><text text-anchor="middle" y="5">${fmt(values.at(-1))}</text></g>` : ''}</svg>`;
+}
+function burnCard() {
+  const days = [6,5,4,3,2,1,0].map(daysAgo), burned = burnedToday(), values = days.map(d => Math.round(burnedOn(dayKeyOf(d)).kcal));
+  return `<article class="block hue glow t-violet wide"><p class="block-top"><span>${esc(t('burnTitle'))} · ${t('todayLabel')}</span>${icon(TILE_ICONS.burned)}</p>
+    <b data-count="${Math.round(burned.kcal)}" data-key="burned">${fmt(burned.kcal)}</b><small>${esc(t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate'))}</small>
+    ${burnChart(values)}<div class="burn-days" role="img" aria-label="${esc(days.map((d, i) => `${d.toLocaleDateString(loc(), {weekday: 'long'})}: ${fmt(values[i])}`).join(lang === 'ar' ? '، ' : ', '))}">${days.map(d => `<span>${esc(d.toLocaleDateString(loc(), {weekday: 'narrow'}))}</span>`).join('')}</div></article>`;
+}
+// Exercises of a workout, without changing the day picked in the programs list.
+const planEntries = plan => plan.program === 'fullFour'
+  ? planDays[plan.index].map(([key, min, max]) => ({entry: toEx([...planExercises[key], 2, min]), sets: chosenSets(planExercises[key][1]) ?? '2–3', reps: `${min}–${max}`}))
+  : programs[plan.program].map(row => ({entry: toEx(row), sets: chosenSets(row[1]) ?? row[4], reps: row[5]}));
+
+const DUMBBELL = 'M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10', PLAY = 'M8 5.5v13l11-6.5Z';
+const STEP_GOAL = 8000;
+// Steps come from Apple Health. The phone sends the last two weeks, and they are kept here so Progress can look further back.
+function stepsOn(key) {
+  const saved = store.get('healthToday', null), health = healthDays.find(d => d.date === key) ?? (saved?.date === key ? saved : null);
+  const steps = health?.steps ?? store.get('stepDays', null)?.[key];
+  return Number.isFinite(steps) ? steps : null;
+}
+// Connected, even on a morning before the first step.
+const healthOn = () => store.get('stepDays', null) !== null;
+const minutesOn = key => Math.round(store.get('i42-activity-sessions', []).filter(s => s && dayKeyOf(new Date(s.started)) === key).reduce((a, s) => a + (s.seconds || 0) / 60, 0));
+// What is left of the next workout, for Home and for the top of Workouts.
+function planState(plan) {
+  const all = store.get('exercises', []), key = today();
+  const list = planEntries(plan).map((item, i) => ({...item, need: item.entry.sets, i, done: all.filter(e => e.date === key && e.key === item.entry.key).reduce((a, e) => a + (+e.sets || 0), 0)}));
+  const next = list.find(item => item.done < item.need)?.i;
+  const label = t(next === undefined ? 'planDone' : plan.setsToday ? 'continueWorkout' : 'startWorkout');
+  return {list, next, label, badge: next === undefined ? t('planDone') : plan.setsToday ? t('setsDone').replace('{n}', fmt(plan.setsToday)) : t('todayWorkout')};
+}
+const NEXT = 'm15 5-7 7 7 7';
+// One segment per exercise.
+const segments = list => `<div class="climb" aria-hidden="true">${list.map(item => `<i class="fill" style="--p:${Math.min(1, item.done / item.need) * 100}"></i>`).join('')}</div>`;
+
+// The day's food, the same card on Home and Nutrition: a ring, and protein, carbs and fat beside it.
+// Tapping one of the three turns the ring to it and says what is left; tapping it again brings the calories back.
+// The last number is what 100 g of the drawn food holds, for "like 150 g of chicken".
+const MACROS = {pro: ['proteinShort', 'foodChicken', 31], carb: ['carbsShort', 'foodBread', 55], fat: ['fatShort', 'foodAvocado', 14.7]};
+const fuelDays = {}; // what each card is showing: {sum, goal, past}
+let fuelPick = null;
+const foodArt = key => `<svg class="food-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#food-${key}"/></svg>`;
+const fuelPart = (now, of) => of > 0 ? Math.min(100, now / of * 100) : 0;
+function fuelView({sum, goal, past}, key) {
+  const now = Math.round(sum[key ?? 'kcal']), of = goal?.[key ?? 'kcal'] > 0 ? Math.round(goal[key ?? 'kcal']) : 0, left = of - now;
+  const view = {title: t(key ? MACROS[key][0] : 'calorieSummary'), now, part: fuelPart(now, of), of: of ? t(key ? 'ofGrams' : 'ofKcal').replace('{n}', fmt(of)) : t(key ? 'grams' : 'kcal')};
+  if (!of) return {...view, say: `<a href="activity.html#settings">${esc(t('setGoal'))}</a>`};
+  if (!key) return {...view, say: esc(t(left >= 0 ? 'kcalLeftShort' : 'kcalOver').replace('{n}', fmt(Math.abs(left))))};
+  if (left <= 0) return {...view, say: esc(left < -of * .1 ? t('macroOver').replace('{n}', fmt(-left)) : t('macroDone'))};
+  const [, food, per100] = MACROS[key], grams = Math.round(left / per100 * 10) * 10;
+  return {...view, say: esc(t('macroLeft').replace('{n}', fmt(left)) + (!past && grams >= 10 && grams <= 200 ? t('macroLike').replace('{g}', fmt(grams)).replace('{food}', t(food)) : ''))};
+}
+function fuel(place, day, button = '') {
+  fuelDays[place] = day;
+  const view = fuelView(day, fuelPick), {sum, goal} = day;
+  return `<article class="fuel solid" data-fuel="${place}" data-pick="${fuelPick ?? ''}"><h2>${view.title}</h2><div class="fuel-in"><div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle class="rail" cx="75" cy="75" r="66"/><circle class="arc${view.part < 1 ? ' none' : ''}" cx="75" cy="75" r="66" pathLength="100" transform="rotate(-90 75 75)" style="--p:${view.part}"/></svg>
+      <div class="ring-text">${Object.keys(MACROS).map(foodArt).join('')}<strong data-count="${view.now}" data-key="fuel-${place}-${fuelPick ?? 'kcal'}">${fmt(view.now)}</strong><span class="ring-of">${view.of}</span></div></div>
+    <div class="macro-list" role="group" aria-label="${esc(t('calorieSummary'))}">${Object.entries(MACROS).map(([key, [name]]) => `<button type="button" class="macro" data-macro="${key}" aria-pressed="${key === fuelPick}" style="--p:${fuelPart(sum[key], goal?.[key])}"><span class="macro-art">${foodArt(key)}</span><span class="macro-text"><span>${t(name)}</span><b><bdi data-count="${Math.round(sum[key])}" data-key="${place}-${key}">${fmt(sum[key])}</bdi> ${goal?.[key] > 0 ? t('ofGrams').replace('{n}', fmt(goal[key])) : t('grams')}</b><i aria-hidden="true"></i></span></button>`).join('')}</div></div>
+    <div class="fuel-foot"><p class="fuel-say" aria-live="polite">${view.say}</p>${button}</div></article>`;
+}
+// Turns the cards in place, so the ring moves from one value to the other.
+document.addEventListener('click', event => {
+  const macro = event.target.closest('[data-macro]')?.dataset.macro;
+  if (!macro) return;
+  fuelPick = fuelPick === macro ? null : macro;
+  for (const card of document.querySelectorAll('[data-fuel]')) {
+    const view = fuelView(fuelDays[card.dataset.fuel], fuelPick), number = card.querySelector('strong');
+    card.dataset.pick = fuelPick ?? '';
+    card.querySelector('h2').textContent = view.title;
+    const arc = card.querySelector('.arc');
+    arc.style.setProperty('--p', view.part);
+    arc.classList.toggle('none', view.part < 1);
+    number.dataset.count = view.now;
+    number.dataset.key = `fuel-${card.dataset.fuel}-${fuelPick ?? 'kcal'}`;
+    number.textContent = fmt(view.now);
+    card.querySelector('.ring-of').textContent = view.of;
+    card.querySelector('.fuel-say').innerHTML = view.say;
+    for (const button of card.querySelectorAll('[data-macro]')) button.setAttribute('aria-pressed', String(button.dataset.macro === fuelPick));
   }
-  const list = programs[prog] ?? [];
-  const sets = list.reduce((a, e) => a + e[4], 0);
-  return {index: 0, setsToday, title: t(prog), count: list.length, minutes: Math.max(15, Math.round(sets * 2.4 / 5) * 5)};
+  window.webkit?.messageHandlers?.i42Tick?.postMessage({kind: 'step'});
+});
+
+const gear = id => `<svg viewBox="0 0 110 100" aria-hidden="true"><use href="#gear-${id}"/></svg>`;
+const HERO_ART = `<svg class="art" viewBox="0 0 250 206" aria-hidden="true"><ellipse cx="116" cy="184" rx="92" ry="11" fill="#0d0a35" opacity=".5"/><g transform="translate(22 66) rotate(-24 95 45) scale(.98)"><use href="#gear-dumb"/></g><g transform="translate(34 88) rotate(12 95 45) scale(1.02)"><use href="#gear-dumb"/></g></svg>`;
+const planMeta = plan => `${fmt(plan.count)} ${t('exercisesWord')} · ${fmt(plan.minutes)} ${t('minShort')}`;
+const planKind = program => t({fullFour: 'wholeBody', push: 'push', pull: 'pull', legsDay: 'legsDay'}[program]);
+const planId = plan => plan.program + '-' + plan.index;
+// The next workout, on Home and at the top of Workouts.
+function hero(plan) {
+  const {list, next, label} = planState(plan), done = list.filter(item => item.done >= item.need).length, started = list.some(item => item.done);
+  const coming = started && list[next];
+  return `${HERO_ART}<h3>${esc(plan.title)}</h3><p>${plan.program === 'fullFour' ? planKind(plan.program) + '<br>' : ''}${started ? esc(t('doneOf').replace('{a}', fmt(done)).replace('{b}', fmt(list.length))) : planMeta(plan)}</p>${started ? segments(list) : ''}${coming ? `<p class="hero-next">${esc(t('homeNextUp'))}: <b>${esc(coming.entry.name)}</b></p>` : ''}
+    <div class="hero-actions"><button type="button" class="start" data-plan-go>${esc(label)}${next === undefined ? '' : icon(NEXT)}</button><button type="button" class="hero-more" data-workout-open="${planId(plan)}">${esc(t('details'))}</button></div>`;
 }
 
-function sparkline(values) {
-  if (values.length < 2) return '';
-  const min = Math.min(...values), max = Math.max(...values), span = max - min || 1;
-  const points = values.map((v, i) => `${(i / (values.length - 1) * 76 + 2).toFixed(1)},${(22 - (v - min) / span * 18).toFixed(1)}`);
-  return `<svg viewBox="0 0 80 26" aria-hidden="true"><polyline points="${points.join(' ')}"/></svg>`;
+// ===== شاشة التمارين =====
+const WORKOUTS = [
+  ...planDayLabels.map((_, index) => ({program: 'fullFour', index, kind: 'kindFull', art: ['bar', 'pull', 'bar', 'bell'][index]})),
+  {program: 'push', index: 0, kind: 'kindSplit', art: 'bar'}, {program: 'pull', index: 0, kind: 'kindSplit', art: 'pull'}, {program: 'legsDay', index: 0, kind: 'kindLegs', art: 'bell'},
+];
+const WALK = {id: 'walk', kind: 'kindCardio', art: 'shoe'};
+let workoutKind = 'kindAll';
+const savedWorkouts = () => { const ids = store.get(savedWorkoutsKey, []); return Array.isArray(ids) ? ids : []; };
+function toggleSaved(id) {
+  const ids = savedWorkouts();
+  if (!store.set(savedWorkoutsKey, ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id])) showToast(t('quickSaveFailed'));
+  renderWorkoutList();
 }
-
+const SAVE_ICON = 'M6.5 4h11v16.5L12 16l-5.5 4.5z';
+const saveLabel = (id, title) => t(savedWorkouts().includes(id) ? 'unsaveWorkout' : 'saveWorkout').replace('{x}', title);
+function workoutRow({id, title, note, meta, art}) {
+  const inner = `<span class="thumb">${gear(art)}</span><span class="row-text"><b>${esc(title)}</b><small>${esc(note)}</small><small>${esc(meta)}</small></span>`;
+  return `<li class="row">${id === 'walk' ? `<a class="row-main" href="activity.html#activity">${inner}</a>` : `<button type="button" class="row-main" data-workout-open="${id}">${inner}</button>`}
+    <button type="button" class="act" data-save-workout="${id}" aria-pressed="${savedWorkouts().includes(id)}" aria-label="${esc(saveLabel(id, title))}">${icon(SAVE_ICON)}</button></li>`;
+}
+function renderWorkoutList() {
+  const saved = savedWorkouts();
+  const rows = [...WORKOUTS.map(item => {
+    const plan = planFor(item.program, item.index), muscles = [...new Set(planEntries(plan).map(({entry}) => t(entry.muscle)))].slice(0, 3);
+    return {id: planId(plan), title: plan.title, note: muscles.join(lang === 'ar' ? '، ' : ', '), meta: planMeta(plan), kind: item.kind, art: item.art};
+  }), {...WALK, title: t('walkTitle'), note: t('walkNote'), meta: t('walkCount')}];
+  const kinds = ['kindAll', 'kindFull', 'kindSplit', 'kindLegs', 'kindCardio', ...(rows.some(row => saved.includes(row.id)) ? ['kindSaved'] : [])];
+  if (!kinds.includes(workoutKind)) workoutKind = 'kindAll';
+  const all = workoutKind === 'kindAll';
+  const shown = rows.filter(row => all || (workoutKind === 'kindSaved' ? saved.includes(row.id) : row.kind === workoutKind));
+  $('#splitTrio').innerHTML = [['push', 'bar'], ['pull', 'pull'], ['legsDay', 'bell']].map(([program, art]) => `<button type="button" class="gear" data-workout-open="${program}-0"><b>${t(program)}</b><span>${fmt(programs[program].length)} ${t('exercisesWord')}</span>${gear(art)}</button>`).join('');
+  $('#workoutKinds').innerHTML = kinds.map(kind => `<button type="button" class="chip${kind === workoutKind ? ' on' : ''}" data-kind="${kind}" aria-pressed="${kind === workoutKind}">${t(kind)}</button>`).join('');
+  $('#workoutList').innerHTML = shown.map(workoutRow).join('');
+}
+$('#workoutKinds').onclick = event => {
+  const kind = event.target.closest('[data-kind]')?.dataset.kind;
+  if (!kind) return;
+  workoutKind = kind;
+  renderWorkoutList();
+  const button = $(`[data-kind="${kind}"]`);
+  button.focus({preventScroll: true});
+  button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+};
+// A workout's exercises, with what is done today and the last weight of each.
+const workoutSheet = $('#workoutSheet');
+let sheetPlan = null;
+function openWorkoutSheet(id) {
+  const at = id.lastIndexOf('-');
+  sheetPlan = planFor(id.slice(0, at), Number(id.slice(at + 1)));
+  renderWorkoutSheet();
+  if (!workoutSheet.open) workoutSheet.showModal();
+  workoutSheet.scrollTop = 0;
+}
+function renderWorkoutSheet() {
+  const {list, next, label} = planState(sheetPlan), id = planId(sheetPlan);
+  $('#sheetTitle').textContent = sheetPlan.title;
+  $('#sheetMeta').textContent = [sheetPlan.program === 'fullFour' && planKind('fullFour'), planMeta(sheetPlan)].filter(Boolean).join(' · ');
+  $('#sheetSave').setAttribute('aria-pressed', String(savedWorkouts().includes(id)));
+  $('#sheetSave').setAttribute('aria-label', saveLabel(id, sheetPlan.title));
+  $('#sheetStart').textContent = label;
+  // One number when every exercise has the same sets, otherwise the range. The buttons move them all by one.
+  const low = Math.min(...list.map(item => item.need)), high = Math.max(...list.map(item => item.need));
+  $('#setsAll').innerHTML = `<bdi>${low === high ? fmt(low) : `${fmt(low)}–${fmt(high)}`}</bdi>`;
+  $('[data-sheet-sets="-1"]').disabled = high === 1;
+  $('[data-sheet-sets="1"]').disabled = low === SET_GOAL_MAX;
+  $('#sheetFollow').hidden = sheetPlan.program === prog;
+  $('#sheetFollow').textContent = t('followProgram');
+  // Every exercise is a stop on the way down; the next one is ringed.
+  $('#planList').innerHTML = list.map(({entry, sets, reps, need, done, i}) => {
+    const last = Number(lastPlanEntry(entry)?.weight) || 0, state = done >= need ? 'done' : next === i ? 'now' : '';
+    return `<li class="${state}"><button type="button" data-sheet-item="${i}"><span class="node">${state === 'done' ? icon('m6 12.5 4 4L18 8') : fmt(i + 1)}</span><span class="trail-text"><b>${esc(entry.name)}</b><small>${esc(t(entry.muscle))} · <bdi>${sets} × ${reps}</bdi></small></span>${last ? `<span class="trail-kg"><bdi>${last.toLocaleString(loc())} ${t('kg')}</bdi></span>` : ''}</button></li>`;
+  }).join('');
+}
+$('#workoutSheet .sets-all').onclick = event => {
+  const by = Number(event.target.closest('[data-sheet-sets]')?.dataset.sheetSets);
+  if (!by || !changeSetGoals(planEntries(sheetPlan).map(({entry}) => entry), by)) return;
+  sheetPlan = planFor(sheetPlan.program, sheetPlan.index);
+  renderWorkoutSheet();
+  window.webkit?.messageHandlers?.i42Tick?.postMessage({kind: 'step'});
+};
+workoutSheet.addEventListener('close', () => { if (!$('#workoutMode').open) renderHome(); });
+$('#sheetClose').onclick = () => workoutSheet.close();
+$('#sheetSave').onclick = () => { toggleSaved(planId(sheetPlan)); renderWorkoutSheet(); };
+$('#sheetStart').onclick = () => { workoutSheet.close(); openWorkoutMode(sheetPlan.index, undefined, sheetPlan.program); };
+$('#planList').onclick = event => {
+  const item = event.target.closest('[data-sheet-item]');
+  if (item) { workoutSheet.close(); openWorkoutMode(sheetPlan.index, Number(item.dataset.sheetItem), sheetPlan.program); }
+};
+$('#sheetFollow').onclick = () => {
+  prog = sheetPlan.program;
+  store.set('prog', prog);
+  renderProg();
+  renderPlan();
+  renderWorkoutSheet();
+};
+for (const dialog of [workoutSheet, libraryDialog]) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+function renderPlan() {
+  $('#planBar').innerHTML = hero(nextPlan());
+  renderWorkoutList();
+}
 function renderHome() {
-  const now = new Date();
-  const all = store.get('exercises', []);
-  const todayKey = today();
-
+  const now = new Date(), key = today();
   $('#homeGreeting').textContent = t(now.getHours() < 12 ? 'goodMorning' : 'goodEvening');
   $('#homeDate').textContent = now.toLocaleDateString(loc(), {weekday: 'long', day: 'numeric', month: 'long'});
 
-  // Today: eaten, burned, left to the goal.
-  const eaten = store.get('log-' + todayKey, []).reduce((a, e) => a + (+e.kcal || 0), 0);
-  const goal = store.get('target', null)?.kcal;
-  const burned = burnedToday();
-  $('#tileEaten').textContent = fmt(eaten);
-  $('#tileBurned').textContent = fmt(burned.kcal);
-  $('#burnSource').textContent = t(burned.source === 'health' ? 'burnHealth' : 'burnEstimate');
-  const leftTile = $('#tileLeft').closest('.today-tile');
-  if (Number.isFinite(goal) && goal > 0) {
-    const left = Math.round(goal - eaten);
-    $('#tileLeftLabel').textContent = t(left >= 0 ? 'leftLabel' : 'overLabel');
-    $('#tileLeft').textContent = fmt(Math.abs(left));
-    leftTile.classList.toggle('over', left < 0);
-    $('#todayBar').style.width = Math.min(100, eaten / goal * 100) + '%';
-    $('#todayBar').classList.toggle('over', left < 0);
-  } else {
-    $('#tileLeftLabel').textContent = t('goalLabel');
-    $('#tileLeft').textContent = '—';
-    $('#todayBar').style.width = '0';
-  }
-
-  const setsByDay = new Map();
-  for (const e of all) if (e.date) setsByDay.set(e.date, (setsByDay.get(e.date) ?? 0) + (+e.sets || 0));
-  const water = store.get(waterKey(), 0);
-  const health = store.get('healthToday', null);
+  const foods = store.get('log-' + key, []), goal = store.get('target', null);
+  const sum = foods.reduce((a, e) => { for (const k of ['kcal', 'pro', 'carb', 'fat']) a[k] += +e[k] || 0; return a; }, {kcal: 0, pro: 0, carb: 0, fat: 0});
   const plan = nextPlan();
-  const setsToday = setsByDay.get(todayKey) ?? 0;
-  // The workout card below already counts program sets, so only show other sets here.
-  const mini = setsToday && !plan.setsToday ? [[t('ringTrain'), fmt(setsToday)]] : [];
-  if (health?.date === todayKey && Number.isFinite(health.steps)) mini.push([t('steps'), fmt(health.steps)]);
-  $('#todayMini').innerHTML = mini.map(([label, value]) => `<li><span>${esc(label)}</span>${esc(value)}</li>`).join('');
-  $('#todayMini').hidden = !mini.length;
-  $('#actWaterCount').textContent = `${fmt(water)} / ${fmt(WATER_GOAL)}`;
+  $('#homeHero').innerHTML = `<article class="hero" aria-label="${esc(t('todayWorkout'))}">${hero(plan)}</article>`;
+  $('#homeFuel').innerHTML = fuel('home', {sum, goal, past: false}, `<button type="button" class="btn" data-home-food>${esc(t('quickAddMeal'))}</button>`);
 
-  $('#heroKicker').textContent = t(plan.setsToday ? 'workoutNow' : 'todayWorkout');
-  $('#heroGoLabel').textContent = t(plan.setsToday ? 'continueWorkout' : 'startWorkout');
-  $('#heroTitle').textContent = plan.title;
-  $('#heroMeta').textContent = `${plan.minutes.toLocaleString(loc())} ${t('minShort')} · ${plan.count.toLocaleString(loc())} ${t('exercisesWord')}`
-    + (plan.setsToday ? ` · ${t('setsDone').replace('{n}', plan.setsToday.toLocaleString(loc()))}` : '');
+  const steps = stepsOn(key) ?? (healthOn() ? 0 : null), burned = burnedToday();
+  const small = (tone, mark, name, value, id, note) => `${icon(mark)}<span>${esc(name)}</span><b data-count="${Math.round(value)}" data-key="home-${id}">${fmt(value)}</b><small>${esc(note)}</small>`;
+  // Without Apple Health there is nothing to count, so the tile leads to connecting it.
+  $('#homeTrio').innerHTML = `${steps === null
+      ? `<a class="small hue glow t-sky" href="activity.html?open=devices#settings">${icon(TILE_ICONS.steps)}<span>${esc(t('steps'))}</span><b>—</b><small>${esc(t('connectHealth'))}</small></a>`
+      : `<a class="small hue glow t-sky" href="activity.html#activity">${small('sky', TILE_ICONS.steps, t('steps'), steps, 'steps', t('ofSteps').replace('{n}', fmt(STEP_GOAL)))}</a>`}
+    <a class="small hue glow t-sun" href="activity.html#activity">${small('sun', 'M3 13h4l3-8 4 14 3-6h4', t('activeMinutes'), minutesOn(key), 'move', t('todayLabel'))}</a>
+    <button type="button" class="small hue glow t-violet" data-home-burned>${small('violet', TILE_ICONS.burned, t('homeBurned'), burned.kcal, 'burned', t('kcal'))}</button>`;
 
-  // Last 7 days of sets.
-  const week = [6,5,4,3,2,1,0].map(n => { const d = daysAgo(n); return {d, sets: setsByDay.get(dayKeyOf(d)) ?? 0, today: n === 0}; });
-  const peak = Math.max(1, ...week.map(w => w.sets));
-  $('#weekDays').textContent = `${week.filter(w => w.sets).length.toLocaleString(loc())}/${(7).toLocaleString(loc())} ${t('daysWord')}`;
-  $('#weekBars').innerHTML = week.map(w => `<div class="${w.today ? 'is-today' : ''}"><i class="${w.sets ? 'on' : ''}" style="height:${Math.max(6, Math.round(w.sets / peak * 100))}%"></i><span>${esc(w.today ? t('todayLabel') : w.d.toLocaleDateString(loc(), {weekday: 'short'}))}</span></div>`).join('');
-
-  // Estimated one-rep max per exercise, best per day, oldest to newest.
-  const groups = new Map();
-  for (const e of all) {
-    const max = estimatedMax(e);
-    if (!max || !e.date) continue;
-    const id = exerciseId(e);
-    const g = groups.get(id) ?? {label: exerciseLabel(e), muscle: e.muscle, days: new Map(), last: e.date};
-    g.days.set(e.date, Math.max(g.days.get(e.date) ?? 0, max));
-    if (e.date > g.last) g.last = e.date;
-    groups.set(id, g);
-  }
-  const top = [...groups.values()].sort((a, b) => b.days.size - a.days.size || b.last.localeCompare(a.last)).slice(0, 4);
-  $('#strengthList').innerHTML = top.length ? top.map(g => {
-    const values = [...g.days.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v);
-    const current = values.at(-1), change = Math.round(current - values[0]);
-    const changeText = values.length > 1 ? `${change >= 0 ? '+' : '−'}${fmt(Math.abs(change))} ${t('kg')} ${t('sinceStart')}` : t('firstRecord');
-    return `<li><span class="strength-ico">${esc(tv(g.muscle || ''))}</span>
-      <span class="strength-name"><b>${esc(g.label)}</b><small class="${change < 0 ? 'down' : ''}">${esc(changeText)}</small></span>
-      <span class="strength-val"><b>${fmt(current)} <small>${t('kg')}</small></b>${sparkline(values)}</span></li>`;
-  }).join('') : `<li class="home-empty">${t('strengthEmpty')}</li>`;
-
-  // Sets per muscle group in the last 7 days.
-  const since = dayKeyOf(daysAgo(6));
-  const perMuscle = new Map(MUSCLES.filter(m => m !== 'cardio').map(m => [m, 0]));
-  for (const e of all) if (e.date >= since && perMuscle.has(e.muscle)) perMuscle.set(e.muscle, perMuscle.get(e.muscle) + (+e.sets || 0));
-  const muscles = [...perMuscle.entries()].sort((a, b) => b[1] - a[1]);
-  const most = Math.max(10, muscles[0][1]);
-  $('#muscleList').innerHTML = muscles[0][1] ? muscles.map(([m, n], i) => `<li><span>${esc(t(m))}</span><span class="track"><i class="${i === 0 ? 'top' : ''}" style="width:${n / most * 100}%"></i></span><b>${fmt(n)}</b></li>`).join('')
-    : `<li class="home-empty">${t('musclesEmpty')}</li>`;
+  renderPlan();
+  playMotion($('#home'));
+  window.i42SyncTop?.();
 }
-
-$('#heroGo').onclick = () => {
-  const plan = nextPlan();
-  selectPanel('workout');
-  if (prog === 'fullFour') { planDay = plan.index; renderProg(); }
-  const programsBox = $('#logPrograms');
-  programsBox.open = true;
-  requestAnimationFrame(() => programsBox.scrollIntoView({behavior: 'smooth', block: 'start'}));
+// What the add button in the tab bar does on this page.
+window.i42Go = go => {
+  if (go === 'meal') showMealComposer();
+  if (go === 'set') openWorkoutMode(nextPlan().index);
 };
-document.querySelectorAll('[data-home-action]').forEach(button => button.onclick = () => {
-  const action = button.dataset.homeAction;
-  if (action === 'water') {
-    changeWater(1);
-    renderHome();
-    button.classList.remove('bump'); void button.offsetWidth; button.classList.add('bump');
-    return;
-  }
-  if (action === 'exercise') {
-    selectPanel('workout'); scrollTo(0, 0);
-    setExerciseFormOpen(true);
-    return;
-  }
-  // Meal: open Nutrition and start listening right away.
-  selectPanel('nutrition');
-  requestAnimationFrame(() => {
-    $('#mealMic')?.scrollIntoView({behavior: 'smooth', block: 'center'});
-    $('#mealMic')?.click();
-  });
+document.addEventListener('click', event => {
+  if (event.target.closest('[data-plan-go]')) openWorkoutMode(nextPlan().index);
+  const open = event.target.closest('[data-workout-open]')?.dataset.workoutOpen, save = event.target.closest('[data-save-workout]')?.dataset.saveWorkout;
+  if (open) openWorkoutSheet(open);
+  if (save) { toggleSaved(save); $(`[data-save-workout="${save}"]`)?.focus({preventScroll: true}); }
+  const item = event.target.closest('[data-plan-item]');
+  if (item) openWorkoutMode(nextPlan().index, Number(item.dataset.planItem));
+});
+$('#homeFuel').addEventListener('click', event => { if (event.target.closest('[data-home-food]')) showMealComposer(); });
+$('#homeTrio').addEventListener('click', event => {
+  if (event.target.closest('[data-home-burned]')) { selectPanel('progress'); $('#progressMore').open = true; $('#progressMore').scrollIntoView({block: 'start'}); }
 });
 window.i42NativeHealth = state => {
   const key = today(), day = state?.days?.find(d => d.date === key);
+  healthDays = state?.enabled && Array.isArray(state.days) ? state.days : [];
   store.set('healthToday', state?.enabled && day ? {date: key, steps: day.steps ?? null, kcal: day.kcal ?? null} : null);
+  store.set('stepDays', state?.enabled ? {...store.get('stepDays', null), ...Object.fromEntries(healthDays.filter(d => Number.isFinite(d.steps)).map(d => [d.date, d.steps]))} : null);
   renderLog();
   if ($('#home').classList.contains('on')) renderHome();
+  if (typeof renderProgress === 'function' && $('#progress').classList.contains('on')) renderProgress();
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#home').classList.contains('on')) renderHome(); });
 window.__homeReady = true;
@@ -2841,12 +3117,18 @@ window.__homeReady = true;
 // ===== رسم كل شيء (عند التشغيل وعند تغيير اللغة) =====
 function renderAll(){
   applyStatic();
-  renderProg(); renderEx(); renderLib(); renderLog(); renderWater(); renderResults(); renderMeal(); renderFoodPicks(); renderHome();
+  renderProg(); renderEx(); renderLib(); renderLog(); renderResults(); renderMeal(); renderFoodPicks(); renderHome();
+  if (typeof renderProgress === 'function' && $('#progress').classList.contains('on')) renderProgress();
   if (lastStatus) status(lastStatus);
   $('#scanMsg').textContent = t(scanKey);
 }
 renderAll();
-const initialURL = new URL(location.href);
+const initialURL = new URL(location.href), initialGo = initialURL.searchParams.get('go');
+if (initialGo) {
+  initialURL.searchParams.delete('go');
+  try { history.replaceState(null, '', initialURL); } catch {}
+  if (initialGo === 'meal' || initialGo === 'set') addEventListener('load', () => window.i42Go(initialGo));
+}
 if (initialURL.searchParams.has('add')) {
   initialURL.searchParams.delete('add');
   try { history.replaceState(null, '', initialURL); } catch {}
@@ -2855,8 +3137,7 @@ if (initialURL.searchParams.has('add')) {
 addEventListener('pageshow', event => {
   if (!event.persisted) return;
   const theme = store.get('theme', null);
-  if (theme) document.documentElement.dataset.theme = theme;
-  else delete document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
   ex = store.get('exercises', []);
   logDate = today();
   log = store.get('log-'+logDate, []);
@@ -2884,5 +3165,7 @@ addEventListener('storage', event => {
   if (quickAdd.open && (event.key === quickFavoritesKey || event.key === 'exercises' || /^log-\d/.test(event.key))) renderQuickAdd();
 });
 </script>
+<script src="progress.js?v=11"></script>
+<script src="workout-mode.js?v=11"></script>
 </body>
 </html>

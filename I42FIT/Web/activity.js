@@ -17,7 +17,7 @@ const labels = {
     activityIntro: 'سجّل نشاطك وتابع خطواتك ومسافتك.',
     activityDescription: 'وصف النشاط (اختياري)', descriptionPlaceholder: 'مثل مسار التمرين أو ملاحظاتك',
 
-    settings: 'الإعدادات', preferences: 'المظهر واللغة', language: 'اللغة', importHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك.',
+    settings: 'الإعدادات', account: 'حسابي', preferences: 'المظهر واللغة', language: 'اللغة', importHelp: 'استورد مسار GPX أو TCX من تطبيق ساعتك.',
     healthUnavailable: 'يتوفر ربط صحتي في تطبيق I42FIT على الآيفون.',
     healthManage: 'إدارة الربط', healthTodayCalories: 'السعرات النشطة اليوم', kcalUnit: 'سعرة',
     healthCaloriesMissing: 'لا توجد سعرات نشطة متاحة لليوم. راجع إذن قراءة الطاقة النشطة لـ I42FIT في تطبيق صحتي.',
@@ -35,6 +35,7 @@ const labels = {
     useGPS: 'تسجيل المسار والمسافة بالـGPS', trackingNoGPS: 'الجلسة جارية. تسجيل المسافة والمسار متوقف.',
     distanceChart: 'المسافة مع الوقت', distanceEmpty: 'يظهر المخطط بعد تسجيل مسافة بالـGPS.', distanceHelp: 'حرّك المؤشر لعرض نقطة المسافة على الخريطة.',
 
+    progress: 'التقدّم',
     workouts: 'التمارين', nutrition: 'التغذية', home: 'الرئيسية', navigation: 'التنقل الرئيسي',
     googleEndpoint: 'افتح نقطة نهاية المسار في خرائط Google',
     pace: 'دقيقة / كم', speed: 'كم / ساعة', heartLive: 'النبض (نبضة/د)', heartAverage: 'متوسط النبض',
@@ -63,19 +64,19 @@ const labels = {
     mapFallback: 'تعذّر تحميل خريطة الشوارع. رسم المسار متاح.',
     watch: 'الساعة الذكية', watchHelp: 'Apple Watch تتزامن تلقائياً عبر صحتي.',
     import: 'استيراد مسار', connect: 'ربط Bluetooth', disconnect: 'فصل الجهاز', watchSteps: 'خطوات الساعة (اختياري)',
-    manageRecords: 'السجلات', swipeToRemove: 'اسحب التمرين أو الوجبة لليسار لإزالتها.', removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
-    quickAdd: 'إضافة', historyMeals: 'الوجبات', allEntries: 'كل السجلات', editHistoryRecord: 'تعديل', repeatHistoryMeal: 'أضف لليوم',
-    editHistoryWorkout: 'تعديل التمرين', editHistoryMeal: 'تعديل الوجبة', editHistoryActivity: 'تعديل النشاط', historyWeight: 'الوزن (كجم)', historySets: 'المجموعات',
-    historyReps: 'التكرارات', historyAmount: 'الكمية (غ)', historyGramUnit: 'غ', historyKgUnit: 'كجم',
-    saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', historyMealRepeated: 'أُضيفت الوجبة إلى سجل اليوم.',
+    removeRecord: 'إزالة السجل', removeRecordPrompt: 'إزالة هذا السجل من I42FIT؟', calorieUnit: 'سعرة', recordRemoved: 'تمت إزالة السجل.', recordChanged: 'تغيّرت السجلات. اختر السجل مرة أخرى.', recordRemoveFailed: 'تعذّرت إزالة السجل.',
+    quickAdd: 'إضافة', qaMeal: 'وجبة', qaSet: 'مجموعة تمرين', qaActivity: 'نشاط', newSession: 'نشاط جديد', addNote: 'إضافة وصف', devices: 'الساعة والصحة', kmShort: 'كم', editHistoryRecord: 'تعديل', 
+    editHistoryActivity: 'تعديل النشاط', 
+    
+    saveHistoryChanges: 'حفظ التعديل', historyUpdated: 'تم حفظ التعديل.', 
     historySaveFailed: 'تعذّر حفظ التغيير.', undoRecord: 'تراجع', recordRestored: 'تم استرجاع السجل.', dismissHistoryNotice: 'إغلاق الإشعار',
-    calorieCalculator: 'حاسبة السعرات', editCalorieProfile: 'تعديل بياناتي', bgTitle: 'خلفية التطبيق', bgHelp: 'صورة، GIF أو فيديو', bgPick: 'اختيار', bgChange: 'تغيير', bgRemove: 'إزالة', bgDim: 'التعتيم', bgGlass: 'شفافية القوائم', bgTune: 'ضبط الخلفية', bgMotion: 'تحريك الصور', bgSaving: 'جارٍ الحفظ…', bgSaved: 'تم.', bgRemoved: 'أُزيلت.', bgTooBig: 'الملف أكبر من 150 ميغابايت.', bgBadType: 'اختر صورة أو فيديو.', bgFailed: 'تعذّر الحفظ.', bgPhoto: 'صورة', bgVideo: 'فيديو', bgGif: 'GIF متحرك', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
+    calorieCalculator: 'هدفك اليومي', editCalorieProfile: 'تعديل بياناتي', bgTitle: 'خلفية التطبيق', bgHelp: 'صورة، GIF أو فيديو', bgPick: 'اختيار', bgChange: 'تغيير', bgRemove: 'إزالة', bgDim: 'التعتيم', bgGlass: 'شفافية القوائم', bgTune: 'ضبط الخلفية', bgMotion: 'تحريك الصور', bgSaving: 'جارٍ الحفظ…', bgSaved: 'تم.', bgRemoved: 'أُزيلت.', bgTooBig: 'الملف أكبر من 150 ميغابايت.', bgBadType: 'اختر صورة أو فيديو.', bgFailed: 'تعذّر الحفظ.', bgPhoto: 'صورة', bgVideo: 'فيديو', bgGif: 'GIF متحرك', manualCalories: 'تعديل السعرات يدوياً', manualCaloriesHint: 'اترك أي خانة فارغة ونحسبها لك تلقائياً.', manualInvalid: 'أدخل سعرات بين 800 و10000، وتأكد أن الماكروز لا تتجاوزها.', calorieWeight: 'الوزن (كجم)', calorieHeight: 'الطول (سم)', calorieAge: 'العمر',
     calorieSex: 'الجنس', calorieMale: 'ذكر', calorieFemale: 'أنثى', calorieGoal: 'الهدف',
     calorieActivity: 'مستوى النشاط', actSedentary: 'خامل (بدون رياضة)', actLight: 'خفيف (1–3 أيام)', actModerate: 'متوسط (3–5 أيام)', actHigh: 'عالٍ (6–7 أيام)', actAthlete: 'رياضي (مرتين يومياً)',
     calorieCut: 'خسارة دهون', calorieMaintain: 'ثبات', calorieBulk: 'بناء عضل', calculateCalories: 'احسب',
-    calorieTarget: 'السعرات الحرارية', calorieProtein: 'البروتين (غ)', calorieCarbs: 'الكربوهيدرات (غ)', calorieFat: 'الدهون (غ)',
+    calorieTarget: 'السعرات الحرارية', calorieProtein: 'البروتين (غ)', calorieCarbs: 'الكارب (غ)', calorieFat: 'الدهون (غ)',
     calorieInvalid: 'الهدف المحسوب غير مناسب لهذه المدخلات. استشر مختصاً.', calorieSaveFailed: 'تعذّر حفظ هدف السعرات على هذا الجهاز.',
-    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', save: 'حفظ', history: 'سجل النشاط', daily: 'السجل اليومي', log: 'السجل', dailyKind: 'نوع السجل', dailyAll: 'كل التمارين', gymKind: 'تمارين النادي', dailyNone: 'لا توجد سجلات من هذا النوع.', dailyEmpty: 'تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.', dailyWorkouts: 'التمارين', dailyEquip: 'المعدات', dailyKcalOut: 'سعرات نشطة من صحتي', dailyKcalIn: 'سعرات مأكولة', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
+    saveImport: 'حفظ النشاط المستورد', cancel: 'إلغاء', save: 'حفظ', history: 'سجل النشاط', dailyAll: 'كل التمارين', dailyEquip: 'المعدات', today: 'اليوم', historyEmpty: 'ستظهر الجلسات المحفوظة هنا.',
     gpsWaiting: 'جارٍ تحديد الموقع… أبقِ الصفحة مفتوحة.', gpsWeak: 'بانتظار إشارة GPS أدقّ…',
     gpsDenied: 'إذن الموقع غير متاح. يمكنك متابعة عدّ الخطوات إذا كان حساس الحركة متاحًا.',
     gpsUnavailable: 'تعذّر تحديد الموقع حاليًا.', tracking: 'يجري تسجيل المسار. أبقِ الصفحة مفتوحة.',
@@ -107,7 +108,7 @@ const labels = {
     activityIntro: 'Record your activity and track steps and distance.',
     activityDescription: 'Activity description (optional)', descriptionPlaceholder: 'For example, your route or workout notes',
 
-    settings: 'Settings', preferences: 'Appearance and language', language: 'Language', importHelp: 'Import a GPX or TCX route from your watch app.',
+    settings: 'Settings', account: 'Account', preferences: 'Appearance and language', language: 'Language', importHelp: 'Import a GPX or TCX route from your watch app.',
     healthUnavailable: 'Connect Apple Health in the I42FIT iPhone app.',
     healthManage: 'Manage connection', healthTodayCalories: 'Today’s active calories', kcalUnit: 'kcal',
     healthCaloriesMissing: 'No active calories are available today. Check I42FIT’s Active Energy read permission in the Health app.',
@@ -125,6 +126,7 @@ const labels = {
     useGPS: 'Record route and distance with GPS', trackingNoGPS: 'Session in progress. Distance and route recording are off.',
     distanceChart: 'Distance over time', distanceEmpty: 'The chart appears after recording GPS distance.', distanceHelp: 'Move the slider to show that point on the map.',
 
+    progress: 'Progress',
     workouts: 'Workouts', nutrition: 'Nutrition', home: 'Home', navigation: 'Main navigation',
     googleEndpoint: 'Open route endpoint in Google Maps',
     pace: 'Min / km', speed: 'Km / h', heartLive: 'Heart rate (bpm)', heartAverage: 'Avg. heart rate',
@@ -153,19 +155,19 @@ const labels = {
     mapFallback: 'The street map could not load. Your route is still visible.',
     watch: 'Smartwatch', watchHelp: 'Apple Watch syncs automatically through Apple Health.',
     import: 'Import route', connect: 'Pair via Bluetooth', disconnect: 'Disconnect', watchSteps: 'Watch steps (optional)',
-    manageRecords: 'Entries', swipeToRemove: 'Swipe a workout or meal left to remove it.', removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
-    quickAdd: 'Add', historyMeals: 'Meals', allEntries: 'All entries', editHistoryRecord: 'Edit', repeatHistoryMeal: 'Add to today',
-    editHistoryWorkout: 'Edit workout', editHistoryMeal: 'Edit meal', editHistoryActivity: 'Edit activity', historyWeight: 'Weight (kg)', historySets: 'Sets',
-    historyReps: 'Reps', historyAmount: 'Amount (g)', historyGramUnit: 'g', historyKgUnit: 'kg',
-    saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', historyMealRepeated: 'Meal added to today’s log.',
+    removeRecord: 'Remove entry', removeRecordPrompt: 'Remove this entry from I42FIT?', calorieUnit: 'kcal', recordRemoved: 'Entry removed.', recordChanged: 'The entries changed. Select the entry again.', recordRemoveFailed: 'The entry could not be removed.',
+    quickAdd: 'Add', qaMeal: 'Meal', qaSet: 'Workout set', qaActivity: 'Activity', newSession: 'New activity', addNote: 'Add a description', devices: 'Watch and health', kmShort: 'km', editHistoryRecord: 'Edit', 
+    editHistoryActivity: 'Edit activity', 
+    
+    saveHistoryChanges: 'Save changes', historyUpdated: 'Changes saved.', 
     historySaveFailed: 'The change could not be saved.', undoRecord: 'Undo', recordRestored: 'Entry restored.', dismissHistoryNotice: 'Dismiss message',
-    calorieCalculator: 'Calorie calculator', editCalorieProfile: 'Edit my profile', bgTitle: 'App background', bgHelp: 'Photo, GIF or video', bgPick: 'Choose', bgChange: 'Change', bgRemove: 'Remove', bgDim: 'Dim', bgGlass: 'Menu transparency', bgTune: 'Adjust background', bgMotion: 'Animate photos', bgSaving: 'Saving…', bgSaved: 'Done.', bgRemoved: 'Removed.', bgTooBig: 'File is over 150 MB.', bgBadType: 'Pick a photo or video.', bgFailed: 'Could not save.', bgPhoto: 'Photo', bgVideo: 'Video', bgGif: 'Animated GIF', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
+    calorieCalculator: 'Your daily goal', editCalorieProfile: 'Edit my profile', bgTitle: 'App background', bgHelp: 'Photo, GIF or video', bgPick: 'Choose', bgChange: 'Change', bgRemove: 'Remove', bgDim: 'Dim', bgGlass: 'Menu transparency', bgTune: 'Adjust background', bgMotion: 'Animate photos', bgSaving: 'Saving…', bgSaved: 'Done.', bgRemoved: 'Removed.', bgTooBig: 'File is over 150 MB.', bgBadType: 'Pick a photo or video.', bgFailed: 'Could not save.', bgPhoto: 'Photo', bgVideo: 'Video', bgGif: 'Animated GIF', manualCalories: 'Edit calories manually', manualCaloriesHint: 'Leave any field empty and we will fill it in for you.', manualInvalid: 'Enter calories between 800 and 10000, and keep the macros within them.', calorieWeight: 'Weight (kg)', calorieHeight: 'Height (cm)', calorieAge: 'Age',
     calorieSex: 'Sex', calorieMale: 'Male', calorieFemale: 'Female', calorieGoal: 'Goal',
     calorieActivity: 'Activity level', actSedentary: 'Sedentary (no exercise)', actLight: 'Light (1–3 days)', actModerate: 'Moderate (3–5 days)', actHigh: 'High (6–7 days)', actAthlete: 'Athlete (twice daily)',
     calorieCut: 'Lose fat', calorieMaintain: 'Maintain', calorieBulk: 'Build muscle', calculateCalories: 'Calculate',
     calorieTarget: 'Calories', calorieProtein: 'Protein (g)', calorieCarbs: 'Carbs (g)', calorieFat: 'Fat (g)',
     calorieInvalid: 'The calculated target is unsuitable for these inputs. Consult a professional.', calorieSaveFailed: 'The calorie target could not be saved on this device.',
-    saveImport: 'Save imported activity', cancel: 'Cancel', save: 'Save', history: 'Activity history', daily: 'History', log: 'History', dailyKind: 'Entry type', dailyAll: 'All exercises', gymKind: 'Gym exercises', dailyNone: 'No entries of this type.', dailyEmpty: 'Your days with workouts, equipment, steps, and calories will appear here.', dailyWorkouts: 'Workouts', dailyEquip: 'Equipment', dailyKcalOut: 'Active calories from Health', dailyKcalIn: 'Calories eaten', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
+    saveImport: 'Save imported activity', cancel: 'Cancel', save: 'Save', history: 'Activity history', dailyAll: 'All exercises', dailyEquip: 'Equipment', today: 'Today', historyEmpty: 'Saved sessions will appear here.',
     gpsWaiting: 'Finding your location… Keep this page open.', gpsWeak: 'Waiting for a stronger GPS signal…',
     gpsDenied: 'Location permission is unavailable. Step counting can continue if motion sensing is available.',
     gpsUnavailable: 'Location is currently unavailable.', tracking: 'Recording your route. Keep this page open.',
@@ -215,7 +217,7 @@ let formatKm;
 let formatDate;
 const themePreference = matchMedia('(prefers-color-scheme: dark)');
 const theme = read('theme', null);
-if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 
 function paintTheme() {
   const active = document.documentElement.dataset.theme || (themePreference.matches ? 'dark' : 'light');
@@ -228,7 +230,7 @@ function paintTheme() {
 
 function updatePageTitle() {
   const view = document.body.dataset.view;
-  document.title = t(view === 'log' || view === 'settings' ? view : 'activity') + ' | I42FIT';
+  document.title = t(view === 'settings' ? 'account' : 'activity') + ' | I42FIT';
 }
 
 function applyLanguage() {
@@ -247,7 +249,6 @@ function applyLanguage() {
     element.placeholder = t(element.dataset.placeholder);
   });
   $('app-navigation').setAttribute('aria-label', t('navigation'));
-  $('settingsLink')?.setAttribute('aria-label', t('settings'));
   $('route-preview').setAttribute('aria-label', t('mapAlt'));
   $('distance-scrubber').setAttribute('aria-label', t('distanceChart'));
   document.querySelectorAll('#themeSeg button').forEach(button => {
@@ -665,7 +666,7 @@ function syncChartMarker() {
   }
   if (chartMarker) chartMarker.setLatLng(place);
   else chartMarker = L.circleMarker(place, {
-    radius: 8, color: '#fff', weight: 2, fillColor: '#c65017', fillOpacity: 1,
+    radius: 8, color: '#fff', weight: 2, fillColor: '#f59a4a', fillOpacity: 1,
   }).addTo(map);
   chartMarker.bringToFront();
 }
@@ -685,7 +686,7 @@ function drawPreview(paths) {
   if (place) {
     ctx.beginPath();
     ctx.arc(...project(place), 7, 0, Math.PI * 2);
-    ctx.fillStyle = '#c65017';
+    ctx.fillStyle = '#f59a4a';
     ctx.fill();
   }
 }
@@ -773,6 +774,8 @@ function renderRoute() {
     url.searchParams.set('query', endpoint.join(','));
     mapLink.href = url.href;
   }
+  // No empty map: the card appears once there is a route, or while one is being recorded.
+  document.querySelector('.route-card').hidden = !points.length && !(current && $('use-gps').checked);
   const distance = $('map-distance');
   distance.hidden = !points.length;
   distance.textContent = t('routeDistance') + ' · ' + formatKm.format((session?.meters ?? 0) / 1000) + ' ' + t('km');
@@ -796,9 +799,9 @@ function renderRoute() {
   }
   map.invalidateSize();
   mapLayer.clearLayers();
-  L.polyline(paths, { color: '#087cb9', weight: 5 }).addTo(mapLayer);
-  if (points.length > 1) L.circleMarker(points[0], { radius: 5, color: '#fff', fillColor: '#137c5c', fillOpacity: 1 }).addTo(mapLayer);
-  L.circleMarker(points.at(-1), { radius: 6, color: '#fff', fillColor: '#086ba8', fillOpacity: 1 }).addTo(mapLayer);
+  L.polyline(paths, { color: '#4d45dc', weight: 5 }).addTo(mapLayer);
+  if (points.length > 1) L.circleMarker(points[0], { radius: 5, color: '#fff', fillColor: '#15803d', fillOpacity: 1 }).addTo(mapLayer);
+  L.circleMarker(points.at(-1), { radius: 6, color: '#fff', fillColor: '#be123c', fillOpacity: 1 }).addTo(mapLayer);
   if (points.length === 1) map.setView(points[0], 16);
   else map.fitBounds(points, { maxZoom: 17, padding: [22, 22] });
   syncChartMarker();
@@ -809,12 +812,8 @@ const dayKey = time => { const d = new Date(time); return [d.getFullYear(), Stri
 const historyRemove = $('history-remove');
 const historyEdit = $('history-edit');
 const historyEditForm = $('history-edit-form');
-const workoutFields = $('history-workout-fields');
-const foodFields = $('history-food-fields');
-const activityFields = $('history-activity-fields');
 const historyActivityKind = historyEditForm.elements.namedItem('kind');
 const historyActivityDescription = historyEditForm.elements.namedItem('description');
-const historyGrams = $('history-food-grams');
 const historyUndo = $('history-undo');
 let recordToRemove = null;
 let historyDraft = null;
@@ -838,14 +837,7 @@ function findHistoryRecord(record) {
   return index >= 0 && index < entries.length ? {entries, index, item: entries[index]} : null;
 }
 
-function focusHistoryDay(date) {
-  if (document.body.dataset.view !== 'log') {
-    $('history-title').focus({preventScroll: true});
-    return;
-  }
-  const day = [...$('daily').children].find(item => item.dataset.date === date);
-  (day?.querySelector('summary') ?? $('daily-kind')).focus({preventScroll: true});
-}
+const focusHistory = () => $('history-title').focus({preventScroll: true});
 
 function requestRecordRemoval(record) {
   if (historyRemove.open) return;
@@ -878,7 +870,7 @@ historyRemove.addEventListener('close', () => {
   }
   showHistoryMessage(message);
   updateView();
-  focusHistoryDay(record.date);
+  focusHistory();
 });
 
 historyUndo.onclick = () => {
@@ -898,295 +890,103 @@ historyUndo.onclick = () => {
   removedHistoryRecord = null;
   showHistoryMessage('recordRestored');
   updateView();
-  focusHistoryDay(record.date);
+  focusHistory();
 };
 $('history-dismiss').onclick = () => {
   removedHistoryRecord = null;
   showHistoryMessage('');
-  focusHistoryDay();
+  focusHistory();
 };
 
-function adjustedHistoryFood(item, grams) {
-  const scale = grams / Number(item.g);
-  const nutrition = Object.fromEntries(['kcal', 'pro', 'carb', 'fat'].map(key => [key, Number(item[key]) * scale]));
-  return Object.values(nutrition).every(value => Number.isFinite(value) && value >= 0)
-    ? {...item, g: grams, ...nutrition} : null;
-}
-
-function previewHistoryFood() {
-  const food = historyGrams.validity.valid && historyDraft
-    ? adjustedHistoryFood(historyDraft.item, historyGrams.valueAsNumber) : null;
-  $('history-food-preview').textContent = food ? formatNumber.format(Math.round(food.kcal)) + ' ' + t('calorieUnit') : '';
-}
-
-function openHistoryEditor(record, repeat = false) {
+function openHistoryEditor(record) {
   const found = findHistoryRecord(record);
   if (!found) {
     showHistoryMessage('recordChanged');
     renderHistory();
     return;
   }
-  const {item} = found;
-  const workout = record.key === 'exercises';
-  const activity = record.key === storageKey;
-  historyDraft = {record, item, workout, activity, repeat};
-  workoutFields.disabled = workoutFields.hidden = !workout;
-  foodFields.disabled = foodFields.hidden = workout || activity;
-  activityFields.disabled = activityFields.hidden = !activity;
-  if (activity) {
-    historyActivityKind.replaceChildren(...activityKinds.map(kind => new Option(t(kind), kind)));
-    historyActivityKind.value = item.kind;
-    historyActivityDescription.value = item.description ?? '';
-  } else if (workout) {
-    for (const key of ['weight', 'sets', 'reps']) historyEditForm.elements.namedItem(key).value = item[key] ?? '';
-  } else {
-    historyGrams.value = item.g;
-    previewHistoryFood();
-  }
-  const title = activity ? 'editHistoryActivity'
-    : workout ? 'editHistoryWorkout' : repeat ? 'repeatHistoryMeal' : 'editHistoryMeal';
-  $('history-edit-title').textContent = t(title);
+  historyDraft = record;
+  historyActivityKind.replaceChildren(...activityKinds.map(kind => new Option(t(kind), kind)));
+  historyActivityKind.value = found.item.kind;
+  historyActivityDescription.value = found.item.description ?? '';
   $('history-edit-entry').textContent = record.label;
-  $('history-edit-save').textContent = t(repeat ? 'repeatHistoryMeal' : 'saveHistoryChanges');
   $('history-edit-error').textContent = '';
   historyEdit.showModal();
 }
 
-historyGrams.addEventListener('input', previewHistoryFood);
 $('history-edit-cancel').onclick = () => historyEdit.close();
-historyEdit.addEventListener('close', () => { historyDraft = null; });
+$('history-edit-delete').onclick = () => {
+  const record = historyDraft;
+  historyEdit.close();
+  if (record) requestRecordRemoval(record);
+};
+historyEdit.addEventListener('close', () => { if (!historyEdit.open) historyDraft = null; });
 historyEditForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!historyDraft || !historyEditForm.reportValidity()) return;
-  const {record, workout, activity, repeat} = historyDraft;
-  const found = findHistoryRecord(record);
+  const record = historyDraft, found = findHistoryRecord(record), kind = historyActivityKind.value;
   if (!found) {
     $('history-edit-error').textContent = t('recordChanged');
     renderHistory();
     return;
   }
   const {entries, index, item} = found;
-  let changed;
-  if (activity) {
-    const kind = historyActivityKind.value;
-    if (activityKinds.includes(kind)) changed = {...item, kind, description: historyActivityDescription.value.trim().slice(0, 280)};
-  } else if (workout) {
-    changed = {...item, ...Object.fromEntries(new FormData(historyEditForm))};
-  } else {
-    changed = adjustedHistoryFood(item, historyGrams.valueAsNumber);
-  }
-  if (!changed) {
-    $('history-edit-error').textContent = t('historySaveFailed');
-    return;
-  }
+  const changed = {...item, kind, description: historyActivityDescription.value.trim().slice(0, 280)};
   try {
-    if (repeat) {
-      const key = 'log-' + dayKey(Date.now());
-      const todayEntries = key === record.key ? entries : read(key, []);
-      if (!Array.isArray(todayEntries)) throw Error('Invalid history');
-      const {mealId, ...entry} = changed;
-      localStorage.setItem(key, JSON.stringify([entry, ...todayEntries]));
-    } else {
-      entries[index] = changed;
-      localStorage.setItem(record.key, JSON.stringify(entries));
-    }
+    if (!activityKinds.includes(kind)) throw Error('Unknown activity');
+    entries[index] = changed;
+    localStorage.setItem(record.key, JSON.stringify(entries));
   } catch {
     $('history-edit-error').textContent = t('historySaveFailed');
     return;
   }
   historyEdit.close();
-  showHistoryMessage(repeat ? 'historyMealRepeated' : 'historyUpdated');
-  if (activity) {
-    if (selected?.id === record.id) {
-      selected = changed;
-      if (!current && !pendingImport) selectKind(changed.kind);
-    }
-    updateView();
-  } else {
-    renderDaily();
+  showHistoryMessage('historyUpdated');
+  if (selected?.id === record.id) {
+    selected = changed;
+    if (!current && !pendingImport) selectKind(changed.kind);
   }
-  focusHistoryDay(record.date);
+  updateView();
+  focusHistory();
 });
 
 function activityHistoryRecord(session) {
+  const distance = session.meters > 0 ? formatKm.format(session.meters / 1000) + ' ' + t('kmShort') : '';
   return {
     key: storageKey, id: session.id, kind: session.kind, date: dayKey(session.started),
-    label: t(session.kind) + ' · ' + formatKm.format(session.meters / 1000) + ' ' + t('km'),
-    detail: session.description,
+    label: [t(session.kind), distance || elapsed(session.seconds)].join(' · '),
+    detail: [distance && elapsed(session.seconds), session.steps ? formatNumber.format(session.steps) + ' ' + t('steps') : '', session.description]
+      .filter(Boolean).join(' · '),
   };
 }
 
-function historyAction(record, key, handler) {
-  const button = document.createElement('button');
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function iconAction(record, symbol, key, handler) {
+  const button = make('button', 'history-icon');
+  button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${symbol}"/></svg>`;
   button.type = 'button';
-  button.textContent = t(key);
   button.setAttribute('aria-label', t(key) + ' · ' + record.label);
   button.onclick = () => handler(record);
-  if (key === 'removeRecord') button.className = 'history-remove-button';
   return button;
 }
 
-function renderDaily() {
-  const dayStates = new Map([...$('daily').querySelectorAll('details')]
-    .map(details => [details.parentElement.dataset.date, details.open]));
-  const days = new Map();
-  const day = key => {
-    if (!days.has(key)) days.set(key, { kinds: new Set(), workouts: 0, steps: 0, kcalOut: null, kcalIn: 0, records: [] });
-    return days.get(key);
-  };
-  for (const session of savedSessions()) {
-    const date = dayKey(session.started);
-    const entry = day(date);
-    entry.kinds.add(session.kind);
-    entry.workouts++;
-    entry.records.push(activityHistoryRecord(session));
-    entry.steps += session.steps ?? 0;
-  }
-  const exercises = read('exercises', []);
-  if (Array.isArray(exercises)) {
-    const snapshot = JSON.stringify(exercises);
-    exercises.forEach((e, index) => {
-      if (!e || typeof e.date !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(e.date)) return;
-      const entry = day(e.date);
-      const name = e.ar && e.en ? (lang === 'ar' ? e.ar : e.en) : String(e.name);
-      const label = name + ' · ' + formatNumber.format(+e.sets) + ' × ' + formatNumber.format(+e.reps);
-      entry.kinds.add('gym');
-      entry.workouts++;
-      const detail = [e.weight !== '' && e.weight != null ? formatNumber.format(Number(e.weight)) + ' ' + t('historyKgUnit') : '',
-        e.equip ? String(e.equipLabel?.[lang] ?? e.equip) : ''].filter(Boolean).join(' · ');
-      entry.records.push({key: 'exercises', index, snapshot, kind: 'gym', date: e.date, label, detail});
-    });
-  }
-  for (const h of nativeHealthState.days ?? []) {
-    const entry = day(h.date);
-    if (Number.isFinite(h.steps)) entry.steps = Math.max(entry.steps, h.steps);
-    if (Number.isFinite(h.kcal)) entry.kcalOut = h.kcal;
-  }
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!/^log-\d{4}-\d\d-\d\d$/.test(key)) continue;
-      const food = read(key, []);
-      if (!Array.isArray(food) || !food.length) continue;
-      const snapshot = JSON.stringify(food);
-      const date = key.slice(4);
-      food.forEach((item, index) => {
-        if (!item || typeof item.name !== 'string') return;
-        const entry = day(date);
-        const kcal = Number(item.kcal) || 0;
-        entry.kinds.add('food');
-        entry.kcalIn += kcal;
-        const label = item.name + ' · ' + formatNumber.format(Math.round(kcal)) + ' ' + t('calorieUnit');
-        const editable = Number.isFinite(Number(item.g)) && Number(item.g) > 0 &&
-          ['kcal', 'pro', 'carb', 'fat'].every(nutrient => Number.isFinite(Number(item[nutrient])) && Number(item[nutrient]) >= 0);
-        const detail = editable ? formatNumber.format(Number(item.g)) + ' ' + t('historyGramUnit') : '';
-        entry.records.push({key, index, snapshot, kind: 'food', date, label, detail, editable});
-      });
-    }
-  } catch {}
-  const todayKey = dayKey(Date.now());
-  const dayFormat = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' });
-  const picker = $('daily-kind');
-  const choice = picker.value || 'all';
-  picker.replaceChildren(...['all', 'food', 'gym', ...activityKinds].map(value => {
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = value === 'all' ? t('allEntries') : value === 'food' ? t('historyMeals') : value === 'gym' ? t('gymKind') : t(value);
-    return option;
-  }));
-  picker.value = choice;
-  const sorted = [...days.entries()].filter(([, d]) => choice === 'all' || d.kinds.has(choice))
-    .sort(([a], [b]) => b.localeCompare(a)).slice(0, 30);
-  $('daily-empty').hidden = Boolean(sorted.length);
-  $('daily-empty').textContent = t(choice === 'all' || !days.size ? 'dailyEmpty' : 'dailyNone');
-  $('daily').replaceChildren(...sorted.map(([key, d]) => {
-    const li = document.createElement('li');
-    li.dataset.date = key;
-    const title = document.createElement('strong');
-    const [y, m, dd] = key.split('-').map(Number);
-    title.textContent = key === todayKey ? t('today') : dayFormat.format(new Date(y, m - 1, dd));
-    const stats = document.createElement('div');
-    stats.className = 'daily-stats';
-    const stat = (label, value, icon) => {
-      const span = document.createElement('span');
-      if (icon) {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        const use = document.createElementNS(svg.namespaceURI, 'use');
-        svg.setAttribute('class', 'activity-icon');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('focusable', 'false');
-        use.setAttribute('href', '#activity-icon-' + icon);
-        svg.append(use);
-        span.append(svg);
-      }
-      const b = document.createElement('b');
-      b.textContent = value;
-      span.append(b, label);
-      return span;
-    };
-    stats.append(
-      stat(t('dailyWorkouts'), formatNumber.format(d.workouts)),
-      stat(t('steps'), d.steps ? formatNumber.format(d.steps) : '—', 'steps'),
-      stat(t('dailyKcalOut'), d.kcalOut == null ? '—' : formatNumber.format(d.kcalOut), 'calories'),
-      stat(t('dailyKcalIn'), d.kcalIn ? formatNumber.format(Math.round(d.kcalIn)) : '—')
-    );
-    li.append(title, stats);
-    const records = choice === 'all' ? d.records : d.records.filter(record => record.kind === choice);
-    if (records.length) {
-      const details = document.createElement('details');
-      details.open = dayStates.get(key) ?? key === todayKey;
-      const summary = document.createElement('summary');
-      summary.textContent = t('manageRecords') + ' · ' + formatNumber.format(records.length);
-      details.append(summary);
-      if (records.some(record => record.id === undefined)) {
-        const hint = document.createElement('p');
-        hint.className = 'hint history-swipe-hint';
-        hint.textContent = t('swipeToRemove');
-        details.append(hint);
-      }
-      const list = document.createElement('ul');
-      for (const record of records) {
-        const row = document.createElement('li');
-        const name = document.createElement('div');
-        name.className = 'history-entry-name';
-        const label = document.createElement('span');
-        label.textContent = record.label;
-        name.append(label);
-        if (record.detail) {
-          const detail = document.createElement('small');
-          detail.textContent = record.detail;
-          name.append(detail);
-        }
-        const actions = document.createElement('div');
-        actions.className = 'history-entry-actions';
-        if (record.key === storageKey || record.key === 'exercises' || record.editable) {
-          actions.append(historyAction(record, 'editHistoryRecord', openHistoryEditor));
-        }
-        if (record.editable) actions.append(historyAction(record, 'repeatHistoryMeal', entry => openHistoryEditor(entry, true)));
-        actions.append(historyAction(record, 'removeRecord', requestRecordRemoval));
-        const content = document.createElement('div');
-        content.className = 'history-entry-content';
-        content.append(name, actions);
-        row.append(content);
-        if (record.id === undefined) {
-          row.className = 'history-entry-swipe';
-          const reveal = document.createElement('span');
-          reveal.className = 'history-swipe-action';
-          reveal.textContent = t('removeRecord');
-          reveal.setAttribute('aria-hidden', 'true');
-          row.prepend(reveal);
-          enableLeftSwipe(row, () => requestRecordRemoval(record));
-        }
-        list.append(row);
-      }
-      details.append(list);
-      li.append(details);
-    }
-    return li;
-  }));
+// One compact row: tap the name to edit, × to remove.
+function historyRow(record, onOpen) {
+  const row = make('li', 'history-row');
+  const main = make(onOpen ? 'button' : 'div', 'history-row-main');
+  if (onOpen) { main.type = 'button'; main.onclick = () => onOpen(record); }
+  main.append(make('strong', '', record.name ?? record.label));
+  if (record.detail) main.append(make('small', '', record.detail));
+  row.append(main);
+  return row;
 }
 
-$('daily-kind').onchange = () => renderDaily();
 function validRouteWeight(value) {
   const kg = Number(value);
   return Number.isFinite(kg) && kg >= 25 && kg <= 350;
@@ -1220,13 +1020,13 @@ function drawActivityShareCard(canvas, session, stats, photo) {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   const rtl = lang === 'ar';
-  const ink = '#eef6ff';
-  const muted = '#b9cee6';
-  const mint = '#63efba';
+  const ink = '#ffffff';
+  const muted = '#c3c0dd';
+  const mint = '#aba6ff';
   const anchor = rtl ? width - 72 : 72;
 
   function text(value, x, y, size, color, weight, maxWidth) {
-    ctx.font = weight + ' ' + size + 'px system-ui, sans-serif';
+    ctx.font = weight + ' ' + size + 'px Alexandria, system-ui, sans-serif';
     ctx.fillStyle = color;
     ctx.direction = rtl ? 'rtl' : 'ltr';
     ctx.textAlign = rtl ? 'right' : 'left';
@@ -1239,7 +1039,10 @@ function drawActivityShareCard(canvas, session, stats, photo) {
     ctx.fill();
   }
 
-  ctx.fillStyle = '#101b2e';
+  const night = ctx.createLinearGradient(0, 0, width, height);
+  night.addColorStop(0, '#251f78');
+  night.addColorStop(.6, '#100e20');
+  ctx.fillStyle = night;
   ctx.fillRect(0, 0, width, height);
   if (photo) {
     const scale = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
@@ -1247,10 +1050,10 @@ function drawActivityShareCard(canvas, session, stats, photo) {
     const h = photo.naturalHeight * scale;
     ctx.drawImage(photo, (width - w) / 2, (height - h) / 2, w, h);
     const shade = ctx.createLinearGradient(0, 0, 0, height);
-    shade.addColorStop(0, 'rgba(5, 13, 26, .78)');
-    shade.addColorStop(.32, 'rgba(5, 13, 26, 0)');
-    shade.addColorStop(.74, 'rgba(5, 13, 26, .36)');
-    shade.addColorStop(1, 'rgba(5, 13, 26, .88)');
+    shade.addColorStop(0, 'rgba(16, 14, 32, .78)');
+    shade.addColorStop(.32, 'rgba(16, 14, 32, 0)');
+    shade.addColorStop(.74, 'rgba(16, 14, 32, .36)');
+    shade.addColorStop(1, 'rgba(16, 14, 32, .88)');
     ctx.fillStyle = shade;
     ctx.fillRect(0, 0, width, height);
   }
@@ -1264,8 +1067,8 @@ function drawActivityShareCard(canvas, session, stats, photo) {
   const plotWidth = 936;
   const plotX = 72;
   const hasRoute = session.paths.some(path => path.length > 1);
-  if (photo) fillBox(40, panelTop - 30, 1000, 807, 48, 'rgba(11, 25, 45, .88)');
-  fillBox(plotX, panelTop, plotWidth, plotHeight, 32, photo ? 'rgba(27,49,72,.56)' : '#1b304d');
+  if (photo) fillBox(40, panelTop - 30, 1000, 807, 48, 'rgba(16, 14, 32, .88)');
+  fillBox(plotX, panelTop, plotWidth, plotHeight, 32, photo ? 'rgba(41,38,70,.56)' : '#1c1a31');
   if (hasRoute) {
     ctx.save();
     ctx.translate(plotX + 28, panelTop + 24);
@@ -1297,7 +1100,7 @@ function drawActivityShareCard(canvas, session, stats, photo) {
     const column = rtl ? 1 - index % 2 : index % 2;
     const x = 72 + column * 478;
     const y = metricsTop + Math.floor(index / 2) * 136;
-    fillBox(x, y, 458, 120, 20, photo ? 'rgba(36, 61, 89, .78)' : '#213752');
+    fillBox(x, y, 458, 120, 20, photo ? 'rgba(41, 38, 70, .78)' : '#292646');
     const edge = rtl ? x + 434 : x + 24;
     text(t(label), edge, y + 38, 27, muted, 600, 410);
     text(value, edge, y + 91, 43, ink, 800, 410);
@@ -1444,39 +1247,23 @@ window.i42RoutePhotoResult = ({id, status}) => {
 };
 
 function renderHistory() {
-  renderDaily();
   const sessions = savedSessions();
   $('history-empty').hidden = Boolean(sessions.length);
   $('sessions').replaceChildren(...sessions.map(session => {
     const record = activityHistoryRecord(session);
-    const li = document.createElement('li');
-    li.className = 'session-row';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'session-summary';
-    button.disabled = Boolean(current || pendingImport);
-    if (selected?.id === session.id) button.setAttribute('aria-current', 'true');
-    const name = document.createElement('strong');
-    name.textContent = record.label;
-    const date = document.createElement('small');
-    date.textContent = formatDate.format(session.started);
-    button.append(name, date);
-    if (typeof session.description === 'string' && session.description) {
-      const description = document.createElement('small');
-      description.className = 'saved-description';
-      description.textContent = session.description;
-      button.append(description);
-    }
-    button.onclick = () => {
+    record.detail = [formatDate.format(session.started), record.detail].filter(Boolean).join(' · ');
+    const li = historyRow(record, () => {
       selected = session;
       selectKind(session.kind);
+      $('tracking-status').textContent = '';
       updateView();
-      $('session-summary').focus();
-    };
-    const actions = document.createElement('div');
-    actions.className = 'history-entry-actions';
-    actions.append(historyAction(record, 'editHistoryRecord', openHistoryEditor), historyAction(record, 'removeRecord', requestRecordRemoval));
-    li.append(button, actions);
+      $('session-card').scrollIntoView({block: 'start'});
+      $('session-summary').focus({preventScroll: true});
+    });
+    const main = li.querySelector('.history-row-main');
+    main.disabled = Boolean(current || pendingImport);
+    if (selected?.id === session.id) main.setAttribute('aria-current', 'true');
+    li.append(iconAction(record, 'm5 19 1-4L16 5l3 3L9 18Zm9-12 3 3', 'editHistoryRecord', openHistoryEditor), iconAction(record, 'M6 6l12 12M18 6 6 18', 'removeRecord', requestRecordRemoval));
     return li;
   }));
 }
@@ -1498,9 +1285,13 @@ function save(session, statusId) {
 }
 
 function updateView() {
-  if (current || selected) $('session-card').open = true;
+  // Choose a sport, record it, or review a saved one: show only what that step needs.
+  const reviewing = Boolean(selected && !current && !pendingImport);
+  $('kind').hidden = $('session-options').hidden = Boolean(current) || reviewing;
+  $('session-stats').hidden = !current && !pendingImport && !reviewing;
+  $('new-session').hidden = !reviewing;
   $('session-label').textContent = t(selected && !current && !pendingImport ? 'sessionSummary' : 'session');
-  $('start').hidden = Boolean(current);
+  $('start').hidden = Boolean(current) || reviewing;
   if (current) selectKind(current.kind);
   $('start').disabled = Boolean(pendingImport);
   $('stop').hidden = !current;
@@ -1632,7 +1423,7 @@ function finishTracking() {
   session.seconds = Math.max(0, (Date.now() - session.started) / 1000);
   if (session.steps !== null) session.steps = Math.round(session.steps);
   save(session, 'tracking-status');
-  if (!document.hidden) $('start').focus({ preventScroll: true });
+  if (!document.hidden) $('export-route').focus({ preventScroll: true });
 }
 
 const descendants = (element, name) => Array.from(element.getElementsByTagNameNS('*', name));
@@ -1765,6 +1556,12 @@ async function connectWatch() {
 
 $('start').onclick = startTracking;
 $('stop').onclick = finishTracking;
+$('new-session').onclick = () => {
+  selected = null;
+  $('tracking-status').textContent = t(nativeTracker ? 'nativeReady' : 'ready');
+  updateView();
+  $('start').focus({ preventScroll: true });
+};
 $('kind').onchange = () => showStats(current ?? pendingImport ?? selected);
 $('connect').onclick = connectWatch;
 $('distance-scrubber').oninput = event => {
@@ -1816,7 +1613,6 @@ window.addEventListener('offline', updateNetwork);
 updateNetwork();
 window.addEventListener('hashchange', () => {
   updatePageTitle();
-  if (document.body.dataset.view === 'log') renderDaily();
   if (document.body.dataset.view === 'activity') {
     map?.invalidateSize();
     renderRoute();
@@ -1875,7 +1671,6 @@ if (nativeTracker) {
   });
   window.i42NativeHealth = state => {
     nativeHealthState = state;
-    renderDaily();
     $('health-unavailable').hidden = Boolean(state.available);
     $('health-actions').hidden = !state.available;
     $('health-connect').textContent = t(state.enabled ? 'healthManage' : 'healthConnect');
@@ -1926,4 +1721,9 @@ if (nativeTracker) {
   $('tracking-status').textContent = t('nativeReady');
   setInterval(() => { if (current) showStats(current); }, 500);
   nativeTracker.postMessage({ action: 'snapshot' });
+}
+// Home's steps tile leads here to connect Apple Health.
+if (new URLSearchParams(location.search).get('open') === 'devices') {
+  $('devices').open = true;
+  addEventListener('load', () => $('devices').scrollIntoView({block: 'start'}));
 }

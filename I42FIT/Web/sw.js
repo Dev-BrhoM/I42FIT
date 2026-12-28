@@ -1,6 +1,6 @@
 // I42FIT v1.1 — scoped offline cache
-const VERSION = 'i42-v72';
-const SHELL = ['index.html','gym-app.html','activity.html','privacy.html','activity.css?v=41','activity.js?v=48','navigation.css?v=36','app-theme.js?v=1','app-background.js?v=4','app-header.js?v=28','manifest.json?v=24','icon.png?v=23','apple-touch-icon.png?v=23'];
+const VERSION = 'i42-v95';
+const SHELL = ['index.html','gym-app.html','activity.html','privacy.html','activity.css?v=55','activity.js?v=59','navigation.css?v=52','screens.css?v=21','motion.css?v=7','motion.js?v=6','progress.js?v=11','workout-mode.css?v=14','workout-mode.js?v=11','app-theme.js?v=7','app-background.js?v=4','app-header.js?v=36','manifest.json?v=28','icon.png?v=23','apple-touch-icon.png?v=23'];
 const EXTRA = ['https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'];
 const scope = new URL(self.registration.scope);
 self.addEventListener('install', e => {

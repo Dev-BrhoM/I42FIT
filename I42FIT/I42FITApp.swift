@@ -9,47 +9,58 @@ import WebKit
 
 @main
 struct I42FITApp: App {
-    @State private var theme: ColorScheme?
-
     var body: some Scene {
-        WindowGroup {
-            WorkoutRootView(theme: $theme)
-                .preferredColorScheme(theme)
-        }
+        WindowGroup { WorkoutRootView() }
     }
 }
 
 private struct WorkoutRootView: View {
-    @Binding var theme: ColorScheme?
+    @State private var theme: ColorScheme?
+    @State private var top: UIColor?
     @Environment(\.colorScheme) private var systemScheme
 
     var body: some View {
-        WorkoutPage { theme = $0 }
+        WorkoutPage(onThemeChange: { theme = $0 }, onTopChange: { top = $0 })
             .ignoresSafeArea(.container, edges: [.bottom])
             .background(alignment: .top) {
-                Color(appBackground(dark: (theme ?? systemScheme) == .dark))
+                Color(top ?? appBackground(dark: (theme ?? systemScheme) == .dark))
+                    .animation(.easeOut(duration: 0.2), value: top)
                     .ignoresSafeArea(.container, edges: [.top])
             }
+            // The clock and battery stay readable on the colour behind them, whatever the page's theme.
+            .preferredColorScheme(top.map { $0.isDark ? .dark : .light } ?? theme)
     }
 }
 
 private func appBackground(dark: Bool) -> UIColor {
-    dark ? UIColor(red: 16 / 255, green: 27 / 255, blue: 46 / 255, alpha: 1)
-         : UIColor(red: 237 / 255, green: 243 / 255, blue: 249 / 255, alpha: 1)
+    dark ? UIColor(red: 16 / 255, green: 14 / 255, blue: 32 / 255, alpha: 1)
+         : UIColor(red: 248 / 255, green: 248 / 255, blue: 253 / 255, alpha: 1)
+}
+
+private extension UIColor {
+    var isDark: Bool {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0
+        getRed(&red, green: &green, blue: &blue, alpha: nil)
+        return 0.299 * red + 0.587 * green + 0.114 * blue < 0.55
+    }
 }
 
 struct WorkoutPage: UIViewControllerRepresentable {
     let onThemeChange: (ColorScheme?) -> Void
+    let onTopChange: (UIColor) -> Void
 
     func makeUIViewController(context: Context) -> WorkoutPageController { WorkoutPageController() }
     func updateUIViewController(_ controller: WorkoutPageController, context: Context) {
         controller.onThemeChange = onThemeChange
+        controller.onTopChange = onTopChange
     }
 }
 
 @MainActor
 final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     var onThemeChange: ((ColorScheme?) -> Void)?
+    /// The page reports the colour at its top edge, so the status bar area matches it.
+    var onTopChange: ((UIColor) -> Void)?
 
     private let tracker = WorkoutTracker()
     private let sensors = WorkoutSensors()
@@ -60,6 +71,8 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
     private var webView: WKWebView!
     private var displayedURL: URL?
     private var restUntil: Date?
+    private let stepTap = UISelectionFeedbackGenerator()
+    private let edgeTap = UIImpactFeedbackGenerator(style: .medium)
     private var mealPhotoRequest: (id: String, catalog: String)?
 
     override func loadView() {
@@ -74,6 +87,7 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         configuration.userContentController.add(relay, name: "i42Theme")
         configuration.userContentController.add(relay, name: "i42Backup")
         configuration.userContentController.add(relay, name: "i42Rest")
+        configuration.userContentController.add(relay, name: "i42Tick")
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -174,10 +188,23 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         if message.name == "i42Theme" {
             guard isGym(message.frameInfo.request.url) || isActivity(message.frameInfo.request.url) else { return }
             switch body["theme"] {
-            case "dark": onThemeChange?(.dark)
-            case "light": onThemeChange?(.light)
-            default: onThemeChange?(nil)
+            // The page keeps its own theme when the status bar changes style.
+            case "dark": onThemeChange?(.dark); webView.overrideUserInterfaceStyle = .dark
+            case "light": onThemeChange?(.light); webView.overrideUserInterfaceStyle = .light
+            default: onThemeChange?(nil); webView.overrideUserInterfaceStyle = .unspecified
             }
+            let parts = (body["top"] ?? "").split(separator: ",").compactMap { Double($0) }
+            if parts.count == 3 {
+                let color = UIColor(red: parts[0] / 255, green: parts[1] / 255, blue: parts[2] / 255, alpha: 1)
+                onTopChange?(color)
+                webView.underPageBackgroundColor = color
+            }
+            return
+        }
+        if message.name == "i42Tick" {
+            guard isGym(message.frameInfo.request.url) else { return }
+            // Turning the plate clicks under the finger, and knocks when it reaches its end.
+            if body["kind"] == "edge" { edgeTap.impactOccurred() } else { stepTap.selectionChanged() }
             return
         }
         if message.name == "i42Rest" {
