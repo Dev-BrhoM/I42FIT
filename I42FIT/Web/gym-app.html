@@ -12,10 +12,10 @@
 <link rel="icon" href="icon.png?v=23">
 <link rel="manifest" href="manifest.json?v=28">
 <link rel="stylesheet" href="navigation.css?v=52">
-<link rel="stylesheet" href="screens.css?v=21">
+<link rel="stylesheet" href="screens.css?v=23">
 <link rel="stylesheet" href="motion.css?v=7">
-<link rel="stylesheet" href="workout-mode.css?v=14">
-<script src="app-theme.js?v=7" defer></script>
+<link rel="stylesheet" href="workout-mode.css?v=15">
+<script src="app-theme.js?v=8" defer></script>
 <script src="app-background.js?v=4" defer></script>
 <title>I42FIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,7 @@ a{color:var(--accent)}
 .food .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .food .add{display:flex;gap:6px;align-items:center;flex:none}
 .food .add input{width:76px;padding:7px}
-.food .add .btn{padding:8px 12px;min-height:40px}
+.food .add .btn{padding:8px 12px;min-height:44px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:0;background:var(--surface2);color:var(--muted);border-radius:14px;padding:8px 16px;font:500 .95rem var(--sans);cursor:pointer;min-height:44px}
 .chip.on{background:var(--fill);border-color:transparent;color:#fff}
@@ -132,16 +132,25 @@ a{color:var(--accent)}
 #mealMic svg{width:22px;height:22px;flex:none}
 #mealMic.is-recording{background:#c81e3a;color:#fff;animation:mic-pulse 1.2s ease-in-out infinite}
 @keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,30,58,.55)}50%{box-shadow:0 0 0 12px rgba(200,30,58,0)}}
-@media (prefers-reduced-motion:reduce){#mealMic.is-recording{animation:none}}
+@media (prefers-reduced-motion:reduce){#mealMic.is-recording,.food-mic.is-recording{animation:none}}
 #mealCaptureStatus:not(:empty){margin-top:10px}
 .meal-undo{margin-top:6px;color:var(--action);border-color:currentColor}
 .meal-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-#foodForm{grid-template-columns:minmax(0,1fr) auto auto}
-@media (max-width:360px){
-  #foodForm{grid-template-columns:minmax(0,1fr) auto}
-  #foodForm label{grid-column:1/-1}
-}
+#foodForm{grid-template-columns:minmax(0,1fr) auto}
+/* The microphone sits at the end of the search field. */
+.food-q{position:relative;grid-column:1/-1}
+.food-q input{padding-inline-end:54px;-webkit-appearance:none;appearance:none}
+.food-q input::-webkit-search-cancel-button{display:none}
+.food-mic{position:absolute;inset-block-end:1px;inset-inline-end:1px;display:grid;place-items:center;width:46px;height:44px;padding:0;border:0;border-radius:13px;background:none;color:var(--accent);cursor:pointer}
+.food-mic[hidden]{display:none}
+.food-mic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.food-mic .stop{display:none;fill:currentColor}
+.food-mic:disabled{opacity:.45}
+.food-mic.is-recording{background:#c81e3a;color:#fff;animation:mic-pulse 1.2s ease-in-out infinite}
+.food-mic.is-recording .mic{display:none}
+.food-mic.is-recording .stop{display:block}
 @media (pointer:coarse){.chip,.seg button{min-height:44px;min-width:44px}}
+.food-total{min-width:4.6em;color:var(--accent);font-size:.88rem;font-weight:500;font-variant-numeric:tabular-nums;text-align:center}
 .scanbtn{display:grid;place-items:center;padding:10px 14px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
@@ -394,16 +403,18 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
     <details class="card workout-disclosure food-search" id="foodSearchFold">
       <summary><h3 data-i18n="foodSearch"></h3></summary>
       <form id="foodForm">
-        <label><span data-i18n="foodQ"></span><input name="q" required data-i18n-ph="foodPh"></label>
+        <div class="food-q"><label><span data-i18n="foodQ"></span><input name="q" type="search" enterkeyhint="search" autocomplete="off" required data-i18n-ph="foodPh"></label>
+          <button class="food-mic" type="button" id="foodMic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mic" d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="stop" d="M8 8h8v8H8Z"/></svg></button></div>
         <button class="btn quiet" type="submit" data-i18n="search"></button>
         <button class="btn quiet scanbtn" type="button" id="scanBtn" data-i18n-aria="scanTitle">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
         </button>
       </form>
+      <div id="foodStatus" role="status" aria-live="polite" class="empty" style="display:none"></div>
+      <div id="foodResults"></div>
       <div class="food-picks" id="foodPicks" aria-labelledby="foodPicksTitle"><span class="meta" id="foodPicksTitle" data-i18n="quickPicks"></span><div class="chips" id="foodChips"></div></div>
       <div class="food-picks" id="restaurantPicks" hidden><span class="meta" data-i18n="restaurants"></span><div class="chips" id="restaurantChips"></div></div>
-      <label style="margin-top:8px"><select id="foodRegion" data-i18n-aria="saFood"><option value="sa" data-i18n="saFood"></option><option value="all" data-i18n="allFood"></option></select></label><div id="foodStatus" role="status" aria-live="polite" class="empty" style="display:none"></div>
-      <div id="foodResults"></div>
+      <label style="margin-top:8px"><select id="foodRegion" data-i18n-aria="saFood"><option value="sa" data-i18n="saFood"></option><option value="all" data-i18n="allFood"></option></select></label>
     </details>
 <div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitleHeading">
   <div class="sheet">
@@ -459,23 +470,29 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
   </form>
 </dialog>
 
-<dialog id="workoutMode" aria-labelledby="wmName">
-  <header class="wm-head">
-    <div><b id="wmName"></b><span class="meta" id="wmPlace"></span></div>
-    <button class="ghost" type="button" id="wmClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </header>
-  <div class="wm-progress" aria-hidden="true"><i id="wmBar"></i></div>
-  <div id="wmBody"></div>
-</dialog>
-
-<dialog id="workoutSheet" class="sheet-up" aria-labelledby="sheetTitle">
-  <div class="sheet-head"><div><h2 id="sheetTitle" tabindex="-1" autofocus></h2><p id="sheetMeta"></p></div>
-    <button type="button" class="act" id="sheetSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16.5L12 16l-5.5 4.5z"/></svg></button>
-    <button type="button" class="act" id="sheetClose" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<dialog id="workoutSheet" class="wo" aria-labelledby="sheetTitle">
+  <header class="wo-head"><button type="button" class="wo-x" id="sheetClose" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="sheetTitle" tabindex="-1" autofocus data-i18n="myPlan"></h2><b class="wo-count"><bdi id="sheetCount"></bdi></b></header>
+  <article class="plan-card solid">
+    <small id="planLabel"></small><div class="plan-top"><h3 id="planName"></h3>
+      <button type="button" class="plan-days" id="planDaysOpen" aria-expanded="false" aria-controls="planDaysList"><span data-i18n="planDaysOpen"></span><svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="plan-pick" id="planDaysList" role="group" data-i18n-aria="planDaysOpen" hidden></div>
+    <dl class="plan-stats"><div><dt data-i18n="exercisesWord"></dt><dd id="planCount"></dd></div><div><dt data-i18n="setsN"></dt><dd><bdi id="planSets"></bdi></dd></div></dl>
+    <div class="plan-bar" aria-hidden="true"><i id="planBarFill"></i></div>
+  </article>
+  <div class="wo-row"><h3 data-i18n="planToday"></h3><span class="wo-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/></svg><span id="planTime"></span></span></div>
+  <ol class="moves" id="planList" aria-labelledby="sheetTitle"></ol>
   <div class="sets-all" role="group" aria-labelledby="setsAllLabel"><span id="setsAllLabel" data-i18n="setsEach"></span>
     <div class="stepper"><button type="button" class="step" data-sheet-sets="-1" data-i18n-aria="setsLess"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="setsAll" aria-live="polite"></b><button type="button" class="step" data-sheet-sets="1" data-i18n-aria="setsMore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
-  <ol class="trail" id="planList" aria-labelledby="sheetTitle"></ol>
-  <div class="sheet-foot"><button type="button" class="btn" id="sheetStart"></button><button type="button" class="btn quiet" id="sheetFollow"></button></div>
+  <div class="wo-foot"><button type="button" class="btn quiet" id="sheetFollow"></button><button type="button" class="btn" id="sheetStart"></button></div>
+</dialog>
+
+<dialog id="workoutMode" class="wo" aria-labelledby="wmHeading"><div id="wmBody"></div></dialog>
+
+<dialog id="swapDialog" class="sheet-up" aria-labelledby="swapTitle">
+  <div class="sheet-head"><div><h2 id="swapTitle" tabindex="-1" autofocus data-i18n="swapExercise"></h2><p id="swapNote"></p></div>
+    <button type="button" class="act" id="swapClose" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <ul class="moves" id="swapList"></ul>
 </dialog>
 
 <dialog id="libraryDialog" class="sheet-up tall" aria-labelledby="libraryTitle">
@@ -538,6 +555,7 @@ body:has(#workout.on #workoutRest:not([hidden])) .quick-toast{top:calc(env(safe-
 <div id="app-bottom-navigation"></div>
 <script src="app-header.js?v=36"></script>
 <script src="motion.js?v=6"></script>
+<script src="exercise-art.js?v=1"></script>
 <script async src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -624,7 +642,7 @@ ar: {
   mealTextFallback:'اكتب الوزن بالجرام لكل مكوّن. استخدم بحث الأطعمة للمكونات التي لم يتعرّف عليها التطبيق.',
   mealTooMany:'يمكن مراجعة 12 مكوّنًا لكل وجبة. احذف بعض المكونات أو احفظ الدفعة الحالية أولًا.',
   kcal:'سعرة', proteinG:'بروتين (غ)', carbsG:'كارب (غ)', fatG:'دهون (غ)',
-  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'ابحث بالاسم أو الباركود',
+  labelSource:'ملصق الشركة', officialSource:'المصدر الرسمي', localFood:'قيم مرجعية تقريبية', saFood:'منتجات متداولة في السعودية', allFood:'كل المنتجات', foodSearch:'ابحث عن منتج', searchVoice:'ابحث بالصوت', searchVoiceStop:'أوقف وابحث', searchListening:'أستمع… قل اسم المنتج، ثم اضغط المربع للبحث.',
   foodQ:'اسم الطعام / الشركة / الباركود', foodPh:'مثال: المراعي لبن، nutella، 6281007…', search:'بحث',
   searching:'جارٍ البحث…', noResults:'لا توجد نتائج — جرّب اسماً آخر أو بالإنجليزية', netErr:'تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى',
   kcalOver:'تجاوزت هدفك بـ {n} سعرة', setGoal:'حدّد هدفك اليومي لترى المتبقي ←', serving:'وجبة', perServing:'للوجبة', quickPicks:'بحث سريع', restaurants:'المطاعم', srcOff:'Open Food Facts', srcRestaurant:'القيم الرسمية للمطعم', servingsCount:'عدد الوجبات', per100:'لكل 100غ', P:'ب', C:'ك', F:'د', g:'غ', grams:'الكمية بالغرام', noName:'بدون اسم',
@@ -634,6 +652,7 @@ ar: {
   scanLoadErr:'تعذّر تحميل الماسح — تحقق من الإنترنت', scanCamErr:'لا يمكن تشغيل الكاميرا هنا (تحتاج إذن الكاميرا ورابط https). استخدم خيار التقاط صورة بالأسفل.',
   scanReading:'جارٍ قراءة الصورة…', scanNone:'لم يُعثر على باركود في الصورة، حاول مرة أخرى بإضاءة أفضل',
   yourData:'بياناتك والنسخة الاحتياطية', yourDataSub:'كل تمارينك وأكلك محفوظة على جهازك فقط. خذ نسخة احتياطية لنقلها لجهاز آخر.',
+  myPlan:'خطة تمريني', planToday:'تمرين اليوم', activeProgram:'برنامجك الحالي', otherProgram:'برنامج آخر', planDaysOpen:'أيام التمرين', swapExercise:'تبديل التمرين', swapNote:'تمارين أخرى لنفس العضلة: {m}', swapOriginal:'تمرين البرنامج', swapNow:'الحالي', moveSets:'{s} · {r} تكرارات', setsOne:'مجموعة واحدة', setsTwo:'مجموعتان', setsMany:'{n} مجموعات',
   backup:'حفظ نسخة احتياطية', restore:'استرجاع نسخة', badFile:'الملف غير صالح',
   // العضلات والمعدات والبرامج
   chest:'الصدر', back:'الظهر', legs:'الأرجل', shoulders:'الأكتاف', arms:'الذراعين', abs:'البطن', cardio:'كارديو',
@@ -691,7 +710,7 @@ en: {
   mealTextFallback:'Enter a weight in grams for each ingredient. Use food search for ingredients the calculator cannot identify.',
   mealTooMany:'You can review 12 ingredients at a time. Remove an ingredient or save this batch first.',
   kcal:'kcal', proteinG:'Protein (g)', carbsG:'Carbs (g)', fatG:'Fat (g)',
-  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Search by name or barcode',
+  labelSource:'Manufacturer label', officialSource:'Official source', localFood:'Approximate reference values', saFood:'Products sold in Saudi Arabia', allFood:'All products', foodSearch:'Search for a product', searchVoice:'Search by voice', searchVoiceStop:'Stop and search', searchListening:'Listening… say the product, then tap the square to search.',
   foodQ:'Food / brand / barcode', foodPh:'e.g. Almarai laban, nutella, 6281007…', search:'Search',
   searching:'Searching…', noResults:'No results — try another name', netErr:'Couldn\'t reach the food database. Check your connection and try again.',
   kcalOver:'{n} kcal over your goal', setGoal:'Set a daily goal to see what is left →', serving:'serving', perServing:'per serving', quickPicks:'Quick search', restaurants:'Restaurants', srcOff:'Open Food Facts', srcRestaurant:'Official restaurant values', servingsCount:'Number of servings', per100:'per 100g', P:'P', C:'C', F:'F', g:'g', grams:'Amount in grams', noName:'Unnamed',
@@ -700,6 +719,7 @@ en: {
   scanTitle:'Scan barcode', scanPhoto:'Choose a barcode photo', scanAim:'Point the camera at the product barcode',
   scanLoadErr:'Couldn\'t load the scanner — check your connection', scanCamErr:'Can\'t start the camera here (needs camera permission and an https link). Use the photo option below.',
   scanReading:'Reading photo…', scanNone:'No barcode found in the photo. Try again with better light.',
+  myPlan:'My workout plan', planToday:'Today\'s workout', activeProgram:'Active program', otherProgram:'Another program', planDaysOpen:'Workout days', swapExercise:'Swap exercise', swapNote:'Other exercises for the same muscle: {m}', swapOriginal:'From the program', swapNow:'Now', moveSets:'{s} · {r} reps', setsOne:'1 set', setsTwo:'2 sets', setsMany:'{n} sets',
   yourData:'Your data and backup', yourDataSub:'All your workouts and food are stored on this device only. Make a backup to move them to another device.',
   backup:'Save backup', restore:'Restore backup', badFile:'That file isn\'t a valid backup',
   chest:'Chest', back:'Back', legs:'Legs', shoulders:'Shoulders', arms:'Arms', abs:'Abs', cardio:'Cardio',
@@ -1229,8 +1249,8 @@ function resumeRest() {
   if (renderRest() && restTick === undefined) restTick = setInterval(renderRest, 250);
 }
 
-function startRest() {
-  restDeadline = Date.now() + Number($('#restDuration').value) * 1000;
+function startRest(ms) {
+  restDeadline = Date.now() + (Number.isFinite(ms) ? ms : Number($('#restDuration').value) * 1000);
   store.set('workoutRestUntil', restDeadline);
   nativeRest({action: 'start', until: String(restDeadline), title: t('restDone'), body: t('restNext')});
   resumeRest();
@@ -1242,7 +1262,7 @@ $('#stopRest').onclick = () => {
   nativeRest({action: 'stop'});
   renderRest();
 };
-$('#restDuration').onchange = startRest;
+$('#restDuration').onchange = () => startRest();
 document.addEventListener('visibilitychange', resumeRest);
 addEventListener('pageshow', () => {
   restDeadline = Number(store.get('workoutRestUntil', 0)) || 0;
@@ -1263,11 +1283,27 @@ function changeSetGoals(entries, by) {
   renderProg();
   return true;
 }
+// An exercise can be swapped for another of the same muscle, in one workout. {'push-0': {'dips': 'push up'}}
+const swapsKey = 'i42-swaps', LIB_EQUIP = {barbell: ['push press', 'hip thrust', 't-bar row', 'preacher curl', 'skull crusher', 'deadlift', 'barbell row', 'squat', 'romanian deadlift', 'bench press'], cable: ['cable fly', 'lat pulldown', 'seated cable row', 'face pull', 'tricep pushdown', 'cable crunch'],
+  bodyweight: ['dips', 'push up', 'pull up', 'plank', 'hanging leg raise', 'ab wheel'], machine: ['pec deck', 'hack squat', 'leg extension', 'leg curl'], legpress: ['leg press']};
+const EXERCISES = new Map([
+  ...Object.entries(libGroups).flatMap(([muscle, list]) => list.map(([ar, en]) => [en, [ar, en, muscle, Object.keys(LIB_EQUIP).find(equip => LIB_EQUIP[equip].includes(en)) ?? 'dumbbell']])),
+  ...Object.values(programs).flat().map(e => [e[1], [e[0], e[1], e[2], e[3], , , e[6]]]),
+  ...Object.values(planExercises).map(e => [e[1], e]),
+]);
+const validSwaps = value => value && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every(plan => plan && typeof plan === 'object' && !Array.isArray(plan) && Object.values(plan).every(key => typeof key === 'string'));
+const swaps = () => { const saved = store.get(swapsKey, {}); return validSwaps(saved) ? saved : {}; };
+// The program's own sets and reps stay; only the exercise changes.
+function swapped(plan, row) {
+  const to = EXERCISES.get(swaps()[plan]?.[row[1]]);
+  return to ? [to[0], to[1], to[2], to[3], row[4], row[5], to[6]] : row;
+}
+const programRows = key => programs[key].map(row => swapped(key + '-0', row));
 const toEx = e => ({ name: progName(e), ar: e[0], en: e[6] || title(e[1]), key: e[1], muscle: e[2], equip: e[3], weight:'', sets: chosenSets(e[1]) ?? e[4], reps: e[5], video:'' });
 
 function planEntry(index) {
   const [key, minReps] = planDays[planDay][index];
-  return toEx([...planExercises[key], 2, minReps]);
+  return toEx(swapped('fullFour-' + planDay, [...planExercises[key], 2, minReps]));
 }
 
 function lastPlanEntry(entry) {
@@ -1308,7 +1344,7 @@ function planRow(prescription, index) {
     <div class="prog">
       <span class="n">${(index+1).toLocaleString(loc())}</span>
       <div class="info"><b>${esc(entry.name)}</b><div class="meta">${t(entry.equip)} · <bdi>${chosenSets(entry.key) ?? '2–3'} × ${minReps}–${maxReps}</bdi></div></div>
-      ${videoButton(planVideoLinks.get(entry.key))}
+      ${videoButton(vidFor(entry.name, entry.key))}
     </div>
     <p class="meta plan-last">${esc(lastWorkoutText(entry))}</p>
     <p style="margin:0 0 8px"><span class="plan-done"${done ? '' : ' hidden'}>${esc(done)}</span></p>
@@ -1339,7 +1375,7 @@ function renderProg(){
     $('#progList').innerHTML = planDays[planDay].map(planRow).join('');
     return;
   }
-  $('#progList').innerHTML = programs[prog].map((e,i) => `<div class="prog"><span class="n">${(i+1).toLocaleString(loc())}</span>
+  $('#progList').innerHTML = programRows(prog).map((e,i) => `<div class="prog"><span class="n">${(i+1).toLocaleString(loc())}</span>
     <div class="info"><b>${progName(e)}</b><div class="meta">${t(e[3])} · <bdi>${chosenSets(e[1]) ?? e[4]} × ${e[5]}</bdi></div></div>
     ${videoButton(vidFor(e[0], e[1]))}
     <button class="ghost" data-pi="${i}">${t('addOne')}</button></div>`).join('');
@@ -1394,7 +1430,7 @@ $('#progList').onclick = ev => {
   const button = ev.target.closest('button[data-pi]');
   if (!button) return;
   const oneSet = button.hasAttribute('data-log-set');
-  const entry = prog === 'fullFour' ? readPlanRow(button.closest('[data-plan-index]'), oneSet) : toEx(programs[prog][button.dataset.pi]);
+  const entry = prog === 'fullFour' ? readPlanRow(button.closest('[data-plan-index]'), oneSet) : toEx(programRows(prog)[button.dataset.pi]);
   if (!entry || !addProgramEntries([entry])) return;
   button.textContent = oneSet ? t('setLogged') : '✓';
   setTimeout(() => button.textContent = t(oneSet ? 'logSet' : 'addOne'), 900);
@@ -1407,7 +1443,7 @@ $('#progAll').onclick = () => {
       if (!entry) return;
       entries.push(entry);
     }
-  } else entries.push(...programs[prog].map(toEx));
+  } else entries.push(...programRows(prog).map(toEx));
   if (!addProgramEntries(entries)) return;
   logPrograms.open = false;
   programLogStatus.textContent = t('added');
@@ -1605,6 +1641,77 @@ async function searchUsda(q){
   return (data.foods || []).sort((a, b) => score(a) - score(b)).slice(0, 10).map(fdcToFood).filter(Boolean);
 }
 
+// Common Saudi dairy and juice, so a brand said out loud is found at once and without a connection.
+// Values per 100 g or ml from Open Food Facts (ODbL), December 2026. The names are written out here in both languages.
+// Fields: [barcode, brand, nameAr, nameEn, kcal, protein, carbs, fat, usual serving]
+const saudiProducts = [
+  // Almarai
+  ["6281007073110", "Almarai", "حليب بروتين بالشوكولاتة", "Protein milk chocolate", 73,8.5,9.6,0.4,400],
+  ["6281007073134", "Almarai", "حليب بروتين بالفراولة", "Protein milk strawberry", 71,8.5,9.2,0.3,400],
+  ["6281007073127", "Almarai", "حليب بروتين بالفانيلا", "Protein milk vanilla", 72,8.5,9.4,0.3,100],
+  ["6281007066570", "Almarai", "حليب بروتين بالقهوة", "Protein milk coffee", 77,8.5,10,0.2,400],
+  ["6281007071840", "Almarai", "حليب بروتين خالي من اللاكتوز", "Protein milk lactose free", 44.5,4.8,3.2,1.2,200],
+  ["6281007066198", "Almarai", "شراب زبادي بروتين بالفراولة", "Protein drinking yogurt strawberry", 110.8,8.1,13.2,2.5,250],
+  ["6281007042345", "Almarai", "حليب خالي الدسم طويل الأجل", "Long life milk fat free", 37.1,3.4,4.9,0.1,100],
+  ["6281007042338", "Almarai", "حليب قليل الدسم", "Milk low fat", 43.2,3.4,4.9,1.1,100],
+  ["6281007044462", "Almarai", "لبن طازج", "Fresh laban", 50,3.1,4.8,2,100],
+  ["6281007041195", "Almarai", "لبن مملح", "Salted laban", 47.2,2.2,3.3,2.8,100],
+  ["6281007067577", "Almarai", "زبادي طازج", "Fresh yogurt", 71,4.1,6.2,3.3,100],
+  ["6281007049207", "Almarai", "زبادي بالمانجو", "Yogurt mango", 108,4.1,15.3,3.4,150],
+  ["6281007055420", "Almarai", "عصير برتقال", "Orange juice", 42,0.5,10,0,100],
+  ["6281007055383", "Almarai", "عصير برتقال بدون سكر مضاف", "Orange juice no added sugar", 39.7,0.3,9.4,0,300],
+  ["6281007040471", "Almarai", "عصير مانجو ألفونسو", "Alphonso mango juice", 58,0,14.7,0,100],
+  ["6281007053563", "Almarai", "عصير فواكه مشكلة", "Mixed fruit juice", 49.5,0,12,0,200],
+  ["6281007063104", "Almarai", "جبن موزاريلا", "Mozzarella cheese", 290,23.3,0,23.3,100],
+  ["6281007025690", "Almarai", "جبن كريمي قابل للدهن", "Cream cheese spread", 330,6,2,33,100],
+  ["5711953148842", "Almarai", "لبنة بالزعتر", "Labneh zaatar", 196,4.9,5,17,100],
+  ["6281007055260", "Almarai", "زبدة مملحة", "Salted butter", 741.3,0.5,1,81.7,100],
+  ["6281007023887", "Almarai", "كريم كراميل", "Crème caramel", 117,3,22,2,100],
+  // Nada
+  ["6281018154549", "Nada", "حليب بروتين بالشوكولاتة", "Protein milk chocolate", 87,9.5,12.5,0.1,320],
+  ["6281018127048", "Nada", "حليب بروتين بالتمر", "Protein milk dates", 98,9.5,15,0.1,320],
+  ["6281018154648", "Nada", "حليب بروتين بالفراولة", "Protein milk strawberry", 77,9.5,9.7,0.1,320],
+  ["6281018154747", "Nada", "حليب بروتين بالفانيلا", "Protein milk vanilla", 78,9.5,9.7,0.1,100],
+  ["6281018278542", "Nada", "حليب بروتين بالقهوة", "Protein milk coffee", 78,9.5,10,0.1,100],
+  ["6281018220848", "Nada", "حليب بروتين بالمانجو", "Protein milk mango", 78,9.5,10,0.1,100],
+  ["6281018305743", "Nada", "حليب بروتين سادة", "Protein milk plain", 55,9.1,4.5,0.1,100],
+  ["6281018320876", "Nada", "باور ميلك بروتين شوكولاتة", "Power milk protein chocolate", 87,9.5,12.5,0.1,100],
+  ["6281018320975", "Nada", "باور ميلك بروتين فانيلا", "Power milk protein vanilla", 78,9.7,9.7,0.1,425],
+  ["6281018305989", "Nada", "لبن بروتين", "Protein laban", 70,5.6,4.5,3.3,100],
+  ["6281018131786", "Nada", "زبادي يوناني خالي الدسم سادة", "Greek yogurt fat free plain", 63,10,5,0.3,160],
+  ["6281018146988", "Nada", "زبادي يوناني قليل الدسم", "Greek yogurt low fat", 66,7,5,2,160],
+  ["6281018130246", "Nada", "زبادي يوناني كامل الدسم", "Greek yogurt full fat", 111,7,5,7,100],
+  ["6281018131687", "Nada", "زبادي يوناني قليل الدسم بالفراولة", "Greek yogurt low fat strawberry", 98,6,14,2,160],
+  ["6281018172888", "Nada", "زبادي يوناني بالتوت", "Greek yogurt berry", 151,7,15,7,160],
+  ["6281018315988", "Nada", "زبادي يوناني بالتمر", "Greek yogurt dates", 155,7,16,7,100],
+  ["6281018143949", "Nada", "شراب زبادي يوناني سادة", "Drinking Greek yogurt plain", 68,9.1,4.5,1.5,100],
+  ["6281018143840", "Nada", "شراب زبادي يوناني بالتوت", "Drinking Greek yogurt berry", 97,8.2,12.4,1.5,330],
+  ["6281018137047", "Nada", "شراب زبادي يوناني بالرمان", "Drinking Greek yogurt pomegranate", 97,8.2,12.7,1.5,100],
+  ["6281018274049", "Nada", "شراب زبادي يوناني بالتفاح والشوفان", "Drinking Greek yogurt apple oat", 108,8.2,15.5,1.5,330],
+  ["6281018423980", "Nada", "لبنة يونانية", "Greek labneh", 178,8,5,14,100],
+  ["6281018120186", "Nada", "لبن كامل الدسم", "Laban full fat", 60,3.1,4.5,3.3,100],
+  ["6281018122746", "Nada", "لبن عيران", "Ayran laban", 29,2,3.1,1,100],
+  ["6281018110910", "Nada", "حليب خالي الدسم", "Milk fat free", 31,3.1,4.5,0.1,100],
+  ["6281018275510", "Nada", "عصير برتقال وجزر", "Orange carrot juice", 50.5,0.1,12.5,0,200],
+  // Nadec
+  ["6281057010011", "Nadec", "حليب كامل الدسم", "Milk full fat", 58,3.1,4.7,3,100],
+  ["6281057011001", "Nadec", "حليب قليل الدسم طويل الأجل", "Long life milk low fat", 42,3.1,4.7,1.2,100],
+  ["6281057014606", "Nadec", "حليب بالفراولة", "Milk strawberry", 65,2.9,10.6,1.2,100],
+  ["6281057005420", "Nadec", "لبن بالفراولة", "Laban strawberry", 77,2.9,13.8,1.1,100],
+  ["6281057009053", "Nadec", "سكير عالي البروتين", "Skyr high protein", 118,9.4,15.7,2,100],
+  ["6281057013586", "Nadec", "عصير مانجو", "Mango juice", 41,0.2,9.8,0.1,100],
+  ["6281057013791", "Nadec", "عصير رمان", "Pomegranate juice", 44,0,11,0,100],
+  ["6281057013579", "Nadec", "عصير توت مشكل", "Mixed berry juice", 44,0,11,0,200],
+  ["6281057008018", "Nadec", "عصير فراولة", "Strawberry juice", 46,0.1,10.6,0.1,100],
+  ["6281057013258", "Nadec", "جبن قشقوان", "Kashkaval cheese", 325,24,1,25,100],
+  ["6281057002115", "Nadec", "جبن موزاريلا مبشور", "Shredded mozzarella cheese", 325,15,10,25,100],
+  // Al Safi
+  ["6281022135350", "Al Safi", "لبنة كاملة الدسم", "Labneh full fat", 188,5,4,16,100],
+];
+const BRAND_AR = {Almarai: 'المراعي', Nada: 'ندى', Nadec: 'نادك', 'Al Safi': 'الصافي'};
+const bundledFoods = () => saudiProducts.map(([code, brand, ar, en, kcal, pro, carb, fat, serving]) => ({
+  code, names: {ar, en}, brand: lang === 'ar' ? BRAND_AR[brand] : brand, img: '', source: 'Open Food Facts', serving, checked: true, per100: {kcal, pro, carb, fat},
+}));
 function localFoods(q){
   const staples = stapleRows.filter(r => foodWordsMatch(q, r.slice(0,3).join(' ')))
     .map(([ar,en,,kcal,pro,carb,fat,serving]) => ({
@@ -1619,19 +1726,13 @@ function localFoods(q){
     }));
   return [...restaurantFoods(q), ...breads, ...staples];
 }
-const brandAliases = {
-  'المراعي':'Almarai','نادك':'Nadec','الصافي':'Al Safi','لوزين':"L'usine",'لوسين':"L'usine",
-  'هرفي':'Herfy','الوطنية':'Al Watania','فقيه':'Fakieh','الرحيمة':'Rahima','الكادي':'Al Kadi',
-  'السنبلة':'Sunbulah','حلواني':'Halwani','سيرا':'Seara','الربيع':'Al Rabie','ديمه':'Deemah',
-  'بيض':'eggs','بيضه':'eggs','توست':'toast','خبز':'bread','حليب':'milk','اسمر':'brown'
-};
 const foodCategories = new Map([
   ['بيض','eggs'],['بيضه','eggs'],['egg','eggs'],['eggs','eggs'],
   ['توست','sliced-breads'],['toast','sliced-breads'],['خبز','breads'],['bread','breads']
 ]);
 const FIELDS = 'code,product_name,product_name_ar,product_name_en,brands,serving_size,serving_quantity,image_front_small_url,nutriments';
 let results = [], lastStatus = '', searchSequence = 0;
-const foodJSON = async (url, allowMissing=false) => { const response = await fetch(url); if(allowMissing && response.status===404) return {}; if (!response.ok) throw Error('HTTP '+response.status); return response.json(); };
+const foodJSON = async (url, allowMissing=false) => { const response = await fetch(url, {signal: AbortSignal.timeout(15_000)}); if(allowMissing && response.status===404) return {}; if (!response.ok) throw Error('HTTP '+response.status); return response.json(); };
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 function toFood(p){
   const n = p.nutriments || {};
@@ -1649,53 +1750,160 @@ function toFood(p){
 }
 const foodName = f => f.names[lang] || t('noName');
 function status(key){ lastStatus = key || ''; const s = $('#foodStatus'); s.style.display = key ? 'block' : 'none'; s.textContent = key ? t(key) : ''; }
+// ===== فهم اسم المنتج: الكمية والشركة والكلمات باللغتين =====
+// Packaged products are listed in Arabic, in English, or half in each, so words are compared by meaning.
+const CONCEPT_WORDS = {
+  milk:'حليب ميلك milk', laban:'لبن laban leban', yogurt:'زبادي روب يوغرت يوقرت yogurt yoghurt yoghourt', protein:'بروتين protein', greek:'يوناني greek',
+  chocolate:'شوكولاته شوكولا شوكلاته شكولاته كاكاو chocolate choco cocoa', strawberry:'فراوله strawberry strawberries', vanilla:'فانيلا فانيليا vanilla', banana:'موز banana',
+  date:'تمر تمور date dates', mango:'مانجو مانجا mango', coffee:'قهوه كوفي coffee', caramel:'كراميل caramel', pistachio:'فستق pistachio', honey:'عسل honey', berry:'توت berry berries blueberry raspberry blackberry',
+  orange:'برتقال orange', apple:'تفاح apple', lemon:'ليمون lemon', juice:'عصير juice', drink:'شراب مشروب drink drinking', cheese:'جبن جبنه cheese', labneh:'لبنه labneh', cream:'قشطه كريمه cream',
+  butter:'زبده butter', peanut:'سوداني peanut peanuts', bread:'خبز bread', toast:'توست toast', chicken:'دجاج chicken', beef:'لحم beef', tuna:'تونه تونا tuna', oats:'شوفان oat oats', eggs:'بيض بيضه egg eggs',
+  low:'قليل منخفض low', full:'كامل full whole', free:'خالي free', fat:'دسم fat', light:'لايت light', plain:'ساده plain', lactose:'لاكتوز اللكتوز lactose', power:'باور power', bar:'بار bar', chips:'شيبس بطاطس chips crisps', brown:'اسمر brown',
+};
+const conceptOf = (() => {
+  const index = new Map(Object.entries(CONCEPT_WORDS).flatMap(([concept, words]) => words.split(' ').map(word => [word, concept])));
+  const long = [...index.keys()].filter(word => word.length >= 6);
+  const seen = new Map();
+  return raw => {
+    if (seen.has(raw)) return seen.get(raw);
+    const word = raw.replace(/ى/g, 'ي'), bare = word.replace(/^(?:وال|بال|ال|لل)(?=..)/, '');
+    const found = index.get(word) ?? index.get(bare) ?? index.get(word.replace(/^[وب](?=...)/, '')) ?? index.get(long.find(known => mealNear(known, bare))) ?? bare;
+    seen.set(raw, found);
+    return found;
+  };
+})();
+// Brands by the ways they are written or heard. The tag is the brand's name in the product database.
+const BRANDS = [
+  ['Almarai','almarai','المراعي مراعي المراعى almarai'], ['Nada','nada','ندى ندي ندا نداء nada nata'], ['Nadec','nadec','نادك ناديك nadec'], ['Al Safi','al-safi','الصافي alsafi safi'],
+  ["L'usine","l-usine",'لوزين لوسين lusine'], ['Herfy','herfy','هرفي herfy'], ['Al Watania','al-watania','الوطنيه alwatania'], ['Fakieh','fakieh','فقيه fakieh'], ['Sunbulah','sunbulah','السنبله سنبله sunbulah'],
+  ['Halwani','halwani','حلواني halwani'], ['Seara','seara','سيرا seara'], ['Al Rabie','al-rabie','الربيع alrabie rabie'], ['Deemah','deemah','ديمه deemah'], ['Goody','goody','قودي جودي goody'], ['Luna','luna','لونا luna'],
+  ['Puck','puck','بوك puck'], ['Kiri','kiri','كيري kiri'], ['Activia','activia','اكتيفيا activia'], ['KDD','kdd','كيديدي kdd'], ['Nutella','nutella','نوتيلا nutella'], ['Quaker','quaker','كويكر quaker'], ['Rahima','rahima','الرحيمه rahima'], ['Al Kadi','al-kadi','الكادي alkadi'],
+].map(([name, tag, words]) => ({name, tag, words: words.split(' ')}));
+function brandOf(word) {
+  return BRANDS.find(brand => brand.words.includes(word)) ?? BRANDS.find(brand => brand.words.some(known => known.length >= 6 && mealNear(known, word))) ?? null;
+}
+const PRODUCT_FILLER = new Set(['او','or','مثلا','مثل','منتج','شركه','ماركه','brand','نكهه','بنكهه','طعم','بطعم','flavor','flavour','flavored','flavoured','with','مع','و','and']);
+function parseProduct(text) {
+  const raw = normalizeMealText(text).replace(/[،,;؛.؟?!"“”]+/g, ' ').split(/\s+/).filter(Boolean), tokens = mealSpokenNumbers(raw.map(normalizeFood));
+  let amount = null, unit = null;
+  const isUnit = word => word !== undefined && word in MEAL_UNITS;
+  tokens.forEach((word, i) => {
+    const glued = word.match(/^(\d+(?:\.\d+)?)(\D+)$/u);
+    if (glued && isUnit(glued[2])) { amount ??= Number(glued[1]); unit ??= MEAL_UNITS[glued[2]]; }
+    else if (isUnit(word)) unit ??= MEAL_UNITS[word];
+    // A bare number is an amount beside a unit, or in front of the name. "2%" and "7up" are part of the name.
+    else if (mealIsNumber(word) && (isUnit(tokens[i + 1]) || (i === 0 && tokens.length > 1 && !tokens.some(isUnit)))) amount ??= Number(word);
+  });
+  const brands = [], words = [], phrase = [];
+  for (const original of raw) {
+    const word = normalizeFood(original);
+    if (mealIsNumber(word) || isUnit(word) || word in MEAL_NUMBERS || /^\d+(?:\.\d+)?\D+$/u.test(word) && isUnit(word.replace(/^[\d.]+/, '')) || MEAL_FILLER.has(word) || PRODUCT_FILLER.has(word)) continue;
+    const brand = brandOf(word);
+    if (brand) { if (!brands.includes(brand)) brands.push(brand); continue; }
+    phrase.push(original);
+    if (/[%٪]/.test(word)) continue;
+    const concept = conceptOf(word);
+    if (!words.includes(concept)) words.push(concept);
+  }
+  return {amount, unit, brands, words, phrase: phrase.join(' ')};
+}
+// How many grams (or servings, for restaurant items) the spoken amount is of this food.
+function wantedAmount(food, {amount, unit} = {}) {
+  const kind = unit?.kind, count = amount ?? unit?.count ?? 1;
+  if (food.unit === 'serving') return kind === 'g' && amount && food.servingG ? Math.round(amount / food.servingG * 100) / 100 : kind === 'g' || kind === 'kg' ? 1 : count <= 20 ? count : 1;
+  if (amount === null || amount === undefined) if (!unit) return food.serving;
+  return Math.round(kind === 'g' ? amount ?? food.serving : kind === 'kg' ? count * 1000 : kind === 'cup' ? count * 240 : kind === 'spoon' ? count * 15 : kind === 'scoop' ? count * 30
+    : kind ? count * food.serving : count > 5 ? count : count * food.serving);
+}
+const productConcepts = food => new Set(normalizeFood(`${food.names.ar ?? ''} ${food.names.en ?? ''} ${food.brand ?? ''}`).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(conceptOf));
+// The share of the words found, with the closest and plainest names first.
+function rankProducts(foods, {brands, words}) {
+  const ranked = foods.map((food, order) => {
+    const concepts = productConcepts(food), label = normalizeFood(`${food.brand} ${food.names.ar} ${food.names.en}`).split(/[^\p{L}\p{N}]+/u);
+    const branded = !brands.length || label.some(word => brands.includes(brandOf(word)));
+    return {food, order, match: words.length ? words.filter(word => concepts.has(word)).length / words.length : 1, branded, extra: concepts.size};
+  }).filter(entry => entry.branded && entry.match > 0);
+  ranked.sort((a, b) => b.match - a.match || Boolean(b.food.checked) - Boolean(a.food.checked) || a.extra - b.extra || a.order - b.order);
+  // Partial matches only fill in when nothing fits every word.
+  return ranked[0]?.match === 1 ? ranked.filter(entry => entry.match >= .6) : ranked;
+}
+const brandShelves = new Map(); // a brand's products, kept for the rest of the visit
+function brandShelf({tag}) {
+  if (!brandShelves.has(tag)) {
+    const shelf = foodJSON(`${OFF}/api/v2/search?${new URLSearchParams({brands_tags: tag, sort_by: 'unique_scans_n', page_size: 100, fields: FIELDS})}`).then(data => data.products || []);
+    brandShelves.set(tag, shelf);
+    shelf.catch(() => brandShelves.delete(tag));
+  }
+  return brandShelves.get(tag);
+}
+// The product database answers 503 when it is busy, above all to requests made together: ask one at a time, and once more.
+async function patiently(ask) {
+  try { return await ask(); }
+  catch { await new Promise(resolve => setTimeout(resolve, 1200)); return ask(); }
+}
+// Everything known for these words, best match first. `failed` means the product database could not be reached.
+async function findProducts(wanted, saudi) {
+  const {brands, words, phrase} = wanted;
+  const search = term => foodJSON(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(term)}&search_simple=1&action=process&json=1&page_size=24&fields=${FIELDS}`
+    + (saudi && !brands.length ? '&tagtype_0=countries&tag_contains_0=contains&tag_0=saudi-arabia' : '')).then(data => data.products || []);
+  const english = words.filter(word => word in CONCEPT_WORDS).join(' '), requests = brands.map(brand => () => brandShelf(brand));
+  if (phrase) for (const brand of brands.length ? brands : [null]) requests.push(() => search([phrase, brand?.name].filter(Boolean).join(' ')));
+  if (!brands.length && english && english !== phrase.toLowerCase() && words.every(word => word in CONCEPT_WORDS)) requests.push(() => search(english));
+  const category = brands.length ? null : foodCategories.get(normalizeFood(phrase).replace(/^ال/, ''));
+  if (category) {
+    const params = new URLSearchParams({categories_tags: 'en:' + category, page_size: 12, fields: FIELDS});
+    if (saudi) params.set('countries_tags', 'en:saudi-arabia');
+    requests.push(() => foodJSON(`${OFF}/api/v2/search?${params}`).then(data => (data.products || []).map(product => ({...product, fromCategory: true}))));
+  }
+  const seen = new Set(), foods = bundledFoods(), shelf = [];
+  for (const food of foods) seen.add(food.code);
+  let failed = false;
+  const products = [];
+  for (const request of requests) try { products.push(...await patiently(request)); } catch { failed = true; }
+  for (const product of products) {
+    if (product.code && seen.has(product.code)) continue;
+    const food = toFood(product);
+    if (!food) continue;
+    if (product.code) seen.add(product.code);
+    (product.fromCategory ? shelf : foods).push(food);
+  }
+  const ranked = rankProducts(foods, wanted);
+  return {ranked, foods: [...ranked.map(entry => entry.food), ...shelf], failed};
+}
+
+let searchWanted = {}; // the amount said with the name, filled in beside every result
 $('#foodForm').onsubmit = async ev => {
   ev.preventDefault();
   const q = new FormData(ev.target).get('q').trim();
   if (!q) return;
   document.activeElement?.blur();
   ev.target.scrollIntoView({block: 'start'});
-  const sequence = ++searchSequence; const local = localFoods(q); results = local; renderResults(); status('searching');
+  const barcode = /^\d{8,14}$/.test(q), wanted = barcode ? {} : parseProduct(q);
+  searchWanted = {amount: wanted.amount, unit: wanted.unit};
+  const name = barcode ? q : [wanted.phrase, ...wanted.brands.map(brand => brand.words[0])].filter(Boolean).join(' ') || q;
+  const sequence = ++searchSequence; const local = localFoods(name), bundled = barcode ? bundledFoods().filter(food => food.code === q) : rankProducts(bundledFoods(), wanted).map(entry => entry.food);
+  results = local.concat(bundled); renderResults(); status('searching');
   try {
-    let products, usdaFoods = [], offFailed = false;
-    if (/^\d{8,14}$/.test(q)) {
+    let remote, usdaFoods = [], failed = false;
+    if (barcode) {
       const r = await foodJSON(`${OFF}/api/v2/product/${q}.json?fields=${FIELDS}`, true);
-      products = r.product ? [r.product] : [];
+      remote = [r.product && toFood(r.product)].filter(Boolean);
+      if (!remote.length) remote = bundled;
     } else {
-      const normalized = normalizeFood(q);
-      const term = q.split(/\s+/).map(word => {
-        const key = normalizeFood(word);
-        return Object.hasOwn(brandAliases,key) ? brandAliases[key] : word;
-      }).join(' ');
-      const saudi = $('#foodRegion').value === 'sa';
-      const url = `${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(term)}&search_simple=1&action=process&json=1&page_size=24&fields=${FIELDS}` +
-        (saudi ? '&tagtype_0=countries&tag_contains_0=contains&tag_0=saudi-arabia' : '');
-      const requests = [foodJSON(url)];
-      const category = foodCategories.get(normalized.replace(/^ال/, ''));
-      if (category) {
-        const params = new URLSearchParams({categories_tags:'en:' + category, page_size:12, fields:FIELDS});
-        if (saudi) params.set('countries_tags', 'en:saudi-arabia');
-        requests.push(foodJSON(`${OFF}/api/v2/search?${params}`));
-      }
-      const usdaRequest = searchUsda(q).catch(() => []);
-      const responses = await Promise.allSettled(requests);
-      const successful = responses.filter(response => response.status === 'fulfilled');
-      products = successful.flatMap(response => response.value.products || []);
-      usdaFoods = await usdaRequest;
-      // Only report a network error when nothing at all came back (restaurant/local results still count).
-      offFailed = successful.length < responses.length && !products.length && !usdaFoods.length;
+      const usda = wanted.brands.length ? [] : searchUsda(wanted.phrase || q).catch(() => []);
+      const found = await findProducts(wanted, $('#foodRegion').value === 'sa');
+      [remote, failed, usdaFoods] = [found.foods, found.failed, await usda];
     }
     if(sequence !== searchSequence) return;
     const seen = new Set(local.map(food => food.code).filter(Boolean));
-    const remote = products.map(toFood).filter(food => {
-      if (!food || (food.code && seen.has(food.code))) return false;
-      if (food.code) seen.add(food.code);
-      return true;
-    });
-    results = local.concat(usdaFoods, remote);
-    status(results.length ? '' : (offFailed ? 'netErr' : 'noResults'));
+    // An amount typed while the rest was still loading stays.
+    const typed = new Map(results.filter(food => food.typed && food.code).map(food => [food.code, food.typed]));
+    results = local.concat(usdaFoods, remote.filter(food => !food.code || !seen.has(food.code)));
+    for (const food of results) if (typed.has(food.code)) food.typed = typed.get(food.code);
+    // Only report a network error when nothing at all came back (restaurant/local results still count).
+    status(results.length ? '' : (failed ? 'netErr' : 'noResults'));
     renderResults();
-  } catch(e){ if(sequence === searchSequence) {status('netErr'); renderResults();} }
+  } catch(e){ if(sequence === searchSequence) {status(results.length ? '' : 'netErr'); renderResults();} }
 };
 function foodSourceBadge(f){
   if (f.source === 'restaurant') return `<span class="src rest">${esc(t('srcRestaurant'))}${f.region && f.region !== 'SA' ? ' · ' + esc(f.region) : ''}</span>`;
@@ -1703,6 +1911,13 @@ function foodSourceBadge(f){
   if (f.source === 'localFood') return `<span class="src">${esc(t('localFood'))}</span>`;
   return `<span class="src">${esc(t('srcOff'))}</span>`;
 }
+const foodTotal = (f, amount) => amount > 0 ? `${fmt(f.unit === 'serving' ? f.perServing.kcal * amount : f.per100.kcal * amount / 100)} ${t('kcal')}` : '';
+$('#foodResults').addEventListener('input', event => {
+  const i = event.target.dataset.amount;
+  if (i === undefined) return;
+  results[i].typed = event.target.value;
+  $('#k' + i).textContent = foodTotal(results[i], num(event.target.value));
+});
 function renderResults(){
   $('#foodResults').innerHTML = results.map((f,i) => {
     const m = f.perServing ?? f.per100;
@@ -1710,14 +1925,14 @@ function renderResults(){
     const brand = f.brand ? esc(f.sourceUrl && f.source !== 'restaurant' && lang === 'ar' ? 'لوزين' : f.brand) + ' · ' : '';
     const link = f.sourceUrl ? ` · <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">${t(f.source === 'restaurant' ? 'officialSource' : 'labelSource')}</a>` : '';
     const qty = f.unit === 'serving'
-      ? `<input type="number" min="0.5" step="0.5" value="1" id="g${i}" aria-label="${t('servingsCount')}"><span class="meta">${t('serving')}</span>`
-      : `<input type="number" min="1" value="${f.serving}" id="g${i}" aria-label="${t('grams')}"><span class="meta">${t('g')}</span>`;
+      ? `<input type="number" min="0.5" step="0.5" value="${f.typed ?? wantedAmount(f, searchWanted)}" id="g${i}" data-amount="${i}" aria-label="${t('servingsCount')}"><span class="meta">${t('serving')}</span>`
+      : `<input type="number" min="1" value="${f.typed ?? wantedAmount(f, searchWanted)}" id="g${i}" data-amount="${i}" aria-label="${t('grams')}"><span class="meta">${t('g')}</span>`;
     return `<div class="food">
     ${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
     <div class="info"><b>${esc(foodName(f))}</b>
       <div class="meta">${brand}${foodSourceBadge(f)}${link}</div>
       <div class="macro-pills" aria-label="${esc(basis)}"><span>${fmt(m.kcal)} ${t('kcal')}</span><span>${t('P')} ${fmt(m.pro)}</span><span>${t('C')} ${fmt(m.carb)}</span><span>${t('F')} ${fmt(m.fat)}</span><span class="meta">${esc(basis)}</span></div></div>
-    <div class="add">${qty}<button class="btn quiet" data-add="${i}">${t('add')}</button></div></div>`;
+    <div class="add">${qty}<output class="food-total" id="k${i}">${foodTotal(f, f.typed ?? wantedAmount(f, searchWanted))}</output><button class="btn quiet" data-add="${i}">${t('add')}</button></div></div>`;
   }).join('');
 }
 const quickFoodPicks = [['دجاج','Chicken breast'],['رز','Rice'],['بيض','Egg'],['شوفان','Oats'],['تونة','Tuna'],['موز','Banana'],['تمر','Dates'],['لبن','Yogurt']];
@@ -1753,6 +1968,7 @@ const mealBridge = window.webkit?.messageHandlers?.i42Meal;
 const mealText = $('#mealText');
 let mealItems = [];
 let mealPending = null;
+let voiceDetail = ''; // which language or service failed to hear the recording
 let mealStatus = '';
 let mealTimeout;
 let mealAuto = false, mealBusy = false, mealNote = '', mealUndoId = null, mealLookup = 0;
@@ -1816,7 +2032,7 @@ const mealKeys = {
 const MEAL_COUNTABLE = new Set(['Falafel','Chicken shawarma sandwich','Boiled egg','Raw whole egg','Fried egg','Egg white','White bread','Whole wheat bread','Banana','Apple','Dates','Orange','Arabic bread','Avocado','Mango','Boiled potato','Sweet potato']);
 const MEAL_LIQUIDS = new Set(['Whole milk','Low-fat milk','Laban (buttermilk)','Plain yogurt','Greek yogurt']);
 const MEAL_SPOON = {'Olive oil':14,'Honey':21,'Peanut butter':16,'Sugar':12,'Hummus':15,'Labneh':15};
-const normalizeMealText = text => String(text).normalize('NFKC')
+const normalizeMealText = text => String(text).normalize('NFKC').replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '')
   .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) % 16))
   .replace(/(\d)٫(?=\d)/g, '$1.').replace(/[!؟?"«»“”]+/gu, ' ').replace(/\.(?!\d)|(?<!\d)\./g, ' ');
 const MEAL_NUMBERS = (() => {
@@ -1838,10 +2054,10 @@ const MEAL_NUMBERS = (() => {
 const MEAL_UNITS = (() => {
   const m = Object.create(null);
   const add = (kind, count, ...words) => words.forEach(w => { m[w] = {kind, count}; });
-  add('g',1,'g','gr','gm','gram','grams','جرام','جرامات','غرام','غرامات','جم','غ','غم');
-  add('kg',1,'kg','kilo','kilos','kilogram','kilograms','كيلو','كيلوجرام','كيلوغرام','كجم');
-  add('piece',1,'حبه','حبات','قطعه','قطع','شريحه','شرائح','رغيف','ارغفه','piece','pieces','slice','slices','pcs');
-  add('piece',2,'حبتين','قطعتين','شريحتين','رغيفين');
+  add('g',1,'g','gr','gm','gram','grams','جرام','جرامات','غرام','غرامات','جم','غ','غم','ml','مل','ملي','مليلتر','مللتر');
+  add('kg',1,'kg','kilo','kilos','kilogram','kilograms','كيلو','كيلوجرام','كيلوغرام','كجم','لتر','ليتر','liter','litre');
+  add('piece',1,'علبه','علب','عبوه','قاروره','can','bottle','pack','cans','bottles','حبه','حبات','قطعه','قطع','شريحه','شرائح','رغيف','ارغفه','piece','pieces','slice','slices','pcs');
+  add('piece',2,'علبتين','عبوتين','حبتين','قطعتين','شريحتين','رغيفين');
   add('spoon',1,'ملعقه','ملاعق','spoon','spoons','tablespoon','tablespoons','tbsp');
   add('spoon',2,'ملعقتين');
   add('cup',1,'كوب','اكواب','كاس','cup','cups','glass','glasses'); add('cup',2,'كوبين','كاسين');
@@ -1991,24 +2207,31 @@ const ingredientFromReference = ([ar,en,,kcal,protein,carbs,fat], grams) =>
 function parseMeal(text) {
   return mealParts(text).map(parseMealPart).filter(Boolean);
 }
-// Items the local list does not know are looked up in USDA FoodData Central (needs a connection).
+// What the local list does not know is looked up: branded products in the product database, plain foods in USDA first.
 async function lookupMealFood(entry) {
-  const foods = await searchUsda(entry.unknown).catch(() => []);
-  const f = foods.find(food => food.per100);
-  if (!f) return null;
-  const {amount, unit} = entry, kind = unit?.kind;
-  const count = amount ?? unit?.count ?? 1;
-  const grams = kind === 'kg' ? (amount ?? 1) * 1000 : kind === 'g' ? (amount ?? 100)
-    : kind === 'spoon' ? count * 15 : kind === 'cup' ? count * 240 : kind === 'scoop' ? count * 30
-    : kind ? count * 100 : amount !== null && amount > 5 ? amount : (amount ?? 1) * 100;
+  const wanted = parseProduct(entry.unknown), amount = {amount: entry.amount, unit: entry.unit};
+  if (!wanted.brands.length) {
+    const food = (await searchUsda(entry.unknown).catch(() => [])).find(food => food.per100);
+    if (food) return mealFromFood(food, amount, entry.unknown, food.names.en);
+  }
+  const known = rankProducts(bundledFoods(), wanted).filter(entry => entry.match === 1);
+  const fits = wanted.brands.length && wanted.words.length && known.length ? known : (await findProducts(wanted, true)).ranked.filter(entry => entry.match === 1);
+  if (!fits.length) return null;
+  // Several flavours fit equally well: keep the name that was said, with the values of the middle one.
+  const close = fits.filter(entry => entry.extra <= fits[0].extra + 1).map(entry => entry.food).sort((a, b) => a.per100.kcal - b.per100.kcal);
+  const food = close[Math.floor((close.length - 1) / 2)], said = [wanted.phrase, ...wanted.brands.slice(0, 1).map(brand => /[a-z]/i.test(wanted.phrase) ? brand.name : brand.words[0])].join(' ').trim();
+  return close.length > 1 ? mealFromFood(food, amount, said, said) : mealFromFood(food, amount, food.names.ar, food.names.en);
+}
+function mealFromFood(food, amount, ar, en) {
+  const grams = wantedAmount(food, amount);
   if (!(grams >= 1 && grams <= 5000)) return null;
-  const {kcal, pro, carb, fat} = f.per100;
-  return {ar: entry.unknown, en: f.names.en, grams, kcal, protein: pro, carbs: carb, fat};
+  const {kcal, pro, carb, fat} = food.per100;
+  return {ar, en, brand: food.brand, grams, kcal, protein: pro, carbs: carb, fat};
 }
 function mealLogItem(item) {
   const scale = item.grams / 100;
   return {
-    name: item[lang], brand: '', g: item.grams, kcal: item.kcal * scale,
+    name: item[lang], brand: item.brand ?? '', g: item.grams, kcal: item.kcal * scale,
     pro: item.protein * scale, carb: item.carbs * scale, fat: item.fat * scale,
   };
 }
@@ -2026,9 +2249,10 @@ function updateMealTotal() {
 }
 function renderMeal() {
   $('#mealReview').hidden = !mealItems.length;
-  $('#mealCaptureStatus').textContent = ['mealAutoAdded','mealPartial'].includes(mealStatus) ? mealNote : mealStatus ? t(mealStatus) : '';
+  $('#mealCaptureStatus').textContent = ['mealAutoAdded','mealPartial'].includes(mealStatus) ? mealNote : mealStatus ? t(mealStatus) + (mealStatus === 'mealVoiceUnavailable' && voiceDetail ? ` (${voiceDetail})` : '') : '';
   $('#mealUndo').hidden = !(mealStatus === 'mealAutoAdded' && mealUndoId);
   const recording = mealStatus === 'mealRecording';
+  renderFoodMic();
   const mic = $('#mealMic');
   mic.classList.toggle('is-recording', recording);
   mic.querySelector('span').textContent = t(recording ? 'mealMicStop' : mealPending?.action === 'voice' ? 'mealWaitingVoiceShort' : 'mealMic');
@@ -2061,6 +2285,7 @@ function startMealTimeout(id) {
   mealTimeout = setTimeout(() => {
     if (mealPending?.id !== id) return;
     mealBridge.postMessage({action:'cancel', id});
+    if (mealPending.action === 'search') { window.i42MealUpdate({id, status: 'mealVoiceUnavailable'}); return; }
     mealPending = null;
     mealStatus = 'mealFailed';
     renderMeal();
@@ -2075,10 +2300,11 @@ function beginMeal(action, status) {
 }
 const mealCatalog = stapleRows.map(row => row[1]).join(', ');
 // The phone transcribes the recording in Arabic and in English; keep the one the meal parser understands best.
-function transcriptScore({text = '', confidence = 0}) {
+function transcriptScore({text = '', confidence = 0, lang: spoken}) {
   const entries = parseMeal(text);
   const known = entries.filter(e => e.item).length;
-  return known * 10 - (entries.length - known) * 3 + (/\d/.test(normalizeMealText(text)) ? 1 : 0) + confidence;
+  const branded = entries.filter(e => e.unknown && parseProduct(e.unknown).brands.length).length;
+  return known * 10 + branded * 9 - (entries.length - known - branded) * 3 + (/\d/.test(normalizeMealText(text)) ? 1 : 0) + confidence + (spoken === lang ? 2 : 0);
 }
 function bestTranscript(update) {
   const options = (update.texts?.length ? update.texts : [{text: update.text}]).filter(o => o.text);
@@ -2142,8 +2368,70 @@ function openMealPhoto(action) {
   const id = beginMeal('photo', 'mealOpeningPhoto');
   mealBridge.postMessage({action, id, catalog:mealCatalog, lang});
 }
+// ===== البحث عن منتج بالصوت =====
+// Uses the same recorder as meals. The words go into the search field and the search starts by itself.
+let foodVoice = ''; // waiting, recording or transcribing
+function renderFoodMic() {
+  const mic = $('#foodMic'), recording = foodVoice === 'mealRecording';
+  mic.hidden = !mealBridge;
+  mic.classList.toggle('is-recording', recording);
+  mic.disabled = !recording && (Boolean(mealPending) || mealBusy);
+  mic.setAttribute('aria-label', t(recording ? 'searchVoiceStop' : 'searchVoice'));
+}
+$('#foodMic').onclick = () => {
+  if (foodVoice === 'mealRecording') { mealBridge.postMessage({action: 'stopVoice', id: mealPending.id}); return; }
+  if (!mealBridge || mealPending || mealBusy) return;
+  document.activeElement?.blur();
+  searchSequence++; // an earlier search must not answer over this one
+  mealPending = {id: crypto.randomUUID(), action: 'search'};
+  foodVoice = 'mealWaitingVoice';
+  status(foodVoice);
+  renderMeal();
+  startMealTimeout(mealPending.id);
+  mealBridge.postMessage({action: 'startVoice', id: mealPending.id, lang, purpose: 'product'});
+};
+// Speech arrives as a sentence: drop the punctuation and "search for", and join a barcode read out in groups.
+function spokenQuery(text) {
+  const clean = String(text ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[.,،؟?!"“”]/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/^(?:ابحث|أبحث|إبحث|دور|دوّر|search|find|look)(?: لي)?(?: عن| على| for| me)* /i, '');
+  return (/^[\d -]+$/.test(clean) ? clean.replace(/\D/g, '') : clean).slice(0, 120);
+}
+// Both languages are transcribed. The one that names a known food or brand wins, then the clearer one.
+function bestQuery(update) {
+  const options = (update.texts?.length ? update.texts : [{text: update.text}]).map(o => ({...o, text: spokenQuery(o.text)})).filter(o => o.text);
+  const understood = text => { const {brands, words} = parseProduct(text); return (brands.length ? 2 : 0) + (words.length ? words.filter(word => word in CONCEPT_WORDS).length / words.length * 2 : 0); };
+  const score = o => (/^\d{8,14}$/.test(o.text) ? 4 : localFoods(o.text).length ? 2 : understood(o.text)) + (o.confidence || 0) + (o.lang === lang ? .2 : 0);
+  return options.reduce((best, o) => !best || score(o) > score(best) ? o : best, null)?.text ?? '';
+}
+function foodVoiceUpdate(update) {
+  if (['mealRecording', 'mealTranscribing'].includes(update.status)) {
+    foodVoice = update.status;
+    status(foodVoice === 'mealRecording' ? 'searchListening' : foodVoice);
+    renderMeal();
+    return;
+  }
+  clearTimeout(mealTimeout);
+  mealPending = null;
+  foodVoice = '';
+  const query = update.status === 'mealVoiceReady' ? bestQuery(update) : '';
+  voiceDetail = update.detail ?? '';
+  status(query || update.status === 'mealCancelled' ? '' : update.status === 'mealVoiceReady' ? 'mealVoiceUnavailable' : update.status);
+  renderMeal();
+  if (!query && voiceDetail && lastStatus === 'mealVoiceUnavailable') $('#foodStatus').textContent += ` (${voiceDetail})`;
+  if (!query) return;
+  $('#foodForm').elements.namedItem('q').value = query;
+  $('#foodForm').requestSubmit();
+}
+function cancelFoodVoice() {
+  if (mealPending?.action !== 'search') return;
+  mealBridge.postMessage({action: 'cancel', id: mealPending.id});
+  foodVoiceUpdate({id: mealPending.id, status: 'mealCancelled'});
+}
+$('#foodSearchFold').addEventListener('toggle', () => { if (!$('#foodSearchFold').open) cancelFoodVoice(); });
+
 window.i42MealUpdate = update => {
   if (update.id !== mealPending?.id) return;
+  if (mealPending.action === 'search') { foodVoiceUpdate(update); return; }
   if (['mealRecording','mealTranscribing','mealReadingPhoto'].includes(update.status)) {
     if (update.status === 'mealReadingPhoto') startMealTimeout(update.id);
     mealStatus = update.status;
@@ -2154,6 +2442,7 @@ window.i42MealUpdate = update => {
   clearTimeout(mealTimeout);
   mealPending = null;
   mealStatus = update.status === 'mealPhotoCancelled' ? '' : update.status;
+  voiceDetail = update.detail ?? '';
   if (update.status === 'mealVoiceReady') {
     mealText.value = bestTranscript(update).slice(0,600);
     analyzeMealText(true);
@@ -2214,14 +2503,18 @@ function showMealComposer(focus = false) {
   }
   if (focus) mealText.focus({preventScroll: true});
 }
-$('#mealSheetClose').onclick = () => mealSheet.close();
-mealSheet.addEventListener('click', event => { if (event.target === mealSheet) mealSheet.close(); });
+// The microphone stops with the tap that closes the sheet; the close event can come a moment later.
+function stopListening() {
+  cancelFoodVoice();
+  if (!mealBridge || mealPending?.action !== 'voice') return;
+  mealBridge.postMessage({action: 'cancel', id: mealPending.id});
+  window.i42MealUpdate({id: mealPending.id, status: 'mealCancelled'});
+}
+$('#mealSheetClose').onclick = () => { stopListening(); mealSheet.close(); };
+mealSheet.addEventListener('click', event => { if (event.target === mealSheet) { stopListening(); mealSheet.close(); } });
 mealSheet.addEventListener('close', () => {
   closeScan();
-  if (mealBridge && mealPending?.action === 'voice') {
-    mealBridge.postMessage({action: 'cancel', id: mealPending.id});
-    window.i42MealUpdate({id: mealPending.id, status: 'mealCancelled'});
-  }
+  stopListening();
   if ($('#home').classList.contains('on')) renderHome();
   // The iPhone keyboard may have pushed the page behind the sheet.
   scrollTo({top: mealSheetTop, behavior: 'instant'});
@@ -2318,7 +2611,7 @@ function closeScan(){
   $('#scanModal').classList.remove('on');
   return stopScanCamera();
 }
-$('#scanBtn').onclick = openScan;
+$('#scanBtn').onclick = () => { cancelFoodVoice(); openScan(); };
 $('#scanClose').onclick = closeScan;
 $('#scanModal').onclick = ev => { if (ev.target.id === 'scanModal') closeScan(); };
 addEventListener('pagehide', closeScan);
@@ -2750,12 +3043,14 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 // ===== نسخة احتياطية =====
-const activitySessionsKey = 'i42-activity-sessions', savedWorkoutsKey = 'i42-saved-workouts';
-const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey,activitySessionsKey,savedWorkoutsKey,setGoalsKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
+const activitySessionsKey = 'i42-activity-sessions', weightUnitKey = 'i42-weight-unit', savedWorkoutsKey = 'i42-saved-workouts';
+const backupKey = k => ['lang','theme','prog','exercises','target','profile',quickFavoritesKey,activitySessionsKey,savedWorkoutsKey,setGoalsKey,swapsKey,weightUnitKey].includes(k) || /^(log|water)-\d{4}-\d{2}-\d{2}$/.test(k);
 const finiteNonnegative = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 function validBackupValue(k,v){
   if(k===quickFavoritesKey) return validQuickFavorites(v);
   if(k===setGoalsKey) return v && typeof v==='object' && !Array.isArray(v) && Object.values(v).every(validSetGoal);
+  if(k===swapsKey) return validSwaps(v);
+  if(k===weightUnitKey) return ['kg','lb'].includes(v);
   if(k===savedWorkoutsKey) return Array.isArray(v) && v.every(id=>typeof id==='string');
   if(k===activitySessionsKey) return Array.isArray(v) && v.every(s=>s && typeof s==='object' && ['string','number'].includes(typeof s.id) && Number.isFinite(s.started) && typeof s.kind==='string');
   if(k==='lang') return ['ar','en'].includes(v);
@@ -2875,8 +3170,8 @@ function burnCard() {
 }
 // Exercises of a workout, without changing the day picked in the programs list.
 const planEntries = plan => plan.program === 'fullFour'
-  ? planDays[plan.index].map(([key, min, max]) => ({entry: toEx([...planExercises[key], 2, min]), sets: chosenSets(planExercises[key][1]) ?? '2–3', reps: `${min}–${max}`}))
-  : programs[plan.program].map(row => ({entry: toEx(row), sets: chosenSets(row[1]) ?? row[4], reps: row[5]}));
+  ? planDays[plan.index].map(([id, min, max]) => { const base = planExercises[id], entry = toEx(swapped('fullFour-' + plan.index, [...base, 2, min])); return {entry, base: base[1], min, max, sets: chosenSets(entry.key) ?? '2–3', reps: `${min}–${max}`}; })
+  : programs[plan.program].map(row => { const entry = toEx(swapped(plan.program + '-0', row)); return {entry, base: row[1], min: row[5], max: row[5], sets: entry.sets, reps: row[5]}; });
 
 const DUMBBELL = 'M3 8v8m4-11v14m10-14v14m4-11v8M7 12h10', PLAY = 'M8 5.5v13l11-6.5Z';
 const STEP_GOAL = 8000;
@@ -3004,50 +3299,66 @@ $('#workoutKinds').onclick = event => {
   button.focus({preventScroll: true});
   button.scrollIntoView({block: 'nearest', inline: 'nearest'});
 };
-// A workout's exercises, with what is done today and the last weight of each.
+// The workout as a list: what is done today, what is next, and a picture of each exercise.
 const workoutSheet = $('#workoutSheet');
 let sheetPlan = null;
 function openWorkoutSheet(id) {
   const at = id.lastIndexOf('-');
   sheetPlan = planFor(id.slice(0, at), Number(id.slice(at + 1)));
+  $('#planDaysList').hidden = true;
   renderWorkoutSheet();
   if (!workoutSheet.open) workoutSheet.showModal();
   workoutSheet.scrollTop = 0;
 }
+const moveArt = entry => `<span class="move-art">${exerciseArt(entry.key) || gear('dumb')}</span>`;
+const PICK_DAYS = [...planDayLabels.map((_, index) => ['fullFour', index]), ['push', 0], ['pull', 0], ['legsDay', 0]];
 function renderWorkoutSheet() {
-  const {list, next, label} = planState(sheetPlan), id = planId(sheetPlan);
-  $('#sheetTitle').textContent = sheetPlan.title;
-  $('#sheetMeta').textContent = [sheetPlan.program === 'fullFour' && planKind('fullFour'), planMeta(sheetPlan)].filter(Boolean).join(' · ');
-  $('#sheetSave').setAttribute('aria-pressed', String(savedWorkouts().includes(id)));
-  $('#sheetSave').setAttribute('aria-label', saveLabel(id, sheetPlan.title));
+  sheetPlan = planFor(sheetPlan.program, sheetPlan.index);
+  const {list, next, label} = planState(sheetPlan), id = planId(sheetPlan), current = sheetPlan.program === prog;
+  const total = list.reduce((a, item) => a + item.need, 0), done = list.reduce((a, item) => a + Math.min(item.done, item.need), 0), count = `${fmt(done)}/${fmt(total)}`;
+  $('#sheetCount').textContent = $('#planSets').textContent = count;
+  $('#planLabel').textContent = [t(current ? 'activeProgram' : 'otherProgram'), sheetPlan.program === 'fullFour' && planKind('fullFour')].filter(Boolean).join(' · ');
+  $('#planName').textContent = sheetPlan.title;
+  $('#planCount').textContent = fmt(list.length);
+  $('#planBarFill').style.width = done / total * 100 + '%';
+  $('#planTime').textContent = `${fmt(sheetPlan.minutes)} ${t('minShort')}`;
+  $('#planDaysOpen').setAttribute('aria-expanded', String(!$('#planDaysList').hidden));
+  $('#planDaysList').innerHTML = PICK_DAYS.map(([program, index]) => `<button type="button" data-plan-pick="${program}-${index}" aria-pressed="${program + '-' + index === id}">${esc(program === 'fullFour' ? planDayLabels[index] : planKind(program))}</button>`).join('');
   $('#sheetStart').textContent = label;
   // One number when every exercise has the same sets, otherwise the range. The buttons move them all by one.
   const low = Math.min(...list.map(item => item.need)), high = Math.max(...list.map(item => item.need));
   $('#setsAll').innerHTML = `<bdi>${low === high ? fmt(low) : `${fmt(low)}–${fmt(high)}`}</bdi>`;
   $('[data-sheet-sets="-1"]').disabled = high === 1;
   $('[data-sheet-sets="1"]').disabled = low === SET_GOAL_MAX;
-  $('#sheetFollow').hidden = sheetPlan.program === prog;
+  $('#sheetFollow').hidden = current;
   $('#sheetFollow').textContent = t('followProgram');
-  // Every exercise is a stop on the way down; the next one is ringed.
-  $('#planList').innerHTML = list.map(({entry, sets, reps, need, done, i}) => {
-    const last = Number(lastPlanEntry(entry)?.weight) || 0, state = done >= need ? 'done' : next === i ? 'now' : '';
-    return `<li class="${state}"><button type="button" data-sheet-item="${i}"><span class="node">${state === 'done' ? icon('m6 12.5 4 4L18 8') : fmt(i + 1)}</span><span class="trail-text"><b>${esc(entry.name)}</b><small>${esc(t(entry.muscle))} · <bdi>${sets} × ${reps}</bdi></small></span>${last ? `<span class="trail-kg"><bdi>${last.toLocaleString(loc())} ${t('kg')}</bdi></span>` : ''}</button></li>`;
+  $('#planList').innerHTML = list.map(({entry, reps, need, done, i}) => {
+    const full = done >= need, amount = t('moveSets').replace('{s}', done && !full || need > 2 ? t('setsMany').replace('{n}', `\u2066${done && !full ? fmt(done) + '/' : ''}${fmt(need)}\u2069`) : t(need === 1 ? 'setsOne' : 'setsTwo')).replace('{r}', `\u2066${reps}\u2069`);
+    return `<li class="${full ? 'done' : next === i ? 'now' : ''}"><button type="button" data-sheet-item="${i}"${next === i ? ' aria-current="step"' : ''}>${moveArt(entry)}<span class="move-text"><b>${esc(entry.name)}</b><small>${esc(amount)}</small></span>
+      <span class="move-end">${full ? `<span class="move-ok" role="img" aria-label="${esc(t('planDone'))}">${icon('m6 12.5 4 4L18 8')}</span>` : `<small>${fmt(i + 1).padStart(2, '0')}</small>`}<svg class="more" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button></li>`;
   }).join('');
 }
+$('#planDaysOpen').onclick = () => { $('#planDaysList').hidden = !$('#planDaysList').hidden; $('#planDaysOpen').setAttribute('aria-expanded', String(!$('#planDaysList').hidden)); };
+$('#planDaysList').onclick = event => {
+  const pick = event.target.closest('[data-plan-pick]')?.dataset.planPick;
+  if (!pick) return;
+  const at = pick.lastIndexOf('-');
+  sheetPlan = planFor(pick.slice(0, at), Number(pick.slice(at + 1)));
+  renderWorkoutSheet();
+  $(`[data-plan-pick="${pick}"]`).focus({preventScroll: true});
+};
 $('#workoutSheet .sets-all').onclick = event => {
   const by = Number(event.target.closest('[data-sheet-sets]')?.dataset.sheetSets);
   if (!by || !changeSetGoals(planEntries(sheetPlan).map(({entry}) => entry), by)) return;
-  sheetPlan = planFor(sheetPlan.program, sheetPlan.index);
   renderWorkoutSheet();
   window.webkit?.messageHandlers?.i42Tick?.postMessage({kind: 'step'});
 };
-workoutSheet.addEventListener('close', () => { if (!$('#workoutMode').open) renderHome(); });
+workoutSheet.addEventListener('close', () => renderHome());
 $('#sheetClose').onclick = () => workoutSheet.close();
-$('#sheetSave').onclick = () => { toggleSaved(planId(sheetPlan)); renderWorkoutSheet(); };
-$('#sheetStart').onclick = () => { workoutSheet.close(); openWorkoutMode(sheetPlan.index, undefined, sheetPlan.program); };
+$('#sheetStart').onclick = () => openWorkoutMode(sheetPlan.index, undefined, sheetPlan.program);
 $('#planList').onclick = event => {
   const item = event.target.closest('[data-sheet-item]');
-  if (item) { workoutSheet.close(); openWorkoutMode(sheetPlan.index, Number(item.dataset.sheetItem), sheetPlan.program); }
+  if (item) openWorkoutMode(sheetPlan.index, Number(item.dataset.sheetItem), sheetPlan.program);
 };
 $('#sheetFollow').onclick = () => {
   prog = sheetPlan.program;
@@ -3056,7 +3367,7 @@ $('#sheetFollow').onclick = () => {
   renderPlan();
   renderWorkoutSheet();
 };
-for (const dialog of [workoutSheet, libraryDialog]) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+for (const dialog of [$('#swapDialog'), libraryDialog]) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 function renderPlan() {
   $('#planBar').innerHTML = hero(nextPlan());
   renderWorkoutList();
@@ -3166,6 +3477,6 @@ addEventListener('storage', event => {
 });
 </script>
 <script src="progress.js?v=11"></script>
-<script src="workout-mode.js?v=11"></script>
+<script src="workout-mode.js?v=12"></script>
 </body>
 </html>

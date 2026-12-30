@@ -115,6 +115,12 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
         NotificationCenter.default.addObserver(self, selector: #selector(publish), name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(publish), name: UIApplication.significantTimeChangeNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(pauseHealthMonitoring), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-speech-check") {
+            setbuf(stdout, nil)
+            Task { await meal.checkRecordings() }
+        }
+        #endif
         load(tracker.state.current != nil || tracker.state.completed != nil
              ? activityURL : webDirectory.appending(path: "gym-app.html"))
     }
@@ -227,7 +233,7 @@ final class WorkoutPageController: UIViewController, WKNavigationDelegate, WKUID
             case "text":
                 guard let text = body["text"], !text.isEmpty, text.count <= 600 else { return }
                 meal.analyze(id: id, text: text, image: nil, catalog: catalog)
-            case "startVoice": meal.startVoice(id: id, arabic: body["lang"] != "en")
+            case "startVoice": meal.startVoice(id: id, arabic: body["lang"] != "en", product: body["purpose"] == "product")
             case "stopVoice": meal.stopVoice(id: id)
             case "cancel":
                 if mealPhotoRequest?.id == id { mealPhotoRequest = nil }

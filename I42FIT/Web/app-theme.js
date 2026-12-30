@@ -7,8 +7,9 @@
   // The colours touching the top edge, bottom layer first: the open workout or the page itself,
   // then the shade that a sheet or the quick-add grid lays over it.
   function topColours() {
-    const dialog = document.querySelector('#workoutMode[open]'), style = getComputedStyle(root);
-    const layers = [dialog ? getComputedStyle(dialog).backgroundColor : style.getPropertyValue('--bg').trim()];
+    const style = getComputedStyle(root);
+    // The exercise picture is indigo up to the edge until it is scrolled away.
+    const layers = [style.getPropertyValue(document.querySelector('#workoutMode[open][data-view=set]:not(.scrolled)') ? '--fill' : '--bg').trim()];
     if (document.querySelector('.sheet-up[open], .quick-open')) layers.push(style.getPropertyValue('--veil').trim());
     return layers;
   }
@@ -56,3 +57,13 @@
   }
   syncText();
 })();
+
+// Number fields drop the digits of the Arabic keyboard without a word, so they are typed as 0–9 instead.
+// iPhone empties them before `beforeinput`; only the older `textInput` still carries the digit.
+for (const type of ['textInput', 'beforeinput']) document.addEventListener(type, event => {
+  if (!event.data || !event.target.matches?.('input[type=number]')) return;
+  const text = event.data.replace(/[٠-٩۰-۹]/g, digit => digit.charCodeAt(0) % 16).replace(/[٫،,]/g, '.');
+  if (text === event.data) return;
+  event.preventDefault();
+  document.execCommand('insertText', false, text);
+});

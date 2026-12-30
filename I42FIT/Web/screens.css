@@ -6,7 +6,7 @@
 .see-all{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:500 .92rem var(--sans);cursor:pointer}
 .home-empty{margin:0;color:var(--muted)}
 .card{padding:18px}
-:is(.block,.field,.trail,.log-ex,.food-row,.wm-card) :is(b,small),.giant,.set-chip{font-variant-numeric:tabular-nums}
+:is(.block,.field,.moves,.log-ex,.food-row) :is(b,small),.giant,.set-chip{font-variant-numeric:tabular-nums}
 
 /* Home */
 .home-hello{display:none}
@@ -146,22 +146,8 @@ html[dir=rtl] .row-text small{text-align:right}
 .sheet-head .act{background:var(--surface);box-shadow:var(--shadow)}
 .sheet-foot{position:sticky;z-index:2;bottom:calc(-18px - env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;margin:0 -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(18px + env(safe-area-inset-bottom));background:var(--bg)}
 .sheet-foot .btn{flex:1 1 180px;min-height:54px}
-.sheet-up .trail{margin-bottom:8px}
 .sheet-up .prog{min-height:64px}
-.trail{list-style:none;margin:0 0 30px;padding:0}
-.trail{display:grid;gap:10px}
 /* One card an exercise, with its number until it is done. */
-.trail button{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:10px 14px;border:0;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);font:inherit;text-align:start;cursor:pointer}
-.node{display:grid;place-items:center;flex:none;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;color:var(--muted);font:500 .92rem var(--display)}
-.node svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.trail .done .node{border-color:var(--fill);background:var(--fill);color:#fff}
-.trail .now .node{border-color:var(--m-ember);color:var(--accent)}
-.trail-text{flex:1;min-width:0;display:grid;line-height:1.45}
-.trail-text b{font-weight:500;overflow-wrap:anywhere}
-.trail .done .trail-text b{color:var(--muted);font-weight:500}
-.trail-text small{color:var(--muted);font-size:.88rem}
-.trail-kg{flex:none;font-weight:500;font-variant-numeric:tabular-nums}
-.trail .now .trail-kg{color:var(--accent)}
 .log-section{margin:0 0 24px}
 #exSummary{margin:2px 0 0}
 .fold #exMore[hidden]{display:none}
@@ -268,12 +254,12 @@ svg.plate-art{flex:none;width:66px;height:66px;filter:drop-shadow(0 4px 5px rgb(
 .strength-list svg{width:72px;height:26px;fill:none;stroke:var(--m-ember);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;direction:ltr}
 .strength-list .kg{font:500 1.05rem var(--display)}
 
-:is(.block,.small,.gear,.row-main,.trail button,.photo-btn,.day-strip button,.range-seg button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:is(.block,.small,.gear,.row-main,.photo-btn,.day-strip button,.range-seg button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* With a photo background, plain cards follow the transparency chosen in Settings. */
 body.has-bg :is(.meal-card,.row,.gear,.small,.fuel.glow,.block.glow){background:color-mix(in srgb,var(--surface) max(var(--panel-alpha,60%),45%),transparent);-webkit-backdrop-filter:blur(var(--panel-blur,16px));backdrop-filter:blur(var(--panel-blur,16px))}
 /* Names keep their own reading direction, so English names stay intact in Arabic. */
-:is(.food-row-info,.food .info,.quick-row-name,.trail-text,.row-text,.strength-list,.log-ex-head) b,#foodEditName{unicode-bidi:plaintext}
-[dir=rtl] :is(.meal-card,.food-row-info,.food .info,.quick-row-name,.trail-text,.row-text,.strength-list,.log-ex-head) b,[dir=rtl] #foodEditName{text-align:right}
+:is(.food-row-info,.food .info,.quick-row-name,.row-text,.strength-list,.log-ex-head) b,#foodEditName{unicode-bidi:plaintext}
+[dir=rtl] :is(.meal-card,.food-row-info,.food .info,.quick-row-name,.row-text,.strength-list,.log-ex-head) b,[dir=rtl] #foodEditName{text-align:right}
 @media (max-width:372px){.fuel{padding:16px}.fuel-in{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:8px}.macro{gap:7px;padding-inline:2px}.macro-art{width:36px;height:36px}.macro-art .food-art{width:28px;height:28px}.ring-text strong{font-size:1.45rem}.ring-text{font-size:.72rem}.small,.gear{padding:11px}.small b{font-size:1.15rem}.block{padding:14px}.block > b{font-size:1.5rem}.badges span{width:52px;height:52px}.hero h3{font-size:1.45rem}.meal-head{gap:10px}svg.plate-art{width:54px;height:54px}#mealSlots button{font-size:.82rem}}
 @media (max-width:350px){.thumb{width:60px;height:60px}.row,.row-main{gap:10px}}
 /* Over a photo, Home's open parts sit on the same glass as the cards. */
@@ -303,12 +289,10 @@ body.has-bg :is(.meals-top,#logBody > .home-empty,#home > h2,#planNow > h2,#clea
 .big-text .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .sheet-head h2:focus{outline:none}
-#foodForm{scroll-margin-top:16px}
+#foodForm{scroll-margin-top:88px}
 
 /* Text spans the whole card at large sizes, so the light behind the dumbbells goes. */
 html.big-text .hero{background:linear-gradient(240deg,var(--deep),var(--fill))}
-.big-text .trail button{flex-wrap:wrap}
-.big-text .trail-text{flex-basis:8em}
 /* Sets for every exercise of a workout at once. */
 .sets-all{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px;padding:8px 8px 8px 16px;border-radius:20px;background:var(--accent-soft);font-weight:500}
 [dir=rtl] .sets-all{padding:8px 16px 8px 8px}
@@ -317,3 +301,6 @@ html.big-text .hero{background:linear-gradient(240deg,var(--deep),var(--fill))}
 .step{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:15px;background:var(--surface);color:var(--text);cursor:pointer;touch-action:manipulation}
 .step:disabled{opacity:.4}
 .step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* Results take the place of the suggestions, right under the search field. */
+.food-search:has(#foodResults:not(:empty)) .food-picks{display:none}
+#foodStatus.empty{margin:0;padding:12px 0 4px}

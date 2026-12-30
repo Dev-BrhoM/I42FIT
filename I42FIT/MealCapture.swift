@@ -11,6 +11,8 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
         var text: String?
         var items: [Ingredient]?
         var texts: [Transcript]?
+        /// Why speech was not understood, for example "ar-device 301". Shown beside the message.
+        var detail: String?
     }
 
     /// One transcript per spoken language; the page keeps the one its meal parser understands best.
@@ -33,11 +35,9 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
     var onUpdate: ((Update) -> Void)?
     private var requestID: String?
     private var analysis: Task<Void, Never>?
-    private var timeout: Task<Void, Never>?
+    private var forProduct = false
     private var recognizers: [(lang: String, recognizer: SFSpeechRecognizer)] = []
     private var recognitions: [SFSpeechRecognitionTask] = []
-    private var transcripts: [Transcript] = []
-    private var pendingRecognitions = 0
     private var recorder: AVAudioRecorder?
     private var recordingURL: URL?
     private var previousAudioSettings: (AVAudioSession.Category, AVAudioSession.Mode, AVAudioSession.CategoryOptions)?
@@ -69,9 +69,11 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
         return false
     }
 
-    func startVoice(id: String, arabic: Bool) {
+    /// `product` listens for one product name to search for, instead of a whole meal.
+    func startVoice(id: String, arabic: Bool, product: Bool = false) {
         cancel()
         requestID = id
+        forProduct = product
         analysis = Task { [weak self] in
             guard let self else { return }
             let authorized = await withCheckedContinuation { continuation in
@@ -90,11 +92,11 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
             }
             guard requestID == id else { return }
             guard microphone else { finish(id, "mealVoiceDenied"); return }
-            // Arabic and English are both transcribed, so the user can speak either without choosing.
+            // Arabic and English are both transcribed, the app's language first, so the user can speak either without choosing.
             let languages = arabic ? [("ar", "ar-SA"), ("en", "en-US")] : [("en", "en-US"), ("ar", "ar-SA")]
             let speech = languages.compactMap { lang, locale -> (lang: String, recognizer: SFSpeechRecognizer)? in
-                guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: locale)), recognizer.isAvailable else { return nil }
-                return (lang, recognizer)
+                // A recognizer that says it is unavailable is still tried later, so Arabic never drops out unnoticed.
+                SFSpeechRecognizer(locale: Locale(identifier: locale)).map { (lang, $0) }
             }
             guard !speech.isEmpty else {
                 finish(id, "mealVoiceUnavailable")
@@ -116,7 +118,7 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
                 let audio = try AVAudioRecorder(url: url, settings: settings)
                 recorder = audio
                 audio.delegate = self
-                guard audio.record(forDuration: 20) else {
+                guard audio.record(forDuration: forProduct ? 8 : 20) else {
                     finish(id, "mealVoiceUnavailable")
                     return
                 }
@@ -146,75 +148,125 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
         recorder = nil
         deactivateAudio()
         onUpdate?(Update(id: id, status: "mealTranscribing"))
-        transcripts = []
-        pendingRecognitions = recognizers.count
-        for (lang, recognizer) in recognizers {
-            recognize(id, lang: lang, url: recordingURL, recognizer: recognizer, onDevice: recognizer.supportsOnDeviceRecognition)
-        }
-        timeout = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(24))
-            guard !Task.isCancelled else { return }
-            self?.deliverTranscripts(id)
+        analysis = Task { [weak self] in
+            guard let self else { return }
+            let (transcripts, failures) = await transcripts(of: recordingURL, with: recognizers)
+            guard requestID == id, !Task.isCancelled else { return }
+            guard let best = transcripts.max(by: { $0.confidence < $1.confidence }) else {
+                finish(id, "mealVoiceUnavailable", detail: failures.joined(separator: " · "))
+                return
+            }
+            finish(id, "mealVoiceReady", text: best.text, texts: transcripts)
         }
     }
 
-    private func recognize(_ id: String, lang: String, url: URL, recognizer: SFSpeechRecognizer, onDevice: Bool) {
-        let request = SFSpeechURLRecognitionRequest(url: url)
-        request.requiresOnDeviceRecognition = onDevice
-        request.contextualStrings = lang == "ar" ? [
-            "دجاج", "أرز", "رز", "بسمتي", "بطاطس", "بيض", "بيضتين", "موز", "تمر", "خبز", "توست", "حليب", "لبن", "زبادي", "لحم", "سمك",
-            "سلمون", "تونة", "كبسة", "مندي", "شاورما", "سلطة", "عسل", "شوفان", "جرام", "غرام", "كيلو", "نص كيلو", "ملعقة", "كوب", "حبة", "سكوب", "بروتين"
-        ] : [
-            "chicken", "rice", "potatoes", "eggs", "banana", "oats", "milk", "beef", "salmon", "tuna", "grams", "kilo", "cup", "scoop", "whey protein"
-        ]
-        request.taskHint = .dictation
-        let task = recognizer.recognitionTask(with: request) { [weak self] result, error in
-            let text = result?.bestTranscription.formattedString
-            let segments = result?.bestTranscription.segments ?? []
-            let confidence = segments.isEmpty ? 0 : segments.reduce(0) { $0 + Double($1.confidence) } / Double(segments.count)
-            let final = result?.isFinal == true
-            let failed = error != nil
-            Task { @MainActor in
-                guard let self, self.requestID == id else { return }
-                if final, let text, !text.isEmpty {
-                    self.transcripts.append(Transcript(lang: lang, text: text, confidence: confidence))
-                    self.recognitionDone(id)
-                } else if failed || final {
-                    if onDevice {
-                        self.recognize(id, lang: lang, url: url, recognizer: recognizer, onDevice: false)
-                    } else {
-                        self.recognitionDone(id)
-                    }
+    /// Listens to the recording in one language after the other. iPhone runs a single recognition at a time:
+    /// started together, the second language silently stopped the first, which was Arabic.
+    private func transcripts(of url: URL, with recognizers: [(lang: String, recognizer: SFSpeechRecognizer)]) async -> ([Transcript], [String]) {
+        var transcripts: [Transcript] = [], failures: [String] = []
+        for (lang, recognizer) in recognizers {
+            // On the phone first; Apple's service when the phone has no model for the language or hears nothing.
+            for onDevice in recognizer.supportsOnDeviceRecognition ? [true, false] : [false] {
+                guard !Task.isCancelled else { return (transcripts, failures) }
+                switch await recognize(url, lang: lang, recognizer: recognizer, onDevice: onDevice) {
+                case .success(let transcript):
+                    transcripts.append(transcript)
+                case .failure(let error):
+                    failures.append("\(lang)-\(onDevice ? "device" : "server") \((error as NSError).code)")
+                    continue
                 }
+                break
             }
         }
-        recognitions.append(task)
+        return (transcripts, failures)
     }
 
-    private func recognitionDone(_ id: String) {
-        pendingRecognitions -= 1
-        if pendingRecognitions <= 0 { deliverTranscripts(id) }
-    }
-
-    private func deliverTranscripts(_ id: String) {
-        guard requestID == id else { return }
-        guard let best = transcripts.max(by: { $0.confidence < $1.confidence }) else {
-            finish(id, "mealVoiceUnavailable")
-            return
+    private func recognize(_ url: URL, lang: String, recognizer: SFSpeechRecognizer, onDevice: Bool) async -> Result<Transcript, Error> {
+        let request = SFSpeechURLRecognitionRequest(url: url)
+        request.requiresOnDeviceRecognition = onDevice
+        request.contextualStrings = forProduct ? Self.productWords(lang) : Self.mealWords(lang)
+        request.taskHint = forProduct ? .search : .dictation
+        return await withCheckedContinuation { continuation in
+            var heard: Transcript?, ended = false
+            // The last words can arrive in an unfinished result, with an empty final one or an error after it.
+            func end(_ error: Error?) {
+                guard !ended else { return }
+                ended = true
+                continuation.resume(returning: heard.map { .success($0) } ?? .failure(error ?? SilenceError()))
+            }
+            let task = recognizer.recognitionTask(with: request) { result, error in
+                // Arabic text arrives with an invisible direction mark in front, which would hide its first word.
+                let text = (result?.bestTranscription.formattedString ?? "")
+                    .replacingOccurrences(of: "[\\u200E\\u200F\\u061C\\u202A-\\u202E\\u2066-\\u2069]", with: "", options: .regularExpression)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                let segments = result?.bestTranscription.segments ?? []
+                let confidence = segments.isEmpty ? 0 : segments.reduce(0) { $0 + Double($1.confidence) } / Double(segments.count)
+                let final = result?.isFinal == true
+                Task { @MainActor in
+                    if !text.isEmpty, final || text.count >= heard?.text.count ?? 0 {
+                        heard = Transcript(lang: lang, text: text, confidence: confidence)
+                    }
+                    if final || error != nil { end(error) }
+                }
+            }
+            recognitions.append(task)
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(onDevice ? 8 : 12))
+                guard !ended else { return }
+                task.cancel()
+                end(URLError(.timedOut))
+            }
         }
-        finish(id, "mealVoiceReady", text: best.text, texts: transcripts)
+    }
+
+    private struct SilenceError: CustomNSError { var errorCode: Int { 0 } }
+
+    #if DEBUG
+    /// Transcribes every recording in Documents/speech-check and prints what was understood.
+    /// Started from the Mac with the launch argument `-speech-check`.
+    func checkRecordings() async {
+        let folder = URL.documentsDirectory.appending(path: "speech-check")
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        let speech = [("ar", "ar-SA"), ("en", "en-US")].compactMap { lang, locale in
+            SFSpeechRecognizer(locale: Locale(identifier: locale)).map { (lang: lang, recognizer: $0) }
+        }
+        for (lang, recognizer) in speech {
+            print("SPEECH \(lang) available=\(recognizer.isAvailable) onDevice=\(recognizer.supportsOnDeviceRecognition) authorized=\(SFSpeechRecognizer.authorizationStatus() == .authorized)")
+        }
+        for file in files.sorted(by: { $0.path < $1.path }) {
+            let start = Date(), (texts, failures) = await transcripts(of: file, with: speech)
+            print("SPEECH \(file.lastPathComponent) \(texts.map { "\($0.lang)=\($0.text) (\($0.confidence))" }) failures=\(failures) \(String(format: "%.1f", Date().timeIntervalSince(start)))s")
+        }
+        print("SPEECH END")
+    }
+    #endif
+
+    private static func mealWords(_ lang: String) -> [String] {
+        lang == "ar" ? [
+            "دجاج", "أرز", "رز", "بسمتي", "بطاطس", "بيض", "بيضتين", "موز", "تمر", "خبز", "توست", "حليب", "لبن", "زبادي", "لحم", "سمك",
+            "سلمون", "تونة", "كبسة", "مندي", "شاورما", "سلطة", "عسل", "شوفان", "جرام", "غرام", "كيلو", "نص كيلو", "ملعقة", "كوب", "حبة", "سكوب", "بروتين",
+            "حليب بروتين", "المراعي", "ندى", "نادك", "الصافي", "لوزين"
+        ] : [
+            "chicken", "rice", "potatoes", "eggs", "banana", "oats", "milk", "beef", "salmon", "tuna", "grams", "kilo", "cup", "scoop", "whey protein", "protein milk", "Almarai", "Nada", "Nadec"
+        ]
+    }
+
+    private static func productWords(_ lang: String) -> [String] {
+        lang == "ar" ? [
+            "المراعي", "ندى", "نادك", "الصافي", "حليب بروتين", "حليب بروتين المراعي", "حليب بروتين ندى", "لوزين", "هرفي", "البيك", "السنبلة", "حلواني", "الربيع", "ديمه", "الوطنية", "فقيه", "قودي", "لونا",
+            "حليب", "لبن", "زبادي", "زبادي يوناني", "جبن", "لبنة", "توست", "خبز", "تونة", "شوفان", "بروتين", "عصير", "شوكولاتة", "نوتيلا", "سعرات"
+        ] : [
+            "Almarai", "Nada", "Nadec", "Al Safi", "protein milk", "L'usine", "Herfy", "Albaik", "Sunbulah", "Nutella", "KitKat", "Snickers", "Oreo", "Lay's", "Pepsi",
+            "Quaker", "Kellogg's", "Greek yogurt", "protein bar", "whey protein", "peanut butter", "cornflakes", "tuna", "oats"
+        ]
     }
 
     func cancel() {
         requestID = nil
         analysis?.cancel()
         analysis = nil
-        timeout?.cancel()
-        timeout = nil
         recognitions.forEach { $0.cancel() }
         recognitions = []
-        transcripts = []
-        pendingRecognitions = 0
         if let recorder {
             recorder.stop()
             self.recorder = nil
@@ -240,10 +292,10 @@ final class MealCapture: NSObject, AVAudioRecorderDelegate {
         finish(requestID, "mealCancelled")
     }
 
-    private func finish(_ id: String, _ status: String, text: String? = nil, items: [Ingredient]? = nil, texts: [Transcript]? = nil) {
+    private func finish(_ id: String, _ status: String, text: String? = nil, items: [Ingredient]? = nil, texts: [Transcript]? = nil, detail: String? = nil) {
         guard requestID == id else { return }
         cancel()
-        onUpdate?(Update(id: id, status: status, text: text, items: items, texts: texts))
+        onUpdate?(Update(id: id, status: status, text: text, items: items, texts: texts, detail: detail))
     }
 
     private struct Estimate: Decodable {

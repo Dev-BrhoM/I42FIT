@@ -1,22 +1,24 @@
 'use strict';
-// Workout mode: one exercise at a time, with a suggested weight and automatic rest.
-// It loads after the main script in gym-app.html and saves sets to the same `exercises` log.
+// Workout mode: one exercise on the screen, with its movement, the rest timer and every set in a table.
+// Ticking a set saves it to the same `exercises` log and starts the rest. It loads after the main script in gym-app.html.
 
 Object.assign(T.ar, {
-  wmOf:'تمرين {a} من {b}', wmSet:'المجموعة {a} من {b}', wmExtra:'مجموعة إضافية', wmDone:'تمّت المجموعة', wmPrev:'التمرين السابق', wmNext:'التمرين التالي',
   wmHistory:'آخر مرة', wmFirst:'أول مرة: اختر وزنًا ترفعه {n} مرات بأداء سليم.', wmFirstBody:'أول مرة: ابدأ بـ {n} تكرارات بأداء سليم.',
-  wmUp:'+{n} كجم، لأنك أكملت كل التكرارات', wmSame:'نفس الوزن، وحاول الوصول إلى {n} تكرارات', wmRetry:'نفس الوزن حتى تكمل {n} تكرارات في كل مجموعة',
+  wmUp:'زد {n}، لأنك أكملت كل التكرارات', wmSame:'نفس الوزن، وحاول الوصول إلى {n} تكرارات', wmRetry:'نفس الوزن حتى تكمل {n} تكرارات في كل مجموعة',
   wmDown:'أخف بنحو 10٪ بعد مرتين لم تكتمل فيهما التكرارات', wmBody:'حاول الوصول إلى {n} تكرارات', wmBodyUp:'أكملت كل التكرارات، زد تكرارًا واحدًا',
-  wmRange:'الهدف {r} تكرارات', wmLess:'أقل', wmMore:'أكثر', wmRest:'راحة', wmSkipRest:'ابدأ الآن', wmUpNext:'التالي', wmUndo:'تراجع عن آخر مجموعة', wmOneMore:'مجموعة إضافية لهذا التمرين',
-  wmFinished:'أنهيت التمرين', wmVolume:'كجم إجمالي', wmBack:'العودة إلى التمارين', wmFinish:'تم', wmInvalid:'تحقق من الوزن والتكرارات.', wmPerSide:'كل جهة: {p}', wmBar:'البار فقط', wmNear:'أقرب وزن بالأقراص: {n} كجم',
+  wmRest:'راحة', wmPause:'إيقاف مؤقت', wmPlay:'تشغيل الراحة', wmAgain:'إعادة الراحة من البداية', wmAll:'كل المجموعات', wmReps:'التكرارات', wmWeight:'الوزن', wmUnit:'وحدة الوزن', wmLb:'رطل',
+  wmFillReps:'التكرارات لكل المجموعات', wmFillWeight:'الوزن لكل المجموعات', wmTick:'سجّل المجموعة {n}', wmUntick:'ألغِ المجموعة {n}', wmSetReps:'تكرارات المجموعة {n}', wmSetWeight:'وزن المجموعة {n}',
+  wmAdd:'إضافة مجموعة', wmRemove:'حذف مجموعة', wmComplete:'إكمال التمرين', wmPlan:'العودة إلى الخطة', wmInfo:'معلومات التمرين', wmMuscle:'العضلة', wmEquip:'الأداة', wmTarget:'الهدف', wmAdvice:'الاقتراح', wmPlates:'كل جهة من البار', wmBar:'البار فقط',
+  wmFinished:'أنهيت التمرين', wmVolume:'{u} إجمالي', wmFinish:'تم', wmInvalid:'تحقق من الوزن والتكرارات.',
 });
 Object.assign(T.en, {
-  wmOf:'Exercise {a} of {b}', wmSet:'Set {a} of {b}', wmExtra:'Extra set', wmDone:'Set done', wmPrev:'Previous exercise', wmNext:'Next exercise',
   wmHistory:'Last time', wmFirst:'First time: pick a weight you can lift {n} times with good form.', wmFirstBody:'First time: start with {n} good reps.',
-  wmUp:'+{n} kg, because you hit every rep', wmSame:'Same weight, aim for {n} reps', wmRetry:'Same weight until you get {n} reps in every set',
+  wmUp:'Add {n}, because you hit every rep', wmSame:'Same weight, aim for {n} reps', wmRetry:'Same weight until you get {n} reps in every set',
   wmDown:'About 10% lighter after missing reps twice', wmBody:'Aim for {n} reps', wmBodyUp:'You hit every rep, so add one more',
-  wmRange:'Target: {r} reps', wmLess:'Less', wmMore:'More', wmRest:'Rest', wmSkipRest:'Start now', wmUpNext:'Next', wmUndo:'Undo last set', wmOneMore:'One more set of this exercise',
-  wmFinished:'Workout complete', wmVolume:'kg lifted', wmBack:'Back to exercises', wmFinish:'Done', wmInvalid:'Check the weight and reps.', wmPerSide:'Each side: {p}', wmBar:'Bar only', wmNear:'Closest with plates: {n} kg',
+  wmRest:'Rest', wmPause:'Pause', wmPlay:'Start rest', wmAgain:'Restart rest', wmAll:'All sets', wmReps:'Reps', wmWeight:'Weight', wmUnit:'Weight unit', wmLb:'lb',
+  wmFillReps:'Reps for every set', wmFillWeight:'Weight for every set', wmTick:'Log set {n}', wmUntick:'Remove set {n}', wmSetReps:'Reps, set {n}', wmSetWeight:'Weight, set {n}',
+  wmAdd:'Add set', wmRemove:'Remove set', wmComplete:'Complete exercise', wmPlan:'Back to the plan', wmInfo:'Exercise info', wmMuscle:'Muscle', wmEquip:'Equipment', wmTarget:'Target', wmAdvice:'Suggestion', wmPlates:'Each side of the bar', wmBar:'Bar only',
+  wmFinished:'Workout complete', wmVolume:'{u} lifted', wmFinish:'Done', wmInvalid:'Check the weight and reps.',
 });
 
 // ===== Suggested weight =====
@@ -55,16 +57,12 @@ const workoutMode = $('#workoutMode');
 const wmBody = $('#wmBody');
 let wm = null;
 let wmTick;
+let restLeft = 0; // what remained when the rest was paused
 
 const wmNumber = value => Number(value).toLocaleString(loc());
 const wmText = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replace(`{${name}}`, value), t(key));
 
-function wmExercises(program, index) {
-  const items = program === 'fullFour'
-    ? planDays[index].map(([key, min, max]) => ({entry: toEx([...planExercises[key], 2, min]), min, max}))
-    : programs[program].map(row => ({entry: toEx(row), min: row[5], max: row[5]}));
-  return items.map(item => ({...item, sets: item.entry.sets}));
-}
+const wmExercises = (program, index) => planEntries({program, index}).map(item => ({...item, sets: item.entry.sets}));
 const wmMatches = (saved, entry) => saved.key ? saved.key === entry.key
   : [entry.en.toLowerCase(), entry.ar].includes(String(saved.name).toLowerCase().trim());
 const wmToday = item => ex.filter(saved => saved.date >= wm.day && wmMatches(saved, item.entry));
@@ -83,14 +81,6 @@ function wmSessions(item) {
   const weighted = all.filter(({sets}) => sets.some(s => s.weight > 0));
   return item.entry.equip !== 'bodyweight' && weighted.length ? weighted : all;
 }
-function wmValues(index) {
-  const item = wm.items[index];
-  if (wm.drafts.has(index)) return wm.drafts.get(index);
-  const suggested = suggestSet(wmSessions(item).map(s => s.sets), item);
-  // After the first set, keep the weight actually used today.
-  const used = wmToday(item)[0];
-  return {weight: used ? +used.weight || 0 : suggested.weight, reps: suggested.reps};
-}
 function wmNextIndex(from) {
   const open = i => wmCount(wm.items[i]) < wm.items[i].sets;
   for (let step = 0; step < wm.items.length; step++) {
@@ -99,304 +89,300 @@ function wmNextIndex(from) {
   }
   return -1;
 }
-const wmResting = () => wm.view === 'rest' && restDeadline > Date.now();
-const wmLoad = ({weight, reps}) => `${weight ? `${wmNumber(weight)} ${t('kg')} × ` : ''}${wmNumber(reps)}${weight ? '' : ' ' + t('repsShort')}`;
+// ===== Weight unit =====
+// Weights are always stored in kg; lb is only how they are shown and typed.
+const LB = 2.2046226;
+const wmLb = () => store.get(weightUnitKey, 'kg') === 'lb';
+const wmShown = kg => wmLb() ? Math.round(kg * LB * 10) / 10 : tidyWeight(kg);
+const wmStored = shown => wmLb() ? Math.round(shown / LB * 100) / 100 : shown;
+const wmUnit = () => t(wmLb() ? 'wmLb' : 'kg');
+const wmWeight = kg => `${wmNumber(wmShown(kg))} ${wmUnit()}`;
+
+// ===== The sets of an exercise =====
+// Saved sets, oldest first. An entry of several sets fills several rows.
+const wmSaved = item => ex.flatMap((saved, at) => saved.date >= wm.day && wmMatches(saved, item.entry) ? [{saved, at}] : []).reverse()
+  .flatMap(({saved, at}) => Array.from({length: Math.min(+saved.sets || 1, 30)}, () => ({at, weight: +saved.weight || 0, reps: +saved.reps})));
+function wmStart(item) {
+  const suggested = suggestSet(wmSessions(item).map(s => s.sets), item), used = wmSaved(item).at(-1);
+  // After the first set, keep the weight actually used today. In lb, suggest a weight that plates can make.
+  const weight = used ? used.weight : wmLb() ? wmStored(Math.round(suggested.weight * LB / 2.5) * 2.5) : suggested.weight;
+  return {weight, reps: used ? Math.max(item.min, Math.min(item.max, used.reps)) : suggested.reps};
+}
+// The rows still to do, with whatever was typed in them.
+function wmOpen(index = wm.index) {
+  const item = wm.items[index], need = Math.max(0, item.sets - wmCount(item)), rows = wm.drafts.get(index) ?? [];
+  while (rows.length < need) rows.push({...(rows.at(-1) ?? wmStart(item))});
+  rows.length = need;
+  wm.drafts.set(index, rows);
+  return rows;
+}
 
 // ===== Screens =====
-function wmReason(item, weight) {
-  const suggested = suggestSet(wmSessions(item).map(s => s.sets), item);
-  // The reason explains the suggestion, so hide it once another weight is in use.
-  if (weight !== suggested.weight) return '';
-  const body = item.entry.equip === 'bodyweight';
+function wmAdvice(item) {
+  const suggested = suggestSet(wmSessions(item).map(s => s.sets), item), body = item.entry.equip === 'bodyweight';
   const key = {first: body ? 'wmFirstBody' : 'wmFirst', up: 'wmUp', same: 'wmSame', retry: 'wmRetry', down: 'wmDown', body: 'wmBody', bodyUp: 'wmBodyUp'}[suggested.why];
-  return wmText(key, {n: wmNumber(suggested.why === 'up' ? WEIGHT_STEP : suggested.reps)});
+  return wmText(key, {n: suggested.why === 'up' ? wmWeight(WEIGHT_STEP) : wmNumber(suggested.reps)});
 }
 function wmLastTime(item) {
   const last = wmSessions(item)[0];
   if (!last) return '';
   const weight = Math.max(...last.sets.map(s => s.weight));
   const reps = last.sets.filter(s => s.weight === weight).reverse().flatMap(s => Array(Math.min(s.sets, 10)).fill(wmNumber(s.reps)));
-  const when = lastDateLabel(last.day);
-  return `${t('wmHistory')}${when ? ` (${when})` : ''}: ${weight ? `${wmNumber(weight)} ${t('kg')} × ` : ''}${reps.join(lang === 'ar' ? '، ' : ', ')}`;
+  return `${weight ? `${wmWeight(weight)} × ` : ''}${reps.join(lang === 'ar' ? '، ' : ', ')}`;
 }
-// ===== The plate =====
-// Weight, colour, height and thickness on the bar, close to the colours of Olympic plates.
-const PLATES = [[25, '#e0455a', 72, 14], [20, '#4a7ff0', 72, 13], [15, '#ecbd45', 64, 12], [10, '#33ad70', 54, 11], [5, '#d9d7ea', 40, 9], [2.5, '#7a72f5', 32, 7], [1.25, '#8f8ca8', 26, 6]];
-const BAR_KG = 20;
-function platesFor(weight) {
+const PLATES = [25, 20, 15, 10, 5, 2.5, 1.25], BAR_KG = 20;
+function wmPlates(weight) {
   const plates = [];
   let side = (weight - BAR_KG) / 2;
-  for (const plate of PLATES) while (side >= plate[0] - .001) { plates.push(plate); side -= plate[0]; }
-  return {plates, rest: Math.max(0, side)};
+  for (const plate of PLATES) while (side >= plate - .001) { plates.push(plate); side -= plate; }
+  return side > .001 || side < -.001 ? '' : plates.length ? [...new Set(plates)].map(size => { const times = plates.filter(p => p === size).length; return (times > 1 ? `${wmNumber(times)}×` : '') + wmNumber(size); }).join(' + ') : t('wmBar');
 }
-// What the plate counts: weight, or reps when there is no weight to load.
-const dialOf = item => item.entry.equip === 'bodyweight' ? {name: 'reps', step: 1, turn: 18, max: 3600, min: 1} : {name: 'weight', step: WEIGHT_STEP, turn: 9, max: 2000, min: 0};
-
-// A ring cut into equal parts, the first `done` of them lit. Sets around the dial, exercises at the finish.
-function partsRing(done, total, r, width) {
-  const parts = Math.max(1, Math.min(24, Math.max(done, total))), each = 360 / parts, gap = parts === 1 ? 0 : Math.min(22, each * .4);
-  return Array.from({length: parts}, (_, i) => `<circle class="part${i < done ? ' lit' : ''}${i === done - 1 ? ' last' : ''}" cx="200" cy="200" r="${r}" pathLength="360" stroke-width="${width}" stroke-dasharray="${each - gap} 360" transform="rotate(${i * each - 90 + gap / 2} 200 200)"/>`).join('');
+const wmRange = item => `\u2066${item.min === item.max ? wmNumber(item.min) : `${wmNumber(item.min)}–${wmNumber(item.max)}`}\u2069`;
+function wmInfoRows(item) {
+  const weight = wmOpen()[0]?.weight ?? wmSaved(item).at(-1)?.weight ?? 0, last = wmSessions(item)[0], when = last && lastDateLabel(last.day);
+  const plates = item.entry.equip === 'barbell' && !wmLb() && weight ? wmPlates(weight) : '';
+  return [[t('wmAdvice'), wmAdvice(item)], [t('wmHistory') + (when ? ` (${when})` : ''), wmLastTime(item)], [t('wmTarget'), `${wmRange(item)} ${t('repsShort')}`],
+    [t('wmMuscle'), tv(item.entry.muscle)], [t('wmEquip'), tv(item.entry.equip)], [t('wmPlates'), plates && `\u2066${plates}\u2069`]]
+    .filter(([, value]) => value).map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('');
 }
-const plateSvg = (done, total) => `<svg class="plate" id="wmPlate" viewBox="0 0 400 400" aria-hidden="true"><g id="wmParts">${partsRing(done, total, 188, 16)}</g>
-    <circle class="plate-body" cx="200" cy="200" r="166"/>
-    <g class="plate-spin"><circle class="plate-hit" cx="200" cy="200" r="166"/>${Array.from({length: 40}, (_, i) => `<path class="tick" transform="rotate(${i * 9} 200 200)" d="M200 ${i % 5 ? 46 : 44}v${i % 5 ? 12 : 22}" stroke-width="${i % 5 ? 2.500 : 4}"/>`).join('')}</g>
-    <circle class="plate-face" cx="200" cy="200" r="122"/><path class="plate-pointer" d="m200 94-13-22h26Z"/></svg>`;
+const wmField = (kind, row, label, value) => `<input type="number" data-field="${kind}" data-row="${row}" inputmode="${kind === 'weight' ? 'decimal' : 'numeric'}" min="${kind === 'weight' ? 0 : 1}" max="${kind === 'weight' ? 4500 : 3600}" step="${kind === 'weight' ? 'any' : 1}" value="${value || ''}" placeholder="—" aria-label="${esc(label)}" autocomplete="off">`;
+const wmButton = (action, label, path, extra = '') => `<button type="button" class="wo-tool" data-wm="${action}" aria-label="${esc(t(label))}"${extra}>${icon(path)}</button>`;
+const PAUSE = 'M9 6v12M15 6v12';
 
-function barSvg(plates) {
-  let x = 0;
-  const loaded = plates.map(([, colour, height, width]) => { const at = x; x += width + 2; return `<rect x="${at}" y="${40 - height / 2}" width="${width}" height="${height}" rx="3" fill="${colour}"/><rect x="${at}" y="${40 - height / 2}" width="3" height="${height}" rx="1.500" fill="#fff" opacity=".35"/>`; }).join('');
-  const side = `<rect x="-8" y="28" width="7" height="24" rx="2" class="collar"/><rect x="-1" y="35" width="${Math.max(96, x + 14)}" height="10" rx="3" class="sleeve"/>${loaded}`;
-  return `<svg viewBox="0 0 342 80" aria-hidden="true"><rect x="96" y="37.500" width="150" height="5" class="shaft"/><g transform="translate(243 0)">${side}</g><g transform="matrix(-1 0 0 1 99 0)">${side}</g></svg>`;
+function wmTable(item) {
+  const saved = wmSaved(item), open = wmOpen(), fill = open[0];
+  const rows = [...saved.map((set, i) => ({...set, done: true, row: i})), ...open.map((set, i) => ({...set, row: saved.length + i}))];
+  const n = i => wmNumber(i + 1);
+  return `<div class="set-row set-names"><span aria-hidden="true">#</span><span>${esc(t('wmReps'))} <bdi>${wmRange(item)}</bdi></span>
+      <span class="set-unit">${esc(t('wmWeight'))}<span class="unit" role="group" aria-label="${esc(t('wmUnit'))}">${['kg', 'lb'].map(unit => `<button type="button" data-unit="${unit}" aria-pressed="${wmLb() === (unit === 'lb')}">${esc(t(unit === 'lb' ? 'wmLb' : 'kg'))}</button>`).join('')}</span></span></div>
+    ${fill && open.length > 1 ? `<div class="set-row set-fill"><span>${icon('m12 4 8 4-8 4-8-4Zm-8 8 8 4 8-4M4 16l8 4 8-4')}</span>${wmField('reps', 'all', t('wmFillReps'), fill.reps)}${wmField('weight', 'all', t('wmFillWeight'), wmShown(fill.weight))}</div>` : ''}
+    <ol>${rows.map(set => `<li class="set-row${set.done ? ' done' : ''}${set.row === wm.fresh ? ' fresh' : ''}"><b>${n(set.row)}</b>${wmField('reps', set.row, wmText('wmSetReps', {n: n(set.row)}), set.reps)}${wmField('weight', set.row, wmText('wmSetWeight', {n: n(set.row)}), wmShown(set.weight))}
+      <button type="button" class="tick" data-tick="${set.row}" aria-pressed="${Boolean(set.done)}" aria-label="${esc(wmText(set.done ? 'wmUntick' : 'wmTick', {n: n(set.row)}))}"><i>${icon('m6 12.5 4 4L18 8')}</i></button></li>`).join('')}</ol>`;
 }
-const wmInput = (name, label, value, max) => `<input name="${name}" type="number" inputmode="${name === 'weight' ? 'decimal' : 'numeric'}" min="${name === 'weight' ? 0 : 1}" max="${max}" step="${name === 'weight' ? 'any' : 1}" value="${value || ''}" placeholder="—" aria-label="${esc(label)}">`;
-const wmStep = (name, by, label) => `<button type="button" class="wm-round" data-wm-step="${name}" data-by="${by}" aria-label="${esc(t(by < 0 ? 'wmLess' : 'wmMore') + ' · ' + label)}">${icon(by < 0 ? 'M5 12h14' : 'M12 5v14M5 12h14')}</button>`;
-
-const wmCountText = (item, done = wmCount(item)) => done < item.sets ? wmText('wmSet', {a: wmNumber(done + 1), b: wmNumber(item.sets)}) : t('wmExtra');
-const wmSetsStep = by => `<button type="button" class="wm-round" data-wm-sets="${by}" aria-label="${esc(t(by < 0 ? 'setsLess' : 'setsMore'))}"${wm.items[wm.index].sets === (by < 0 ? 1 : SET_GOAL_MAX) ? ' disabled' : ''}>${icon(by < 0 ? 'M5 12h14' : 'M12 5v14M5 12h14')}</button>`;
-// Changes how many sets this exercise has, without redrawing the dial under the user's hand.
-function wmChangeSets(by) {
-  const item = wm.items[wm.index];
-  if (!changeSetGoals([item.entry], by)) return;
-  item.sets = item.entry.sets = chosenSets(item.entry.key);
-  const done = wmCount(item);
-  $('#wmSets').textContent = wmNumber(item.sets);
-  $('#wmCountText').textContent = wmCountText(item, done);
-  $('#wmParts').innerHTML = partsRing(done, item.sets, 188, 16);
-  $('[data-wm-sets="-1"]').disabled = item.sets === 1;
-  $('[data-wm-sets="1"]').disabled = item.sets === SET_GOAL_MAX;
-  $('#wmBar').style.width = wm.items.filter(each => wmCount(each) >= each.sets).length / wm.items.length * 100 + '%';
-  wmDraw();
-  wmTap(item.sets === 1 || item.sets === SET_GOAL_MAX ? 'edge' : 'step');
+function wmDrawSets() {
+  const item = wm.items[wm.index], open = wmOpen().length;
+  $('#wmTable').innerHTML = wmTable(item);
+  $('#wmAddSet').disabled = Math.max(item.sets, wmCount(item)) >= SET_GOAL_MAX;
+  $('#wmRemoveSet').hidden = !open || item.sets <= 1;
+  $('#wmDone').textContent = t(open ? 'wmPlan' : 'wmComplete');
+  $('#wmDone').classList.toggle('quiet', open > 0);
+  if (!$('#wmInfo').hidden) $('#wmInfo').innerHTML = wmInfoRows(item);
 }
-
 function wmSetScreen() {
-  const item = wm.items[wm.index], done = wmCount(item), values = wmValues(wm.index), dial = dialOf(item);
-  const range = item.min === item.max ? wmNumber(item.min) : `${wmNumber(item.min)}–${wmNumber(item.max)}`;
-  const last = wmLastTime(item), sets = wmToday(item);
-  const labels = {weight: t('weightKg'), reps: t('reps')}, max = {weight: 2000, reps: 3600};
-  const main = dial.name, side = main === 'weight' ? 'reps' : 'weight';
-  const nav = (by, key, path) => `<button type="button" class="wm-nav" data-wm-go="${by}" aria-label="${esc(t(key))}"${wm.items[wm.index + by] ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
-  const today = [...sets].reverse().flatMap(saved => Array(Math.min(+saved.sets || 1, 6)).fill(wmLoad({weight: +saved.weight || 0, reps: +saved.reps}))).join(lang === 'ar' ? '، ' : ', ');
-  return `<div class="wm-title">
-      ${nav(-1, 'wmPrev', 'm15 5-7 7 7 7')}
-      <div><h2 tabindex="-1" id="wmHeading">${esc(exerciseLabel(item.entry))}</h2><p class="meta">${esc(today ? `${t('todayLabel')}: ${today}` : last || `${tv(item.entry.equip)} · ${wmText('wmRange', {r: `\u2066${range}\u2069`})}`)}</p></div>
-      ${nav(1, 'wmNext', 'm9 5 7 7-7 7')}
-    </div>
-    <form class="wm-lift" id="wmForm" novalidate>
-      <div class="plate-stage" data-dial="${main}">
-        ${plateSvg(done, item.sets)}
-        <label class="plate-read">${wmInput(main, labels[main], values[main], max[main])}<span>${esc(main === 'weight' ? t('kg') : t('reps'))}</span></label>
-        ${wmStep(main, -1, labels[main])}${wmStep(main, 1, labels[main])}${videoButton(vidFor(item.entry.name, item.entry.key, ''))}
-      </div>
-      ${item.entry.equip === 'barbell' ? '<div class="wm-bar" id="wmBarbell"></div>' : ''}
-      <p class="wm-why" id="wmWhy"></p>
-      <div class="wm-pair">
-        <div class="wm-side">${wmStep(side, -1, labels[side])}<label>${wmInput(side, labels[side], values[side], max[side])}<span>${esc(labels[side])}</span></label>${wmStep(side, 1, labels[side])}</div>
-        <div class="wm-side" role="group" aria-label="${esc(t('sets'))}">${wmSetsStep(-1)}<div class="wm-sets"><b id="wmSets" aria-live="polite">${wmNumber(item.sets)}</b><span>${esc(t('sets'))}</span></div>${wmSetsStep(1)}</div>
-      </div>
-      <p class="wm-error" id="wmError" role="alert"></p>
-      <div class="wm-foot"><span class="wm-count" id="wmCountText">${esc(wmCountText(item, done))}</span>
-        <button class="btn wm-main" type="submit">${esc(t('wmDone'))}</button></div>
-    </form>`;
-}
-// Draws the plate and the bar for the numbers in the form. `at` keeps the plate under a moving finger.
-function wmDraw(at) {
-  const form = $('#wmForm');
-  if (!form) return;
-  const item = wm.items[wm.index], dial = dialOf(item), value = +form.elements.namedItem(dial.name).value || 0, weight = +form.elements.namedItem('weight').value || 0;
-  const plate = $('#wmPlate');
-  plate.querySelector('.plate-spin').style.transform = `rotate(${(at ?? value) / dial.step * dial.turn}deg)`;
-  plate.classList.toggle('held', at !== undefined);
-  const barbell = item.entry.equip === 'barbell', {plates, rest} = platesFor(weight);
-  if (barbell) {
-    const count = size => plates.filter(([s]) => s === size).length, sizes = [...new Set(plates.map(([size]) => size))];
-    const text = weight && weight < BAR_KG || rest > .001 ? wmText('wmNear', {n: wmNumber(weight < BAR_KG ? BAR_KG : weight - rest * 2)})
-      : plates.length ? wmText('wmPerSide', {p: sizes.map(size => (count(size) > 1 ? `${wmNumber(count(size))}×` : '') + wmNumber(size)).join(' + ')}) : t('wmBar');
-    $('#wmBarbell').innerHTML = `${barSvg(plates)}<p><bdi>${esc(text)}</bdi></p>`;
-  }
-  $('#wmWhy').textContent = wmReason(item, weight);
-}
-const wmTap = kind => window.webkit?.messageHandlers?.i42Tick?.postMessage({kind});
-
-// Turning the plate: clockwise adds, one click per step, with a tap you can feel on iPhone.
-(() => {
-  let held = null;
-  const angle = (event, box) => Math.atan2(event.clientY - box.top - box.height / 2, event.clientX - box.left - box.width / 2) * 180 / Math.PI;
-  wmBody.addEventListener('pointerdown', event => {
-    const plate = event.target.closest('#wmPlate');
-    if (!plate) return;
-    const dial = dialOf(wm.items[wm.index]), input = $('#wmForm').elements.namedItem(dial.name), box = plate.getBoundingClientRect();
-    document.activeElement?.matches?.('#wmForm input') && document.activeElement.blur();
-    held = {id: event.pointerId, dial, input, box, last: angle(event, box), raw: +input.value || 0};
-    try { plate.setPointerCapture(event.pointerId); } catch {}
-  });
-  wmBody.addEventListener('pointermove', event => {
-    if (!held || event.pointerId !== held.id) return;
-    const {dial, input, box} = held, now = angle(event, box), by = (now - held.last + 540) % 360 - 180;
-    held.last = now;
-    const free = held.raw + by / dial.turn * dial.step;
-    held.raw = Math.min(dial.max, Math.max(dial.min, free));
-    const value = Math.min(dial.max, Math.max(dial.min, tidyWeight(Math.round(held.raw / dial.step) * dial.step)));
-    if (value !== (+input.value || 0)) {
-      input.value = value || '';
-      wmTap(value === dial.min || value === dial.max ? 'edge' : 'step');
-      wmKeep();
-    }
-    wmDraw(held.raw);
-  });
-  for (const type of ['pointerup', 'pointercancel']) wmBody.addEventListener(type, event => {
-    if (!held || event.pointerId !== held.id) return;
-    held = null;
-    wmDraw(); // settle on the nearest step
-  });
-})();
-function wmRestScreen() {
-  const item = wm.items[wm.index], detail = wmCountText(item);
-  return `<div class="wm-card wm-rest">
-      <h2 tabindex="-1" id="wmHeading">${esc(t('wmRest'))}</h2>
-      <div class="wm-ring"><svg viewBox="0 0 400 400" aria-hidden="true"><circle class="part" cx="200" cy="200" r="186" stroke-width="18"/><circle class="part lit" id="wmDial" cx="200" cy="200" r="186" stroke-width="18" pathLength="360" transform="rotate(-90 200 200)"/></svg><output class="wm-clock" id="wmClock" dir="ltr" aria-live="off"></output></div>
-      <div class="chips" role="group" aria-label="${esc(t('restDuration'))}">${[...$('#restDuration').options].map(option => `<button type="button" class="chip${option.selected ? ' on' : ''}" aria-pressed="${option.selected}" data-wm-rest="${option.value}">${esc(option.textContent)}</button>`).join('')}</div>
-      <div class="wm-upnext glow t-ember"><span class="meta">${esc(t('wmUpNext'))}</span><b>${esc(exerciseLabel(item.entry))}</b><span>${esc(detail)} · <bdi>${esc(wmLoad(wmValues(wm.index)))}</bdi></span></div>
-      <button class="btn wm-main" type="button" data-wm-skip>${esc(t('wmSkipRest'))}</button>
-    </div>
-    <div class="wm-more">${wm.index !== wm.lastIndex ? `<button type="button" class="ghost" data-wm-again>${esc(t('wmOneMore'))}</button>` : ''}
-      <button type="button" class="ghost" data-wm-undo>${esc(t('wmUndo'))}</button></div>`;
+  const item = wm.items[wm.index];
+  return `<div class="stage">${exerciseArt(item.entry.key, true) || gear('dumb')}
+      <button type="button" class="wo-x" data-wm="close" aria-label="${esc(t('close'))}">${icon('M6 6l12 12M18 6 6 18')}</button>${videoButton(vidFor(item.entry.name, item.entry.key, ''))}</div>
+    <div class="move-title"><h2 tabindex="-1" id="wmHeading">${esc(exerciseLabel(item.entry))}</h2>${wmButton('info', 'wmInfo', 'M12 11v5M12 8v.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z', ' aria-expanded="false" aria-controls="wmInfo"')}</div>
+    <dl class="move-info" id="wmInfo" hidden></dl>
+    <button type="button" class="swap" data-wm="swap">${icon('M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4')}${esc(t('swapExercise'))}</button>
+    <section class="rest-card" id="wmRestCard" aria-labelledby="wmRestName"><div><span id="wmRestName">${esc(t('wmRest'))}</span><b id="wmClock" dir="ltr"></b></div>
+      <select id="wmRestTime" aria-label="${esc(t('restDuration'))}">${[...$('#restDuration').options].map(option => `<option value="${option.value}"${option.selected ? ' selected' : ''}>${esc(option.textContent)}</option>`).join('')}</select>
+      ${wmButton('rest', 'wmPlay', PLAY, ' id="wmRestPlay"')}${wmButton('again', 'wmAgain', 'M19 8a8 8 0 1 0 1 6M20 3v5h-5')}<i id="wmRestBar" aria-hidden="true"></i></section>
+    <h3 class="sets-title">${esc(t('wmAll'))}</h3>
+    <div class="sets-table" id="wmTable"></div>
+    <p class="wm-error" id="wmError" role="alert"></p>
+    <div class="set-more"><button type="button" id="wmAddSet" data-wm="add">${icon('M12 8v8M8 12h8M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z')}${esc(t('wmAdd'))}</button><button type="button" id="wmRemoveSet" data-wm="remove">${esc(t('wmRemove'))}</button></div>
+    <div class="wo-foot"><button type="button" class="btn" id="wmDone" data-wm="done"></button></div>`;
 }
 function wmDoneScreen() {
-  const all = wm.items.flatMap(wmToday);
-  const volume = all.reduce((a, saved) => a + (+saved.weight || 0) * saved.reps * saved.sets, 0);
+  const all = wm.items.flatMap(wmToday), volume = all.reduce((a, saved) => a + (+saved.weight || 0) * saved.reps * saved.sets, 0);
   const did = wm.items.filter(item => wmCount(item)).length, sets = setCount(all.map(e => ({e})));
   const stat = (value, label) => `<div class="stat"><b>${esc(wmNumber(value))}</b><span>${esc(label)}</span></div>`;
-  return `<div class="wm-card wm-finish">
-      <div class="wm-ring"><svg viewBox="0 0 400 400" aria-hidden="true">${partsRing(did, wm.items.length, 186, 18)}<path class="wm-tick" d="m140 206 42 42 80-90"/></svg>${sparks()}</div>
+  return `<div class="wm-finish"><div class="wm-ring"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="180"/><path d="m140 206 42 42 80-90"/></svg>${sparks()}</div>
       <h2 tabindex="-1" id="wmHeading">${esc(t('wmFinished'))}</h2>
-      <div class="stats">${stat(did, t('exercisesN'))}${stat(sets, t('setsN'))}${volume ? stat(Math.round(volume), t('wmVolume')) : ''}</div>
-      <button class="btn wm-main" type="button" data-wm-close>${esc(t('wmFinish'))}</button>
-    </div>
-    <div class="wm-more"><button type="button" class="ghost" data-wm-back>${esc(t('wmBack'))}</button>
-      ${wm.added ? `<button type="button" class="ghost" data-wm-undo>${esc(t('wmUndo'))}</button>` : ''}</div>`;
+      <div class="stats">${stat(did, t('exercisesN'))}${stat(sets, t('setsN'))}${volume ? stat(Math.round(wmShown(volume)), wmText('wmVolume', {u: wmUnit()})) : ''}</div></div>
+    <div class="wo-foot"><button type="button" class="btn quiet" data-wm="close">${esc(t('wmPlan'))}</button><button type="button" class="btn" data-wm="finish">${esc(t('wmFinish'))}</button></div>`;
 }
+const clockText = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 function wmClock() {
-  if (!wm || wm.view !== 'rest') return;
-  if (!wmResting()) { wm.view = 'set'; wmRender(); return; }
-  const left = Math.ceil((restDeadline - Date.now()) / 1000);
-  const part = Math.min(1, (restDeadline - Date.now()) / Number($('#restDuration').value) / 1000);
-  $('#wmDial').setAttribute('stroke-dasharray', `${Math.max(.01, part * 360)} 360`);
-  $('#wmClock').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+  if (wm?.view !== 'set') return;
+  const full = Number($('#restDuration').value) * 1000, ms = restDeadline - Date.now(), running = ms > 0;
+  if (running) restLeft = 0;
+  const left = running ? ms : restLeft, over = !left && restDeadline > 0 && ms > -15_000;
+  $('#wmClock').textContent = clockText(Math.ceil((left || (over ? 0 : full)) / 1000));
+  $('#wmRestName').textContent = t(over ? 'restDone' : 'wmRest');
+  $('#wmRestBar').style.width = (left ? Math.min(1, left / full) * 100 : 0) + '%';
+  $('#wmRestCard').classList.toggle('on', running);
+  const play = $('#wmRestPlay'), label = t(running ? 'wmPause' : 'wmPlay');
+  if (play.getAttribute('aria-label') !== label) { play.setAttribute('aria-label', label); play.innerHTML = icon(running ? PAUSE : PLAY); }
 }
 function wmRender(focus = true) {
-  const total = wm.items.length, complete = wm.items.filter(item => wmCount(item) >= item.sets).length;
   workoutMode.dataset.view = wm.view;
-  $('#wmName').textContent = wm.title;
-  $('#wmPlace').textContent = wm.view === 'done' ? '' : wmText('wmOf', {a: wmNumber(wm.index + 1), b: wmNumber(total)});
-  $('#wmBar').style.width = complete / total * 100 + '%';
-  $('#wmClose').setAttribute('aria-label', t('close'));
-  wmBody.innerHTML = {set: wmSetScreen, rest: wmRestScreen, done: wmDoneScreen}[wm.view]();
-  wmDraw();
-  wmClock();
+  wmBody.innerHTML = wm.view === 'done' ? wmDoneScreen() : wmSetScreen();
+  if (wm.view === 'set') { wmDrawSets(); wmClock(); $('#wmRestPlay').setAttribute('aria-label', t(restDeadline > Date.now() ? 'wmPause' : 'wmPlay')); $('#wmRestPlay').innerHTML = icon(restDeadline > Date.now() ? PAUSE : PLAY); }
   workoutMode.scrollTop = 0;
-  if (focus) $('#wmHeading')?.focus({preventScroll: true});
+  workoutMode.classList.remove('scrolled');
+  if (focus) $('#wmHeading').focus({preventScroll: true});
   window.i42SyncTop?.();
 }
 
 // ===== Actions =====
-// Any workout can be opened without changing the program the user follows.
+const wmTap = kind => window.webkit?.messageHandlers?.i42Tick?.postMessage({kind});
+// Any workout can be opened without changing the program the user follows. The plan stays open underneath.
 function openWorkoutMode(index = planDay, start, program = prog) {
   if (program === 'fullFour' && prog === program) { planDay = index; renderProg(); }
   ex = store.get('exercises', []);
-  wm = {day: today(), program, planDay: index, items: wmExercises(program, index), index: 0, lastIndex: -1, view: 'set', drafts: new Map(), added: null,
-    title: planTitle(program, index)};
-  const next = wmNextIndex(0);
-  if (start !== undefined) wm.index = wm.lastIndex = start;
-  else if (next < 0) wm.view = 'done';
-  else {
-    wm.index = wm.lastIndex = next;
-    // Coming back during a rest shows the time that is left.
-    if (restDeadline > Date.now() && wm.items.some(item => wmCount(item))) wm.view = 'rest';
-  }
+  if (!workoutSheet.open || planId(sheetPlan) !== `${program}-${program === 'fullFour' ? index : 0}`) openWorkoutSheet(`${program}-${program === 'fullFour' ? index : 0}`);
+  wm = {day: today(), program, planDay: index, items: wmExercises(program, index), index: 0, view: 'set', drafts: new Map(), fresh: -1};
+  const next = start ?? wmNextIndex(0);
+  if (next < 0) wm.view = 'done';
+  else wm.index = next;
   wmRender(false);
-  workoutMode.showModal();
+  if (!workoutMode.open) workoutMode.showModal();
   window.i42SyncTop?.();
   $('#wmHeading').focus({preventScroll: true});
   clearInterval(wmTick);
   wmTick = setInterval(wmClock, 250);
 }
-function wmSaveSet(form) {
-  const weight = form.elements.namedItem('weight'), reps = form.elements.namedItem('reps');
-  if (!weight.validity.valid || !reps.validity.valid || !reps.value) {
-    $('#wmError').textContent = t('wmInvalid');
-    (weight.validity.valid ? reps : weight).focus();
-    return;
-  }
-  const item = wm.items[wm.index];
-  const entry = {...item.entry, weight: +weight.value ? String(+weight.value) : '', sets: 1, reps: +reps.value};
-  if (!addProgramEntries([entry], wm.program, wm.planDay)) { $('#wmError').textContent = t('programSaveFailed'); return; }
-  wm.added = JSON.stringify(ex[0]);
-  wm.drafts.delete(wm.index);
-  wm.lastIndex = wm.index;
-  const next = wmCount(item) < item.sets ? wm.index : wmNextIndex(wm.index);
-  if (next < 0) { $('#stopRest').onclick(); wm.view = 'done'; }
-  else { wm.index = next; wm.view = 'rest'; }
-  wmRender();
+const wmValid = ({weight, reps}) => Number.isFinite(weight) && weight >= 0 && weight <= 2000 && Number.isInteger(reps) && reps >= 1 && reps <= 3600;
+const wmFail = key => { $('#wmError').textContent = t(key); wmTap('edge'); };
+function wmKeepLog(next) {
+  if (!store.set('exercises', next)) { wmFail('quickSaveFailed'); return false; }
+  ex = next;
+  renderEx();
+  refreshPlanHistory();
+  return true;
 }
-function wmUndo() {
-  const next = store.get('exercises', []);
-  const at = next.findIndex(saved => JSON.stringify(saved) === wm.added);
-  if (at >= 0) {
-    next.splice(at, 1);
-    if (!store.set('exercises', next)) { alert(t('quickSaveFailed')); return; }
-    ex = next;
-    renderEx();
-    refreshPlanHistory();
-  }
-  wm.added = null;
-  $('#stopRest').onclick();
-  wm.index = Math.max(0, wm.lastIndex);
-  wm.view = 'set';
-  wmRender();
+// Takes one set out of an entry, which may hold several.
+function wmWithout(at) {
+  const next = store.get('exercises', []), entry = next[at];
+  if (+entry.sets > 1) next[at] = {...entry, sets: +entry.sets - 1};
+  else next.splice(at, 1);
+  return next;
 }
-
-// Keep edited numbers while moving between exercises.
-function wmKeep() {
-  const form = $('#wmForm');
-  wm.drafts.set(wm.index, {weight: +form.elements.namedItem('weight').value || 0, reps: +form.elements.namedItem('reps').value || 0});
-}
-
-wmBody.addEventListener('submit', event => { event.preventDefault(); wmSaveSet(event.target); });
-wmBody.addEventListener('input', event => {
-  if (!event.target.closest('#wmForm')) return;
-  wmKeep();
-  wmDraw();
+function wmTickSet(row) {
+  const item = wm.items[wm.index], saved = wmSaved(item), open = wmOpen(), done = saved[row];
   $('#wmError').textContent = '';
+  if (done) {
+    if (!wmKeepLog(wmWithout(done.at))) return;
+    if (item.sets - saved.length >= 0) open.unshift({weight: done.weight, reps: done.reps});
+    if (restDeadline > Date.now()) $('#stopRest').onclick();
+    wm.fresh = -1;
+  } else {
+    const set = open[row - saved.length];
+    if (!wmValid(set)) { wmFail('wmInvalid'); wmBody.querySelector(`[data-row="${row}"][data-field="reps"]`).focus(); return; }
+    restLeft = 0;
+    if (!addProgramEntries([{...item.entry, weight: set.weight ? String(set.weight) : '', sets: 1, reps: set.reps}], wm.program, wm.planDay)) { wmFail('programSaveFailed'); return; }
+    open.splice(row - saved.length, 1);
+    wm.fresh = saved.length;
+    wmTap('step');
+  }
+  wmDrawSets();
+  wm.fresh = -1;
+  wmClock();
+  wmBody.querySelector(`[data-tick="${row}"]`)?.focus({preventScroll: true});
+}
+function wmChangeSets(by) {
+  const item = wm.items[wm.index], done = wmCount(item);
+  if (!changeSetGoals([{key: item.entry.key, sets: Math.max(item.sets, by > 0 ? done : 0)}], by)) return;
+  item.sets = item.entry.sets = chosenSets(item.entry.key);
+  wmDrawSets();
+  wmTap('step');
+}
+function wmLeave() {
+  // The last exercise of the workout ends it; otherwise the plan shows what is next.
+  if (!wmOpen().length && wmNextIndex(wm.index) < 0) { if (restDeadline > 0) $('#stopRest').onclick(); wm.view = 'done'; wmRender(); }
+  else workoutMode.close();
+}
+
+wmBody.addEventListener('input', event => {
+  const {field, row} = event.target.dataset;
+  if (!field) return;
+  $('#wmError').textContent = '';
+  const saved = wmSaved(wm.items[wm.index]).length, open = wmOpen(), raw = event.target.value, value = field === 'weight' ? wmStored(+raw || 0) : raw === '' ? NaN : +raw;
+  if (row === 'all') {
+    for (const set of open) set[field] = value;
+    for (const input of wmBody.querySelectorAll(`li:not(.done) [data-field="${field}"]`)) input.value = raw;
+  } else if (+row >= saved) open[row - saved][field] = value;
+});
+// A saved set is corrected when its field is left.
+wmBody.addEventListener('change', event => {
+  const {field, row} = event.target.dataset, item = wm.items[wm.index], set = field && row !== 'all' && wmSaved(item)[row];
+  if (event.target.id === 'wmRestTime') { $('#restDuration').value = event.target.value; restLeft = 0; if (restDeadline > Date.now()) startRest(); wmClock(); return; }
+  if (!set) return;
+  const changed = {weight: set.weight, reps: set.reps, [field]: field === 'weight' ? wmStored(+event.target.value || 0) : +event.target.value};
+  if (!wmValid(changed)) { wmDrawSets(); wmFail('wmInvalid'); return; }
+  const next = store.get('exercises', []), entry = next[set.at], one = {...entry, sets: 1, weight: changed.weight ? String(changed.weight) : '', reps: changed.reps};
+  next.splice(set.at, 1, ...(+entry.sets > 1 ? [one, {...entry, sets: +entry.sets - 1}] : [one]));
+  if (wmKeepLog(next)) setTimeout(() => { if (wm?.view === 'set' && !wmBody.contains(document.activeElement?.closest('input'))) wmDrawSets(); });
 });
 // Typing replaces the suggested number. iOS moves the cursor after focus, so select on the next tick.
-wmBody.addEventListener('focusin', event => {
-  if (event.target.matches('#wmForm input')) setTimeout(() => event.target.select());
-});
+wmBody.addEventListener('focusin', event => { if (event.target.dataset.field) { setTimeout(() => event.target.select()); wmSettle(); } });
+// The keyboard takes half the screen. iPhone scrolls the page underneath and then puts it back, so wait until it is still.
+let wmStill;
+function wmSettle() { clearTimeout(wmStill); if (wm) wmStill = setTimeout(wmReveal, 250); }
+function wmReveal() {
+  const field = document.activeElement;
+  if (!wm || !field?.dataset.field) return;
+  const {top, bottom} = field.getBoundingClientRect(), height = window.visualViewport?.height ?? innerHeight;
+  if (top < 90 || bottom > height - 12) workoutMode.scrollBy({top: top - height * .45});
+}
+for (const type of ['resize', 'scroll']) { window.visualViewport?.addEventListener(type, wmSettle); addEventListener(type, wmSettle, {passive: true}); }
+wmBody.addEventListener('keydown', event => { if (event.key === 'Enter' && event.target.dataset.field) event.target.blur(); });
 wmBody.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  const data = button.dataset;
-  if (data.wmStep) {
-    const input = $('#wmForm').elements.namedItem(data.wmStep), weight = data.wmStep === 'weight';
-    input.value = Math.min(+input.max, Math.max(+input.min, tidyWeight((+input.value || 0) + data.by * (weight ? WEIGHT_STEP : 1))));
-    input.dispatchEvent(new Event('input', {bubbles: true}));
-    wmTap('step');
-  } else if (data.wmSets) wmChangeSets(Number(data.wmSets));
-  else if (data.wmGo) { wm.index += Number(data.wmGo); wmRender(); }
-  else if (data.wmRest) { $('#restDuration').value = data.wmRest; startRest(); wmRender(false); wmBody.querySelector('.chip.on')?.focus({preventScroll: true}); }
-  else if (data.wmSkip !== undefined) { $('#stopRest').onclick(); wm.view = 'set'; wmRender(); }
-  else if (data.wmAgain !== undefined) { wm.index = wm.lastIndex; wmRender(); }
-  else if (data.wmUndo !== undefined) wmUndo();
-  else if (data.wmBack !== undefined) { wm.index = Math.max(0, wm.lastIndex); wm.view = 'set'; wmRender(); }
-  else if (data.wmClose !== undefined) workoutMode.close();
+  const {tick, unit, wm: action} = button.dataset;
+  if (tick !== undefined) wmTickSet(Number(tick));
+  else if (unit) { store.set(weightUnitKey, unit); wmDrawSets(); wmBody.querySelector(`[data-unit="${unit}"]`).focus({preventScroll: true}); }
+  else if (action === 'close') workoutMode.close();
+  else if (action === 'finish') { workoutMode.close(); workoutSheet.close(); }
+  else if (action === 'done') wmLeave();
+  else if (action === 'add' || action === 'remove') wmChangeSets(action === 'add' ? 1 : -1);
+  else if (action === 'info') {
+    const info = $('#wmInfo');
+    info.hidden = !info.hidden;
+    button.setAttribute('aria-expanded', String(!info.hidden));
+    if (!info.hidden) info.innerHTML = wmInfoRows(wm.items[wm.index]);
+  } else if (action === 'again') { restLeft = 0; startRest(); wmClock(); }
+  else if (action === 'rest') {
+    const ms = restDeadline - Date.now();
+    if (ms > 0) { $('#stopRest').onclick(); restLeft = ms; }
+    else { startRest(restLeft || undefined); restLeft = 0; }
+    wmClock();
+  } else if (action === 'swap') openSwap();
 });
-$('#wmClose').onclick = () => workoutMode.close();
+workoutMode.addEventListener('scroll', () => workoutMode.classList.toggle('scrolled', workoutMode.scrollTop > (wmBody.querySelector('.stage')?.offsetHeight ?? 0) - 40), {passive: true});
 workoutMode.addEventListener('close', () => {
   if (workoutMode.open) return; // reopened before this event ran
   clearInterval(wmTick);
   wm = null;
   wmBody.replaceChildren();
-  renderHome();
+  if (!workoutSheet.open) return;
+  renderWorkoutSheet();
+  $('#sheetTitle').focus({preventScroll: true});
+  $('#planList .now')?.scrollIntoView({block: 'center'});
 });
 $('#wmStart').onclick = () => openWorkoutMode();
+
+// ===== Swapping an exercise =====
+const swapDialog = $('#swapDialog');
+function openSwap() {
+  const item = wm.items[wm.index], [, , muscle] = EXERCISES.get(item.base), taken = new Set(wm.items.filter(other => other !== item).map(other => other.entry.key));
+  // The library and the program name some machines differently, so the same movement on the same equipment is listed once.
+  const seen = new Set(), fresh = key => { const id = exerciseArt(key) + EXERCISES.get(key)[3]; return !seen.has(id) && seen.add(id); };
+  const keys = [item.base, item.entry.key, ...[...EXERCISES.values()].filter(row => row[2] === muscle && !taken.has(row[1])).map(row => row[1])].filter(fresh);
+  $('#swapNote').textContent = t('swapNote').replace('{m}', tv(muscle));
+  $('#swapList').innerHTML = keys.map(key => {
+    const entry = toEx([...EXERCISES.get(key).slice(0, 4), 1, 1, EXERCISES.get(key)[6]]), now = key === item.entry.key;
+    return `<li class="${now ? 'now' : ''}"><button type="button" data-swap="${esc(key)}"${now ? ' aria-current="true"' : ''}>${moveArt(entry)}<span class="move-text"><b>${esc(entry.name)}</b><small>${esc([tv(entry.equip), key === item.base && t('swapOriginal'), now && t('swapNow')].filter(Boolean).join(' · '))}</small></span></button></li>`;
+  }).join('');
+  swapDialog.showModal();
+  swapDialog.scrollTop = 0;
+}
+$('#swapClose').onclick = () => swapDialog.close();
+$('#swapList').onclick = event => {
+  const key = event.target.closest('[data-swap]')?.dataset.swap, item = wm?.items[wm.index];
+  if (!key || !item) return;
+  if (key !== item.entry.key) {
+    const id = planId(sheetPlan), all = {...swaps()}, plan = {...all[id]};
+    if (key === item.base) delete plan[item.base]; else plan[item.base] = key;
+    if (Object.keys(plan).length) all[id] = plan; else delete all[id];
+    if (!store.set(swapsKey, all)) { showToast(t('quickSaveFailed')); return; }
+    renderProg();
+    wm.items = wmExercises(wm.program, wm.planDay);
+    wm.drafts.delete(wm.index);
+  }
+  swapDialog.close();
+  wmRender();
+};
