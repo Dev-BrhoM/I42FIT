@@ -1,0 +1,41 @@
+/* Animated numbers inside custom properties (meters). */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes ring-fill { from { --p: 0; } }
+  @keyframes grow-up { from { transform: scaleY(0); } }
+  @keyframes grow-across { from { transform: scaleX(0); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { 40% { transform: scale(1.22) translateY(-2px); } }
+  @keyframes spark { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); } }
+  @keyframes slide-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+
+  /* Pages arrive in order, top to bottom. Fills backwards only, so no transform is left behind. */
+  .panel.on > :not(.rest-timer, .field, [hidden], .no-rise), .panel.on > .field > :not(.page-heading, [hidden]), body[data-page="activity"] .layout > .card, .settings-view > * { animation: rise .32s var(--enter) backwards; }
+  .panel.on > :nth-child(3), .layout > .card:nth-child(2), .settings-view > :nth-child(2) { animation-delay: 45ms; }
+  .panel.on > :nth-child(4), .layout > .card:nth-child(3), .settings-view > :nth-child(3) { animation-delay: 90ms; }
+  .panel.on > :nth-child(5), .settings-view > :nth-child(4) { animation-delay: 135ms; }
+  .panel.on > :nth-child(6) { animation-delay: 180ms; }
+  .panel.on > :nth-child(n+7) { animation-delay: 225ms; }
+
+  .fill { transition: --p .7s cubic-bezier(.2, .8, .3, 1); }
+  .panel.on .fill { animation: ring-fill .9s cubic-bezier(.2, .8, .3, 1) .12s backwards; }
+  .ring .arc, .macro { transition: --p .7s cubic-bezier(.2, .8, .3, 1), stroke .3s, background .2s; animation: ring-fill .9s cubic-bezier(.2, .8, .3, 1) .12s backwards; }
+  .mini-bars i { transform-origin: bottom; animation: grow-up .5s cubic-bezier(.2, .8, .3, 1) backwards; }
+  .mini-bars i:nth-child(3n+2) { animation-delay: 50ms; } .mini-bars i:nth-child(3n) { animation-delay: 100ms; }
+  .muscle-list .track i { transform-origin: left; animation: grow-across .7s cubic-bezier(.2, .8, .3, 1) backwards; }
+  [dir="rtl"] .muscle-list .track i { transform-origin: right; }
+  :is(.lift-chart, .burn-chart) .line { stroke-dasharray: 1; animation: draw 1.1s ease-out; }
+  .lift-chart :is(.fill, circle), .burn-chart :is(circle, g, path:not(.line)) { animation: fade .5s ease-out .7s backwards; }
+
+  .bottom-nav .tab.on svg { animation: pop .34s ease-out; }
+
+
+
+  #workoutMode[open] { animation: slide-in .28s var(--enter); }
+  #wmBody > * { animation: rise .28s var(--enter) backwards; }
+  #wmBody > :nth-child(3) { animation-delay: 50ms; }
+  .sparks i { animation: spark var(--d) ease-out .3s both; }
+}

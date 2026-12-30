@@ -1,0 +1,306 @@
+/* Home, Workouts, Nutrition and Progress. Colours, .hero and .solid come from navigation.css. */
+.plain{margin:28px 0}
+.plain h3,.row-head h3,.card > h3,.log-section h3,.exercise-log-header h3{font-size:1.12rem}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 6px}
+.panel h2:not(.page-heading){font-size:1.12rem}
+.see-all{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:500 .92rem var(--sans);cursor:pointer}
+.home-empty{margin:0;color:var(--muted)}
+.card{padding:18px}
+:is(.block,.field,.moves,.log-ex,.food-row) :is(b,small),.giant,.set-chip{font-variant-numeric:tabular-nums}
+
+/* Home */
+.home-hello{display:none}
+body[data-tab="home"] .home-hello{display:block}
+.home-hello h2{font-size:1.35rem!important;font-weight:600;line-height:1.35}
+.home-hello p{margin:0;color:var(--muted);font-size:.88rem}
+.panel#home{padding-top:max(70px,4.1rem)}
+#home > :is(.day-strip,#homeHero,#homeFuel,.trio){margin-block:0 20px}
+#home > h2,#planNow > h2{margin:0 0 12px}
+#home > h2{margin-top:10px}
+/* One column a day, with a dot under the days that have food. */
+.day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day-strip button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:78px;padding:8px 0 7px;border:0;border-radius:16px;background:none;color:var(--muted);font:inherit;cursor:pointer}
+.day-strip span{font-size:.82rem;white-space:nowrap}
+.day-strip b{color:var(--text);font:500 1.05rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.marks{display:flex;align-items:center;justify-content:center;gap:4px;height:6px}
+.marks i{display:block;width:6px;height:6px;border-radius:50%;background:var(--m-leaf)}
+.day-strip [aria-pressed=true]{background:var(--fill);color:#fff}
+.day-strip [aria-pressed=true] b{color:#fff}
+.day-strip [aria-pressed=true] i{background:#fff}
+/* The day's calories: a ring, then a bar for each of protein, carbs and fat. */
+.fuel{padding:18px 20px 20px;border-radius:26px}
+.fuel > h2{font-size:.95rem;font-weight:400}
+.fuel-in{display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
+.ring{position:relative}
+.ring svg{display:block;width:100%}
+.ring circle{fill:none;stroke-width:13;stroke-linecap:round}
+.ring .rail{stroke:var(--meter-track)}
+.ring .arc{stroke:var(--on,var(--m-ember));stroke-dasharray:calc(var(--p)*1px) 100px}
+.ring-text{position:absolute;inset:0;display:grid;place-content:center;color:var(--muted);font-size:.8rem;line-height:1.45;text-align:center}
+.ring-text strong{color:var(--text);font:600 1.8rem/1.2 var(--display);font-variant-numeric:tabular-nums}
+.arc.none{opacity:0}
+[data-pick=pro] .ring,.macro[data-macro=pro]{--on:#ffab8a}
+[data-pick=carb] .ring,.macro[data-macro=carb]{--on:#ffd35c}
+[data-pick=fat] .ring,.macro[data-macro=fat]{--on:#8fe3a0}
+/* The ring shows the picked food's drawing above its number. */
+.ring-text .food-art{display:none;width:32px;height:32px;margin:0 auto}
+[data-pick=pro] .ring .food-art:nth-of-type(1),[data-pick=carb] .ring .food-art:nth-of-type(2),[data-pick=fat] .ring .food-art:nth-of-type(3){display:block}
+.macro-list{display:grid;gap:4px}
+.macro{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:5px 6px;border:0;border-radius:16px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;touch-action:manipulation;transition:background .2s}
+.macro[aria-pressed=true]{background:rgb(255 255 255/18%)}
+.macro:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.macro-art{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:#ffe9de;transition:transform .25s var(--move)}
+[data-macro=carb] .macro-art{background:#fff1c9}
+[data-macro=fat] .macro-art{background:#e4f6df}
+.macro[aria-pressed=true] .macro-art{transform:scale(1.08) rotate(-4deg)}
+.macro-art .food-art{width:32px;height:32px}
+.macro-text{flex:1;min-width:0;display:grid;font-size:.84rem;line-height:1.35}
+.macro-text b{font-weight:500;font-variant-numeric:tabular-nums}
+.macro-text i{display:block;height:6px;margin-top:4px;border-radius:9px;background:var(--meter-track);overflow:hidden}
+.macro-text i::after{content:"";display:block;width:calc(var(--p)*1%);height:100%;border-radius:9px;background:var(--on)}
+.fuel-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.fuel-foot p{flex:1;min-width:8em;margin:0;font-size:.9rem}
+/* Three small tiles: today's numbers on Home, workouts on Workouts. */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.small{display:grid;align-content:start;gap:1px;padding:14px;border:0;border-radius:20px;font:inherit;font-size:.86rem;line-height:1.45;text-align:start;text-decoration:none;cursor:pointer}
+.small svg{width:38px;height:38px;margin-bottom:8px;padding:8px;border-radius:12px;background:var(--soft-hue);fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small b{font-size:1.4rem;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
+.small small{color:var(--muted);font-size:.82rem}
+/* Three quick workouts: the name on top, the gear in the corner. */
+.gear{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;height:146px;padding:13px;border:0;border-radius:20px;background:var(--tile-glow),var(--surface);box-shadow:var(--shadow);color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.gear b{font-weight:500}
+.gear span{color:var(--muted);font-size:.84rem}
+.gear svg{position:absolute;inset-inline-end:4px;bottom:2px;width:84px;height:76px}
+/* A row with a picture: workouts, meals and the next exercise. */
+.rows{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border:0;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);font:inherit;text-align:start}
+.row-main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:0;border:0;border-radius:16px;background:none;color:inherit;font:inherit;text-align:start;text-decoration:none;cursor:pointer}
+.row-text{flex:1;min-width:0;display:grid;line-height:1.5}
+.row-text b{font-size:1.04rem;font-weight:500;overflow-wrap:anywhere}
+.row-text small{color:var(--muted);font-size:.86rem}
+html[dir=ltr] .row-text small{text-align:left}
+html[dir=rtl] .row-text small{text-align:right}
+.thumb{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 30% 25%,#6f68f5,#1c1760)}
+.thumb svg{width:66px;height:60px}
+.act{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:14px;background:none;color:var(--muted);cursor:pointer}
+.act svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act[aria-pressed=true]{color:var(--accent)}
+.act[aria-pressed=true] svg{fill:currentColor}
+
+/* Top of a page */
+.field p{margin:0}
+.field-label{color:var(--muted);font:400 .95rem/1.5 var(--sans)}
+.giant{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;color:var(--muted);font-size:1.05rem}
+.giant b{color:var(--text);font:600 clamp(2.6rem,15vw,3.5rem)/1.25 var(--display)}
+.fill{--p:0;position:relative;display:block;height:6px;border-radius:9px;background:var(--meter-track);overflow:hidden}
+.fill::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p)*1%);border-radius:9px;background:var(--meter)}
+
+/* Colour blocks */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.block{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:2px;min-height:138px;padding:16px 18px;border:0;border-radius:var(--card-radius);font:inherit;text-align:start}
+.block-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;margin:0 0 auto;font-weight:500;line-height:1.4}
+.solid .block-top svg{background:rgb(255 255 255/18%)}
+.block-top svg{flex:none;width:38px;height:38px;padding:8px;border-radius:12px;background:var(--soft-hue);fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.block > b{margin-top:14px;font:600 1.8rem/1.3 var(--display)}
+.block > b small{display:inline-block;color:var(--muted);font:500 .95rem var(--sans)}
+.block > small{color:var(--muted);font-size:.88rem}
+.block.wide{grid-column:1/-1}
+.mini-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;height:40px;margin-top:12px}
+.mini-bars i{flex:1;max-width:14px;border-radius:4px;background:var(--on);opacity:.32}
+.mini-bars i:last-child{opacity:1}
+[dir=rtl] .mini-bars{flex-direction:row-reverse}
+.card.backup-card{margin:0;padding:2px 18px}
+.card.backup-card[open]{padding-bottom:18px}
+.card.backup-card > summary{min-height:52px}
+.card.backup-card h3{font-size:.98rem}
+.backup-actions{display:flex;flex-wrap:wrap;gap:8px}
+.backup-actions label{display:grid;place-items:center;margin:0;padding:8px 18px;font-size:1rem;cursor:pointer}
+
+/* Workouts */
+.kinds{display:flex;gap:8px;margin:0 calc(50% - 50vw) 20px;padding:2px max(16px,calc(50vw - 344px));overflow-x:auto;scrollbar-width:none}
+.kinds::-webkit-scrollbar{display:none}
+.kinds .chip{flex:none}
+#workout h2:not(.page-heading){margin-bottom:12px}
+#workout > .field{margin-bottom:12px}
+#planNow > .hero{margin-bottom:12px}
+#planNow > .trio,#workout .log-section{margin-bottom:24px}
+/* Everything else about workouts, one line each until it is opened. */
+.folds{border-radius:var(--card-radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.fold{padding:0 18px}
+.fold:not([hidden]) ~ .fold{border-top:1px solid var(--line)}
+.fold > summary{min-height:60px;font-size:1.02rem;font-weight:500}
+.fold[open]{padding-bottom:18px}
+.fold .kinds{margin:0 -18px 14px;padding-inline:18px}
+.fold :is(.row,.log-ex,.plan-exercise){box-shadow:none}
+.fold .row{background:var(--bg)}
+.climb{display:flex;gap:5px;margin:12px 0 0}
+.climb .fill{flex:1;height:7px}
+/* Bottom sheets: a workout's exercises, and the exercise library. */
+.sheet-up{width:100%;max-width:640px;max-height:min(88svh,900px);margin:auto auto 0;padding:0 18px calc(18px + env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;background:var(--bg);color:var(--text);overscroll-behavior:contain}
+.sheet-up::backdrop{background:var(--veil)}
+.sheet-up.tall{height:min(88svh,900px)}
+.sheet-head{position:sticky;z-index:2;top:0;display:flex;align-items:center;gap:12px;margin-inline:-18px;padding:16px 18px 12px;background:var(--bg)}
+.sheet-head > :nth-child(1){flex:1;min-width:0}
+.sheet-head p{margin:0;color:var(--muted);font-size:.9rem}
+.sheet-head h2{font-size:1.45rem!important;font-weight:600}
+.sheet-head .act{background:var(--surface);box-shadow:var(--shadow)}
+.sheet-foot{position:sticky;z-index:2;bottom:calc(-18px - env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;margin:0 -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(18px + env(safe-area-inset-bottom));background:var(--bg)}
+.sheet-foot .btn{flex:1 1 180px;min-height:54px}
+.sheet-up .prog{min-height:64px}
+/* One card an exercise, with its number until it is done. */
+.log-section{margin:0 0 24px}
+#exSummary{margin:2px 0 0}
+.fold #exMore[hidden]{display:none}
+#workout .log-ex{border:0;border-radius:var(--card-radius);background:var(--surface);padding:16px 18px}
+#workout .set-chip{border:0;background:var(--surface2)}
+#exBody > .empty,#logBody .empty{margin:0;padding:8px 0 4px;text-align:start}
+.play{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:var(--surface2);color:var(--text)}
+.play svg{fill:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.media-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.media-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* Nutrition */
+.week-nav{display:flex;align-items:center;justify-content:space-between;margin-top:4px;color:var(--muted);font-size:.92rem}
+.week-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--text);cursor:pointer}
+.week-nav button:disabled{visibility:hidden}
+.week-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .week-nav svg{transform:scaleX(-1)}
+.field .day-strip{margin:14px 0 18px}
+/* The page's one action. */
+.btn.add-meal-main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:14px;border-radius:18px;font-size:1.08rem}
+.btn.add-meal-main[hidden]{display:none}
+.add-meal-main svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.meal-mic-row > .btn{align-self:stretch}
+.photo-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-width:112px;min-height:58px}
+.photo-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#mealMic{min-height:58px}
+#foodForm .btn,#mealTextForm .btn{min-height:46px;padding-block:0;align-self:end}
+#foodForm input,#mealTextForm input{height:46px}
+/* Meals by time of day. Tapping a logged one shows its foods. */
+.meal{display:block;padding:0}
+.meal-head{padding:12px;gap:12px;min-height:88px;width:100%}
+.mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--c) 15%,var(--surface));color:var(--c)}
+[data-theme=dark] .mark{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.mark svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.meal .row-text small:first-of-type{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.meal-kcal{font-variant-numeric:tabular-nums}
+svg.more{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[aria-expanded=true] > svg.more{transform:rotate(180deg)}
+svg.plate-art{flex:none;width:66px;height:66px;filter:drop-shadow(0 4px 5px rgb(28 23 96/15%))}
+.meal-foods{padding:0 14px 14px;border-top:1px solid var(--line)}
+.meal-foods > .btn{width:100%;margin-top:10px}
+.meals-top{margin:24px 0 12px}
+#logBody > .home-empty{padding:4px 0}
+.food-search > summary{min-height:44px}
+.food-search[open] > summary{margin-bottom:8px}
+#progressMore{margin:12px 0 0}
+#progressMore .block{padding-inline:0;box-shadow:none}
+#progressMore .plain:last-child{margin-bottom:4px}
+.solid .fuel-foot .btn{background:#fff;color:#2c2599}
+.solid .fuel-foot{border-color:rgb(255 255 255/26%)}
+.fuel-say a{color:#fff}
+#clearLog{display:flex;justify-content:center;width:100%;color:var(--muted)}
+#clearLog[hidden]{display:none}
+#mealSheet > .card{margin:8px 0 0}
+#mealSheet .row-head{margin-top:18px}
+#mealSlots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 14px;padding:0;border:0}
+#mealSlots button{min-height:46px;padding:0 4px;border:0;border-radius:14px;background:var(--surface2);color:var(--muted);font:500 .9rem var(--sans);cursor:pointer}
+#mealSlots [aria-pressed=true]{background:var(--fill);color:#fff}
+.meal-row{display:flex;gap:10px;margin:0 calc(50% - 50vw) 6px;padding:0 max(16px,calc(50vw - 344px)) 18px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.meal-row::-webkit-scrollbar{display:none}
+.meal-card{position:relative;flex:none;display:grid;align-content:space-between;gap:12px;width:158px;min-height:116px;padding:14px 16px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);scroll-snap-align:start}
+.meal-card b{display:-webkit-box;overflow:hidden;font-weight:500;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.meal-card small{color:var(--muted);padding-inline-end:40px}
+.meal-card button{position:absolute;inset-block-end:8px;inset-inline-end:8px;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:var(--accent-soft);color:var(--accent);font:500 1.4rem/1 var(--sans);cursor:pointer}
+
+/* Progress */
+.range-seg{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 20px;padding:4px;border-radius:18px;background:var(--surface2)}
+.range-seg button{min-height:44px;border:0;border-radius:14px;background:none;color:var(--muted);font:500 .96rem var(--sans);cursor:pointer}
+.range-seg [aria-pressed=true]{background:var(--fill);color:#fff}
+.field-empty{padding:8px 0 6px;font:500 1.15rem/1.6 var(--display)}
+.change{font-weight:500}
+.lift-card{padding:20px;border-radius:var(--card-radius)}
+.lift-chart{display:block;width:100%;height:auto;margin-top:12px;direction:ltr}
+.lift-chart text{fill:var(--muted);font:500 11px var(--sans)}
+.lift-chart .grid{stroke:var(--line)}
+.lift-chart .line{fill:none;stroke:var(--on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lift-chart .fill{display:inline;fill:var(--on);opacity:.12}
+.lift-chart circle{fill:var(--on);stroke:var(--surface);stroke-width:2.5}
+.burn-chart{display:block;width:100%;margin-top:6px;overflow:visible;direction:ltr}
+.burn-chart .line{fill:none;stroke:var(--on);stroke-width:2.6;stroke-linecap:round}
+.burn-chart circle{fill:var(--on)}
+.burn-chart rect{fill:var(--ink)}
+.burn-chart text{fill:var(--surface);font:500 12px var(--sans)}
+.burn-days{display:grid;grid-template-columns:repeat(7,1fr);margin:4px -4% 0;color:var(--muted);font-size:.82rem;text-align:center;direction:ltr}
+.strength-list,.muscle-list,.badges{list-style:none;margin:0;padding:0}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.badges li{display:grid;justify-items:center;align-content:start;text-align:center;line-height:1.35}
+.badges span{display:grid;place-items:center;width:62px;height:62px;margin-bottom:8px;border-radius:20px;background:var(--soft-hue);--on:var(--ink)}
+.badges svg{width:27px;height:27px;fill:none;stroke:var(--on);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badges .none span{background:var(--surface2);--on:var(--muted)}
+.badges b{font:500 1.3rem/1.3 var(--display)}
+.badges small{color:var(--muted);font-size:.82rem}
+.muscle-list{display:grid;gap:14px;margin-top:12px}
+.muscle-list li{display:grid;grid-template-columns:5.5em 1fr 2.2em;align-items:center;gap:10px}
+.muscle-list .track{height:12px;border-radius:99px;background:var(--meter-track);overflow:hidden}
+.muscle-list .track i{display:block;height:100%;border-radius:99px;background:var(--m-ember)}
+.muscle-list b{text-align:end;font:500 1rem var(--display)}
+.strength-list{margin-top:6px}
+.strength-list li{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid var(--line)}
+.strength-list li:last-child{border:0}
+.strength-list b{display:block;font-weight:500;line-height:1.4}
+.strength-list small{color:var(--good);font-size:.88rem;font-weight:500}
+.strength-list small.down{color:var(--energy)}
+.strength-list svg{width:72px;height:26px;fill:none;stroke:var(--m-ember);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;direction:ltr}
+.strength-list .kg{font:500 1.05rem var(--display)}
+
+:is(.block,.small,.gear,.row-main,.photo-btn,.day-strip button,.range-seg button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* With a photo background, plain cards follow the transparency chosen in Settings. */
+body.has-bg :is(.meal-card,.row,.gear,.small,.fuel.glow,.block.glow){background:color-mix(in srgb,var(--surface) max(var(--panel-alpha,60%),45%),transparent);-webkit-backdrop-filter:blur(var(--panel-blur,16px));backdrop-filter:blur(var(--panel-blur,16px))}
+/* Names keep their own reading direction, so English names stay intact in Arabic. */
+:is(.food-row-info,.food .info,.quick-row-name,.row-text,.strength-list,.log-ex-head) b,#foodEditName{unicode-bidi:plaintext}
+[dir=rtl] :is(.meal-card,.food-row-info,.food .info,.quick-row-name,.row-text,.strength-list,.log-ex-head) b,[dir=rtl] #foodEditName{text-align:right}
+@media (max-width:372px){.fuel{padding:16px}.fuel-in{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:8px}.macro{gap:7px;padding-inline:2px}.macro-art{width:36px;height:36px}.macro-art .food-art{width:28px;height:28px}.ring-text strong{font-size:1.45rem}.ring-text{font-size:.72rem}.small,.gear{padding:11px}.small b{font-size:1.15rem}.block{padding:14px}.block > b{font-size:1.5rem}.badges span{width:52px;height:52px}.hero h3{font-size:1.45rem}.meal-head{gap:10px}svg.plate-art{width:54px;height:54px}#mealSlots button{font-size:.82rem}}
+@media (max-width:350px){.thumb{width:60px;height:60px}.row,.row-main{gap:10px}}
+/* Over a photo, Home's open parts sit on the same glass as the cards. */
+/* Text that would sit straight on the photo gets the same frosted panel as the cards. */
+body.has-bg :is(#clearLog,#exSummary,#logBody > .home-empty){color:var(--text)}
+body.has-bg :is(.log-section,.folds,.meals-top,#logBody > .home-empty,#home > h2,#planNow > h2,#clearLog){background:var(--glass-surface);-webkit-backdrop-filter:blur(var(--panel-blur,16px));backdrop-filter:blur(var(--panel-blur,16px))}
+body.has-bg .log-section{padding:14px;border-radius:var(--card-radius)}
+body.has-bg :is(.meals-top,#logBody > .home-empty,#home > h2,#planNow > h2,#clearLog){padding:8px 14px;border-radius:18px}
+/* Large iPhone text sizes: one column, and labels may wrap (app-theme.js sets .big-text). */
+.big-text .fuel-in{grid-template-columns:minmax(0,1fr)}
+.big-text .ring{width:min(100%,14rem);margin-inline:auto}
+.big-text .trio{grid-template-columns:minmax(0,1fr)}
+.big-text .small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.big-text .small svg{margin:0}
+.big-text .small b{margin-inline-start:auto}
+.big-text .gear{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 10px}
+.big-text .gear svg{position:static;width:64px;height:52px;margin-inline-start:auto}
+.big-text .hero .art{opacity:.4}
+.big-text .plate-art,.big-text .thumb{display:none}
+.big-text #mealSlots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big-text .hero :is(p,.hero-next,.climb){width:auto;max-width:none}
+.big-text .hero .climb{width:100%}
+.big-text .hero-actions > *{flex:1 1 auto}
+.big-text .log-day > summary{flex-wrap:wrap}
+.big-text .log-day > summary > *{min-width:0;overflow-wrap:anywhere}
+.big-text .exercise-log-header > :first-child{min-width:0}
+.big-text .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.sheet-head h2:focus{outline:none}
+#foodForm{scroll-margin-top:88px}
+
+/* Text spans the whole card at large sizes, so the light behind the dumbbells goes. */
+html.big-text .hero{background:linear-gradient(240deg,var(--deep),var(--fill))}
+/* Sets for every exercise of a workout at once. */
+.sets-all{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px;padding:8px 8px 8px 16px;border-radius:20px;background:var(--accent-soft);font-weight:500}
+[dir=rtl] .sets-all{padding:8px 16px 8px 8px}
+.stepper{display:flex;align-items:center;gap:4px;direction:ltr}
+.stepper b{min-width:2.6em;font:500 1.25rem/1.4 var(--display);font-variant-numeric:tabular-nums;text-align:center}
+.step{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:15px;background:var(--surface);color:var(--text);cursor:pointer;touch-action:manipulation}
+.step:disabled{opacity:.4}
+.step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* Results take the place of the suggestions, right under the search field. */
+.food-search:has(#foodResults:not(:empty)) .food-picks{display:none}
+#foodStatus.empty{margin:0;padding:12px 0 4px}

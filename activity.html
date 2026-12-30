@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#edf3f9">
+  <meta name="theme-color" content="#100e20">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>النشاط | I42FIT</title>
-  <link rel="manifest" href="manifest.json?v=24">
+  <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('theme')) === 'light' ? 'light' : 'dark'; } catch (e) {}</script>
+  <link rel="manifest" href="manifest.json?v=28">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=23">
   <link rel="icon" href="icon.png?v=23">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="navigation.css?v=27">
-  <script src="app-theme.js?v=1" defer></script>
-  <link rel="stylesheet" href="activity.css?v=33">
-  <script src="activity.js?v=39" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="navigation.css?v=52">
+  <script src="app-theme.js?v=8" defer></script>
+  <script src="app-background.js?v=4" defer></script>
+  <link rel="stylesheet" href="activity.css?v=55">
+  <link rel="stylesheet" href="motion.css?v=7">
+  <script src="activity.js?v=59" defer></script>
 </head>
 <body data-page="activity">
   <main class="wrap">
@@ -38,8 +41,7 @@
       <symbol id="activity-icon-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5V4Zm9 16v-5h5M8 8h8M8 11h5"/></symbol>
       <symbol id="activity-icon-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
     </svg>
-    <h2 class="page-heading activity-heading"><svg aria-hidden="true" focusable="false"><use href="#activity-icon-session"></use></svg><span data-label="activity">النشاط</span></h2>
-    <p class="activity-intro" data-label="activityIntro">سجّل تمرينك وتابع الخطوات والمدة والمسافة. فعّل GPS لرسم المسار على الخريطة.</p>
+    <div class="field activity-field"><h2 class="page-heading" data-label="activity">النشاط</h2><p data-label="activityIntro">سجّل نشاطك وتابع خطواتك ومسافتك.</p></div>
 
     <section id="activity-health" class="card" aria-labelledby="activity-health-title" hidden>
       <h3 id="activity-health-title" class="activity-heading"><svg class="activity-icon" aria-hidden="true" focusable="false"><use href="#activity-icon-heart"></use></svg><span data-label="appleHealth"></span></h3>
@@ -47,13 +49,12 @@
     </section>
 
     <div class="layout">
-      <section class="card controls" aria-labelledby="session-title">
-        <div class="section-header">
-          <h3 id="session-title" class="activity-heading" tabindex="-1"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-session"></use></svg><span id="session-label" data-label="session">جلسة النشاط</span></h3>
-          <a class="quiet map-link" href="#settings" data-label="watch">الساعة الذكية</a>
+      <section id="session-card" class="card controls" aria-labelledby="session-title">
+        <div id="session-summary" class="session-head" tabindex="-1">
+          <h3 id="session-title"><span id="session-label" data-label="session">جلسة النشاط</span></h3>
         </div>
         <fieldset id="kind" class="sports-picker">
-          <legend><span class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-sport"></use></svg><span data-label="type">نوع النشاط</span></span></legend>
+          <legend class="history-visually-hidden" data-label="type">نوع النشاط</legend>
           <div class="sports-grid">
             <label>
               <input type="radio" name="activity-kind" value="walk" checked>
@@ -99,15 +100,20 @@
             </label>
           </div>
         </fieldset>
+        <div id="session-options">
         <label class="gps-choice">
           <input id="use-gps" type="checkbox" checked>
           <svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-gps"></use></svg><span data-label="useGPS">تسجيل المسار والمسافة بالـGPS</span>
         </label>
-        <label class="activity-heading note-label" for="activity-description"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-note"></use></svg><span data-label="activityDescription">وصف النشاط (اختياري)</span></label>
+        <details class="session-note">
+        <summary data-label="addNote">إضافة وصف</summary>
+        <label class="history-visually-hidden" for="activity-description" data-label="activityDescription">وصف النشاط (اختياري)</label>
         <textarea id="activity-description" maxlength="280" rows="2" data-placeholder="descriptionPlaceholder" placeholder="مثل مسار التمرين أو ملاحظاتك"></textarea>
+        </details>
+        </div>
         <p class="hint saved-description" id="saved-description" hidden></p>
-        <div class="stats">
-          <div><output id="distance">٠٫٠٠</output><span class="activity-metric"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-distance"></use></svg><span data-label="km">كيلومتر</span></span></div>
+        <div class="stats" id="session-stats" hidden>
+          <div><output id="distance">0.00</output><span class="activity-metric"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-distance"></use></svg><span data-label="km">كيلومتر</span></span></div>
           <div><output id="elapsed">00:00</output><span class="activity-metric"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-time"></use></svg><span data-label="elapsed">المدة</span></span></div>
           <div><output id="pace">—</output><span class="activity-metric"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-pace"></use></svg><span id="pace-label" data-label="pace">دقيقة / كم</span></span></div>
           <div><output id="steps">—</output><span class="activity-metric"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-steps"></use></svg><span data-label="steps">الخطوات</span></span></div>
@@ -119,11 +125,12 @@
           <button id="start" class="primary" data-label="start">ابدأ التسجيل</button>
           <button id="stop" class="primary" data-label="stop" hidden>إنهاء وحفظ</button>
           <button id="export-route" class="primary" type="button" data-label="exportRoute" hidden>مشاركة النشاط</button>
+          <button id="new-session" type="button" data-label="newSession" hidden>نشاط جديد</button>
         </div>
         <p id="tracking-status" class="hint" role="status" data-label="ready">أبقِ صفحة النشاط مفتوحة أثناء التسجيل.</p>
       </section>
 
-      <section class="card route-card" aria-labelledby="route-title">
+      <section class="card route-card" aria-labelledby="route-title" hidden>
         <h3 id="route-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-map"></use></svg><span data-label="route">خريطة المسار</span></h3>
         <div class="map-frame">
           <div id="map" hidden></div>
@@ -154,32 +161,6 @@
         </section>
       </section>
 
-      <section class="card" aria-labelledby="import-title">
-        <h3 id="import-title" class="activity-heading" tabindex="-1"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-watch"></use></svg><span data-label="import">استيراد مسار</span></h3>
-        <p class="hint" data-label="importHelp">استورد مسار GPX أو TCX من تطبيق ساعتك.</p>
-        <div class="buttons">
-          <button id="import" data-label="import">استيراد مسار</button>
-          <input id="route-file" type="file" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml" hidden>
-        </div>
-        <form id="import-details" hidden>
-          <label for="watch-steps" data-label="watchSteps">خطوات الساعة (اختياري)</label>
-          <input id="watch-steps" type="number" inputmode="numeric" min="0" max="1000000" step="1">
-          <div class="buttons">
-            <button type="submit" class="primary" data-label="saveImport">حفظ النشاط المستورد</button>
-            <button id="cancel-import" type="button" data-label="cancel">إلغاء</button>
-          </div>
-        </form>
-        <p id="import-status" class="hint" role="status"></p>
-      </section>
-
-      <section class="card daily-card" aria-labelledby="daily-title">
-        <h3 id="daily-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-chart"></use></svg><span data-label="daily">السجل اليومي</span></h3>
-        <p id="daily-empty" class="hint" data-label="dailyEmpty">تظهر هنا أيامك مع التمارين والمعدات والخطوات والسعرات.</p>
-        <label for="daily-kind" data-label="dailyKind">نوع التمرين</label>
-        <select id="daily-kind"></select>
-        <ol id="daily"></ol>
-      </section>
-
       <section class="card" aria-labelledby="history-title">
         <h3 id="history-title" tabindex="-1" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-history"></use></svg><span data-label="history">سجل النشاط</span></h3>
         <p id="history-empty" class="hint" data-label="historyEmpty">ستظهر الجلسات المحفوظة هنا.</p>
@@ -187,7 +168,48 @@
       </section>
     </div>
     <div class="settings-view">
-      <h2 data-label="settings">الإعدادات</h2>
+      <h2 class="page-heading" data-label="account">حسابي</h2>
+      <section class="card" aria-labelledby="calorie-calculator-title">
+        <div class="section-header calorie-heading">
+          <h3 id="calorie-calculator-title" class="activity-heading">
+            <svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-calories"></use></svg>
+            <span data-label="calorieCalculator">حاسبة السعرات</span>
+          </h3>
+          <button id="edit-calorie-profile" type="button" data-label="editCalorieProfile" hidden>تعديل بياناتي</button>
+        </div>
+        <form id="calorie-form">
+          <label><span data-label="calorieWeight">الوزن (كجم)</span><input name="w" type="number" min="25" max="350" step="0.1" required></label>
+          <label><span data-label="calorieHeight">الطول (سم)</span><input name="h" type="number" min="100" max="250" step="0.1" required></label>
+          <label><span data-label="calorieAge">العمر</span><input name="a" type="number" min="18" max="100" value="25" required></label>
+          <label><span data-label="calorieSex">الجنس</span><select name="g"><option value="m" data-label="calorieMale">ذكر</option><option value="f" data-label="calorieFemale">أنثى</option></select></label>
+          <label><span data-label="calorieGoal">الهدف</span><select name="goal"><option value="-400" data-label="calorieCut">خسارة دهون</option><option value="0" data-label="calorieMaintain">ثبات</option><option value="300" data-label="calorieBulk">بناء عضل</option></select></label>
+          <label class="calorie-activity"><span data-label="calorieActivity">مستوى النشاط</span><select name="act"><option value="1.2" data-label="actSedentary">خامل (بدون رياضة)</option><option value="1.375" data-label="actLight">خفيف (1–3 أيام)</option><option value="1.55" data-label="actModerate" selected>متوسط (3–5 أيام)</option><option value="1.725" data-label="actHigh">عالٍ (6–7 أيام)</option><option value="1.9" data-label="actAthlete">رياضي (مرتين يومياً)</option></select></label>
+          <div class="buttons">
+            <button class="primary" type="submit" data-label="calculateCalories">احسب</button>
+            <button id="cancel-calorie-profile" type="button" data-label="cancel" hidden>إلغاء</button>
+          </div>
+          <p class="hint" id="calorie-error" role="alert"></p>
+        </form>
+        <div class="calorie-targets" aria-live="polite" hidden>
+          <div class="solid t-sun"><span data-label="calorieTarget">السعرات الحرارية</span><output data-calorie-target="kcal">—</output></div>
+          <div class="goal-pro"><svg class="food-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#food-pro"/></svg><span data-label="calorieProtein">البروتين (غ)</span><output data-calorie-target="pro">—</output></div>
+          <div class="goal-carb"><svg class="food-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#food-carb"/></svg><span data-label="calorieCarbs">الكربوهيدرات (غ)</span><output data-calorie-target="carb">—</output></div>
+          <div class="goal-fat"><svg class="food-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#food-fat"/></svg><span data-label="calorieFat">الدهون (غ)</span><output data-calorie-target="fat">—</output></div>
+        </div>
+        <button id="manual-calorie-toggle" class="manual-calorie-toggle" type="button" aria-controls="manual-calorie-form" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16 5l3 3L9 18Zm9-12 3 3"/></svg><span data-label="manualCalories">تعديل السعرات يدوياً</span></button>
+        <form id="manual-calorie-form" class="manual-calorie-form" hidden>
+          <label class="manual-kcal"><span data-label="calorieTarget">السعرات الحرارية</span><input name="kcal" type="number" inputmode="numeric" min="800" max="10000" step="1" required></label>
+          <label><span data-label="calorieProtein">البروتين (غ)</span><input name="pro" type="number" inputmode="numeric" min="0" max="1000" step="1"></label>
+          <label><span data-label="calorieCarbs">الكربوهيدرات (غ)</span><input name="carb" type="number" inputmode="numeric" min="0" max="1000" step="1"></label>
+          <label><span data-label="calorieFat">الدهون (غ)</span><input name="fat" type="number" inputmode="numeric" min="0" max="1000" step="1"></label>
+          <p class="hint" data-label="manualCaloriesHint">اترك أي خانة فارغة ونحسبها لك تلقائياً.</p>
+          <div class="buttons">
+            <button class="primary" type="submit" data-label="save">حفظ</button>
+            <button id="cancel-manual-calorie" type="button" data-label="cancel">إلغاء</button>
+          </div>
+          <p class="hint" id="manual-calorie-error" role="alert"></p>
+        </form>
+      </section>
       <section class="card" aria-labelledby="preferences-title">
         <h3 id="preferences-title" data-label="preferences">المظهر واللغة</h3>
         <div class="settings-row">
@@ -204,44 +226,37 @@
             <button type="button" data-theme-set="dark" data-label="dark">ليلي</button>
           </div>
         </div>
-      </section>
-      <section class="card" aria-labelledby="calorie-calculator-title">
-        <div class="section-header calorie-heading">
-          <h3 id="calorie-calculator-title" class="activity-heading">
-            <svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-calories"></use></svg>
-            <span data-label="calorieCalculator">حاسبة السعرات</span>
-          </h3>
-          <button id="edit-calorie-profile" type="button" data-label="editCalorieProfile" hidden>تعديل بياناتي</button>
-        </div>
-        <form id="calorie-form">
-          <label><span data-label="calorieWeight">الوزن (كجم)</span><input name="w" type="number" min="25" max="350" step="0.1" required></label>
-          <label><span data-label="calorieHeight">الطول (سم)</span><input name="h" type="number" min="100" max="250" step="0.1" required></label>
-          <label><span data-label="calorieAge">العمر</span><input name="a" type="number" min="18" max="100" value="25" required></label>
-          <label><span data-label="calorieSex">الجنس</span><select name="g"><option value="m" data-label="calorieMale">ذكر</option><option value="f" data-label="calorieFemale">أنثى</option></select></label>
-          <label><span data-label="calorieGoal">الهدف</span><select name="goal"><option value="-400" data-label="calorieCut">خسارة دهون</option><option value="0" data-label="calorieMaintain">ثبات</option><option value="300" data-label="calorieBulk">بناء عضل</option></select></label>
-          <div class="buttons">
-            <button class="primary" type="submit" data-label="calculateCalories">احسب</button>
-            <button id="cancel-calorie-profile" type="button" data-label="cancel" hidden>إلغاء</button>
+        <div class="bg-card settings-part" role="group" aria-labelledby="background-title">
+        <div class="bg-row">
+          <div class="bg-preview" id="bg-preview" aria-hidden="true"></div>
+          <div class="bg-text">
+            <h3 id="background-title" data-label="bgTitle">خلفية التطبيق</h3>
+            <p class="hint" data-label="bgHelp">صورة، GIF أو فيديو</p>
           </div>
-          <p class="hint" id="calorie-error" role="alert"></p>
-        </form>
-        <div class="calorie-targets" aria-live="polite" hidden>
-          <div><span data-label="calorieTarget">السعرات الحرارية</span><output data-calorie-target="kcal">—</output></div>
-          <div><span data-label="calorieProtein">البروتين (غ)</span><output data-calorie-target="pro">—</output></div>
-          <div><span data-label="calorieCarbs">الكربوهيدرات (غ)</span><output data-calorie-target="carb">—</output></div>
-          <div><span data-label="calorieFat">الدهون (غ)</span><output data-calorie-target="fat">—</output></div>
+          <label class="primary bg-pick quiet"><input type="file" id="bg-file" accept="image/*,video/*" hidden><span data-label="bgPick">اختيار</span></label>
+          <button type="button" id="bg-tune" class="bg-icon" aria-expanded="false" aria-controls="bg-options" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+          <button type="button" id="bg-remove" class="bg-icon" aria-label="إزالة" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg></button>
+        </div>
+        <div class="bg-options" id="bg-options" hidden>
+          <label class="bg-range"><span data-label="bgDim">التعتيم</span><input type="range" id="bg-dim" min="0" max="85" step="5"><output id="bg-dim-value"></output></label>
+          <label class="bg-range"><span data-label="bgGlass">شفافية القوائم</span><input type="range" id="bg-glass" min="0" max="95" step="5"><output id="bg-glass-value"></output></label>
+          <label class="bg-toggle"><input type="checkbox" id="bg-motion"><span data-label="bgMotion">تحريك الصور</span></label>
+        </div>
+        <p class="hint" id="bg-status" role="status"></p>
         </div>
       </section>
-      <section class="card" aria-labelledby="watch-title">
-        <h3 id="watch-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-watch"></use></svg><span data-label="watch">الساعة الذكية</span></h3>
+      <details class="card settings-fold" id="devices">
+        <summary><h3 id="devices-title" data-label="devices">الساعة والصحة</h3></summary>
+        <div class="settings-part" role="group" aria-labelledby="watch-title">
+        <h4 id="watch-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-watch"></use></svg><span data-label="watch">الساعة الذكية</span></h4>
         <p class="hint" data-label="watchHelp"></p>
         <button id="connect" type="button" data-label="connect">ربط Bluetooth</button>
         <p id="watch-status" class="hint" role="status"></p>
         <p id="sensor-status" class="hint" role="status" hidden></p>
         <ul id="sensor-list" class="sensor-list" hidden></ul>
-      </section>
-      <section id="apple-health" class="card" aria-labelledby="apple-health-title">
-        <h3 id="apple-health-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-heart"></use></svg><span data-label="appleHealth"></span></h3>
+        </div>
+        <div id="apple-health" class="settings-part" role="group" aria-labelledby="apple-health-title">
+        <h4 id="apple-health-title" class="activity-heading"><svg class="activity-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#activity-icon-heart"></use></svg><span data-label="appleHealth"></span></h4>
         <p class="hint" data-label="healthHelp"></p>
         <p id="health-unavailable" class="hint" data-label="healthUnavailable"></p>
         <div data-health-metrics></div>
@@ -251,10 +266,11 @@
           <button id="health-connect" type="button" data-label="healthConnect"></button>
           <button id="health-disconnect" type="button" data-label="healthDisconnect" hidden></button>
         </div>
-      </section>
+        </div>
+      </details>
 
-      <section class="card">
-        <a id="privacy-policy" class="map-link" href="privacy.html#settings-ar" data-label="privacyPolicy">سياسة الخصوصية</a>
+      <section class="card privacy-row">
+        <a id="privacy-policy" href="privacy.html#settings-ar" data-label="privacyPolicy">سياسة الخصوصية</a>
       </section>
     </div>
   </main>
@@ -280,25 +296,17 @@
   </div>
   <dialog id="history-edit" class="history-dialog" aria-labelledby="history-edit-title" aria-describedby="history-edit-entry">
     <form id="history-edit-form">
-      <h3 id="history-edit-title"></h3>
+      <h3 id="history-edit-title" data-label="editHistoryActivity">تعديل النشاط</h3>
       <p id="history-edit-entry" class="hint"></p>
-      <fieldset id="history-workout-fields">
-        <label><span data-label="historyWeight">الوزن (كجم)</span><input name="weight" type="number" min="0" max="2000" step="any" inputmode="decimal"></label>
-        <label><span data-label="historySets">المجموعات</span><input name="sets" type="number" min="1" max="100" required></label>
-        <label><span data-label="historyReps">التكرارات</span><input name="reps" type="number" min="1" max="3600" required></label>
-      </fieldset>
-      <fieldset id="history-food-fields" hidden disabled>
-        <label><span data-label="historyAmount">الكمية (غ)</span><input id="history-food-grams" name="grams" type="number" min="1" max="5000" step="any" inputmode="decimal" required></label>
-        <output id="history-food-preview" for="history-food-grams"></output>
-      </fieldset>
-      <fieldset id="history-activity-fields" hidden disabled>
+      <fieldset>
         <label><span data-label="type">نوع النشاط</span><select name="kind" required></select></label>
         <label><span data-label="activityDescription">وصف النشاط (اختياري)</span><textarea name="description" rows="3" maxlength="280"></textarea></label>
       </fieldset>
       <p id="history-edit-error" class="hint" role="alert"></p>
       <div class="buttons">
-        <button class="primary" id="history-edit-save" type="submit"></button>
+        <button class="primary" type="submit" data-label="saveHistoryChanges">حفظ</button>
         <button id="history-edit-cancel" type="button" data-label="cancel">إلغاء</button>
+        <button id="history-edit-delete" class="danger" type="button" data-label="removeRecord">إزالة السجل</button>
       </div>
     </form>
   </dialog>
@@ -337,6 +345,6 @@
     </div>
   </dialog>
   <div id="app-bottom-navigation"></div>
-  <script src="app-header.js?v=27"></script>
+  <script src="app-header.js?v=36"></script>
 </body>
 </html>
